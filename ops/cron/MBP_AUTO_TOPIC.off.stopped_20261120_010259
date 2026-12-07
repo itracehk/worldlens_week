@@ -1,0 +1,5 @@
+off
+stopped_at=2026-11-20 00:24 +0800
+reason=user_request_stop_all_auto_workers
+host=MBP2016.local
+was=MBP_AUTO_TOPIC.on

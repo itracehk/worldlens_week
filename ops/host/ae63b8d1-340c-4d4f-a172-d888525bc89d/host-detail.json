@@ -1,0 +1,48 @@
+{
+  "schema": "worldlens.host_detail.v1",
+  "host_id": "ae63b8d1-340c-4d4f-a172-d888525bc89d",
+  "updated_at": "2026-12-04T15:42:18Z",
+  "token_hash": "86074cdaf4d6e34bc621aa3f7233dd8641fc345d1faea6b82ff1d2c91f7cbd26",
+  "nickname": "小秘书 MBP",
+  "display_name": "小秘书 MBP",
+  "hostname": "MBP2016.local",
+  "username": "dev1012",
+  "ip_primary": "192.168.50.127",
+  "ip_addresses": [
+    "192.168.50.127"
+  ],
+  "mac_primary": "78:4f:43:4e:9e:57",
+  "mac_addresses": [
+    "78:4f:43:4e:9e:57",
+    "ac:de:48:00:11:22",
+    "82:47:98:c5:60:00",
+    "82:47:98:c5:60:04",
+    "82:47:98:c5:60:01",
+    "82:47:98:c5:60:05",
+    "0a:4f:43:4e:9e:57",
+    "b2:61:f4:4b:71:ca"
+  ],
+  "platform": "Darwin",
+  "arch": "x86_64",
+  "out_root": "/Users/dev1012/Projects/worldlens_week",
+  "remote": {
+    "ssh_user": "dev1012"
+  },
+  "worldlens_host": null,
+  "first_seen_at": "2026-11-25T16:45:19Z",
+  "last_seen_at": "2026-12-04T15:42:18Z",
+  "register_source": "pipeline_status_print",
+  "cron_config_dir": "ops/host/ae63b8d1-340c-4d4f-a172-d888525bc89d",
+  "crontab_ok": true,
+  "timers_n": 0,
+  "by_kind": {},
+  "kinds_line": "無定時器",
+  "crontab_excerpt_len": 54,
+  "flash_publish": {
+    "family": "mbp",
+    "marker": "mbp_queue_once",
+    "state": "停",
+    "basis": "ops/host/ae63b8d1-340c-4d4f-a172-d888525bc89d/publish.off"
+  },
+  "cron_scanned_at": "2026-12-04T15:42:18Z"
+}

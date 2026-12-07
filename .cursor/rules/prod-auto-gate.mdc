@@ -1,0 +1,66 @@
+---
+alwaysApply: true
+description: 口令分流；人工審只擋大檔／燒 token 掃描
+---
+
+# 產片 vs token 閘門（硬｜2026-11-15｜口令 2026-11-19）
+
+## 主從＋口令（硬｜與 HOST 同句）
+
+```
+MBP：測通／除錯（可人工口令跑五段｜正名帶產品前綴）；禁常態 run_episode
+Mini（無頭｜MBP 測過後交）：「快訊寫作」（選題＋寫稿）＋「快訊製片」（備資源→錄音→錄像）→「快訊發佈」（只讀 queue[]；禁全盤掃 runs/）
+禁：Mini 開 Cursor Desktop 做選題／寫稿（改 cursor-sdk 無頭）
+禁：無產品前綴動詞默認快訊（裸「上載／製片／選題…」＝拒；須快訊*／匯報*／菜單編號）
+```
+
+- **MBP**＝先測通五段／規則；通過後常態交 Mini；本機可人工口令；**快訊備公開資源**＝`flash_prepare_public`；**快訊備自製資源**＝OpenArt→`portrait_intake`→`flash_prepare_custom` 
+- **Mini**＝無頭入庫（選題／寫稿／備資源＝cursor-sdk／工人）＋出庫（只讀 `queue[]` → **快訊製片**＋**快訊上載**）；**禁**遍歷 `runs/*`；**禁** Desktop 入庫
+
+- **生產＋入庫＝必報（硬）：** 燒 token／OpenArt credits／寫庫／入隊 → **立刻**工人 emit（`portrait_intake`／`intake_enqueue`／produced／uploaded…）。**禁**「生成；接著入庫」只寫檔不報 `CHANGES`。 
+- **所有產品含廢品必登記＋負責人不可空缺（硬｜2026-11-20｜上載 2026-11-21｜通知 2026-11-22｜public→PM 2026-11-23）：** 選題／文稿／廢品／**上載OK**→必寫 `event_log`（role＝pm 等）。**預設不寄**。**例外硬｜全部產品：** 出版／上載 **privacy=public** → emit 必管家寄 **PM**（`catalog_report_emit` 內建 steward-send｜仍經 `notify_steward`｜禁靜默）。其餘＝人說「做完→給某人通知」才 `--steward-send`／「管家出信」＋`--event-id`（可重發）。客戶通知＝email＋TG 一次齊（僅 public；仍經管家；**≠** 自動代發）。`mail_lists.pm` 禁空。  
+- **發信必經管家（硬｜2026-11-21｜模式 2026-11-22）：** 外寄唯 `notify_steward --send --event-id …`；**禁**裸 `--send`／pending 批次；**禁**無點名通知就自動寄；**禁**直 SMTP、自開 mail_gate、把 mail_* 當入口。  
+- **廢品**＝`intake_blocked`／`failed`／`queue_failed` 等仍寄 PM（不發客戶通知）。  
+- **AI 燒腦選題／寫稿必報（硬）：** 「快訊選題」「快訊寫文稿」收尾 → 立刻 `python3 ops/template/WEEK/ai_stage_emit.py --stage topic|narration --slug … --note …`。**禁**只寫 TOPIC／講稿不報。  
+- **禁**單用舊「過」／**禁無產品前綴默認快訊**（2026-11-22）；裸「選題／寫文稿／製片／上載／上封面／出版／寫作」＝**拒**，須正名 **快訊***／**匯報*** 或菜單編號 
+- **產品分軌（硬｜2026-11-21｜口令 2026-11-28）：** **匯報 ≠ 快訊**。匯報正本＝**`WEEK_CATALOG`**（工人 `week_list_print`）；`RD_CATALOG`＝靈感**臨時**。菜單三階同型快訊：**匯報寫作（L00）**＝選題＋寫文稿｜**匯報製片（LM00）**＝文稿過＋錄音＋錄像（別名试聽／預覽）｜**匯報發佈（L07）**＝上載（**預設 private**；封面另 L08）；**廢**「匯報出版」D01。**禁**借用 `快訊*`／裸「製片／上載」／共用 `queue[]`／快訊出版 cron／`queue_worker`／`run_episode`；禁管家把 WEEK／舊 RD 试寫当快訊 draft 入隊。詳＝產品單「產品分軌」＋`WEEK_CATALOG.ban`。
+ 
+- 正本：**`docs/PRODUCT_SHEET.md`**＋`ops/template/WEEK/WEEK_CATALOG.json`（全資源一份；工序前讀後寫；禁掃碟）｜匯報试寫另見 `runs/RD_CATALOG.json`
+- **讀本地報表／同步線上數據（硬）：**「讀本地報表」＝只讀現成 `PROJECT_RESOURCES.md`＋註「本輪未跑同步線上數據｜檔戳＝<updated_at>」（**禁**寫「本地報表未更新」誤導成資料過期）；**「同步線上數據」**＝Agent **只下令**跑管家工人 `catalog_steward`（內建：掃目錄＋快訊／匯報線上）。掃目錄／查 YouTube＝工人幹；**禁** AI 逐步掃碟或查 Studio。  
+- **AI 角色（硬）：** AI＝編好程序讓 worker 無腦自動跑；**禁**拿 AI 幹粗活／冒充管家掃碟。  
+- **粗活（硬）：** 掃目錄／掃郵件／廣掃／重盤——不可隨便叫 AI；要做＝先寫 worker／腳本再跑，以免燒 tokens。  
+- **燒腦提醒（硬）：** 即將／正在燒 tokens（廣掃、多檔重讀、長推論、郵件／大 export、逐步粗活、未下令就盤點）→ **先用 1 句提醒用戶**，格式：`⚠ 燒腦：<原因>｜可改：<worker／口令／停>`；等人可停再續。口令決策（選題／寫稿）亦短標「本段會燒 token」。  
+- Agent 在 MBP：**禁**常態跑 `ops/template/WEEK/run_episode.sh`（除錯或用戶明示「本機製片」除外）
+
+## MBP 五段｜快訊（免逐步審＝段內連做；段與段等人放行）
+
+| 口令 | Agent 做 |
+|------|----------|
+| **快訊選題** | 掃候選 → `flash_topic_register`（`WEEK_CATALOG.lifecycle`；**廢** TOPIC_CANDIDATES）→ **必** `ai_stage_emit --stage topic --slug …` |
+| **快訊選題過** | 鎖題 → **必** `ai_stage_emit --stage topic`（內建寄選題產品：題目＋要點給 PM）→ 立刻「快訊寫文稿」 |
+| **快訊寫文稿** | 寫 `audio/narration_*.txt` → **必** `ai_stage_emit --stage narration`（內建寄文稿產品給 PM） |
+| **快訊文稿過** | 講稿放行 → 立刻「快訊備公開資源」→ 視情況「快訊備自製資源」 |
+| **快訊備公開資源** | `$0`：掛庫 slug、庫頭／Commons；**不入隊** |
+| **快訊備自製資源** | 花錢：OpenArt→必 `portrait_intake`→`flash_prepare_custom`（gate＋`intake_enqueue`）；**無** `.queue_skip` |
+| **資源大臣** | 各工序收尾 `resource_register`（免費／花錢）；查帳＝**讀資源帳** O22 |
+| **快訊寫作** | 連做上五段（段間免等人） |
+
+用戶一次說多段（例「快訊選題過＋快訊寫文稿」）可連做至下一等人關卡。
+
+## Mini：無頭入庫＋「快訊製片」＋「快訊上載」
+
+- **入庫（硬｜2026-11-20）：** MBP 測過後交 Mini；選題／寫稿＝`cursor-sdk` 無頭（`mbp_auto_topic_*`／等同）；備資源＝`portrait_gate`＋`intake_enqueue`；**禁**開 Cursor Desktop 做這三段 
+- **快訊製片**＝備資源→錄音→錄像（`run_episode`／`queue_worker`）；**禁**裸「製片」 
+- **快訊發佈**＝`queue_worker --upload`／`--upload-only`（預設 public）；**禁**裸「上載／發佈」 
+- 版式微調若必須本機：只重編豎片、不重跑 TTS 
+- **快訊上封面**＝才碰縮圖 API；成片鎖定後上載前禁擅自再改版
+
+## 「須人工審核才可執行」只針對燒 token／大檔
+
+下列才適用本 OUT `rules/TOKEN_AND_ACCESS.md` 的「ops 禁自動／須審」：
+
+- 掃庫／廣掃／Mail／Health／history 等大 export（＝**粗活**；禁讓 AI 逐步幹，應寫 worker）
+- 讀／ingest **>1MB** 或整庫原文
+- 不明用途、可能大口徑讀盤的腳本
+
+**不算**上述閘門：Mini／明示本機上的已知 Shorts 產線腳本（TTS／包裝／出片／preflight）。

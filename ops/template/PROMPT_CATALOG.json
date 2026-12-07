@@ -1,0 +1,314 @@
+{
+  "schema": "worldlens.prompt_catalog/v1",
+  "updated_at": "2026-11-29T15:23:06Z",
+  "products": [
+    {
+      "product_code": "快訊",
+      "entity_uid": "flash",
+      "door": "ops/template/WEEK/PROMPT.md",
+      "manifest": "ops/template/WEEK/PROMPT_MANIFEST.json",
+      "schema": "worldlens.flash_prompt_manifest/v3",
+      "taxonomy_phases": [
+        "共通",
+        "寫作",
+        "備資源",
+        "製片",
+        "發佈",
+        "營運"
+      ],
+      "parts_count": 18,
+      "export_dir": "ops/template/WEEK/export/portable_prompts",
+      "parts": [
+        {
+          "id": "common",
+          "file": "prompts/快訊產品通路prompt.md",
+          "label": "快訊產品通路",
+          "lifecycle": "①–⑧ 共通",
+          "phase": "共通",
+          "command": ""
+        },
+        {
+          "id": "ai",
+          "file": "prompts/AI模型特殊指令prompt.md",
+          "label": "AI 模型特殊指令",
+          "lifecycle": "模型／SDK",
+          "phase": "共通",
+          "command": ""
+        },
+        {
+          "id": "whitelist",
+          "file": "prompts/白名單prompt.md",
+          "label": "白名單",
+          "lifecycle": "K01 硬閘",
+          "phase": "寫作",
+          "command": ""
+        },
+        {
+          "id": "topic",
+          "file": "prompts/選題prompt.md",
+          "label": "選題",
+          "lifecycle": "① 快訊選題",
+          "phase": "寫作",
+          "command": "K01"
+        },
+        {
+          "id": "topic_pass",
+          "file": "prompts/選題過prompt.md",
+          "label": "選題過 K02",
+          "lifecycle": "② 快訊選題過",
+          "phase": "寫作",
+          "command": "K02"
+        },
+        {
+          "id": "narration",
+          "file": "prompts/寫文稿prompt.md",
+          "label": "寫文稿 K03",
+          "lifecycle": "③ 快訊寫文稿",
+          "phase": "寫作",
+          "command": "K03"
+        },
+        {
+          "id": "banned",
+          "file": "prompts/禁詞prompt.md",
+          "label": "禁詞",
+          "lifecycle": "禁詞掛點",
+          "phase": "寫作",
+          "command": ""
+        },
+        {
+          "id": "narration_pass",
+          "file": "prompts/文稿過prompt.md",
+          "label": "文稿過 K04",
+          "lifecycle": "④ 快訊文稿過",
+          "phase": "寫作",
+          "command": "K04"
+        },
+        {
+          "id": "res_public",
+          "file": "prompts/備公開資源prompt.md",
+          "label": "備公開資源 K05",
+          "lifecycle": "⑤ 快訊備公開資源",
+          "phase": "備資源",
+          "command": "K05"
+        },
+        {
+          "id": "portrait",
+          "file": "prompts/AI頭像製作prompt.md",
+          "label": "AI 頭像製作",
+          "lifecycle": "⑥ 快訊備自製資源",
+          "phase": "備資源",
+          "command": "K06"
+        },
+        {
+          "id": "tts",
+          "file": "prompts/讀音分割prompt.md",
+          "label": "讀音分割",
+          "lifecycle": "M01 前｜tts_chunks",
+          "phase": "製片",
+          "command": ""
+        },
+        {
+          "id": "audio",
+          "file": "prompts/錄音prompt.md",
+          "label": "錄音 M01",
+          "lifecycle": "⑦ 快訊錄音",
+          "phase": "製片",
+          "command": "M01"
+        },
+        {
+          "id": "layout",
+          "file": "prompts/short畫面佈局prompt.md",
+          "label": "Short 畫面佈局",
+          "lifecycle": "⑦ 快訊錄像",
+          "phase": "製片",
+          "command": "M10"
+        },
+        {
+          "id": "lyrics",
+          "file": "prompts/歌詞prompt.md",
+          "label": "歌詞",
+          "lifecycle": "字幕／ASS",
+          "phase": "製片",
+          "command": ""
+        },
+        {
+          "id": "publish_pass",
+          "file": "prompts/成片過prompt.md",
+          "label": "成片過 K07",
+          "lifecycle": "⑦b 快訊成片過",
+          "phase": "製片",
+          "command": "K07"
+        },
+        {
+          "id": "cover",
+          "file": "prompts/short封面佈局prompt.md",
+          "label": "Short 封面佈局",
+          "lifecycle": "⑨ 封面",
+          "phase": "發佈",
+          "command": "M03"
+        },
+        {
+          "id": "publish",
+          "file": "prompts/發佈prompt.md",
+          "label": "發佈 M02",
+          "lifecycle": "⑧ 快訊發佈",
+          "phase": "發佈",
+          "command": "M02"
+        },
+        {
+          "id": "ops",
+          "file": "prompts/清單營運prompt.md",
+          "label": "清單營運（已廢）",
+          "lifecycle": "⑩ 清單／Podcast",
+          "phase": "營運",
+          "command": "M04",
+          "deprecated": true
+        }
+      ]
+    },
+    {
+      "product_code": "週報",
+      "entity_uid": "week",
+      "door": "ops/template/WEEK/PROMPT.md",
+      "manifest": "ops/template/WEEK/PROMPT_MANIFEST.json",
+      "schema": "worldlens.week_prompt_manifest/v2",
+      "taxonomy_phases": [
+        "共通",
+        "寫作",
+        "製片",
+        "發佈",
+        "營運"
+      ],
+      "parts_count": 13,
+      "export_dir": "ops/template/WEEK/export/portable_prompts",
+      "parts": [
+        {
+          "id": "common",
+          "file": "prompts/週報產品通路prompt.md",
+          "label": "週報產品通路",
+          "lifecycle": "L0 通路",
+          "phase": "共通",
+          "command": ""
+        },
+        {
+          "id": "ai",
+          "file": "prompts/AI模型特殊指令prompt.md",
+          "label": "AI 模型",
+          "lifecycle": "模型／SDK",
+          "phase": "共通",
+          "command": ""
+        },
+        {
+          "id": "whitelist",
+          "file": "prompts/白名單prompt.md",
+          "label": "白名單（選配）",
+          "lifecycle": "白名單硬閘",
+          "phase": "寫作",
+          "command": ""
+        },
+        {
+          "id": "topic",
+          "file": "prompts/選題prompt.md",
+          "label": "週報選題 L01",
+          "lifecycle": "L01 週報選題",
+          "phase": "寫作",
+          "command": "L01"
+        },
+        {
+          "id": "topic_pass",
+          "file": "prompts/選題prompt.md",
+          "label": "週報選題過 L02",
+          "lifecycle": "L02 週報選題過",
+          "phase": "寫作",
+          "command": "L02"
+        },
+        {
+          "id": "narration",
+          "file": "prompts/寫文稿prompt.md",
+          "label": "週報寫文稿 L03",
+          "lifecycle": "L03 週報寫文稿",
+          "phase": "寫作",
+          "command": "L03"
+        },
+        {
+          "id": "banned",
+          "file": "prompts/禁詞prompt.md",
+          "label": "禁詞",
+          "lifecycle": "禁詞掛點",
+          "phase": "寫作",
+          "command": ""
+        },
+        {
+          "id": "narration_pass",
+          "file": "prompts/寫文稿prompt.md",
+          "label": "週報文稿過 L04",
+          "lifecycle": "L04 週報文稿過",
+          "phase": "寫作",
+          "command": "L04"
+        },
+        {
+          "id": "tts",
+          "file": "prompts/讀音分割prompt.md",
+          "label": "讀音分割",
+          "lifecycle": "TTS 切段",
+          "phase": "製片",
+          "command": ""
+        },
+        {
+          "id": "layout",
+          "file": "prompts/長片畫面佈局prompt.md",
+          "label": "週報錄像 LM10",
+          "lifecycle": "LM10 週報錄像",
+          "phase": "製片",
+          "command": "LM10"
+        },
+        {
+          "id": "cover",
+          "file": "prompts/長片畫面佈局prompt.md",
+          "label": "週報封面 L08",
+          "lifecycle": "L08 週報封面",
+          "phase": "發佈",
+          "command": "L08"
+        },
+        {
+          "id": "publish",
+          "file": "prompts/長片畫面佈局prompt.md",
+          "label": "週報發佈 L07",
+          "lifecycle": "L07 週報發佈",
+          "phase": "發佈",
+          "command": "L07"
+        },
+        {
+          "id": "ops",
+          "file": "prompts/週報產品通路prompt.md",
+          "label": "清單營運 L9/L11",
+          "lifecycle": "L9／L11 營運",
+          "phase": "營運",
+          "command": "L09"
+        }
+      ]
+    },
+    {
+      "product_code": "外攜短卡",
+      "entity_uid": "portable",
+      "door": "ops/template/PORTABLE/PROMPT.md",
+      "manifest": null,
+      "schema": "worldlens.portable_prompt/v1",
+      "taxonomy_phases": [
+        "外平台"
+      ],
+      "parts_count": 1,
+      "export_dir": "ops/template/PORTABLE/export",
+      "parts": [
+        {
+          "id": "door",
+          "file": "ops/template/PORTABLE/PROMPT.md",
+          "label": "外攜短卡門牌",
+          "lifecycle": "外平台貼文",
+          "phase": "外平台",
+          "command": ""
+        }
+      ]
+    }
+  ]
+}

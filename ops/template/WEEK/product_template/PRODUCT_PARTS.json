@@ -1,0 +1,41 @@
+{
+  "schema": "worldlens.flash.product_parts/v1",
+  "product_id": "{{PRODUCT_ID}}",
+  "parts": {
+    "topic": {
+      "path": "topic/CURRENT.md",
+      "label": "选题正本",
+      "present": true
+    },
+    "narration": {
+      "path": "audio/narration_v2_hormone.txt",
+      "label": "讲稿",
+      "present": true
+    },
+    "portrait": {
+      "path": "assets/portrait.jpg",
+      "label": "圆框头像",
+      "present": true
+    },
+    "audio": {
+      "path": "audio/ep_auto_1p2x.mp3",
+      "label": "TTS 音档",
+      "present": false
+    },
+    "video": {
+      "path": "deliver/yt_upload.mp4",
+      "label": "横板成片",
+      "present": false
+    },
+    "thumb": {
+      "path": "deliver/week_thumb.jpg",
+      "label": "匯報封面",
+      "present": false
+    },
+    "title_desc": {
+      "path": "deliver/yt_title_desc.txt",
+      "label": "标题说明",
+      "present": true
+    }
+  }
+}

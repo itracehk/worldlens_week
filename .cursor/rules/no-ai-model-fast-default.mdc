@@ -1,0 +1,26 @@
+---
+description: 禁默認 AI model Fast；產線與口令鎖 Composer Standard
+alwaysApply: true
+---
+
+# 禁默認 AI model Fast（硬｜2026-11-25）
+
+## 禁
+
+- **禁** Cursor SDK／API 以裸 `model="composer-2.5"`（字串）或**不帶 variant**呼叫 → API 預設 **Fast**（單價約 Standard **6×**）。
+- **禁 Auto** 當快訊選題／寫稿／無頭 cron 的預設或省略選模。
+- **禁** 新 agent／腳本在未明示 `fast=false` 時上產線。
+
+## 必須
+
+- **無頭產線（硬）：** `ModelSelection(id="composer-2.5", params=(ModelParameterValue(id="fast", value="false"),))`（正本 `ops/template/WEEK/cron/flash_auto_topic_agent.py`）。
+- **MBP 口令「快訊選題／快訊寫文稿」：** Cursor **Composer 2.5 Standard（Fast 關）**；與 SDK 鎖模一致（見 `ops/template/WEEK/PROMPT.txt`）。
+- **費用／選模正本：** `runs/OPS_CATALOG.json` → `commands.rate_card.factory_ai`；產線管理燃料區＝**寫作 AI 選模＋計費**（非 Desktop chat「Cursor」當主卡）。
+
+## 驗證
+
+- 本機／Mini：`OUT_ROOT="$(pwd -L)" /bin/bash ops/cron/verify_composer_standard.sh`（log `START` 須含 `fast=off`）。
+
+## 改模
+
+- 換模型或開 Fast＝**人點名**＋同步改正本（PROMPT／agent／rate_card／本 rule）；**禁** Agent 自行改預設為 Fast。

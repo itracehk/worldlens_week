@@ -1,0 +1,30 @@
+---
+alwaysApply: true
+description: 口令菜單＝刷新並打開 HTML（禁 AI 重排｜禁 Canvas）
+---
+
+# 口令點選（硬｜2026-11-22）
+
+- **正本：** `OPS_CATALOG.commands`（項目管理庫｜`runs/OPS_CATALOG.json`）
+- **出菜工人（硬）：** `python3 ops/system/command_menu_print.py`
+  - **菜單／menu（硬）：** `--html --open`＝刷新 `ops/COMMAND_MENU.html`（跳轉 stub）＋**OPS** `reports/OPS_CONSOLE.html#ops-commands`＋**reports-http** 外開 `http://127.0.0.1:8765/OPS_CONSOLE.html#ops-commands`（與 O25 同埠）；Opera（`menu_browser`）；Agent **短回一句**已開；**禁**貼整表；**禁** Canvas；**禁**編輯器
+  - **純文字表（選配）：** 無旗標＝stdout；僅人明示「文字菜單」才用
+  - **禁** AI 重排／重寫按鈕／自編編號卡／手寫 HTML／再開 Canvas
+  - 改菜單＝改 DB 再跑工人；可 `--write-md` 覆寫 `ops/COMMAND_MENU.md`
+- **出菜位置（硬）：** **只在當前 chat** 執行口令；人對照外開 HTML 回編號／貼口令  
+- **禁：** `newComposerChat`／叫人去旁開新 chat 當菜單／Canvas 口令頁／編輯器預覽當菜單
+
+## 何時出菜單
+
+開場＝「菜單」／「menu」／「口令」／「點選」／「不知道」／「做啥」／「？／?」／僅打招呼 → **立刻**：
+
+1. `python3 ops/system/command_menu_print.py --html --open`（Opera；禁編輯器內開） 
+2. Agent **短回**「已刷新並用 Opera 打開」 
+3. **停**
+
+## 禁
+
+- 未選口令就自行開選題／製片／同步線上數據  
+- AI 手寫／美化菜單（每次重作）  
+- 用開新 chat 當點選結果  
+- 菜單走 Canvas／編輯器內開／只貼 stdout 不外開瀏覽器

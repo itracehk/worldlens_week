@@ -1,0 +1,7 @@
+{
+  "_note": "拷貝到 ops/host/local/<本機hostname>/host_remote.json；register 合併進 host-detail.remote",
+  "ssh_alias": "MINI_2014",
+  "ssh_target": "llm@192.168.50.10",
+  "ssh_user": "llm",
+  "note": "無 alias/target 時遠端＝username@ip_primary（IP 變了仍靠 mac+host_id 認機）"
+}

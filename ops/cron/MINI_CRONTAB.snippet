@@ -1,0 +1,6 @@
+# Worldlens Mini 出庫 cron｜每 10 分
+# 正本間隔：ops/cron/FLASH_PUBLISH_SCHEDULE.conf｜*/10 * * * *｜__OUT_LINK__ 安裝時替換
+# 正本入口：ops/launchd/worldlens_queue_once.sh
+# 軟停：ops/launchd/MINI_QUEUE.off｜開：cron_flash_publish_on.sh --host MINI
+#
+*/10 * * * * /bin/bash -lc '__OUT_LINK__/ops/launchd/worldlens_queue_once.sh >>"$OUT_ROOT/cronlogs/worldlens_queue.log" 2>&1'

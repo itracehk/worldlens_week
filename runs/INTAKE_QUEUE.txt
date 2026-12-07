@@ -1,0 +1,3 @@
+# DEPRECATED 2026-11-21｜勿當正本｜真相＝ops/template/WEEK/WEEK_CATALOG.json → queue[]
+# 本檔不再同步 slug；主路徑＝python3 ops/template/WEEK/flash_manifest.py --queue
+# 殘留兼容：僅當 product_manifest 不可用時 queue_worker 才可能讀舊格式

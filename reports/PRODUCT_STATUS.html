@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>產品管理（已撤）</title>
+<style>
+body{font-family:system-ui,-apple-system,sans-serif;margin:16px;max-width:42rem;color:#1a2a3a;line-height:1.5}
+.meta{color:#5a6570;font-size:15px}
+.wl-reports-nav{margin:0 0 10px;font-size:15px}
+.wl-reports-nav a{color:#1f4b3a;font-weight:600;text-decoration:none;margin-right:.35rem}
+.box{border:1px solid #e2e8ee;border-radius:8px;padding:12px 14px;background:#f8fafb;margin:12px 0}
+code{font-size:14px}
+</style>
+</head>
+<body>
+<p class="wl-reports-nav"><a href="FLASH_LIFECYCLE.html">生命週期</a> · <a href="COMMAND_MENU.html">口令菜單</a> · <a href="RESOURCE_MINISTER.html">資源大臣</a> · <a href="PIPELINE_STATUS.html">產線管理</a>（8765）</p>
+<h1>產品管理報表已撤</h1>
+<p class="meta">2026-11-29｜正本 <code>ops/PRODUCT_STATUS.off</code>｜O06 口令已 retired</p>
+<div class="box">
+<p><b>替代</b></p>
+<ul>
+<li>產品開發／工序閘門 → <a href="FLASH_LIFECYCLE.html">快訊生命週期報</a>（口令 O25）</li>
+<li>線上 Views／庫同步 → 口令「同步線上數據」</li>
+<li>工廠／出貨 → <a href="PIPELINE_STATUS.html">產線管理</a></li>
+</ul>
+<p class="meta">工人 <code>product_list_print.py</code> 遇 .off 即 exit 2，不再寫報／寄 PM。</p>
+</div>
+</body>
+</html>

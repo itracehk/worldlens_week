@@ -1,0 +1,47 @@
+{
+  "schema": "worldlens.host_detail.v1",
+  "host_id": "4d342972-f321-4382-a0a3-5454fe610de9",
+  "updated_at": "2026-11-29T18:36:43Z",
+  "token_hash": "e26382f7d2992c5a260d8ce78417326a7d5c0bc61ac94b6e283bcaf2291cb08d",
+  "nickname": "ITRACE-MM",
+  "display_name": "ITRACE-MM",
+  "hostname": "ITRACE-MM.local",
+  "username": "llm",
+  "ip_primary": "172.16.0.2",
+  "ip_addresses": [
+    "172.16.0.2"
+  ],
+  "mac_primary": "78:7b:8a:ab:a6:d3",
+  "mac_addresses": [
+    "78:7b:8a:ab:a6:d3",
+    "8c:85:90:f0:78:62",
+    "82:15:08:75:78:40",
+    "82:15:08:75:78:41",
+    "0e:85:90:f0:78:62",
+    "1a:17:15:3a:f7:3f"
+  ],
+  "platform": "Darwin",
+  "arch": "x86_64",
+  "out_root": "/Users/llm/worldlens_prod",
+  "remote": {
+    "ssh_user": "llm"
+  },
+  "worldlens_host": "MINI",
+  "first_seen_at": "2026-11-25T18:00:07Z",
+  "last_seen_at": "2026-11-29T18:36:43Z",
+  "register_source": "pipeline_status_print",
+  "cron_config_dir": "ops/host/4d342972-f321-4382-a0a3-5454fe610de9",
+  "crontab_ok": true,
+  "crontab_error": null,
+  "timers_n": 0,
+  "by_kind": {},
+  "kinds_line": "無定時器",
+  "cron_scanned_at": "2026-11-29T18:36:12Z",
+  "flash_write": null,
+  "flash_publish": {
+    "family": "mini",
+    "marker": "worldlens_queue_once",
+    "state": "停",
+    "basis": "ops/host/4d342972-f321-4382-a0a3-5454fe610de9/publish.off"
+  }
+}

@@ -1,0 +1,6 @@
+# Worldlens Mini cron 選題寫稿備資源｜C01≤2槽｜2026-11-29
+# 正本時窗：ops/cron/FLASH_WRITE_SCHEDULE.conf｜槽｜10:00｜18:00｜__OUT_LINK__ 安裝時替換
+# 開關：ops/cron/MINI_AUTO_TOPIC.on
+
+0 10 * * * /bin/bash -lc 'OUT_ROOT="__OUT_LINK__"; /bin/bash "$OUT_ROOT/ops/cron/mini_auto_full_cron.sh" >>"$OUT_ROOT/cronlogs/worldlens_auto_topic.log" 2>&1'
+0 18 * * * /bin/bash -lc 'OUT_ROOT="__OUT_LINK__"; /bin/bash "$OUT_ROOT/ops/cron/mini_auto_full_cron.sh" >>"$OUT_ROOT/cronlogs/worldlens_auto_topic.log" 2>&1'

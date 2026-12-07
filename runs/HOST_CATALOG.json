@@ -1,0 +1,23 @@
+{
+  "schema": "worldlens.host_catalog.v3.0",
+  "updated_at": "2026-12-04T15:42:18Z",
+  "purpose": "主機 plugin 正本｜各機 host_id+status；詳情 ops/host/<host_id>/host-detail.json",
+  "plugin_model": {
+    "one_liner": "主機原子｜互不知他庫，只管 host_id／status／HOST_JOBS",
+    "atom_rule": "禁嵌頻道／產品；禁在庫內列「本機應跑哪個頻道」",
+    "register": "python3 ops/system/host_registry.py --register",
+    "jobs": "ops/host/<host_id>/HOST_JOBS.conf",
+    "ban": "out_env、環境切換、跨庫對帳（頻道→O19）"
+  },
+  "stale_minutes_default": 90,
+  "hosts": {
+    "ae63b8d1-340c-4d4f-a172-d888525bc89d": {
+      "host_id": "ae63b8d1-340c-4d4f-a172-d888525bc89d",
+      "status": "online"
+    },
+    "4d342972-f321-4382-a0a3-5454fe610de9": {
+      "host_id": "4d342972-f321-4382-a0a3-5454fe610de9",
+      "status": "online"
+    }
+  }
+}

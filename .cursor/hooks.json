@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeReadFile": [
+      {
+        "command": ".cursor/hooks/block-large-read.py",
+        "failClosed": false
+      }
+    ],
+    "postToolUse": [
+      {
+        "matcher": "Write",
+        "command": ".cursor/hooks/remind-new-chat-after-runs.py"
+      }
+    ]
+  }
+}

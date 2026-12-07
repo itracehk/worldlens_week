@@ -1,0 +1,14 @@
+on
+enabled_at=2026-11-29 18:20 +0800
+reason=開 Cron製作｜host=ITRACE-MM｜slots×2
+mode=cron_full_pipeline
+force=1
+openart_auto=1
+noreview=1
+window=slots×2
+slots=10:00,17:00
+daily_cap=2
+same_person_daily_cap=1
+script=ops/cron/mini_auto_full_cron.sh
+log=~/Library/Logs/worldlens_auto_topic.log
+host=ITRACE-MM

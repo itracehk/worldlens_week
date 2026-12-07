@@ -1,0 +1,729 @@
+{
+  "episodes": [
+    {
+      "run": "2026-11-19_celeb-chesky-agent-housing",
+      "host": "brian-chesky",
+      "title": "切斯基 Chesky｜旅伴與房源",
+      "event": "旅伴與房源",
+      "person_label": "切斯基 Chesky",
+      "mentioned": [
+        "brian-chesky"
+      ],
+      "watch": "https://youtu.be/rR752hUutEM"
+    },
+    {
+      "run": "2026-11-19_celeb-spiegel-specs-teens",
+      "host": "evan-spiegel",
+      "title": "斯皮格爾 Spiegel｜鏡片與青少年",
+      "event": "鏡片與青少年",
+      "person_label": "斯皮格爾 Spiegel",
+      "mentioned": [
+        "evan-spiegel"
+      ],
+      "watch": "https://youtu.be/-s--C6ID1sI"
+    },
+    {
+      "run": "2026-11-19_celeb-collison-tax-rails",
+      "host": "patrick-collison",
+      "title": "科里森 Collison｜刷卡與稅票",
+      "event": "刷卡與稅票",
+      "person_label": "科里森 Collison",
+      "mentioned": [
+        "patrick-collison"
+      ],
+      "watch": "https://youtu.be/-KshNHowEpM"
+    },
+    {
+      "run": "2026-11-19_celeb-botin-dynasty-clients",
+      "host": "ana-botin",
+      "title": "博廷 Botín｜五代與五百兆客",
+      "event": "五代與五百兆客",
+      "person_label": "博廷 Botín",
+      "mentioned": [
+        "ana-botin"
+      ],
+      "watch": "https://youtu.be/1JgmBoEf_Vw"
+    },
+    {
+      "run": "2026-11-19_celeb-wolfe-swipe-private",
+      "host": "whitney-wolfe-herd",
+      "title": "沃爾夫·赫德 Wolfe Herd｜滑動與下市",
+      "event": "滑動與下市",
+      "person_label": "沃爾夫·赫德 Wolfe Herd",
+      "mentioned": [
+        "whitney-wolfe-herd"
+      ],
+      "watch": "https://youtu.be/auij80N5wGs"
+    },
+    {
+      "run": "2026-11-13_celeb-huang-resign",
+      "host": "jensen-huang",
+      "title": "黃仁勳閃辭：AI 晶片皇帝倒了，算力會不會一起抖？",
+      "event": "黃仁勳閃辭：AI 晶片皇帝倒了，算力會不會一起抖？",
+      "person_label": "jensen-huang",
+      "mentioned": [
+        "jensen-huang"
+      ],
+      "watch": "https://youtu.be/Ug4iQwP0s1Y"
+    },
+    {
+      "run": "2026-11-13_celeb-musk-probe",
+      "host": "",
+      "title": "馬斯克聽證會椅 vs 國庫養火箭：金權聯姻還是發射剛需",
+      "event": "馬斯克聽證會椅 vs 國庫養火箭：金權聯姻還是發射剛需",
+      "person_label": "",
+      "mentioned": [
+        "elon-musk",
+        "gwynne-shotwell"
+      ],
+      "watch": "https://youtu.be/76cS6gSVxjE"
+    },
+    {
+      "run": "2026-11-13_celeb-zuck-probe",
+      "host": "mark-zuckerberg",
+      "title": "祖克柏再上調查名單：臉書帝國怕傳票，還是怕機房被掀開？",
+      "event": "祖克柏再上調查名單：臉書帝國怕傳票，還是怕機房被掀開？",
+      "person_label": "mark-zuckerberg",
+      "mentioned": [
+        "mark-zuckerberg"
+      ],
+      "watch": "https://youtu.be/q3EMAPDvCyk"
+    },
+    {
+      "run": "2026-11-14_celeb-ellison-oracle",
+      "host": "larry-ellison",
+      "title": "埃里森｜兩百億與島",
+      "event": "兩百億與島",
+      "person_label": "埃里森",
+      "mentioned": [
+        "larry-ellison"
+      ],
+      "watch": "https://youtu.be/yhY2e8mKmT0"
+    },
+    {
+      "run": "2026-11-14_celeb-huang-loyalty-wealth",
+      "host": "jensen-huang",
+      "title": "黃仁勳｜忠誠與身價",
+      "event": "忠誠與身價",
+      "person_label": "黃仁勳",
+      "mentioned": [
+        "jensen-huang"
+      ],
+      "watch": "https://youtu.be/vAYxxCJZxHg"
+    },
+    {
+      "run": "2026-11-14_celeb-nadella-msft",
+      "host": "satya-nadella",
+      "title": "納德拉｜千萬宴會廳",
+      "event": "千萬宴會廳",
+      "person_label": "納德拉",
+      "mentioned": [
+        "satya-nadella"
+      ],
+      "watch": "https://youtu.be/TWSm8lOn3y0"
+    },
+    {
+      "run": "2026-11-15_celeb-altman-texas-suit",
+      "host": "sam-altman",
+      "title": "奧特曼｜德州總檢察長起訴",
+      "event": "德州總檢察長起訴",
+      "person_label": "奧特曼",
+      "mentioned": [
+        "sam-altman"
+      ],
+      "watch": "https://youtu.be/hE_v7Z8zmvk"
+    },
+    {
+      "run": "2026-11-15_celeb-bezos-moon-delay",
+      "host": "jeff-bezos",
+      "title": "貝佐斯｜月球夢延期",
+      "event": "月球夢延期",
+      "person_label": "貝佐斯",
+      "mentioned": [
+        "jeff-bezos"
+      ],
+      "watch": "https://youtu.be/F5pBCDalZAI"
+    },
+    {
+      "run": "2026-11-15_celeb-cook-legend-gold",
+      "host": "tim-cook",
+      "title": "庫克｜傳奇與金權",
+      "event": "傳奇與金權",
+      "person_label": "庫克",
+      "mentioned": [
+        "jensen-huang",
+        "tim-cook"
+      ],
+      "watch": "https://youtu.be/Q3WpCieH-8o"
+    },
+    {
+      "run": "2026-11-15_celeb-zuck-album-fine",
+      "host": "mark-zuckerberg",
+      "title": "祖克柏｜義大利相簿罰單",
+      "event": "義大利相簿罰單",
+      "person_label": "祖克柏",
+      "mentioned": [
+        "mark-zuckerberg"
+      ],
+      "watch": "https://youtu.be/VrNGPmMniZI"
+    },
+    {
+      "run": "2026-11-16_celeb-google-android-xr",
+      "host": "sundar-pichai",
+      "title": "皮查伊｜信任與隨身入口",
+      "event": "信任與隨身入口",
+      "person_label": "皮查伊",
+      "mentioned": [
+        "sundar-pichai"
+      ],
+      "watch": "https://youtu.be/ShIT5WkYsvs"
+    },
+    {
+      "run": "2026-11-16_celeb-shotwell-stage-gift",
+      "host": "gwynne-shotwell",
+      "title": "肖特威爾｜舞台與禮物",
+      "event": "舞台與禮物",
+      "person_label": "肖特威爾",
+      "mentioned": [
+        "elon-musk",
+        "gwynne-shotwell"
+      ],
+      "watch": "https://youtu.be/2ClBsxnHMa8"
+    },
+    {
+      "run": "2026-11-16_celeb-son-deposit-tuition",
+      "host": "masayoshi-son",
+      "title": "孫正義｜訂金與學費",
+      "event": "訂金與學費",
+      "person_label": "孫正義",
+      "mentioned": [
+        "elon-musk",
+        "masayoshi-son"
+      ],
+      "watch": "https://youtu.be/Y3aIOm1yztg"
+    },
+    {
+      "run": "2026-11-16_celeb-su-glory-neighbor",
+      "host": "lisa-su",
+      "title": "蘇姿丰｜榮耀與鄰座",
+      "event": "榮耀與鄰座",
+      "person_label": "蘇姿丰",
+      "mentioned": [
+        "jensen-huang",
+        "lisa-su"
+      ],
+      "watch": "https://youtu.be/e5eQm2jWi0E"
+    },
+    {
+      "run": "2026-11-17_celeb-altman-hero-compute",
+      "host": "sam-altman",
+      "title": "奧特曼｜英雄與算力",
+      "event": "英雄與算力",
+      "person_label": "奧特曼",
+      "mentioned": [
+        "jensen-huang",
+        "sam-altman"
+      ],
+      "watch": "https://youtu.be/mu22Syhu3rY"
+    },
+    {
+      "run": "2026-11-17_celeb-daniela-ipo-shield",
+      "host": "daniela-amodei",
+      "title": "丹妮拉｜上市與金鐘罩",
+      "event": "上市與金鐘罩",
+      "person_label": "丹妮拉",
+      "mentioned": [
+        "daniela-amodei",
+        "jeff-bezos",
+        "sundar-pichai"
+      ],
+      "watch": "https://youtu.be/swtpT2XGL28"
+    },
+    {
+      "run": "2026-11-17_celeb-huang-legend-return",
+      "host": "jensen-huang",
+      "title": "黃仁勳｜傳奇與回歸",
+      "event": "傳奇與回歸",
+      "person_label": "黃仁勳",
+      "mentioned": [
+        "colette-kress",
+        "elon-musk",
+        "jensen-huang"
+      ],
+      "watch": "https://youtu.be/nfm0rlA5fJc"
+    },
+    {
+      "run": "2026-11-17_celeb-huang-musk-shield-image",
+      "host": "jensen-huang",
+      "title": "黃仁勳 × 馬斯克｜金鐘罩與形象",
+      "event": "金鐘罩與形象",
+      "person_label": "黃仁勳 × 馬斯克",
+      "mentioned": [
+        "elon-musk",
+        "gwynne-shotwell",
+        "jensen-huang"
+      ],
+      "watch": "https://youtu.be/TPErx4-i7-g"
+    },
+    {
+      "run": "2026-11-17_celeb-musk-deposit-road",
+      "host": "elon-musk",
+      "title": "馬斯克｜訂金與路權",
+      "event": "訂金與路權",
+      "person_label": "馬斯克",
+      "mentioned": [
+        "elon-musk"
+      ],
+      "watch": "https://youtu.be/1PvsJd06WAM"
+    },
+    {
+      "run": "2026-11-17_celeb-musk-starlink-subpoena",
+      "host": "elon-musk",
+      "title": "馬斯克｜星鏈與傳票",
+      "event": "星鏈與傳票",
+      "person_label": "馬斯克",
+      "mentioned": [
+        "elon-musk",
+        "gwynne-shotwell"
+      ],
+      "watch": "https://youtu.be/0Tr3gGflhgg"
+    },
+    {
+      "run": "2026-11-17_celeb-nadella-exit-cli",
+      "host": "satya-nadella",
+      "title": "納德拉｜離職金與命令列",
+      "event": "離職金與命令列",
+      "person_label": "納德拉",
+      "mentioned": [
+        "satya-nadella"
+      ],
+      "watch": "https://youtu.be/9MM9IudqTrg"
+    },
+    {
+      "run": "2026-11-17_celeb-perkins-refound-stage",
+      "host": "melanie-perkins",
+      "title": "珀金斯｜重塑與舞台",
+      "event": "重塑與舞台",
+      "person_label": "珀金斯",
+      "mentioned": [
+        "elon-musk",
+        "melanie-perkins"
+      ],
+      "watch": "https://youtu.be/jdUR1ib0cjQ"
+    },
+    {
+      "run": "2026-11-17_celeb-pichai-argon-gate",
+      "host": "sundar-pichai",
+      "title": "皮查｜算力與門檻",
+      "event": "算力與門檻",
+      "person_label": "皮查",
+      "mentioned": [
+        "sundar-pichai"
+      ],
+      "watch": "https://youtu.be/toq13fY6mtk"
+    },
+    {
+      "run": "2026-11-18_celeb-barra-succession-truck",
+      "host": "mary-barra",
+      "title": "巴拉 Barra｜接班與卡車金",
+      "event": "接班與卡車金",
+      "person_label": "巴拉 Barra",
+      "mentioned": [
+        "mary-barra"
+      ],
+      "watch": "https://youtu.be/s-eEm7cI8ok"
+    },
+    {
+      "run": "2026-11-18_celeb-bezos-insider-throne",
+      "host": "jeff-bezos",
+      "title": "貝佐斯 Bezos｜內舉與王座",
+      "event": "內舉與王座",
+      "person_label": "貝佐斯 Bezos",
+      "mentioned": [
+        "jeff-bezos",
+        "jensen-huang"
+      ],
+      "watch": "https://youtu.be/MRRvE9S74Fo"
+    },
+    {
+      "run": "2026-11-18_celeb-dimon-bench-credit",
+      "host": "jamie-dimon",
+      "title": "戴蒙 Dimon｜班底與信用卡",
+      "event": "班底與信用卡",
+      "person_label": "戴蒙 Dimon",
+      "mentioned": [
+        "jamie-dimon"
+      ],
+      "watch": "https://youtu.be/DlD6MCIt-P0"
+    },
+    {
+      "run": "2026-11-18_celeb-fraser-license-compute",
+      "host": "jane-fraser",
+      "title": "弗雷澤 Fraser｜牌照與算力窗",
+      "event": "牌照與算力窗",
+      "person_label": "弗雷澤 Fraser",
+      "mentioned": [
+        "jane-fraser"
+      ],
+      "watch": "https://youtu.be/7qaj-0oFv4k"
+    },
+    {
+      "run": "2026-11-18_celeb-kress-interim-compute",
+      "host": "colette-kress",
+      "title": "克蕾絲 Kress｜暫座與算力金",
+      "event": "暫座與算力金",
+      "person_label": "克蕾絲 Kress",
+      "mentioned": [
+        "colette-kress",
+        "jensen-huang"
+      ],
+      "watch": "https://youtu.be/7BdHoXau2T8"
+    },
+    {
+      "run": "2026-11-18_celeb-nadella-rubin-distance",
+      "host": "satya-nadella",
+      "title": "納德拉 Nadella｜算力與分寸",
+      "event": "算力與分寸",
+      "person_label": "納德拉 Nadella",
+      "mentioned": [
+        "jensen-huang",
+        "satya-nadella"
+      ],
+      "watch": "https://youtu.be/nSoVc9KfSOE"
+    },
+    {
+      "run": "2026-11-18_celeb-walmsley-ink-pharma",
+      "host": "emma-walmsley",
+      "title": "沃姆斯利 Walmsley｜墨水與藥單",
+      "event": "墨水與藥單",
+      "person_label": "沃姆斯利 Walmsley",
+      "mentioned": [
+        "emma-walmsley",
+        "satya-nadella"
+      ],
+      "watch": "https://youtu.be/6DwugJPDRwE"
+    },
+    {
+      "run": "2026-11-18_celeb-xu-delivery-merger",
+      "host": "tony-xu",
+      "title": "許偉明 Xu｜外賣與併購審",
+      "event": "外賣與併購審",
+      "person_label": "許偉明 Xu",
+      "mentioned": [
+        "tony-xu"
+      ],
+      "watch": "https://youtu.be/mrodWChCgtg"
+    },
+    {
+      "run": "2026-11-18_celeb-zuck-trust-buyback",
+      "host": "mark-zuckerberg",
+      "title": "祖克柏 Zuckerberg｜信任與回購",
+      "event": "信任與回購",
+      "person_label": "祖克柏 Zuckerberg",
+      "mentioned": [
+        "mark-zuckerberg"
+      ],
+      "watch": "https://youtu.be/gLOyEEpbscQ"
+    },
+    {
+      "run": "2026-11-19_celeb-altman-control-jailbreak",
+      "host": "sam-altman",
+      "title": "奧特曼 Altman｜人控與越獄",
+      "event": "人控與越獄",
+      "person_label": "奧特曼 Altman",
+      "mentioned": [
+        "sam-altman"
+      ],
+      "watch": "https://youtu.be/ikgO9qTXo6I"
+    },
+    {
+      "run": "2026-11-19_celeb-clerc-port-rates",
+      "host": "vincent-clerc",
+      "title": "克萊克 Clerc｜塞港與運價",
+      "event": "塞港與運價",
+      "person_label": "克萊克 Clerc",
+      "mentioned": [
+        "vincent-clerc"
+      ],
+      "watch": "https://youtu.be/N1mEEpTjZNA"
+    },
+    {
+      "run": "2026-11-19_celeb-ellison-backstop-evaporate",
+      "host": "larry-ellison",
+      "title": "埃里森 Ellison｜護盤與蒸發",
+      "event": "護盤與蒸發",
+      "person_label": "埃里森 Ellison",
+      "mentioned": [
+        "larry-ellison",
+        "sam-altman"
+      ],
+      "watch": "https://youtu.be/4rvcNdDQhww"
+    },
+    {
+      "run": "2026-11-19_celeb-mcmillon-drone-shelf",
+      "host": "doug-mcmillon",
+      "title": "麥克米倫 McMillon｜無人機與貨架",
+      "event": "無人機與貨架",
+      "person_label": "麥克米倫 McMillon",
+      "mentioned": [
+        "doug-mcmillon"
+      ],
+      "watch": "https://youtu.be/Tr7aLVLSfSQ"
+    },
+    {
+      "run": "2026-11-19_celeb-ketchum-utility-merger",
+      "host": "john-ketchum",
+      "title": "凱楚姆 Ketchum｜併購與電費",
+      "event": "併購與電費",
+      "person_label": "凱楚姆 Ketchum",
+      "mentioned": [
+        "john-ketchum"
+      ],
+      "watch": "https://youtu.be/9niqCXRPbIY"
+    },
+    {
+      "run": "2026-11-19_celeb-son-anthropic-regret",
+      "host": "masayoshi-son",
+      "title": "孫正義 Son｜單押與上市",
+      "event": "單押與上市",
+      "person_label": "孫正義 Son",
+      "mentioned": [
+        "daniela-amodei",
+        "masayoshi-son",
+        "sam-altman"
+      ],
+      "watch": "https://youtu.be/2r3jCTVUitw"
+    },
+    {
+      "run": "2026-11-19_celeb-cook-succession-chair",
+      "host": "tim-cook",
+      "title": "庫克 Cook｜接班與董事長",
+      "event": "接班與董事長",
+      "person_label": "庫克 Cook",
+      "mentioned": [
+        "tim-cook"
+      ],
+      "watch": "https://youtu.be/maBaO8zcCsM"
+    },
+    {
+      "run": "2026-11-19_celeb-shotwell-five-hundred-moon",
+      "host": "gwynne-shotwell",
+      "title": "肖特威爾 Shotwell｜五百次與登月帳",
+      "event": "五百次與登月帳",
+      "person_label": "肖特威爾 Shotwell",
+      "mentioned": [
+        "gwynne-shotwell"
+      ],
+      "watch": "https://youtu.be/-tA9l3EJVsA"
+    }
+  ],
+  "pp_edges": [
+    {
+      "a": "elon-musk",
+      "b": "gwynne-shotwell",
+      "w": 4
+    },
+    {
+      "a": "colette-kress",
+      "b": "jensen-huang",
+      "w": 2
+    },
+    {
+      "a": "elon-musk",
+      "b": "jensen-huang",
+      "w": 2
+    },
+    {
+      "a": "jensen-huang",
+      "b": "tim-cook",
+      "w": 1
+    },
+    {
+      "a": "elon-musk",
+      "b": "masayoshi-son",
+      "w": 1
+    },
+    {
+      "a": "jensen-huang",
+      "b": "lisa-su",
+      "w": 1
+    },
+    {
+      "a": "jensen-huang",
+      "b": "sam-altman",
+      "w": 1
+    },
+    {
+      "a": "daniela-amodei",
+      "b": "jeff-bezos",
+      "w": 1
+    },
+    {
+      "a": "daniela-amodei",
+      "b": "sundar-pichai",
+      "w": 1
+    },
+    {
+      "a": "jeff-bezos",
+      "b": "sundar-pichai",
+      "w": 1
+    },
+    {
+      "a": "colette-kress",
+      "b": "elon-musk",
+      "w": 1
+    },
+    {
+      "a": "gwynne-shotwell",
+      "b": "jensen-huang",
+      "w": 1
+    },
+    {
+      "a": "elon-musk",
+      "b": "melanie-perkins",
+      "w": 1
+    },
+    {
+      "a": "jeff-bezos",
+      "b": "jensen-huang",
+      "w": 1
+    },
+    {
+      "a": "jensen-huang",
+      "b": "satya-nadella",
+      "w": 1
+    },
+    {
+      "a": "emma-walmsley",
+      "b": "satya-nadella",
+      "w": 1
+    },
+    {
+      "a": "larry-ellison",
+      "b": "sam-altman",
+      "w": 1
+    },
+    {
+      "a": "daniela-amodei",
+      "b": "masayoshi-son",
+      "w": 1
+    },
+    {
+      "a": "daniela-amodei",
+      "b": "sam-altman",
+      "w": 1
+    },
+    {
+      "a": "masayoshi-son",
+      "b": "sam-altman",
+      "w": 1
+    }
+  ],
+  "cross": [
+    {
+      "host": "jensen-huang",
+      "other": "elon-musk",
+      "w": 2
+    },
+    {
+      "host": "",
+      "other": "elon-musk",
+      "w": 1
+    },
+    {
+      "host": "",
+      "other": "gwynne-shotwell",
+      "w": 1
+    },
+    {
+      "host": "tim-cook",
+      "other": "jensen-huang",
+      "w": 1
+    },
+    {
+      "host": "gwynne-shotwell",
+      "other": "elon-musk",
+      "w": 1
+    },
+    {
+      "host": "masayoshi-son",
+      "other": "elon-musk",
+      "w": 1
+    },
+    {
+      "host": "lisa-su",
+      "other": "jensen-huang",
+      "w": 1
+    },
+    {
+      "host": "sam-altman",
+      "other": "jensen-huang",
+      "w": 1
+    },
+    {
+      "host": "daniela-amodei",
+      "other": "jeff-bezos",
+      "w": 1
+    },
+    {
+      "host": "daniela-amodei",
+      "other": "sundar-pichai",
+      "w": 1
+    },
+    {
+      "host": "jensen-huang",
+      "other": "colette-kress",
+      "w": 1
+    },
+    {
+      "host": "jensen-huang",
+      "other": "gwynne-shotwell",
+      "w": 1
+    },
+    {
+      "host": "elon-musk",
+      "other": "gwynne-shotwell",
+      "w": 1
+    },
+    {
+      "host": "melanie-perkins",
+      "other": "elon-musk",
+      "w": 1
+    },
+    {
+      "host": "jeff-bezos",
+      "other": "jensen-huang",
+      "w": 1
+    },
+    {
+      "host": "colette-kress",
+      "other": "jensen-huang",
+      "w": 1
+    },
+    {
+      "host": "satya-nadella",
+      "other": "jensen-huang",
+      "w": 1
+    },
+    {
+      "host": "emma-walmsley",
+      "other": "satya-nadella",
+      "w": 1
+    },
+    {
+      "host": "larry-ellison",
+      "other": "sam-altman",
+      "w": 1
+    },
+    {
+      "host": "masayoshi-son",
+      "other": "daniela-amodei",
+      "w": 1
+    },
+    {
+      "host": "masayoshi-son",
+      "other": "sam-altman",
+      "w": 1
+    }
+  ]
+}

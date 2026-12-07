@@ -1,0 +1,7 @@
+# Worldlens 本機（MBP）出庫 cron｜快訊出版｜每 10 分
+# 正本間隔：ops/cron/FLASH_PUBLISH_SCHEDULE.conf｜*/10 * * * *
+# 對齊 Mini：ops/cron/MINI_CRONTAB.snippet
+# 正本入口：ops/cron/mbp_queue_once.sh → queue_worker --upload
+# 開關：ops/cron/MBP_QUEUE.off｜開：cron_flash_publish_on.sh --host 本機
+#
+*/10 * * * * /bin/bash "__OUT__/ops/cron/mbp_queue_once.sh" >>"$OUT_ROOT/cronlogs/worldlens_mbp_queue.log" 2>&1

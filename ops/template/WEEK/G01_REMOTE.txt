@@ -1,0 +1,7 @@
+# G01 文稿旁路遠端（week）。可整檔清空＝不上傳、不拉取，工序照走。
+# Maker：頂欄「G01 上載文稿／下傳文稿」｜頁底口令 G01a／G01b｜非閘門。
+# 網頁：https://github.com/itracehk/worldlens-docs （可手改文稿後用下傳 --force）
+# 遠端路徑 week/<video_id>/（與 flash/ 分目錄；同庫）
+# 只收 git@github.com:…／git@github.worldlens-*:…／https://github.com/…
+# 禁止把 token、帳密寫進網址。倉庫可 public：工人只推已公開文稿。
+git@github.worldlens-docs:itracehk/worldlens-docs.git

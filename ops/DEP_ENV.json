@@ -1,0 +1,5 @@
+{
+  "schema": "deprecated",
+  "deprecated_at": "2026-11-26",
+  "notice": "dep_env 概念作廢；頻道＝CHANNEL_CATALOG；上載＝upload_config；紀錄＝UPLOAD_CATALOG"
+}

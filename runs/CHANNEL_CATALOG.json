@@ -1,0 +1,117 @@
+{
+  "schema": "worldlens.channel_catalog.v1",
+  "updated_at": "2026-11-25T15:35:00Z",
+  "purpose": "頻道 plugin 正本｜channel_key＋OAuth＋UC｜與產品／host 庫級解耦",
+  "plugin_model": {
+    "one_liner": "頻道原子｜互不知他庫，只管 channels + OAuth + 本頻道上載閘",
+    "atom_rule": "禁嵌產品包／HOST_CATALOG；禁在庫內推他原子狀態",
+    "upload_config": "僅列 product_uid 路由鍵 + 本頻道 channel_key targets；工人 assembly 讀多庫"
+  },
+  "canon": "runs/CHANNEL_CATALOG.json｜OAuth＝ops/secrets/channels/<channel_key>/｜禁兩頻道共用 token",
+  "legacy_slot_labels": {
+    "_note": "A/B＝可選別名（channels[].slot）；上載／secrets 一律 channel_key",
+    "A": "xiaomishu",
+    "B": "dahang_kuaixun"
+  },
+  "validation": {
+    "_canon": "channel_registry.validate_bindings｜2026-11-26",
+    "required_per_channel": [
+      "label",
+      "youtube_channel_id",
+      "secrets_uri"
+    ],
+    "optional": {
+      "slot": "A|B 可空；若有則全庫唯一；禁綁 xiaomishu/dahang 鍵名"
+    },
+    "catalog": [
+      "至少一筆 channels",
+      "upload_config.products.*.targets[] 每鍵須已登錄 channels"
+    ],
+    "ban": [
+      "須同時 A+B 兩槽",
+      "slot 必填",
+      "A/B 與固定 channel_key 硬配對"
+    ]
+  },
+  "publish_strategy": {
+    "identity": "顯示名／handle 可改；定錨＝items.channel_id（YouTube UC）＋CHANNEL_CATALOG.youtube_channel_id；channel_key 僅本項目 secrets 路由鍵（非 Studio 標題）",
+    "audiences": "A、B 皆對真客戶；客群可不同（帳號／訂閱圈／語境），非「假試／真上線」二分",
+    "upload_by_config": "改 upload_config 的 targets[] → 快訊上載／上載工人；無另類 batch 腳本",
+    "product_vs_publish": "產品（快訊／P007）不綁頻道；頻道只出現在上載紀錄（product_code＋channel_id／UC）",
+    "intake_default": "入庫只記產品與素材；上載頻道＝upload_config（禁 CLI --channel）",
+    "upload_sequential": "同一集若 A、B 都要：上載工人逐頻道順序（非 API 群發）；同片不同頻道＝不同 Studio 條目／不同觀眾",
+    "upload_worker": "沿用產品包內 upload；參數 channel_registry.upload_config_targets"
+  },
+  "upload_config": {
+    "_note": "multi targets；config 含 A→upload；已有 A SKIP 否則上。清單＝UPLOAD_CATALOG",
+    "products": {
+      "flash": {
+        "targets": [
+          "dahang_kuaixun"
+        ]
+      },
+      "week": {
+        "targets": [
+          "dahang_kuaixun"
+        ]
+      }
+    }
+  },
+  "channels": {
+    "xiaomishu": {
+      "slot": "A",
+      "label": "小秘書",
+      "gmail": "worldlens.jobs@gmail.com",
+      "youtube_channel_id": "UCGWClg2WRO_UBmcy5D4fR3A",
+      "youtube_channel_url": "https://www.youtube.com/channel/UCGWClg2WRO_UBmcy5D4fR3A",
+      "handle": null,
+      "assets_uri": "ops/assets/channel/xiaomishu",
+      "secrets_uri": "ops/secrets/小秘書007",
+      "audience": "A 客群（真客戶；與 B 可不同圈）",
+      "stats_mirror": "ops/template/WEEK/WEEK_CATALOG.json#channel.youtube_live"
+    },
+    "dahang_kuaixun": {
+      "slot": "B",
+      "label": "國際視野",
+      "studio_display_name": "國際視野",
+      "gmail": "worldlens.intl@gmail.com",
+      "youtube_channel_id": "UCk5HsRpgBAfxgthEmhzJM3g",
+      "youtube_channel_url": "https://www.youtube.com/channel/UCk5HsRpgBAfxgthEmhzJM3g",
+      "handle": null,
+      "studio_handle_legacy": "@大亨快訊",
+      "assets_uri": "ops/assets/channel",
+      "secrets_uri": "ops/secrets/國際視野-大亨",
+      "audience": "B 客群（真客戶；與 A 可不同圈）",
+      "stats_mirror": "ops/template/WEEK/WEEK_CATALOG.json#channel.youtube_live",
+      "studio_copy_uri": "ops/assets/channel/CHANNEL_COPY.md"
+    }
+  },
+  "product_defaults": {
+    "_note": "DEPRECATED 語意｜僅歷史 stamp 補欄；≠產品定義；上載工人禁讀",
+    "快訊": "dahang_kuaixun",
+    "週報": "dahang_kuaixun"
+  },
+  "upload_record_fields": {
+    "product_uid": "產品 UID（flash｜week）",
+    "channel_key": "登錄鍵（→secrets）",
+    "channel_id": "YouTube UC（改名不變）",
+    "channel_url": "https://www.youtube.com/channel/UC…",
+    "channel_label": "人眼名（國際視野）",
+    "video_id": "該次上載 Studio video_id",
+    "host_id": "上載機 host_id",
+    "host_nickname": "上載機暱稱",
+    "host_mac": "上載機主網卡 MAC（定錨；IP 會變）"
+  },
+  "item_fields": {
+    "product_code": "本集屬哪個產品（與頻道無關）",
+    "youtube_by_channel": "上載紀錄 map｜鍵｜鍵＝channel_key｜值含 product_code＋channel_id＋video_id",
+    "upload_history": "上載紀錄陣列（同上欄位；禁刪舊 video_id）",
+    "youtube": "相容主卡（常＝最近一次 primary 上載）",
+    "channel_key": "歷史／紀錄用；上載工人不讀",
+    "channel_keys": "由上載紀錄衍生；上載工人不讀"
+  },
+  "resolve_order": [
+    "upload_config.products.<產品>.targets[]（必備）",
+    "無則拒絕；禁 item.channel_key；禁 CLI --channel；禁 product_defaults"
+  ]
+}

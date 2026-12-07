@@ -1,0 +1,52 @@
+---
+description: 口令 handoff → chatlogs + thinkings + runs/HANDOFF.md 三件套
+alwaysApply: true
+---
+
+# 口令 handoff（worldlens_prod｜硬）
+
+## 用戶約定（三件套）
+
+每次用戶說 **`handoff`**，Agent **必須**：
+
+1. **整理本次提問與解答** → **`chatlogs/`**
+2. **整理過往策略、行動與結果** → **`thinkings/`**（可更新總表）
+3. **本次結尾記入 `runs/HANDOFF.md`**（`## 下一 chat｜複製開場` + 新增 `## 本 chat｜收口`），供下一 chat 接軌
+
+**禁**長問答只塞 HANDOFF；**禁**只寫 chatlogs 不更新 thinkings／HANDOFF。
+
+## 分工
+
+| 路徑 | 用途 |
+|------|------|
+| **`chatlogs/`** | 本 chat Q&A、決策、下一步（**OUT 根**；**非** `accessible/`） |
+| **`thinkings/`** | 策略・行動・結果（**OUT 根**；每輪 handoff **新建**帶時間戳檔；可順便更新總表） |
+| **`runs/HANDOFF.md`** | 下一 chat 複製開場、`## 產線現況`、最新收口表 |
+
+## 檔名（硬｜必含時間戳）
+
+- **chatlogs：** `chatlogs/YYYY-MM-DD_HHMM_<主題≤6字>.md`（`HHMM`＝台北時區本輪 handoff 時分，24h）
+- **thinkings：** `thinkings/YYYY-MM-DD_HHMM_<主題≤6字>.md`（與 chatlog **同一輪同一 HHMM** 可共用；主題可不同）
+- **總表（選配）：** `thinkings/YYYY-MM-DD_策略行動與結果總表.md` — 跨日累積時更新 **`更新：`** 行並鏈最新 timestamp 檔
+- **禁**無 `YYYY-MM-DD_HHMM` 的 handoff 新檔（僅改 HANDOFF 不建新檔＝不合格）
+
+## 觸發
+
+訊息含 **`handoff`** → 本則必做，優先於停 chat／新話題。
+
+## 必做（順序）
+
+1. 提煉問答與落地結論（繁中；不廣掃全庫）。
+2. `chatlogs/YYYY-MM-DD_HHMM_<主題≤6字>.md`（必含三個 `##` 段）。
+3. `thinkings/YYYY-MM-DD_HHMM_<主題≤6字>.md`（必含策略・行動・結果；可另更新總表）。
+4. 更新 `runs/HANDOFF.md`（**置頂**刷新 `## 下一 chat｜複製開場` + 新增 `## 本 chat｜收口`；鏈 **兩個 timestamp 路徑**；HANDOFF 不抄長 Q&A）。
+5. 回覆一句：已寫三路徑。
+
+## 禁
+
+- 未說 handoff 時每輪自動寫 chatlogs  
+- 整段 chat dump
+
+## 與他規則
+
+長文正本 → `ops/system/docs/`；`docs/RULES_CANON.md` §B。

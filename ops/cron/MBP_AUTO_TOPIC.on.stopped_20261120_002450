@@ -1,0 +1,10 @@
+on
+enabled_at=2026-11-19 21:55:12 +0800
+reason=user_cron_22:00-00:00_every_30m_full_openart
+mode=cron_full_pipeline
+force=1
+openart_auto=1
+noreview=1
+slots=22:00,22:30,23:00,23:30,00:00
+script=ops/cron/mbp_auto_full_cron.sh
+log=~/Library/Logs/worldlens_auto_topic.log

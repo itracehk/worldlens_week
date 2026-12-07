@@ -1,0 +1,7 @@
+# OpenArt prompt｜brand `apple`
+
+- **status：** as-shipped
+- **historyId：** `GU3REtsZUuBi0ffE2nKc`
+- **resourceId：** `VzAzKyh8fg3K1NvLbc9n`
+- **model／mode：** nano-banana-2 / image2image｜2K｜1:1｜1
+- 骨架見 `../PROMPT_OPENART_LOGO.txt`

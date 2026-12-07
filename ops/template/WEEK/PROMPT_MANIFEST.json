@@ -1,0 +1,222 @@
+{
+  "schema": "worldlens.flash_prompt_manifest/v3",
+  "product_code": "快訊",
+  "design_spec": "匯報長片",
+  "taxonomy": {
+    "phases": ["共通", "寫作", "備資源", "製片", "發佈", "營運"]
+  },
+  "door": "ops/template/WEEK/PROMPT.md",
+  "legacy_txt": "ops/template/WEEK/PROMPT.txt",
+  "compose_intro": "你做「匯報」（產品 uid **week**｜橫板長片 **＞180s**）。\n本檔＝**選題＋寫稿＋出產**門牌索引（分檔＝`prompts/`｜規格源 `~/atom/WEEK/export/migration_prompts`｜`flash_week_spec_sync.py`）。\n路徑 `goods/week/`、`WEEK_CATALOG`；對外 `名｜國際視野匯報`；預設 private。\n**禁**快訊 Shorts 骨架（基本公式／＜120s）。",
+  "parts": [
+    {
+      "id": "google_sim",
+      "file": "prompts/GoogleAI模擬產線prompt.md",
+      "label": "Google AI 模擬產線",
+      "lifecycle": "外平台同路徑匯入",
+      "phase": "共通",
+      "command": ""
+    },
+    {
+      "id": "manual_index",
+      "file": "prompts/00_手動工序索引.md",
+      "label": "手動工序索引",
+      "lifecycle": "全流程｜手貼",
+      "phase": "共通",
+      "command": ""
+    },
+    {
+      "id": "common",
+      "file": "prompts/快訊產品通路prompt.md",
+      "label": "快訊產品通路",
+      "lifecycle": "①–⑧ 共通",
+      "phase": "共通",
+      "command": ""
+    },
+    {
+      "id": "ai",
+      "file": "prompts/AI模型特殊指令prompt.md",
+      "label": "AI 模型特殊指令",
+      "lifecycle": "模型／SDK",
+      "phase": "共通",
+      "command": ""
+    },
+    {
+      "id": "manual_ai",
+      "file": "prompts/選題寫稿外AI通路prompt.md",
+      "label": "外 AI（bundle 選配）",
+      "lifecycle": "K01／K03",
+      "phase": "寫作",
+      "command": ""
+    },
+    {
+      "id": "storyboard",
+      "file": "prompts/分鏡prompt.md",
+      "label": "分鏡 P05b",
+      "lifecycle": "P05 正文｜storyboard_memo",
+      "phase": "製片",
+      "command": ""
+    },
+    {
+      "id": "storyboard_p05_notice",
+      "file": "prompts/P05_分鏡外AI告示.md",
+      "label": "P05 外 AI 告示",
+      "lifecycle": "分鏡獨立｜本鏡 00:00",
+      "phase": "製片",
+      "command": "P05"
+    },
+    {
+      "id": "storyboard_external_regen",
+      "file": "prompts/分鏡外AI再製prompt.md",
+      "label": "P05 外 AI 再製",
+      "lifecycle": "shot_pieces 件包",
+      "phase": "製片",
+      "command": "P05"
+    },
+    {
+      "id": "storyboard_memo_spec",
+      "file": "prompts/分鏡memo寫作規範.md",
+      "label": "分鏡 memo 寫作規範",
+      "lifecycle": "storyboard_memo_v14",
+      "phase": "製片",
+      "command": ""
+    },
+    {
+      "id": "storyboard_compose_axis",
+      "file": "prompts/分鏡合成機械軸.md",
+      "label": "分鏡合成機械軸",
+      "lifecycle": "storyboard_compose.v1.json",
+      "phase": "製片",
+      "command": ""
+    },
+    {
+      "id": "whitelist",
+      "file": "prompts/白名單prompt.md",
+      "label": "主角門檻",
+      "lifecycle": "K01（廢 top10）",
+      "phase": "寫作",
+      "command": ""
+    },
+    {
+      "id": "topic",
+      "file": "prompts/選題prompt.md",
+      "label": "選題",
+      "lifecycle": "① 快訊選題",
+      "phase": "寫作",
+      "command": "K01"
+    },
+    {
+      "id": "topic_pass",
+      "file": "prompts/選題過prompt.md",
+      "label": "選題過 K02",
+      "lifecycle": "② 快訊選題過",
+      "phase": "寫作",
+      "command": "K02"
+    },
+    {
+      "id": "narration",
+      "file": "prompts/寫文稿prompt.md",
+      "label": "寫文稿 K03",
+      "lifecycle": "③ 快訊寫文稿",
+      "phase": "寫作",
+      "command": "K03"
+    },
+    {
+      "id": "banned",
+      "file": "prompts/禁詞prompt.md",
+      "label": "禁詞",
+      "lifecycle": "禁詞掛點",
+      "phase": "寫作",
+      "command": ""
+    },
+    {
+      "id": "narration_pass",
+      "file": "prompts/文稿過prompt.md",
+      "label": "文稿過 K04",
+      "lifecycle": "④ 快訊文稿過",
+      "phase": "寫作",
+      "command": "K04"
+    },
+    {
+      "id": "res_public",
+      "file": "prompts/備公開資源prompt.md",
+      "label": "備公開資源 K05",
+      "lifecycle": "⑤ 快訊備公開資源",
+      "phase": "備資源",
+      "command": "K05"
+    },
+    {
+      "id": "portrait",
+      "file": "prompts/AI頭像製作prompt.md",
+      "label": "AI 頭像製作",
+      "lifecycle": "⑥ 快訊備自製資源",
+      "phase": "備資源",
+      "command": "K06"
+    },
+    {
+      "id": "tts",
+      "file": "prompts/讀音分割prompt.md",
+      "label": "讀音分割",
+      "lifecycle": "M01 前｜tts_chunks",
+      "phase": "製片",
+      "command": ""
+    },
+    {
+      "id": "audio",
+      "file": "prompts/錄音prompt.md",
+      "label": "錄音 M01",
+      "lifecycle": "⑦ 快訊錄音",
+      "phase": "製片",
+      "command": "M01"
+    },
+    {
+      "id": "layout",
+      "file": "prompts/short畫面佈局prompt.md",
+      "label": "匯報備忘卡佈局 M10",
+      "lifecycle": "⑦ 快訊錄像",
+      "phase": "製片",
+      "command": "M10"
+    },
+    {
+      "id": "lyrics",
+      "file": "prompts/歌詞prompt.md",
+      "label": "歌詞",
+      "lifecycle": "字幕／ASS",
+      "phase": "製片",
+      "command": ""
+    },
+    {
+      "id": "publish_pass",
+      "file": "prompts/成片過prompt.md",
+      "label": "成片過 K07",
+      "lifecycle": "⑦b 快訊成片過",
+      "phase": "製片",
+      "command": "K07"
+    },
+    {
+      "id": "cover",
+      "file": "prompts/short封面佈局prompt.md",
+      "label": "匯報封面 M03",
+      "lifecycle": "⑨ 封面",
+      "phase": "發佈",
+      "command": "M03"
+    },
+    {
+      "id": "publish",
+      "file": "prompts/發佈prompt.md",
+      "label": "發佈 M02",
+      "lifecycle": "⑧ 快訊發佈",
+      "phase": "發佈",
+      "command": "M02"
+    },
+    {
+      "id": "ops",
+      "file": "prompts/清單營運prompt.md",
+      "label": "清單營運（已廢）",
+      "lifecycle": "⑩ 清單／Podcast",
+      "phase": "營運",
+      "command": "M04",
+      "deprecated": true
+    }
+  ]
+}

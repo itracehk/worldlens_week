@@ -1,0 +1,24 @@
+{
+  "schema": "worldlens.week.topic_deprioritize/v1",
+  "as_of": "2026-12-04",
+  "note": "審美疲勞與非每日軸｜auto 硬 SKIP｜人工預設不跟｜例外＝LOCK／FORCE_PERSON／chat 點名",
+  "library_slugs": ["jensen-huang"],
+  "display_zh": ["黃仁勳"],
+  "reason_person": "PM：看膩科技臉重複",
+  "topic_axes_not_daily": {
+    "reason": "PM：AI 算力不是每天必須品；頭條有也不硬做一集",
+    "keywords": [
+      "AI算力",
+      "人工智慧算力",
+      "軌道算力",
+      "太空資料中心",
+      "GPU",
+      "晶片",
+      "H100",
+      "Blackwell",
+      "資料中心擴張",
+      "算力網"
+    ],
+    "allowed_when": "主刀仍須階段閘＋治理／繼承／家族宮鬥收束（算力僅背景一句）"
+  }
+}

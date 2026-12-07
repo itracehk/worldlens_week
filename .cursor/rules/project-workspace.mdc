@@ -1,0 +1,20 @@
+---
+alwaysApply: true
+description: 本 OUT 項目邊界（Open Folder＝啟用）
+---
+
+# 本項目（OUT）
+
+- 本目錄為**目前工作區項目**；規則稱**項目規則**
+- **第一原則（硬）：** **禁 AI 廣掃** — 見 `.cursor/rules/no-ai-broad-scan.mdc`；工序＝點名 `goods/week/<產品ID>/`
+- **規則正本索引（硬）：** `docs/RULES_CANON.md` — Agent 只認該表；`exports/`＝封存
+- **OUT：** 本工作區根（不綁定固定專案英文代號）
+- **禁寫死 path（硬｜本項目｜2026-11-21）：** **不可以用絕對 path、不能寫死實樹／symlink 名。** `OUT_ROOT`＝**項目當前所在 link path**（`pwd -L`／腳本所在 OUT）；只許相對 OUT（`ops/`…）或 `$OUT_ROOT`。禁 `/Users/…`、`/Volumes/…`、Dropbox 實樹、寫死 `worldlens_*` Home 名。正本 `rules/PROJECT_ROUTING.md`
+- **啟用：** Cursor **Open Folder** 打開本 OUT＝本項目；**禁止**開場掃目錄／列其他項目請選
+- 頻道顯示名／口吻以 `ops/template/PORTABLE/PROMPT.md` 為準（改名只改該處與資產，不改目錄硬代號）
+- Token／可訪問圈正本：`rules/TOKEN_AND_ACCESS.md`
+- 詳見：`rules/PROJECT_ROUTING.md`
+- **解耦：** 不與其他項目互用規則／runs
+- **路徑圈（硬｜2026-11-18）：** 無明確許可 → **禁**搜／讀／拷本 OUT 根以外（含外掛碟 `/Volumes`、父層、其他項目、全域 mdfind）；缺 secrets 只報缺、等人放
+- 回覆繁中精簡；禁止把 secrets 貼進聊天或 commit
+- 本目錄不維護其他項目

@@ -1,0 +1,30 @@
+{
+  "schema": "worldlens.flash.top10_allow/v1",
+  "source": "runs/PUBLIC_VIEWS_BY_PERSON.md",
+  "as_of": "2026-11-28",
+  "note": "按人總 views 前十｜禁 K01 鎖白名單外｜換表＝同步報表後人手改本檔",
+  "library_slugs": [
+    "jensen-huang",
+    "elon-musk",
+    "tim-cook",
+    "mark-zuckerberg",
+    "satya-nadella",
+    "jeff-bezos",
+    "larry-ellison",
+    "sam-altman",
+    "sundar-pichai",
+    "gwynne-shotwell"
+  ],
+  "display_zh": [
+    "黃仁勳",
+    "馬斯克",
+    "庫克",
+    "祖克柏",
+    "納德拉",
+    "貝佐斯",
+    "埃里森",
+    "奧特曼",
+    "皮查",
+    "肖特威爾"
+  ]
+}

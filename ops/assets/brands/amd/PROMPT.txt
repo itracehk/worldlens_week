@@ -1,0 +1,7 @@
+# OpenArt prompt｜brand `amd`
+
+- **status：** as-shipped
+- **historyId：** `rf6JGuQinLmwOnCOzkW5`
+- **resourceId：** `tc69gKnmOMZZUS87kVzo`
+- **model／mode：** nano-banana-2 / image2image｜2K｜1:1｜1
+- 骨架見 `../PROMPT_OPENART_LOGO.txt`

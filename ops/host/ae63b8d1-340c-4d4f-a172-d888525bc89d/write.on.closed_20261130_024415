@@ -1,0 +1,14 @@
+on
+enabled_at=2026-11-30 02:44 +0800
+reason=開 Cron製作｜host=小秘书 MBP｜MBP2016｜slots×2
+mode=cron_full_pipeline
+force=1
+openart_auto=1
+noreview=1
+window=slots×2
+slots=10:00,18:00
+daily_cap=2
+same_person_daily_cap=1
+script=ops/template/FLASH/cron/flash_auto_full_cron.sh
+log=cronlogs/worldlens_auto_topic.log
+host=MBP2016

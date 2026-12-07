@@ -1,0 +1,6 @@
+on
+enabled_at=2026-11-23 19:20 +0800
+reason=user_產線管理_cron_改_hourly_:15
+interval=1h@:15
+script=ops/cron/mini_pipeline_status_cron.sh
+log=~/Library/Logs/worldlens_pipeline_status.log

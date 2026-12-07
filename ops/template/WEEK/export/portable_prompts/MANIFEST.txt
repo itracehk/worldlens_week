@@ -1,0 +1,19 @@
+id	file	label	lifecycle	phase	command	deprecated
+common	prompts/快訊產品通路prompt.md	快訊產品通路	①–⑧ 共通	共通		
+ai	prompts/AI模型特殊指令prompt.md	AI 模型特殊指令	模型／SDK	共通		
+whitelist	prompts/白名單prompt.md	白名單	K01 硬閘	寫作		
+topic	prompts/選題prompt.md	選題	① 快訊選題	寫作	K01	
+topic_pass	prompts/選題過prompt.md	選題過 K02	② 快訊選題過	寫作	K02	
+narration	prompts/寫文稿prompt.md	寫文稿 K03	③ 快訊寫文稿	寫作	K03	
+banned	prompts/禁詞prompt.md	禁詞	禁詞掛點	寫作		
+narration_pass	prompts/文稿過prompt.md	文稿過 K04	④ 快訊文稿過	寫作	K04	
+res_public	prompts/備公開資源prompt.md	備公開資源 K05	⑤ 快訊備公開資源	備資源	K05	
+portrait	prompts/AI頭像製作prompt.md	AI 頭像製作	⑥ 快訊備自製資源	備資源	K06	
+tts	prompts/讀音分割prompt.md	讀音分割	M01 前｜tts_chunks	製片		
+audio	prompts/錄音prompt.md	錄音 M01	⑦ 快訊錄音	製片	M01	
+layout	prompts/short畫面佈局prompt.md	匯報備忘卡佈局 M10	⑦ 快訊錄像	製片	M10	
+lyrics	prompts/歌詞prompt.md	歌詞	字幕／ASS	製片		
+publish_pass	prompts/成片過prompt.md	成片過 K07	⑦b 快訊成片過	製片	K07	
+cover	prompts/short封面佈局prompt.md	匯報封面 M03	⑨ 封面	發佈	M03	
+publish	prompts/發佈prompt.md	發佈 M02	⑧ 快訊發佈	發佈	M02	
+ops	prompts/清單營運prompt.md	清單營運（已廢）	⑩ 清單／Podcast	營運	M04	1
