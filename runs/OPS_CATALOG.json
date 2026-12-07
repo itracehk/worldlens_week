@@ -1,0 +1,2047 @@
+{
+  "schema": "worldlens.ops_catalog.v1",
+  "updated_at": "2026-12-07T13:06:56Z",
+  "purpose": "項目／運維管理｜口令／角色／通知收件｜與產線 PRODUCT_CATALOG 解耦",
+  "commands": {
+    "schema": "commands_v10",
+    "updated_at": "2026-12-07T13:06:56Z",
+    "canon": "OPS_CATALOG.commands｜開全自動＝開 cron 可關 chat；**必須附帶機子＋時間**（host＝本機/MINI；window／slots／daily_cap）→寫對應 snippet｜2026-11-20：Mini 准無頭入庫（選題／寫稿／備資源；MBP 測過後交 Mini）；禁 Mini Desktop 入庫｜開 cron 快訊寫作＝必須｜本機/MINI｜時窗否則拒；舊「開 本機／MINI cron 快訊寫作」＝aliases｜2026-11-21：選題鏈產品代號＝快訊；長片＝匯報｜2026-11-21：撤口令拆長尾／PROMPT_EVERGREEN｜2026-11-21：寫作開口令整併＝開 cron 快訊寫作｜本機/MINI｜＜時窗＞｜2026-11-21：寫作關口令整併＝關 cron 快訊寫作｜本機/MINI｜2026-11-21：出版開／停整併＝開／停 cron 快訊出版｜本機/MINI｜2026-11-21：加口令系統管理＝O14／system_list_print｜2026-11-21：系統管理＝開發／生產拓撲＋內外依賴＋兩機硬體＋外部訂閱／API（ops/ENV＋rate_card）｜2026-11-21：凡開／關／停 cron 收尾＝必報 MBP＋MINI 兩機軟停旗＋實裝 crontab job（禁只報旗／只報單機）｜2026-11-21：產品分軌＝快訊≠匯報（正本 PRODUCT_SHEET「產品分軌」＋RD_CATALOG.ban；禁混口令／queue／cron／run_episode）｜2026-11-21：掛匯報口令鏈 L/L1–L7（RD｜禁 queue；L7已開｜產品線完成）｜2026-11-21：匯報正本＝WEEK_CATALOG（RD＝靈感臨時；L0＝匯報庫）｜2026-11-21：匯報 L7 已開＝week_youtube_upload｜DB／產線≠快訊｜2026-11-22：禁無產品前綴默認快訊｜裸上載／製片／選題…作廢＝須快訊*或匯報*或菜單編號｜2026-11-22：匯報產品線完成＝寫作＋出版｜2026-11-22：匯報管理＝快訊同型但分軌（PRODUCT_SHEET｜封面 L8｜通知／emit 義務同｜庫工人分軌）｜2026-11-22：一產品一線一份 prompt｜命名 ops/PROMPT_<FLASH|WEEK|PORTABLE>｜2026-11-22：快訊寫作 cron 命名｜共用 flash_auto_*｜機殼 mbp_/mini_*_cron｜2026-11-22：通知＝產線只登記 event_log；管家待命；管家出信須 --event-id；禁主動寄／禁 pending 批次｜2026-11-22：通知鏈＝完工→登記→管家寄剛登記 id；預設不寄；禁 pending 批次｜2026-11-22：門牌發現閘＝缺 PROMPT 軟下線（菜單不掛／工人拒跑｜product_prompt_gate）｜2026-11-22：一產品一文件包＝ops/template/<PRODUCT>/｜2026-11-22：產品全包＝ops/template/<PRODUCT>/（工人＋DB＋門牌）｜2026-11-23：匯報口令出產→出版（對齊快訊｜舊「匯報出產」作廢｜不留 alias）｜2026-11-23：全部產品上載 privacy=public→emit 必寄 PM（catalog_report_emit 內建 steward-send｜客戶通知仍口令）｜2026-11-23：加口令 Cursor切帳＝O15／cursor_key_switch（jobs↔waan）｜2026-11-23：產線管理 O11 加燃料／費用（rate_card＋Cursor雙帳週池旗＋OpenArt餘額）",
+    "columns": [
+      "pick",
+      "cmd",
+      "do",
+      "tools",
+      "ext",
+      "cost",
+      "local_cli"
+    ],
+    "column_labels": {
+      "cmd": "口令",
+      "do": "做什麼",
+      "tools": "依賴工具",
+      "ext": "外部工具",
+      "cost": "費用（月費／per call／tokens）",
+      "pick": "回",
+      "local_cli": "本機 CLI（免 chat）"
+    },
+    "rate_card": {
+      "as_of": "2026-11-23",
+      "cursor": {
+        "plans_usd_mo": {
+          "Free": 0,
+          "Plus": 8,
+          "Premium": 30,
+          "Super": 100,
+          "Ultra": 200,
+          "legacy_Pro": 20
+        },
+        "meter": "訂閱週／月額度池；超額＝on-demand 或第三方模型 API list／M tokens",
+        "example_api_per_1m_tokens_usd": {
+          "Grok_4.7_in": 2,
+          "Grok_4.7_out": 6,
+          "note": "見 cursor.com/docs/models-and-pricing；實際以帳號方案＋選模為準"
+        },
+        "project_gate": "本 OUT chat ≥50k tokens 停（input+output）",
+        "accounts": {
+          "jobs": {
+            "email": "worldlens.jobs@gmail.com",
+            "secret": "ops/secrets/cursor_api_key_jobs",
+            "weekly_off": "ops/cron/CURSOR_WEEKLY.jobs.off"
+          },
+          "waan": {
+            "email": "waanjehk@gmail.com",
+            "secret": "ops/secrets/cursor_api_key_waan",
+            "weekly_off": "ops/cron/CURSOR_WEEKLY.waan.off"
+          }
+        },
+        "active_file": "ops/secrets/cursor_api_key",
+        "switch_tool": "ops/system/cursor_key_switch.py",
+        "fuel_note": "兩帳輪班撐週池；燒光→放 CURSOR_WEEKLY.<slot>.off＋切另一帳；無 Admin API 則週額度靠人／旗標",
+        "api_account_label": "SDK 訂閱帳（jobs／waan）",
+        "chat_scope": "Desktop chat 另計；產線管理燃料區＝寫作 AI 選模＋計費"
+      },
+      "factory_ai": {
+        "write_headless": {
+          "model_id": "composer-2.5",
+          "variant": "standard",
+          "fast": false,
+          "label": "Composer 2.5 Standard",
+          "env_override": {
+            "WORLDLENS_FACTORY_MODEL_ID": "覆寫無頭 SDK model id（例 composer-2.5｜Cursor 支援之 id）",
+            "WORLDLENS_FACTORY_FAST": "1|0；僅 composer variant；預設 0＝Standard",
+            "WORLDLENS_FACTORY_API_KEY": "覆寫 SDK 金鑰（優先於 CURSOR_API_KEY／secrets；週池燒光時可換付費 API 帳）"
+          },
+          "agent_source": "ops/template/WEEK/cron/flash_auto_topic_agent.py",
+          "model_module": "ops/system/factory_ai_model.py",
+          "per_1m_tokens_usd": {
+            "input": 0.5,
+            "output": 2.5
+          },
+          "fast_variant_per_1m_tokens_usd": {
+            "input": 3,
+            "output": 15
+          },
+          "meter": "無頭選題／寫稿＝SDK；計入訂閱週池；Fast variant≈6× token 單價",
+          "mbp_chat_lock": "口令快訊選題／寫文稿＝同鎖 Standard（禁 Auto）"
+        }
+      },
+      "openart": {
+        "account_plan": "Plus",
+        "plan_list_usd_mo": 34,
+        "plan_credits_mo": 12000,
+        "extra_credits_addon_usd_mo": 15,
+        "extra_credits_per_addon": 5000,
+        "portrait_job": {
+          "model": "nano-banana-2",
+          "mode": "image2image",
+          "config": "2K｜1:1｜imageCount=1",
+          "credits_per_image": 30,
+          "approx_usd_from_plan_pool": 0.085
+        },
+        "balance_snapshot": 5517,
+        "balance_as_of": "2026-11-23T06:37:09Z",
+        "balance_email": "waanjehk@gmail.com",
+        "stop_below_credits": 30,
+        "warn_below_credits": 90
+      },
+      "youtube_data_api": {
+        "cash_usd": 0,
+        "default_day": {
+          "videos_insert_calls": 100,
+          "search_list_calls": 100,
+          "other_units": 10000
+        },
+        "per_call_units": {
+          "videos.insert": "1（Upload 日桶）",
+          "thumbnails.set": 50,
+          "videos.list": 1,
+          "channels.list": 1
+        }
+      },
+      "edge_tts": {
+        "cash_usd": 0,
+        "meter": "免費線上 API"
+      },
+      "ffmpeg": {
+        "cash_usd": 0,
+        "meter": "本機開源"
+      },
+      "smtp_telegram": {
+        "cash_usd": 0,
+        "meter": "一般免額／自架；超量另計"
+      },
+      "wiki_commons": {
+        "cash_usd": 0,
+        "meter": "下載免費（遵授權）"
+      },
+      "factory_fuel": {
+        "rule": "沒錢／沒額度＝工廠相關段停運",
+        "cursor_weekly_empty": "寫作無頭選題／寫稿停（或切另一帳）",
+        "openart_below_portrait": "新人頭停；庫內重用仍可備公開資源",
+        "youtube_quota": "上載／封面停；現金$0但日桶耗盡＝停"
+      },
+      "resource_minister": {
+        "as_of": "2026-11-28",
+        "minister_label": "資源大臣",
+        "rule": "全工序：emit 白名單自動 mirror resource_register；K05 無 emit＝flash_prepare_public 直登",
+        "free": {
+          "wiki": "Wiki／百科",
+          "commons": "Commons 下載",
+          "edge_tts": "曉伊語音（Edge TTS）",
+          "ffmpeg": "ffmpeg 本機",
+          "portrait_library": "庫頭下載／重用",
+          "smtp": "SMTP",
+          "tg": "Telegram 通知"
+        },
+        "paid": {
+          "cursor": "Cursor tokens／訂閱池",
+          "openart": "OpenArt credits",
+          "youtube_upload": "YouTube Upload 日桶",
+          "youtube_other": "YT other 日桶",
+          "quota": "泛用 quota",
+          "token": "LLM tokens",
+          "credit": "credits 點數",
+          "google_api": "Google API（YT／OAuth）"
+        },
+        "stage_default": {
+          "K05": {
+            "free": [
+              "wiki",
+              "commons",
+              "portrait_library"
+            ],
+            "paid": []
+          },
+          "K06": {
+            "free": [
+              "smtp"
+            ],
+            "paid": [
+              "openart"
+            ]
+          },
+          "M01": {
+            "free": [
+              "edge_tts"
+            ],
+            "paid": []
+          },
+          "M10": {
+            "free": [
+              "ffmpeg"
+            ],
+            "paid": []
+          },
+          "M02": {
+            "free": [],
+            "paid": [
+              "youtube_upload"
+            ]
+          },
+          "M03": {
+            "free": [],
+            "paid": [
+              "youtube_other"
+            ]
+          },
+          "K01": {
+            "free": [],
+            "paid": [
+              "cursor"
+            ]
+          },
+          "K03": {
+            "free": [
+              "smtp"
+            ],
+            "paid": [
+              "cursor"
+            ]
+          },
+          "K02": {
+            "free": [
+              "smtp",
+              "tg"
+            ],
+            "paid": [
+              "cursor",
+              "token"
+            ]
+          },
+          "K04": {
+            "free": [],
+            "paid": []
+          },
+          "K06_reuse": {
+            "free": [
+              "smtp"
+            ],
+            "paid": []
+          },
+          "W01": {
+            "free": [
+              "smtp"
+            ],
+            "paid": [
+              "cursor",
+              "token"
+            ]
+          },
+          "M00": {
+            "free": [
+              "wiki",
+              "portrait_library",
+              "edge_tts",
+              "ffmpeg",
+              "smtp"
+            ],
+            "paid": [
+              "openart",
+              "credit"
+            ]
+          },
+          "M06": {
+            "free": [],
+            "paid": [
+              "google_api",
+              "quota"
+            ]
+          },
+          "C01": {
+            "free": [
+              "wiki",
+              "portrait_library",
+              "edge_tts",
+              "ffmpeg",
+              "smtp",
+              "tg"
+            ],
+            "paid": [
+              "cursor",
+              "token",
+              "openart",
+              "credit",
+              "youtube_upload",
+              "quota"
+            ]
+          },
+          "L01": {
+            "free": [],
+            "paid": [
+              "cursor",
+              "token"
+            ]
+          },
+          "L03": {
+            "free": [
+              "smtp"
+            ],
+            "paid": [
+              "cursor",
+              "token"
+            ]
+          },
+          "L05": {
+            "free": [
+              "edge_tts"
+            ],
+            "paid": []
+          },
+          "L06": {
+            "free": [
+              "ffmpeg"
+            ],
+            "paid": []
+          },
+          "L07": {
+            "free": [
+              "tg"
+            ],
+            "paid": [
+              "youtube_upload",
+              "quota"
+            ]
+          },
+          "L08": {
+            "free": [],
+            "paid": [
+              "youtube_other",
+              "google_api"
+            ]
+          }
+        }
+      }
+    },
+    "chain": "影片寫作＝選題＋寫文稿｜影片製片＝備資源＋錄音＋錄像｜影片發錄像｜影片發佈＝點名 M02（無隊列）｜（FLASH uid=flash）｜Cron製作＝可選定時一題｜Cron發佈＝已廢｜待辦＝靈感臨時｜硬：裸動詞拒；須影片*／菜單編號",
+    "mbp": [
+      {
+        "cmd": "影片開產品",
+        "do": "【硬】產品一出生＝完整體（product_template→goods/week）；可直達發佈。K01/K03 等＝選配提品質（$0；不燒 token）。",
+        "tools": [
+          "ops/template/WEEK/flash_open_product.py",
+          "ops/template/WEEK/flash_run_slug_allocate.py",
+          "ops/template/WEEK/flash_product_scaffold.py"
+        ],
+        "ext": [],
+        "cost": "$0",
+        "cost_note": "不配 LLM／不配 OpenArt",
+        "pick": "K00",
+        "do_card": "影片｜開產品ID＋全套部件",
+        "product_code": "week",
+        "aliases": [
+          "0",
+          "K00",
+          "影片開產品",
+          "快訊開產品"
+        ],
+        "scope": "product",
+        "local_cli": "〔無單段工人｜須 Cursor chat 或下方 SDK 全流程〕",
+        "product_uid": "week"
+      },
+      {
+        "cmd": "影片純手工",
+        "do": "【無 DB 生存】正本＝`goods/week/<產品ID>/`；可刪 WEEK_CATALOG／事件 DB／CHANGES／UPLOAD_CATALOG。**工序：**① K00 開樹或手複製 `product_template` → 手改 topic／講稿／頭像／deliver ② **影片錄音**（M01）③ **影片錄像**（M10）④ **影片發佈**（M02；無 CHANNEL_CATALOG 須 `--channel`＋secrets）。庫＝可選鏡像（`WEEK_CATALOG_RECORD=0`）；嚴格對帳＝`WORLDLENS_DB_STRICT=1`。**禁**隊列／AI 廣掃 goods。",
+        "tools": [
+          "ops/template/WEEK/flash_open_product.py",
+          "ops/template/WEEK/flash_product_scaffold.py",
+          "ops/template/WEEK/run_episode.sh"
+        ],
+        "ext": [
+          "Edge TTS",
+          "ffmpeg",
+          "YouTube Data API"
+        ],
+        "cost": "免費 $0＋YouTube quota",
+        "cost_note": "純工人；無 Cursor 選題亦可",
+        "pick": "H00",
+        "do_card": "影片｜無庫純手工（goods 正本）",
+        "product_code": "week",
+        "aliases": [
+          "H0",
+          "影片純手工",
+          "快訊純手工",
+          "生存製片",
+          "無庫製片"
+        ],
+        "scope": "product",
+        "local_cli": "〔無單段工人｜須 Cursor chat 或下方 SDK 全流程〕",
+        "product_uid": "week"
+      },
+      {
+        "cmd": "影片選題",
+        "do": "掃候選→flash_topic_register→WEEK_CATALOG.lifecycle→ai_stage_emit topic_candidates（O25①）。**廢 TOPIC_CANDIDATES**。**硬｜自動選題禁冷門**（白名單∪同人 public views≥10；否則 SKIP）——冷門＝白燒 tokens／OpenArt／上載（PROMPT【1｜選題】開段）。人工列候選可標降權臉生；auto／cron 禁鎖冷門。",
+        "tools": [
+          "ops/template/WEEK/PROMPT.md",
+          "ops/template/WEEK/ai_stage_emit.py"
+        ],
+        "ext": [
+          "Cursor／LLM"
+        ],
+        "cost": "Cursor 月費內／per tokens",
+        "cost_note": "月費：Cursor Premium≈US$30/mo（Plus US$8｜Super US$100｜legacy Pro US$20）；計量：吃訂閱週額度池，非固定「一口令 N tokens」；超額／第三方模：API list／M tokens（例 Grok4.7 in US$2 out US$6／1M）；本 OUT≥50k tokens/chat 停｜冷門鎖題＝白燒",
+        "pick": "K01",
+        "do_card": "影片｜掃候選｜禁冷門（白燒）",
+        "product_code": "week",
+        "aliases": [
+          "1",
+          "影片選題",
+          "快訊選題"
+        ],
+        "scope": "product",
+        "local_cli": "OUT_ROOT=\"$(pwd -L)\" FORCE_AUTO_TOPIC=1 /bin/bash ops/template/WEEK/cron/flash_auto_topic.sh",
+        "product_uid": "week"
+      },
+      {
+        "cmd": "影片選題過",
+        "do": "【已廢 2026-11-30】禁鎖題／禁工序寄 PM；見選題過prompt",
+        "tools": [
+          "ops/template/WEEK/ai_stage_emit.py",
+          "ops/system/mail_topic_product.py"
+        ],
+        "ext": [
+          "SMTP",
+          "Cursor／LLM"
+        ],
+        "cost": "Cursor 月費內／per tokens＋SMTP $0",
+        "cost_note": "接寫稿續燒 Cursor 額度（同上月費／M tokens）；PM 信＝SMTP 通常 $0",
+        "pick": "K02",
+        "retired": true,
+        "do_card": "影片｜鎖題→寄 PM→立刻寫稿",
+        "product_code": "week",
+        "aliases": [
+          "2",
+          "影片選題過",
+          "快訊選題過"
+        ],
+        "scope": "product",
+        "local_cli": "python3 ops/template/WEEK/ai_stage_emit.py --stage topic --lock --slug <slug> --note \"鎖題\"",
+        "product_uid": "week"
+      },
+      {
+        "cmd": "影片寫文稿",
+        "do": "寫 narration_*.txt→ai_stage_emit narration（event_log＋narration_archive 留副本；不寄 PM）",
+        "tools": [
+          "ops/template/WEEK/PROMPT.md",
+          "ops/template/WEEK/ai_stage_emit.py",
+          "ops/template/WEEK/flash_manifest.py"
+        ],
+        "ext": [
+          "Cursor／LLM"
+        ],
+        "cost": "Cursor 月費內／per tokens",
+        "cost_note": "主耗＝Cursor tokens；每寫一稿＝audio/archive＋庫 narration_archive",
+        "pick": "K03",
+        "do_card": "影片｜寫講稿→寄 PM",
+        "product_code": "week",
+        "aliases": [
+          "3",
+          "影片寫文稿",
+          "快訊寫文稿"
+        ],
+        "scope": "product",
+        "local_cli": "# 統一：WEEK_RUN_SLUG＝產品ID（未設＝殼自動配）\nOUT_ROOT=\"$(pwd -L)\" WEEK_RUN_SLUG=<slug> /bin/bash ops/template/WEEK/cron/flash_auto_narration_once.sh\n# 或 chat：快訊寫文稿｜產品ID <slug>",
+        "product_uid": "week"
+      },
+      {
+        "cmd": "影片文稿過",
+        "do": "講稿放行→寫 `.narration_pass`（工人）→ 立刻影片備公開資源（再視情況影片備自製資源）",
+        "tools": [],
+        "ext": [],
+        "cost": "免費 $0",
+        "cost_note": "純口令閘門；無 API／無 tokens",
+        "pick": "K04",
+        "retired": true,
+        "do_card": "影片｜放行→備公開／自製",
+        "product_code": "week",
+        "aliases": [
+          "4",
+          "影片文稿過",
+          "快訊文稿過"
+        ],
+        "scope": "product",
+        "local_cli": "python3 ops/template/WEEK/flash_narration_pass.py --slug <slug> --note \"文稿過\"",
+        "product_uid": "week"
+      },
+      {
+        "cmd": "影片備公開資源",
+        "do": "**公開資源（免費 $0）**：掛 `portrait_library_slug`、庫頭複製到 run、品牌／說明契約（Wiki／Commons／庫重用）。**不** OpenArt、**不**入隊；製作類新人頭 → K06。",
+        "tools": [
+          "ops/template/WEEK/flash_prepare_public.py",
+          "ops/system/resource_minister.py"
+        ],
+        "ext": [
+          "Wiki／Commons",
+          "庫頭"
+        ],
+        "cost": "免費 $0",
+        "cost_note": "資源大臣｜免費：wiki／commons／portrait_library｜不燒 token／credit",
+        "pick": "K05",
+        "do_card": "影片｜公開資源｜$0",
+        "product_code": "week",
+        "aliases": [
+          "5",
+          "5a",
+          "影片備公開資源",
+          "快訊備公開資源"
+        ],
+        "scope": "product",
+        "local_cli": "python3 ops/template/WEEK/flash_prepare_public.py --run goods/week/<slug>",
+        "product_uid": "week"
+      },
+      {
+        "cmd": "影片備自製資源",
+        "do": "**自製資源（花錢）**：OpenArt 新人頭 → 必 `portrait_intake`（credits→emit）→ `flash_prepare_custom`＝`portrait_gate --check`＋`intake_enqueue` 入隊。庫重用僅 gate＋入隊（0 credits）。",
+        "tools": [
+          "ops/template/WEEK/portrait_intake.py",
+          "ops/template/WEEK/flash_prepare_custom.py",
+          "ops/template/WEEK/portrait_gate.py",
+          "ops/template/WEEK/intake_enqueue.py",
+          "ops/system/mail_intake_product.py",
+          "ops/system/resource_minister.py"
+        ],
+        "ext": [
+          "OpenArt",
+          "SMTP"
+        ],
+        "cost": "視情況｜0～30 credits",
+        "cost_note": "資源大臣｜花錢：openart（0～30 credits）｜免費：smtp｜庫重用 gate＝只登 smtp",
+        "pick": "K06",
+        "do_card": "影片｜自製頭＋入隊",
+        "product_code": "week",
+        "aliases": [
+          "6",
+          "影片備自製資源",
+          "快訊備自製資源"
+        ],
+        "scope": "product",
+        "local_cli": "python3 ops/template/WEEK/portrait_intake.py --slug <lib> --run goods/week/<slug> --history-id … --credits 30\npython3 ops/template/WEEK/flash_prepare_custom.py --run goods/week/<slug>",
+        "product_uid": "week"
+      },
+      {
+        "cmd": "影片寫作",
+        "aliases": [
+          "W",
+          "快訊寫作",
+          "快訊寫作｜本機",
+          "影片寫作"
+        ],
+        "product_code": "week",
+        "equals": [
+          "快訊選題",
+          "快訊寫文稿"
+        ],
+        "do": "連做 **影片選題→影片寫文稿**（段間可連做；本段燒 token）。選題／寫稿皆必 emit。**不含備資源**（歸影片製片）。**只在當前 OUT**。**≠** Cron製作（靜默四段一題）。",
+        "do_card": "影片｜選題＋寫稿｜預設＝當前 OUT",
+        "tools": [
+          "ops/template/WEEK/ai_stage_emit.py",
+          "ops/template/WEEK/portrait_gate.py",
+          "ops/template/WEEK/intake_enqueue.py",
+          "ops/template/WEEK/portrait_intake.py"
+        ],
+        "ext": [
+          "Cursor",
+          "OpenArt",
+          "SMTP"
+        ],
+        "cost": "Cursor tokens＋視情況 OpenArt 30 credits",
+        "cost_note": "等同人工 K01+K03；製片／OpenArt 另算",
+        "scope": "product",
+        "requires": {
+          "host": "當前 OUT（pwd -L）",
+          "example": "快訊寫作"
+        },
+        "pick_presets": [
+          {
+            "pick": "W01",
+            "cmd": "影片寫作",
+            "do": "影片｜連做寫作｜預設＝當前 OUT",
+            "aliases": [
+              "快訊寫作"
+            ]
+          }
+        ],
+        "local_cli": "# 新題（殼自動配產品ID）\nOUT_ROOT=\"$(pwd -L)\" FORCE_AUTO_TOPIC=1 FULL_PIPELINE=1 FLASH_WRITE_ONLY=1 /bin/bash ops/template/WEEK/cron/flash_auto_full_once.sh\n# 多機先配號\nOUT_ROOT=\"$(pwd -L)\" WEEK_RUN_SLUG=$(python3 ops/template/WEEK/flash_run_slug_allocate.py) FORCE_AUTO_TOPIC=1 FULL_PIPELINE=1 FLASH_WRITE_ONLY=1 /bin/bash ops/template/WEEK/cron/flash_auto_full_once.sh\n# 已定題\nOUT_ROOT=\"$(pwd -L)\" WEEK_RUN_SLUG=<slug> FORCE_AUTO_TOPIC=1 FULL_PIPELINE=1 FLASH_WRITE_ONLY=1 /bin/bash ops/template/WEEK/cron/flash_auto_full_once.sh",
+        "product_uid": "week"
+      }
+    ],
+    "mini": [
+      {
+        "cmd": "影片製片",
+        "aliases": [
+          "M0",
+          "快訊製片",
+          "快訊製片｜本機",
+          "影片製片"
+        ],
+        "product_code": "week",
+        "equals": [
+          "快訊備公開資源",
+          "快訊備自製資源",
+          "快訊錄音",
+          "快訊錄像"
+        ],
+        "do": "連做 **影片備公開資源→影片備自製資源→影片錄音→影片錄像**。公開＝$0 掛庫；自製＝入隊（視情況 OpenArt）；錄音＝**標記＋TTS**；錄像＝**佈局合併**。**只在當前 OUT**。",
+        "do_card": "影片｜備公開→自製→錄音→錄像",
+        "tools": [
+          "ops/cron/flash_auto_produce_once.sh",
+          "ops/template/WEEK/flash_prepare_custom.py",
+          "ops/template/WEEK/flash_prepare_public.py",
+          "ops/template/WEEK/intake_enqueue.py",
+          "ops/template/WEEK/queue_worker.sh",
+          "ops/template/WEEK/run_episode.sh"
+        ],
+        "ext": [
+          "Edge TTS",
+          "ffmpeg",
+          "OpenArt"
+        ],
+        "cost": "免費 $0＋視情況 OpenArt",
+        "cost_note": "Edge TTS／ffmpeg＝$0",
+        "pick": "M00",
+        "scope": "product",
+        "local_cli": "OUT_ROOT=\"$(pwd -L)\" /bin/bash ops/cron/flash_auto_produce_once.sh",
+        "product_uid": "week"
+      },
+      {
+        "cmd": "影片錄音",
+        "do": "影片｜**點名** `goods/week/<slug>`：`run_episode --audio-only`（文稿→標記＋ Edge TTS→mp3）。**無 DB 不擋**。**禁**裸動詞／**禁**隊列。",
+        "tools": [
+          "ops/template/WEEK/queue_worker.sh",
+          "ops/template/WEEK/run_episode.sh",
+          "ops/template/WEEK/tts_chunks.py"
+        ],
+        "ext": [
+          "Edge TTS"
+        ],
+        "cost": "免費 $0",
+        "cost_note": "Edge TTS＝$0",
+        "pick": "M01",
+        "do_card": "影片｜文稿→標記＋TTS",
+        "product_code": "week",
+        "scope": "product",
+        "aliases": [
+          "M1",
+          "影片錄音",
+          "快訊錄音"
+        ],
+        "local_cli": "OUT_ROOT=\"$(pwd -L)\" /bin/bash ops/template/WEEK/queue_worker.sh --once --audio-only",
+        "product_uid": "week"
+      },
+      {
+        "cmd": "影片錄像",
+        "do": "影片｜**點名** `goods/week/<slug>`：`run_episode --video-only`（須已有 mp3；佈局＋ASS＋合併→豎片）。**無 DB 不擋**。**禁**裸動詞／**禁**隊列。",
+        "tools": [
+          "ops/template/WEEK/queue_worker.sh",
+          "ops/template/WEEK/run_episode.sh",
+          "ops/template/WEEK/make_yt_video.py"
+        ],
+        "ext": [
+          "ffmpeg"
+        ],
+        "cost": "免費 $0",
+        "cost_note": "ffmpeg＝$0",
+        "pick": "M10",
+        "do_card": "影片｜圖像＋歌詞＋音合併",
+        "product_code": "week",
+        "scope": "product",
+        "aliases": [
+          "M1V",
+          "影片錄像",
+          "快訊錄像"
+        ],
+        "local_cli": "OUT_ROOT=\"$(pwd -L)\" /bin/bash ops/template/WEEK/queue_worker.sh --once --video-only",
+        "product_uid": "week"
+      },
+      {
+        "cmd": "影片成片過",
+        "do": "人眼確認豎片 OK → 寫 `.publish_pass` → **入 WEEK_CATALOG.publish_queue[]**（發佈隊）。**禁**裸過閘。**禁**未製片入發佈隊。",
+        "tools": [
+          "ops/template/WEEK/flash_publish_pass.py",
+          "ops/template/WEEK/flash_manifest.py"
+        ],
+        "ext": [],
+        "cost": "免費 $0",
+        "cost_note": "純閘＋寫庫；M02 只讀 publish_queue",
+        "pick": "K07",
+        "retired": true,
+        "do_card": "【廢】影片成片過",
+        "product_code": "week",
+        "scope": "product",
+        "aliases": [
+          "K7",
+          "影片成片過",
+          "快訊成片過"
+        ],
+        "local_cli": "〔無單段工人｜須 Cursor chat 或下方 SDK 全流程〕",
+        "product_uid": "week"
+      },
+      {
+        "cmd": "影片發佈",
+        "aliases": [
+          "快訊上載",
+          "M2",
+          "影片發佈",
+          "快訊發佈"
+        ],
+        "do": "影片｜**點名** M02；**硬**＝沒有值得看的就別發（日 0～2 支）｜`run_episode --upload-only` 部件非空｜無頻道庫須 `--channel`。**禁**隊列／裸上載。",
+        "tools": [
+          "ops/template/WEEK/flash_youtube_upload.py",
+          "ops/template/WEEK/queue_worker.sh",
+          "ops/template/WEEK/preflight_upload.py"
+        ],
+        "ext": [
+          "YouTube Data API",
+          "SMTP",
+          "Telegram Bot API"
+        ],
+        "cost": "YouTube $0 現金｜quota per call",
+        "cost_note": "現金 $0；videos.insert＝Upload 日桶 1 次（預設≤100 次/日）；thumbnails.set＝50 units（other 日桶 10,000）；SMTP／TG 通知通常 $0",
+        "pick": "M02",
+        "do_card": "影片｜public 發佈",
+        "product_code": "week",
+        "scope": "product",
+        "local_cli": "OUT_ROOT=\"$(pwd -L)\" /bin/bash ops/template/WEEK/run_episode.sh goods/week/<slug> --upload-only --channel dahang_kuaixun",
+        "product_uid": "week"
+      },
+      {
+        "cmd": "影片上封面",
+        "do": "影片｜只設縮圖／--thumb-only；禁傳片。**禁**裸「上封面」（須「影片上封面」／「匯報」封面口令）。",
+        "tools": [
+          "ops/template/WEEK/flash_youtube_upload.py"
+        ],
+        "ext": [
+          "YouTube Data API"
+        ],
+        "cost": "YouTube $0 現金｜50 units／次",
+        "cost_note": "thumbnails.set＝50 quota units／次（other 日桶 10,000）；現金 $0",
+        "pick": "M03",
+        "do_card": "影片｜只縮圖；禁傳片",
+        "product_code": "week",
+        "scope": "product",
+        "aliases": [
+          "M3",
+          "影片上封面",
+          "快訊上封面"
+        ],
+        "local_cli": "python3 ops/template/WEEK/flash_youtube_upload.py --run goods/week/<slug> --thumb-only",
+        "product_uid": "week"
+      },
+      {
+        "cmd": "影片封面人眼pass",
+        "retired": true,
+        "aliases": [
+          "M8",
+          "人眼看過封面 pass",
+          "快訊人眼封面pass",
+          "封面 pass",
+          "影片封面人眼pass",
+          "快訊封面人眼pass"
+        ],
+        "do": "【廢 2026-11-30】無 pass 關卡｜封面＝Studio 人眼對過即可；選配 M03 API｜不擋發佈。",
+        "tools": [
+          "ops/template/WEEK/flash_thumb_human_pass.py"
+        ],
+        "ext": [],
+        "cost": "免費 $0",
+        "cost_note": "只寫本機 DB／yt_upload_result；無 token／無 quota",
+        "pick": "M08",
+        "do_card": "影片｜鎖 human_pass｜$0",
+        "product_code": "week",
+        "scope": "product",
+        "local_cli": "OUT_ROOT=\"$(pwd -L)\" python3 ops/template/WEEK/flash_thumb_human_pass.py --slug goods/week/<slug>",
+        "product_uid": "week"
+      },
+      {
+        "cmd": "影片標題和封面-批量對齊",
+        "aliases": [
+          "M9",
+          "快訊標題封面批量",
+          "快訊Studio刷新",
+          "studio_refresh_day",
+          "影片標題和封面-批量對齊",
+          "快訊標題和封面-批量對齊"
+        ],
+        "do": "影片｜按 slug 日期區間：`package_episode`→重產封面三行→`flash_youtube_upload.py --studio-refresh`（**只改標題＋說明＋縮圖；不重傳片**）｜篩選＝WEEK_CATALOG `uploaded`+`public`+`video_id`｜**禁**裸跑整段無日期｜配額滿 403→停；建議**逐日**或 `nohup`",
+        "tools": [
+          "ops/template/WEEK/studio_refresh_day.sh",
+          "ops/template/WEEK/package_episode.py",
+          "ops/template/WEEK/flash_youtube_upload.py",
+          "ops/template/WEEK/WEEK_CATALOG.json"
+        ],
+        "ext": [
+          "YouTube Data API"
+        ],
+        "cost": "YouTube $0 現金｜高 quota／日",
+        "cost_note": "每支≈videos.update＋thumbnails.set（易觸日配額；先 `--dry-run` 數支）｜現金 $0",
+        "pick": "M09",
+        "do_card": "影片｜按日批量標題＋封面",
+        "product_code": "week",
+        "scope": "product",
+        "local_cli": "OUT_ROOT=\"$(pwd -L)\" /bin/bash ops/template/WEEK/studio_refresh_day.sh <YYYY-MM-DD>..<YYYY-MM-DD>\n# 單日：<YYYY-MM-DD>；試跑：尾加 --dry-run",
+        "product_uid": "week"
+      }
+    ],
+    "ops": [
+      {
+        "pick": "O00",
+        "cmd": "菜單",
+        "aliases": [
+          "口令",
+          "點選",
+          "menu",
+          "O0"
+        ],
+        "do": "command_menu_print.py --html --open → 刷新 ops/COMMAND_MENU.html 並打開瀏覽器；正本＝OPS_CATALOG.commands；禁 Canvas／禁 AI 重排／禁只貼 stdout",
+        "do_card": "跨產品｜stdout 口令表",
+        "tools": [
+          "ops/system/command_menu_print.py",
+          "ops/COMMAND_MENU.html"
+        ],
+        "ext": [],
+        "cost": "免費 $0",
+        "cost_note": "只 stdout；不打 API；不開瀏覽器",
+        "scope": "cross_product",
+        "local_cli": "python3 ops/system/command_menu_print.py --html --open"
+      },
+      {
+        "cmd": "讀本地報表",
+        "aliases": [
+          "O1"
+        ],
+        "do": "只讀 reports/PROJECT_RESOURCES.md；備註「本輪未跑同步線上數據｜檔戳＝MD／DB updated_at」；圖表＝產線管理／影片列表；禁跑管家",
+        "tools": [
+          "reports/PROJECT_RESOURCES.md",
+          "reports/PIPELINE_STATUS.html",
+          "ops/template/WEEK/reports/LIFECYCLE.html"
+        ],
+        "ext": [],
+        "cost": "免費 $0",
+        "cost_note": "只讀本機 MD／DB；不打線上",
+        "pick": "O01",
+        "do_card": "跨產品｜只讀本地｜註檔戳",
+        "scope": "cross_product",
+        "local_cli": "cat reports/PROJECT_RESOURCES.md"
+      },
+      {
+        "cmd": "同步線上數據",
+        "do": "只下令跑 catalog_steward（掃目錄＋快訊線上）→寫 FLASH＋PROJECT_RESOURCES.md；禁 AI 逐步掃／查 Studio",
+        "tools": [
+          "ops/system/catalog_steward.py",
+          "ops/template/WEEK/flash_online_refresh.py"
+        ],
+        "ext": [
+          "YouTube Data API"
+        ],
+        "cost": "掃碟 $0｜線上≈1 unit／片",
+        "cost_note": "catalog_steward 掃目錄＝$0；flash online≈videos.list；現金 $0",
+        "pick": "O02",
+        "do_card": "跨產品｜同步線上｜含匯報",
+        "scope": "cross_product",
+        "local_cli": "python3 ops/system/catalog_steward.py",
+        "aliases": [
+          "O2"
+        ]
+      },
+      {
+        "pick": "O06",
+        "cmd": "產品管理",
+        "retired": true,
+        "aliases": [
+          "產品代號",
+          "product list",
+          "報告發給 PM",
+          "O6"
+        ],
+        "purpose": "【已撤｜2026-11-29】原產品管理報；見影片列表＋同步線上數據",
+        "do": "已撤｜`ops/PRODUCT_STATUS.off`｜禁 `product_list_print.py`；替代＝**影片列表**（O25）＋**同步線上數據**（O02）",
+        "do_card": "跨產品｜開發＋成效（庫）｜Opera｜寄PM",
+        "tools": [
+          "ops/system/product_list_print.py",
+          "reports/PRODUCT_STATUS.html",
+          "ops/template/WEEK/WEEK_CATALOG.json",
+          "ops/system/channel_status_refresh.py"
+        ],
+        "ext": [],
+        "cost": "免費 $0",
+        "cost_note": "預設 $0（不打 YT）｜`--online`≈近7日出貨 videos.list；線上刷主入口＝「同步線上數據」",
+        "scope": "cross_product",
+        "local_cli": "# 已撤｜見 ops/PRODUCT_STATUS.off｜改：week Maker"
+      },
+      {
+        "pick": "O07",
+        "cmd": "角色列表",
+        "aliases": [
+          "roles",
+          "O7"
+        ],
+        "do": "role_list_print.py → stdout 角色表；正本＝OPS_CATALOG.roles；禁 AI 手排；收件只顯示筆數",
+        "do_card": "跨產品｜stdout 角色表",
+        "tools": [
+          "ops/system/role_list_print.py",
+          "runs/OPS_CATALOG.json"
+        ],
+        "ext": [],
+        "cost": "免費 $0",
+        "cost_note": "只讀 DB；不打 API；不貼 email",
+        "scope": "cross_product",
+        "local_cli": "python3 ops/system/role_list_print.py"
+      },
+      {
+        "pick": "O08",
+        "cmd": "通知一覽",
+        "aliases": [
+          "notify list",
+          "O8"
+        ],
+        "do": "notify_list_print.py → stdout：kind／觸發／發給誰／工人／內容；正本＝roles.kind_owner＋action_kind；禁 AI 手排；收件只顯示筆數",
+        "do_card": "跨產品｜stdout 通知一覽",
+        "tools": [
+          "ops/system/notify_list_print.py",
+          "ops/system/product_owners.py",
+          "runs/OPS_CATALOG.json"
+        ],
+        "ext": [],
+        "cost": "免費 $0",
+        "cost_note": "只讀 DB／種子映射；不寄信、不打 API",
+        "scope": "cross_product",
+        "local_cli": "python3 ops/system/notify_list_print.py"
+      },
+      {
+        "pick": "O09",
+        "cmd": "列通知",
+        "aliases": [
+          "待寄通知",
+          "pending notify",
+          "O9",
+          "列待寄",
+          "列通知"
+        ],
+        "do": "notify_steward.py --list → 列 event_log 近筆 notify=true（供點 id；非佇列；不寄）",
+        "do_card": "跨產品｜列可寄 id（非 pending）",
+        "tools": [
+          "ops/system/notify_steward.py",
+          "ops/system/event_log.py",
+          "runs/event_log/"
+        ],
+        "ext": [],
+        "cost": "免費 $0",
+        "cost_note": "只讀 log；不寄信",
+        "scope": "cross_product",
+        "local_cli": "python3 ops/system/notify_steward.py --list"
+      },
+      {
+        "pick": "O10",
+        "cmd": "管家出信",
+        "aliases": [
+          "發信管家",
+          "notify send",
+          "O10"
+        ],
+        "do": "人說「做完→通知」＝完工→登記→管家寄剛登記 id｜`notify_steward --send --event-id …`（可重發）；禁裸 --send／禁 pending 批次；未點名＝不寄",
+        "do_card": "跨產品｜管家外寄",
+        "tools": [
+          "ops/system/notify_steward.py",
+          "ops/system/notify_dispatch.py",
+          "ops/system/mail_gate.py"
+        ],
+        "ext": [
+          "SMTP",
+          "Telegram"
+        ],
+        "cost": "免費 $0",
+        "cost_note": "SMTP／TG 通常免額；必經管家閘",
+        "scope": "cross_product",
+        "local_cli": "python3 ops/system/notify_steward.py --send --event-id <event_id>"
+      },
+      {
+        "pick": "O11",
+        "cmd": "產線管理",
+        "retired": true,
+        "aliases": [
+          "pipeline",
+          "O11"
+        ],
+        "purpose": "產線管理：工廠健康度，產能預測，燃料／費用（沒錢停運），機器庫／撞庫＋兩機 crontab",
+        "do": "pipeline_status_print.py → 刷新 → **PjM** `ops/PIPELINE_STATUS.html`（工廠健康度＋產能／卡點＋燃料／庫＋**兩機 crontab**｜**預設不打 YT／無看讚留**｜每次管家寄）｜投資人＝產品回報另軌；`--online`＝只刷今天；`--no-event`／`--dry-run` 才不寄",
+        "do_card": "跨產品｜PjM工廠＋crontab｜預設DB快刷｜每次寄PjM",
+        "tools": [
+          "ops/system/pipeline_status_print.py",
+          "reports/PIPELINE_STATUS.html",
+          "ops/template/WEEK/flash_online_refresh.py",
+          "ops/template/WEEK/week_online_refresh.py",
+          "ops/template/WEEK/WEEK_CATALOG.json",
+          "ops/template/WEEK/WEEK_CATALOG.json",
+          "ops/template/WEEK/flash_manifest.py",
+          "runs/HANDOFF.md",
+          "ops/cron/MBP_AUTO_TOPIC.off",
+          "ops/cron/MINI_AUTO_TOPIC.off",
+          "ops/cron/MBP_QUEUE.off",
+          "ops/launchd/MINI_QUEUE.off",
+          "ops/system/event_log.py",
+          "runs/event_log/",
+          "runs/OPS_CATALOG.json",
+          "ops/system/cursor_key_switch.py",
+          "ops/system/db_list_print.py",
+          "ops/cron/mini_pipeline_status_cron.sh",
+          "ops/cron/MINI_PIPELINE_STATUS_CRONTAB.snippet",
+          "ops/cron/MINI_PIPELINE_STATUS.off",
+          "ops/system/pipeline_status_publish.py",
+          "ops/public/pipeline/"
+        ],
+        "ext": [],
+        "cost": "API 用量",
+        "cost_note": "預設 $0／DB；可選 --online 只今天｜全庫線上＝同步線上數據；產線定時已撤（2026-11-29；改手動 pipeline_status_print）；Cloudflare Pages 已下線",
+        "scope": "cross_product",
+        "local_cli": "# 畫面併 O25｜仍跑：python3 ops/system/pipeline_status_print.py"
+      },
+      {
+        "pick": "O16",
+        "cmd": "開 cron 產線管理",
+        "retired": true,
+        "aliases": [],
+        "purpose": "〔已撤 2026-11-29｜質量＞數量｜改手動 O25 出貨節奏＋必要時 pipeline_status_print〕",
+        "do": "開 **cron 產線管理**：**時刻正本** `ops/cron/MINI_PIPELINE_STATUS_SCHEDULE.conf`（預設每小時 :15；改檔後 `cron_mini_pipeline_on.sh`）。刪 `MINI_PIPELINE_STATUS.off`→寫 `.on`→裝本機 crontab（`mini_pipeline_status_cron.sh`）。預設不打 YT（用 DB）。**硬：只在當前 OUT（pwd -L）**；禁 SSH 外機／手改 snippet。",
+        "do_card": "跨產品｜當前OUT｜PIPELINE定時",
+        "tools": [
+          "ops/cron/MINI_PIPELINE_STATUS_SCHEDULE.conf",
+          "ops/cron/mini_pipeline_status_schedule.py",
+          "ops/cron/cron_mini_pipeline_on.sh",
+          "ops/cron/cron_crontab_audit.sh",
+          "ops/cron/CRON_SCHEDULE_INDEX.md",
+          "ops/cron/mini_pipeline_status_cron.sh",
+          "ops/cron/MINI_PIPELINE_STATUS_CRONTAB.snippet",
+          "ops/cron/MINI_PIPELINE_STATUS.off",
+          "ops/system/pipeline_status_print.py",
+          "ops/system/pipeline_status_publish.py",
+          "ops/cron/run_with_lock.sh",
+          "docs/HOST_AND_GLOBAL.md"
+        ],
+        "ext": [
+          "crontab",
+          "ssh",
+          "SMTP",
+          "Telegram",
+          "YouTube API"
+        ],
+        "cost": "API 用量",
+        "cost_note": "日≈24次 DB 刷＋信／TG；不打 YT list",
+        "scope": "cross_product",
+        "requires": {
+          "host": "當前 OUT（pwd -L）",
+          "schedule": "ops/cron/MINI_PIPELINE_STATUS_SCHEDULE.conf",
+          "fields": [
+            "minute_of_hour=（0–59；預設 15）",
+            "cron_hour=*（可 8-22 等）"
+          ],
+          "example": "改 conf 後：開 cron 產線管理",
+          "example_alt": "預覽：python3 ops/cron/mini_pipeline_status_schedule.py --print",
+          "write_to": "設定檔→MINI_PIPELINE_STATUS_CRONTAB.snippet",
+          "ban": "SSH 外機／手改 snippet"
+        },
+        "local_cli": "# 已撤 O16（2026-11-29）｜改 O25 #lc-pipeline 或 pipeline_status_print"
+      },
+      {
+        "pick": "O17",
+        "cmd": "關 cron 產線管理",
+        "retired": true,
+        "aliases": [
+          "停 cron 產線管理"
+        ],
+        "purpose": "〔已撤 2026-11-29｜配 O16 撤；停定時時＝關停全部背景 cron 或手改旗〕",
+        "do": "關 **cron 產線管理**：寫 `ops/cron/MINI_PIPELINE_STATUS.off`＋刪 `.on`→本機卸 crontab 含 `mini_pipeline_status_cron` 之行。收尾報軟停旗＋crontab。",
+        "do_card": "跨產品｜停產線定時",
+        "tools": [
+          "ops/cron/cron_mini_pipeline_off.sh",
+          "ops/cron/MINI_PIPELINE_STATUS.off",
+          "ops/cron/MINI_PIPELINE_STATUS_CRONTAB.snippet",
+          "ops/cron/mini_pipeline_status_cron.sh"
+        ],
+        "ext": [
+          "crontab",
+          "ssh"
+        ],
+        "cost": "免費 $0",
+        "cost_note": "只改開關／crontab",
+        "scope": "cross_product",
+        "requires": {
+          "host": "當前 OUT（pwd -L）",
+          "example": "關 cron 產線管理",
+          "ban": "SSH 外機"
+        },
+        "local_cli": "# 已撤 O17（2026-11-29）｜或 關停全部背景 cron"
+      },
+      {
+        "pick": "O18",
+        "cmd": "關停全部背景 cron",
+        "aliases": [
+          "關停全部背景 cronjobs",
+          "停全部背景 cron",
+          "關停全部 cron"
+        ],
+        "purpose": "一次停 MBP＋MINI 全部產線定時（寫作／出版／產線管理）",
+        "do": "工人 **cron_stop_all.sh**：寫全線軟停旗（MBP／MINI 寫作、本機／Mini 出版、MINI 產線管理）→本機 crontab 卸 worldlens 行→SSH Mini 卸同類行（可選 unload 殘留 launchd）。**禁**改非 worldlens crontab。**收尾**：stdout 兩機剩餘 worldlens 行數＋`event_log` cron_stop（`--no-event` 可略）。**≠** 單線「關 cron 快訊全自動一次／關產線管理」；要開回＝各開口令分開裝。",
+        "do_card": "跨產品｜兩機全停｜CLI 可離線",
+        "tools": [
+          "ops/cron/CRON_SCHEDULE_INDEX.md",
+          "ops/cron/cron_crontab_audit.sh",
+          "ops/cron/cron_stop_all.sh",
+          "ops/cron/MBP_AUTO_TOPIC.off",
+          "ops/cron/MINI_AUTO_TOPIC.off",
+          "ops/cron/MBP_QUEUE.off",
+          "ops/launchd/MINI_QUEUE.off",
+          "ops/cron/MINI_PIPELINE_STATUS.off",
+          "docs/HOST_AND_GLOBAL.md"
+        ],
+        "ext": [
+          "crontab",
+          "ssh"
+        ],
+        "cost": "免費 $0",
+        "cost_note": "只改旗／crontab；Mini 需 SSH",
+        "scope": "cross_product",
+        "requires": {
+          "host": "當前 OUT（pwd -L）",
+          "example": "關停全部背景 cron",
+          "ban": "誤當單線關出版或關寫作"
+        },
+        "local_cli": "OUT_ROOT=\"$(pwd -L)\" /bin/bash ops/cron/cron_stop_all.sh"
+      },
+      {
+        "pick": "O12",
+        "cmd": "待辦事項",
+        "aliases": [
+          "研發",
+          "rd",
+          "R&D紀錄",
+          "O12",
+          "市場靈感",
+          "R&D",
+          "待辦",
+          "todo"
+        ],
+        "do": "rd_list_print.py → **列出 RD 庫全部 idea 進度＋巢狀待辦**；正本＝runs/RD_CATALOG.json（靈感臨時）；匯報正本＝WEEK_CATALOG；禁把匯報条目寫回 RD.items；禁入隊 queue[]",
+        "do_card": "跨產品｜列全部 idea 進度／待辦",
+        "tools": [
+          "ops/system/rd_list_print.py",
+          "runs/RD_CATALOG.json"
+        ],
+        "ext": [],
+        "cost": "免費 $0",
+        "cost_note": "只讀／寫 RD_CATALOG；可自 WEEK_CATALOG 拔除同 slug；不打 API",
+        "scope": "cross_product",
+        "local_cli": "python3 ops/system/rd_list_print.py"
+      },
+      {
+        "pick": "O14",
+        "cmd": "系統拓撲",
+        "aliases": [
+          "devprod"
+        ],
+        "do": "system_list_print.py → stdout：開發／生產拓撲＋內外依賴＋兩機硬體＋本機工具＋外部訂閱／API（Cursor／OpenArt／YT／Google OAuth／SMTP／TG）＋secrets有無＋軟停；正本＝HOST_AND_GLOBAL＋ops/ENV＋rate_card；禁 AI 手排；禁貼 secrets 正文",
+        "do_card": "跨產品｜stdout 開發／生產拓撲＋內外依賴",
+        "tools": [
+          "ops/system/system_list_print.py",
+          "ops/ENV",
+          "docs/HOST_AND_GLOBAL.md",
+          "ops/secrets/README.md",
+          "runs/OPS_CATALOG.json",
+          "ops/cron/MBP_AUTO_TOPIC.off",
+          "ops/cron/MINI_AUTO_TOPIC.off",
+          "ops/cron/MBP_QUEUE.off",
+          "ops/launchd/MINI_QUEUE.off"
+        ],
+        "ext": [
+          "Cursor",
+          "OpenArt",
+          "YouTube Data API",
+          "Google OAuth",
+          "SMTP",
+          "Telegram"
+        ],
+        "cost": "免費 $0",
+        "cost_note": "只讀軟停檔／secrets 檔名有無／PATH／rate_card；本機 live 硬體；Mini＝庫存卡；不打 API；預設不 SSH；不讀 secrets 正文",
+        "scope": "cross_product",
+        "local_cli": "python3 ops/system/system_list_print.py"
+      },
+      {
+        "pick": "O19",
+        "cmd": "頻道對帳",
+        "aliases": [
+          "依賴環境",
+          "dep_env",
+          "看依賴環境",
+          "AB環境"
+        ],
+        "do": "**頻道 plugin 對帳**｜`channel_registry.py --check`：`channel_key`、OAuth 路徑、`upload_config.targets[]`、secrets 必備檔。**禁**環境切換語意；上載頻道＝config，非 host 綁死。",
+        "do_card": "跨產品｜頻道 plugin｜upload_config",
+        "tools": [
+          "ops/system/channel_registry.py",
+          "runs/CHANNEL_CATALOG.json",
+          "runs/UPLOAD_CATALOG.json",
+          "ops/cron/_host_out_env.sh",
+          "docs/HOST_AND_GLOBAL.md",
+          "ops/secrets/README.md"
+        ],
+        "ext": [],
+        "cost": "免費 $0",
+        "cost_note": "只讀 catalog／必備檔名；不讀 token 正文",
+        "scope": "cross_product",
+        "local_cli": "python3 ops/system/channel_registry.py --check"
+      },
+      {
+        "pick": "O19a",
+        "cmd": "頻道OAuth對帳",
+        "aliases": [
+          "OAuth對帳",
+          "頻道OAuth重授權A",
+          "頻道OAuth重授權B"
+        ],
+        "do": "**頻道 OAuth 對帳**｜`youtube_channel_oauth.py --audit`：token 實登入 Gmail vs 登錄表、secrets 路徑；**不傳片**。**重授權**｜`--auth --channel A|B`（先無痕登入正確 Gmail）。",
+        "do_card": "跨產品｜頻道 OAuth｜audit＋auth",
+        "tools": [
+          "ops/system/youtube_channel_oauth.py",
+          "runs/CHANNEL_CATALOG.json",
+          "ops/secrets/A",
+          "ops/secrets/B",
+          "ops/system/docs/YOUTUBE_AUTH.md"
+        ],
+        "ext": [],
+        "cost": "免費 $0",
+        "cost_note": "只讀 tokeninfo／refresh；--auth 開瀏覽器一次",
+        "scope": "cross_product",
+        "local_cli": "python3 ops/system/youtube_channel_oauth.py --audit"
+      },
+      {
+        "pick": "O20",
+        "cmd": "本機主機對帳",
+        "aliases": [
+          "本機並行",
+          "環境切換A",
+          "環境切換B",
+          "切換A",
+          "切換B",
+          "依賴環境A",
+          "依賴環境B",
+          "環境A",
+          "環境B",
+          "Mini用B環境",
+          "Mini槽B",
+          "Mini依賴B",
+          "機上環境B",
+          "MINI環境B"
+        ],
+        "do": "**主機原子｜只管本機**：`host_env.py --parallel`（只印 host_id／nickname／hostname；**不讀頻道庫**）。新機→`host_registry.py --register`。定時＝`ops/host/<host_id>/HOST_JOBS.conf`；遠端裝 cron＝`host_cron_remote.py`。頻道＝**O19**，勿在 O20 混對帳。",
+        "do_card": "跨產品｜主機 plugin｜register＋對帳",
+        "tools": [
+          "ops/system/host_registry.py",
+          "ops/system/host_env.py",
+          "ops/system/channel_registry.py",
+          "ops/cron/_host_out_env.sh",
+          "ops/system/host_cron_remote.py",
+          "runs/HOST_CATALOG.json",
+          "docs/HOST_AND_GLOBAL.md"
+        ],
+        "ext": [],
+        "cost": "免費 $0",
+        "cost_note": "只讀庫／印步驟；不掃 secrets 正文",
+        "scope": "cross_product",
+        "local_cli": "python3 ops/system/host_env.py --parallel"
+      },
+      {
+        "pick": "O21",
+        "cmd": "備份產品門牌",
+        "aliases": [
+          "產品prompt備份",
+          "prompt備份",
+          "O21"
+        ],
+        "do": "entity_backup.py backup --scope 產品（或 product_prompt_backup.py）｜改 PROMPT **前必跑**；庫 backup/＋backup/manifest.jsonl；事件 entity_backup",
+        "do_card": "跨產品｜門牌備份",
+        "tools": [
+          "ops/system/entity_backup.py",
+          "ops/system/product_prompt_backup.py",
+          "ops/system/product_prompt_gate.py",
+          "backup/README.md",
+          "docs/PRODUCT_SHEET.md"
+        ],
+        "ext": [],
+        "cost": "免費 $0",
+        "cost_note": "只讀正本＋寫 backup/；不打 API",
+        "scope": "cross_product",
+        "local_cli": "OUT_ROOT=\"$(pwd -L)\" python3 ops/system/entity_backup.py backup --scope 產品"
+      },
+      {
+        "pick": "O21a",
+        "cmd": "備份物正本",
+        "aliases": [
+          "備份原子",
+          "物備份",
+          "O21a"
+        ],
+        "do": "entity_backup.py backup --scope 全部｜產品＋頻道＋主機＋基建＋db＋cursor＋secrets｜庫 backup/INFRA_SET.json｜每動作→event_log",
+        "do_card": "原子｜全庫備份",
+        "tools": [
+          "ops/system/entity_backup.py",
+          "backup/README.md"
+        ],
+        "ext": [],
+        "cost": "免費 $0",
+        "cost_note": "只讀正本＋寫 backup/",
+        "scope": "cross_product",
+        "local_cli": "OUT_ROOT=\"$(pwd -L)\" python3 ops/system/entity_backup.py backup --scope 全部"
+      },
+      {
+        "pick": "O21b",
+        "cmd": "還原產品門牌",
+        "aliases": [
+          "列產品門牌備份",
+          "prompt還原",
+          "prompt list"
+        ],
+        "do": "list：`product_prompt_backup.py list [--product flash]`｜還原：`restore --product <代號> --latest`（覆寫前自動快照現況）｜diff：`diff --product flash`",
+        "do_card": "跨產品｜門牌還原",
+        "tools": [
+          "ops/system/product_prompt_backup.py"
+        ],
+        "ext": [],
+        "cost": "免費 $0",
+        "cost_note": "只寫產品包門牌",
+        "scope": "cross_product",
+        "local_cli": "OUT_ROOT=\"$(pwd -L)\" python3 ops/system/entity_backup.py list --entity product:week\nOUT_ROOT=\"$(pwd -L)\" python3 ops/system/entity_backup.py restore --entity product:week --id <backup_id>\n# 或：product_prompt_backup.py restore --product flash --latest"
+      },
+      {
+        "pick": "O21c",
+        "cmd": "還原全系統",
+        "aliases": [
+          "一鍵還原",
+          "還原物正本batch",
+          "batch list"
+        ],
+        "do": "列還原點：`entity_backup.py batch list`｜試算：`restore --scope 全部 --batch <batch_id> --dry-run`｜真還原：同上＋**`--confirm-secrets`**（含金鑰）｜**禁**無 batch 的舊輪次",
+        "do_card": "跨產品｜全系統還原點",
+        "tools": [
+          "ops/system/entity_backup.py"
+        ],
+        "ext": [],
+        "cost": "免費 $0",
+        "cost_note": "覆寫正本本｜還原前各物自動快照",
+        "scope": "cross_product",
+        "local_cli": "OUT_ROOT=\"$(pwd -L)\" python3 ops/system/entity_backup.py batch list\nOUT_ROOT=\"$(pwd -L)\" python3 ops/system/entity_backup.py restore --scope 全部 --batch <batch_id> --dry-run\n# 真還原尾加 --confirm-secrets（含金鑰）"
+      },
+      {
+        "pick": "O23",
+        "cmd": "掃死連結",
+        "aliases": [
+          "死連結",
+          "path audit",
+          "O23"
+        ],
+        "do": "path_link_audit.py → stdout：掃 docs／規則／OPS tools 內相對路徑；列不存在檔案；有缺失 exit 1；禁 AI 手掃碟",
+        "do_card": "跨產品｜文檔路徑對帳",
+        "tools": [
+          "ops/system/path_link_audit.py",
+          "docs/PRODUCT_SHEET.md",
+          "runs/OPS_CATALOG.json"
+        ],
+        "ext": [],
+        "cost": "免費 $0",
+        "cost_note": "只讀文字檔；不打 API",
+        "scope": "cross_product",
+        "local_cli": "python3 ops/system/path_link_audit.py"
+      },
+      {
+        "pick": "G01a",
+        "cmd": "G01上載文稿",
+        "aliases": [
+          "G01a",
+          "文稿推GitHub",
+          "G01 push"
+        ],
+        "do": "【G01｜旁路｜非閘門】把本機 **privacy=public** 且有講稿的集推到 `itracehk/worldlens-docs` 的 `week/<video_id>/`（只 narration／yt_title_desc／public.txt）。失敗只 `[G01] skip`，不擋上載／同步。遠端可 public。SSH＝`git@github.worldlens-docs:…`（`~/.ssh/worldlens-docs_key`）。GitHub 上可手改文稿；改完用 **G01b** 下傳。",
+        "do_card": "G01｜文稿→GitHub｜手動上載",
+        "tools": [
+          "ops/template/WEEK/flash_g01_docs.py",
+          "ops/template/WEEK/G01_REMOTE.txt"
+        ],
+        "ext": [
+          "GitHub"
+        ],
+        "cost": "免費 $0",
+        "cost_note": "git push；不打 YT／Cursor",
+        "scope": "cross_product",
+        "local_cli": "OUT_ROOT=\"$(pwd -L)\" python3 ops/template/WEEK/flash_g01_docs.py --push-all"
+      },
+      {
+        "pick": "G01b",
+        "cmd": "G01下傳文稿",
+        "aliases": [
+          "G01b",
+          "文稿拉GitHub",
+          "G01 pull"
+        ],
+        "do": "【G01｜旁路｜非閘門】從 `worldlens-docs` **拉回**文稿到 goods/week。Maker 手動鈕＝`--pull-all --force`（接受 GitHub 手改覆寫本機講稿）。同步YT>goods 內建缺稿才 pull（不 force）。失敗只 skip。",
+        "do_card": "G01｜GitHub→文稿｜手動下傳",
+        "tools": [
+          "ops/template/WEEK/flash_g01_docs.py",
+          "ops/template/WEEK/G01_REMOTE.txt"
+        ],
+        "ext": [
+          "GitHub"
+        ],
+        "cost": "免費 $0",
+        "cost_note": "git fetch／pull；不打 YT／Cursor",
+        "scope": "cross_product",
+        "local_cli": "OUT_ROOT=\"$(pwd -L)\" python3 ops/template/WEEK/flash_g01_docs.py --pull-all --force"
+      },
+      {
+        "pick": "G02b",
+        "cmd": "G02查版控",
+        "aliases": [
+          "G02b",
+          "工作區版控狀態",
+          "G02 status"
+        ],
+        "do": "【G02】印遠端／symlink／git status；檢查禁區是否被追蹤。遠端正本 G02_REMOTE.txt｜https://github.com/itracehk/worldlens_week",
+        "do_card": "G02｜工作區版控｜狀態",
+        "tools": [
+          "ops/template/WEEK/flash_g02_workspace.py"
+        ],
+        "ext": [
+          "GitHub"
+        ],
+        "cost": "免費 $0",
+        "cost_note": "只讀 status",
+        "scope": "cross_product",
+        "local_cli": "OUT_ROOT=\"$(pwd -L)\" python3 ops/template/WEEK/flash_g02_workspace.py --status"
+      },
+      {
+        "pick": "G02a",
+        "cmd": "G02推工作區",
+        "aliases": [
+          "G02a",
+          "工作區推GitHub",
+          "G02 push"
+        ],
+        "do": "【G02｜工作區版控｜≠G01文稿】推程式／規則到 `itracehk/worldlens_week`（SSH `github.worldlens-week`）。硬忽略：ops/secrets、docs、notes、chatlogs、thinkings、cronlogs、migration_pack、flash_system_migration、_PRIVATE-ARCHIVE-OUTSIDE、goods／成片、job 殘檔。失敗只 [G02] skip。人可定期清 GitHub 歷史。",
+        "do_card": "G02｜工作區→GitHub｜推送",
+        "tools": [
+          "ops/template/WEEK/flash_g02_workspace.py",
+          "ops/template/WEEK/G02_REMOTE.txt",
+          ".gitignore"
+        ],
+        "ext": [
+          "GitHub"
+        ],
+        "cost": "免費 $0",
+        "cost_note": "git push；不打 YT／Cursor",
+        "scope": "cross_product",
+        "local_cli": "OUT_ROOT=\"$(pwd -L)\" python3 ops/template/WEEK/flash_g02_workspace.py --push"
+      },
+      {
+        "pick": "O26",
+        "cmd": "同步DEPLOY",
+        "aliases": [
+          "O26",
+          "deploy同步",
+          "發佈版同步",
+          "同步發佈版"
+        ],
+        "do": "【O26】①開發中間／私密目錄收入 `_PRIVATE-ARCHIVE-OUTSIDE`（docs／notes／chatlogs／thinkings／cronlogs／migration_pack／flash_system_migration／backup／trash／exports／resources／temp；OUT 留 symlink）。②主庫→本機 `../worldlens_week_DEPLOY`（`week_deploy_sync.sh`；**不帶** goods／產品・事件 DB／上列封存；**預設 `--zip`**→旁路 `../worldlens_week_DEPLOY_<戳>.zip`）。推 Mini＝rsync 同目錄到 `MINI_2014:…/worldlens_week_DEPLOY/`（**排除** goods／產品 DB，保留遠端成品）。可 `--dry-run`。",
+        "do_card": "跨產品｜封存中間檔＋DEPLOY｜可推Mini",
+        "tools": [
+          "ops/system/week_deploy_sync.sh"
+        ],
+        "ext": [],
+        "cost": "免費 $0",
+        "cost_note": "本機封存＋rsync／zip；推 Mini＝SSH rsync；不打 API",
+        "scope": "cross_product",
+        "local_cli": "〔無單段工人｜須 Cursor chat 或下方 SDK 全流程〕"
+      }
+    ],
+    "ban": [
+      "單用舊「過」",
+      "全上／--full 當新口令（視同上載）",
+      "MBP 常態 run_episode",
+      "Mini 全盤掃 runs/*",
+      "Mini 開 Cursor Desktop 做選題／寫稿（改無頭 SDK；Desktop 太慢）",
+      "未口令擅自改 crontab 時刻",
+      "AI 手排／重寫口令菜單（必跑 command_menu_print）",
+      "客戶熱播用整張封面或 TG 連發多條",
+      "multipart/related 多圖對 text/html 重複 add_related（會蓋圖）",
+      "Mini 用 /usr/bin/flock（macOS 無）",
+      "Mini 再開 launchd com.worldlens.queue-worker（改 crontab）",
+      "拆長尾／PROMPT_EVERGREEN（已撤｜2026-11-21）",
+      "匯報借用快訊*口令｜裸製片／上載（須匯報*正名）",
+      "匯報寫入 PRODUCT.queue／run_episode／queue_worker",
+      "對匯報執行快訊上載（未開匯報上載＝拒）",
+      "無產品前綴動詞默認快訊（禁：裸選題／寫文稿／製片／上載／上封面／出版／寫作…＝自動當快訊）",
+      "裸「上載」「發佈」「製片」「上封面」當快訊 alias（須「快訊*」或「匯報*」正名／菜單編號）",
+      "「快訊出版」「P01」當正名（2026-11-28 廢；改快訊製片＋快訊發佈）",
+      "「快訊備資源」當正名（2026-11-28 廢；改快訊備公開資源 K05＋快訊備自製資源 K06）",
+      "「匯報出版」「D01」當正名（2026-11-28 廢；改匯報製片＋匯報發佈）",
+      "把 preview hero／結尾備忘幀當匯報封面（須 week_make_thumb）",
+      "裸「全自動一次」（須「快訊全自動一次」／「匯報全自動一次」正名）",
+      "開 cron 快訊寫作／開 cron 快訊出版／停 cron 快訊出版／開 cron 快訊全自動一次 當正名（2026-11-29 廢；改 開／關 Cron製作／Cron發佈）",
+      "C01 單槽含發佈（廢；改 Cron製作＋Cron發佈分頻）",
+      "口令產品管理／O06 product_list_print／PRODUCT_STATUS.html（已撤｜2026-11-29；見 PRODUCT_STATUS.off）",
+      "獨立口令產線管理頁 PIPELINE_STATUS（畫面併 O25｜2026-11-29）",
+      "開 cron 產線管理／關 cron 產線管理（O16／O17｜2026-11-29 撤；禁定時刷產線信）",
+      "停 cron 產線管理（O17 alias｜同上）"
+    ],
+    "mbp_auto": [
+      {
+        "cmd": "讀 Cron 設定",
+        "aliases": [],
+        "do": "印 **Cron製作**／**Cron發佈** 時窗正本＋本機 `HOST_JOBS` 解析結果＋**crontab 審計**。**硬**：只讀；改時間＝改 conf 後再「開 Cron*」。索引 `ops/cron/CRON_SCHEDULE_INDEX.md`。",
+        "tools": [
+          "ops/cron/CRON_SCHEDULE_INDEX.md",
+          "ops/cron/FLASH_WRITE_SCHEDULE.conf",
+          "ops/cron/WEEK_PUBLISH_SCHEDULE.conf",
+          "ops/cron/flash_write_schedule.py",
+          "ops/cron/flash_publish_schedule.py",
+          "ops/cron/cron_crontab_audit.sh"
+        ],
+        "ext": [],
+        "cost": "免費 $0",
+        "do_card": "影片｜cron conf 正本",
+        "product_code": "week",
+        "scope": "product",
+        "pick_presets": [
+          {
+            "pick": "A04",
+            "cmd": "讀 Cron 設定",
+            "do": "影片｜印 conf＋審計 crontab",
+            "aliases": []
+          }
+        ],
+        "local_cli": "# 製作：FLASH_WRITE_SCHEDULE + 本機 HOST_JOBS [flash_full_auto]\nOUT_ROOT=\"$(pwd -L)\" python3 ops/cron/flash_write_schedule.py --print\n# 發佈：WEEK_PUBLISH_SCHEDULE.conf\nOUT_ROOT=\"$(pwd -L)\" python3 ops/cron/flash_publish_schedule.py --print\n# 驗證兩機 crontab：\nOUT_ROOT=\"$(pwd -L)\" /bin/bash ops/cron/cron_crontab_audit.sh\n# 索引：ops/cron/CRON_SCHEDULE_INDEX.md",
+        "product_uid": "week"
+      },
+      {
+        "cmd": "開 Cron製作",
+        "aliases": [],
+        "do": "定時 **Cron製作**＝每槽 **一題**：靜默寫作＋備資源＋錄製（可選）。**硬**：時窗 `HOST_JOBS`。**禁**同槽上載；**發佈＝點名 M02**（無隊列）。",
+        "tools": [
+          "ops/cron/HOST_JOBS.conf",
+          "ops/cron/FLASH_WRITE_SCHEDULE.conf",
+          "ops/cron/flash_write_schedule.py",
+          "ops/cron/flash_auto_full_cron.sh",
+          "ops/cron/flash_silent_produce_once.sh",
+          "ops/cron/mini_auto_full_cron.sh",
+          "ops/cron/cron_flash_produce_on.sh",
+          "ops/cron/cron_flash_full_auto_on.sh",
+          "ops/cron/_cron_common.sh"
+        ],
+        "ext": [
+          "crontab",
+          "Cursor SDK",
+          "OpenArt"
+        ],
+        "cost": "每槽 Cursor tokens＋視情況 OpenArt credits",
+        "cost_note": "YT 上載 quota 另算（點名 M02）",
+        "requires": {
+          "host": "當前 OUT（pwd -L）",
+          "schedule": "ops/host/<host_id>/HOST_JOBS.conf [job.flash_full_auto]",
+          "example": "改 HOST_JOBS 後：開 Cron製作",
+          "ban": "chat 手改 snippet／與 Cron發佈 併成舊 C01"
+        },
+        "pick_presets": [
+          {
+            "pick": "A02",
+            "cmd": "開 Cron製作",
+            "do": "影片｜HOST_JOBS＋FLASH_WRITE_SCHEDULE",
+            "aliases": []
+          }
+        ],
+        "do_card": "影片｜Cron製作｜一題／槽",
+        "product_code": "week",
+        "scope": "product",
+        "local_cli": "# 製作：ops/host/<host_id>/HOST_JOBS.conf [job.flash_full_auto]\nOUT_ROOT=\"$(pwd -L)\" /bin/bash ops/cron/cron_flash_produce_on.sh",
+        "product_uid": "week"
+      },
+      {
+        "cmd": "關 Cron製作",
+        "aliases": [],
+        "do": "卸 **Cron製作** 定時（mbp/mini `flash_auto_full_cron`）。**禁**連帶卸 **Cron發佈**。",
+        "tools": [
+          "ops/cron/cron_flash_produce_off.sh",
+          "ops/cron/cron_flash_full_auto_off.sh",
+          "ops/cron/flash_auto_full_cron.sh",
+          "ops/cron/mini_auto_full_cron.sh",
+          "ops/cron/_cron_common.sh"
+        ],
+        "ext": [
+          "crontab"
+        ],
+        "cost": "免費 $0",
+        "cost_note": "只卸製作 crontab",
+        "do_card": "影片｜停 Cron製作",
+        "product_code": "week",
+        "scope": "product",
+        "requires": {
+          "host": "當前 OUT（pwd -L）",
+          "example": "關 Cron製作",
+          "ban": "誤關 Cron發佈請用「關 Cron發佈」"
+        },
+        "pick_presets": [
+          {
+            "pick": "B01",
+            "cmd": "關 Cron製作",
+            "do": "影片｜停 Cron製作",
+            "aliases": []
+          }
+        ],
+        "local_cli": "OUT_ROOT=\"$(pwd -L)\" /bin/bash ops/cron/cron_flash_produce_off.sh",
+        "product_uid": "week"
+      },
+      {
+        "cmd": "開 Cron發佈",
+        "aliases": [],
+        "retired": true,
+        "do": "【已廢 2026-11-30】禁隊列／禁無頭批量上載。請用 **影片發佈 M02** 點名 `goods/week/<slug>`。卸舊 tick＝「關 Cron發佈」。",
+        "tools": [
+          "ops/cron/WEEK_PUBLISH_SCHEDULE.conf",
+          "ops/cron/flash_publish_schedule.py",
+          "ops/cron/flash_silent_publish_once.sh",
+          "ops/cron/cron_flash_publish_on.sh",
+          "ops/template/WEEK/queue_worker.sh",
+          "ops/cron/_cron_common.sh"
+        ],
+        "ext": [
+          "crontab",
+          "YouTube Data API"
+        ],
+        "cost": "YT Data API quota",
+        "cost_note": "可一次消化多題積壓（依 queue_worker）",
+        "do_card": "【廢】Cron發佈",
+        "product_code": "week",
+        "scope": "product",
+        "pick_presets": [
+          {
+            "pick": "A03",
+            "cmd": "開 Cron發佈",
+            "do": "影片｜WEEK_PUBLISH_SCHEDULE",
+            "aliases": []
+          }
+        ],
+        "local_cli": "# 發佈：ops/cron/WEEK_PUBLISH_SCHEDULE.conf\nOUT_ROOT=\"$(pwd -L)\" /bin/bash ops/cron/cron_flash_publish_on.sh",
+        "product_uid": "week"
+      },
+      {
+        "cmd": "關 Cron發佈",
+        "aliases": [],
+        "do": "卸 **Cron發佈** 定時（mbp_queue_once／Mini 出庫 tick）。**禁**連帶卸 Cron製作。",
+        "tools": [
+          "ops/cron/cron_flash_publish_off.sh",
+          "ops/cron/_cron_common.sh"
+        ],
+        "ext": [
+          "crontab"
+        ],
+        "cost": "免費 $0",
+        "do_card": "影片｜停 Cron發佈",
+        "product_code": "week",
+        "scope": "product",
+        "pick_presets": [
+          {
+            "pick": "B02",
+            "cmd": "關 Cron發佈",
+            "do": "影片｜停 Cron發佈",
+            "aliases": []
+          }
+        ],
+        "local_cli": "OUT_ROOT=\"$(pwd -L)\" /bin/bash ops/cron/cron_flash_publish_off.sh",
+        "product_uid": "week"
+      }
+    ],
+    "schedule_defaults": {
+      "growth_experiment": {
+        "daily_cap": 2,
+        "example_slots": [],
+        "source": "ops/GROWTH_STRATEGY.md",
+        "note": "發佈：每日 0～2 public｜製作見 HOST_JOBS"
+      },
+      "publish_daily_range": "0..2",
+      "note": "發佈節奏＝每日 0～2 支 public（WEEK_PUBLISH_SCHEDULE.conf daily_cap=2）｜點名 M02｜Cron發佈已廢"
+    },
+    "menu_uri": "ops/COMMAND_MENU.md",
+    "menu_print": "ops/command_menu_print.py",
+    "menu_html": "ops/COMMAND_MENU.html",
+    "menu_layout": [
+      {
+        "id": "mgmt_hot",
+        "title": "重要｜管理",
+        "picks": [
+          "O11",
+          "O12",
+          "O06",
+          "O25",
+          "O14",
+          "O22",
+          "O24"
+        ]
+      },
+      {
+        "id": "mgmt_notify",
+        "title": "通知｜角色／帳",
+        "picks": [
+          "O07",
+          "O08",
+          "O09",
+          "O10",
+          "O19",
+          "O20",
+          "O18",
+          "O02",
+          "O26",
+          "O01",
+          "O00"
+        ]
+      }
+    ],
+    "week": [
+      {
+        "cmd": "匯報外AI選題",
+        "do": "組 K01 輸入包→`manual_ai/K01_bundle.md`（$0；貼 Gemini）。備援：手貼 prompts/00_手動工序索引 表。",
+        "tools": [
+          "ops/template/WEEK/flash_manual_ai_bundle.py"
+        ],
+        "ext": [],
+        "cost": "免費 $0",
+        "cost_note": "不燒 Cursor",
+        "pick": "L11",
+        "do_card": "匯報｜外AI選題bundle",
+        "product_code": "week",
+        "aliases": [
+          "L11",
+          "外AI選題",
+          "週報外AI選題"
+        ],
+        "scope": "product",
+        "local_cli": "OUT_ROOT=\"$(pwd -L)\" python3 ops/template/WEEK/flash_manual_ai_bundle.py --slug <slug> --step K01 --write",
+        "product_uid": "week"
+      },
+      {
+        "cmd": "匯報外AI寫稿",
+        "do": "組 K03 輸入包→`manual_ai/K03_bundle.md`（$0；貼 Gemini）。",
+        "tools": [
+          "ops/template/WEEK/flash_manual_ai_bundle.py"
+        ],
+        "ext": [],
+        "cost": "免費 $0",
+        "cost_note": "不燒 Cursor",
+        "pick": "L13",
+        "do_card": "匯報｜外AI寫稿bundle",
+        "product_code": "week",
+        "aliases": [
+          "L13",
+          "外AI寫稿",
+          "週報外AI寫稿"
+        ],
+        "scope": "product",
+        "local_cli": "OUT_ROOT=\"$(pwd -L)\" python3 ops/template/WEEK/flash_manual_ai_bundle.py --slug <slug> --step K03 --write",
+        "product_uid": "week"
+      },
+      {
+        "cmd": "匯報分鏡",
+        "do": "P05 分鏡正文→`deliver/storyboard_memo_v14.md`（$0）。`--bundle --write` 產 P05_bundle；或手貼分鏡prompt。前置＝選題+講稿。",
+        "tools": [
+          "ops/template/WEEK/week_storyboard_cmd.py",
+          "ops/template/WEEK/flash_manual_ai_bundle.py",
+          "ops/template/WEEK/flash_storyboard_openart.py"
+        ],
+        "ext": [],
+        "cost": "免費 $0",
+        "cost_note": "正文 $0；生圖另跑 openart",
+        "pick": "L35",
+        "do_card": "匯報｜④b分鏡正文",
+        "product_code": "week",
+        "aliases": [
+          "L35",
+          "匯報分鏡文字",
+          "P05",
+          "週報分鏡",
+          "週報分鏡文字"
+        ],
+        "scope": "product",
+        "local_cli": "OUT_ROOT=\"$(pwd -L)\" python3 ops/template/WEEK/week_storyboard_cmd.py --slug <slug> --bundle --write",
+        "product_uid": "week"
+      }
+    ],
+    "menu_browser": "Opera",
+    "admin": [
+      {
+        "cmd": "讀資源帳",
+        "aliases": [
+          "資源大臣"
+        ],
+        "do": "列近筆工序登記（免費／花錢）；正本帳本 `runs/resource_minister/ledger.jsonl`（無則退 CHANGES）",
+        "tools": [
+          "ops/system/resource_minister.py"
+        ],
+        "ext": [],
+        "cost": "免費 $0",
+        "cost_note": "只讀 CHANGES／event_log",
+        "pick": "O22",
+        "do_card": "管家｜資源大臣查帳",
+        "scope": "cross_product",
+        "local_cli": "python3 ops/system/resource_minister.py status --last 30"
+      },
+      {
+        "cmd": "資源報表",
+        "aliases": [
+          "資源大臣報表",
+          "補登資源帳"
+        ],
+        "do": "補登全庫工序 → 刷新 `reports/OPS_CONSOLE.html#ops-minister`｜完整＝`RESOURCE_MINISTER.md`｜`RESOURCE_MINISTER.html`＝跳轉",
+        "tools": [
+          "ops/system/resource_minister.py"
+        ],
+        "ext": [],
+        "cost": "免費 $0",
+        "cost_note": "粗活工人｜不重寫 CHANGES",
+        "pick": "O24",
+        "do_card": "管家｜資源大臣補登＋報表",
+        "scope": "cross_product",
+        "local_cli": "python3 ops/system/resource_minister.py backfill --from-changes --from-catalog && python3 ops/system/resource_minister.py report --write",
+        "open_note": "report --write 預設 Opera 外開 OPS_CONSOLE#ops-minister；--no-open 關"
+      },
+      {
+        "cmd": "week Maker",
+        "aliases": [
+          "快訊生命週期報",
+          "生命週期報",
+          "影片列表",
+          "影片產品列表",
+          "快訊產品列表",
+          "影片製作主頁",
+          "week maker",
+          "Week Maker",
+          "Week maker",
+          "WEEK MAKER",
+          "WEEK maker",
+          "week MAKER",
+          "week",
+          "WEEK",
+          "Maker",
+          "maker",
+          "MAKER"
+        ],
+        "do": "week Maker（O25｜部件格①–⑧）｜頂部應用說明｜`LIFECYCLE.html`｜K00＝完整產品樹｜**頁底口令表**",
+        "tools": [
+          "ops/template/WEEK/flash_lifecycle_print.py",
+          "ops/template/WEEK/WEEK_CATALOG.json"
+        ],
+        "ext": [],
+        "cost": "免費 $0",
+        "cost_note": "庫＋薄章｜禁嵌產線區｜禁廣掃 goods",
+        "pick": "O25",
+        "do_card": "week Maker（O25）",
+        "scope": "product",
+        "product_code": "week",
+        "local_cli": "python3 ops/template/WEEK/flash_lifecycle_print.py --open",
+        "product_uid": "week"
+      }
+    ],
+    "playlist_retired_at": "2026-11-29T14:30:10Z",
+    "flash_menu_layout": [
+      {
+        "id": "xl_survival",
+        "title": "影片｜純手工（無 DB｜goods 正本）",
+        "picks": [
+          "H00",
+          "K00",
+          "M01",
+          "M10",
+          "M02"
+        ]
+      },
+      {
+        "id": "xl_pipeline",
+        "title": "影片｜產品口令（①選題→⑧發佈）",
+        "picks": [
+          "K01",
+          "K02",
+          "K03",
+          "L11",
+          "L13",
+          "L35",
+          "K04",
+          "K05",
+          "K06",
+          "M00",
+          "M01",
+          "M10",
+          "K07",
+          "M02",
+          "M03",
+          "M08",
+          "M09"
+        ]
+      },
+      {
+        "id": "xl_batch",
+        "title": "影片｜組合（手動｜非 cron）",
+        "picks": [
+          "W01"
+        ]
+      },
+      {
+        "id": "xl_g01",
+        "title": "文稿旁路｜G01（GitHub｜非閘門）",
+        "picks": [
+          "G01a",
+          "G01b"
+        ]
+      },
+      {
+        "id": "xl_g02",
+        "title": "工作區版控｜G02（GitHub｜≠文稿）",
+        "picks": [
+          "G02a",
+          "G02b"
+        ]
+      },
+      {
+        "id": "xl_deploy",
+        "title": "發佈｜DEPLOY（O26｜同頁）",
+        "picks": [
+          "O26"
+        ]
+      },
+      {
+        "id": "flash_cron",
+        "title": "影片｜靜默 Cron（分頻｜僅此四鍵）",
+        "picks": [
+          "A04",
+          "A02",
+          "B01",
+          "A03",
+          "B02"
+        ]
+      }
+    ],
+    "o25_blurb": "2026-12-02｜week Maker＝O25 製作主頁；WEEK｜頂部應用說明｜K00=出生完整體｜bundle=export/manual_ai｜工序 I/O＝點格",
+    "survival_manual_blurb": "工序 I/O：week Maker 點格彈層｜正本 flash_step_io.py｜goods/week/<id> 部件；bundle 在 template export"
+  },
+  "roles": {
+    "schema": "roles_v2",
+    "updated_at": "2026-12-01T01:05:43Z",
+    "canon": "OPS_CATALOG.roles（精簡｜pm+pjm）",
+    "required": [
+      "pm"
+    ],
+    "role_meta": [
+      [
+        "PM",
+        "產品",
+        "產品審＋口令產品管理"
+      ],
+      [
+        "PjM",
+        "項目",
+        "口令產線管理"
+      ]
+    ],
+    "kind_owner": {
+      "upload": "pm",
+      "ops": "pjm",
+      "portrait": "pm",
+      "product": "pm"
+    },
+    "channel_role": {
+      "webhook": "ops"
+    },
+    "items": {
+      "pm": {
+        "label": "產品",
+        "required": true,
+        "notify": [
+          "portrait",
+          "upload",
+          "product"
+        ],
+        "channels": [
+          "email"
+        ],
+        "read": [],
+        "blurb": "產品審；生命週期報（產品管理已撤）",
+        "emails": [
+          "worldlens.pm@gmail.com"
+        ],
+        "lens": "肖像 credits；上載OK＝封面／Studio／看片；產品管理報表；禁管家盤點"
+      },
+      "pjm": {
+        "label": "項目",
+        "required": false,
+        "notify": [
+          "ops"
+        ],
+        "channels": [
+          "email",
+          "telegram"
+        ],
+        "read": [],
+        "blurb": "產線進度；口令產線管理（PIPELINE_STATUS）",
+        "emails": [
+          "worldlens.pm@gmail.com"
+        ],
+        "lens": "進度：下一動／卡點／queue／機器槽剩一眼；禁口播全文／Studio"
+      }
+    },
+    "action_kind": {
+      "uploaded": "upload",
+      "portrait_intake": "portrait",
+      "pipeline_status": "ops",
+      "week_upload": "upload",
+      "product_status": "product",
+      "fire_alarm": "ops",
+      "agent_fail": "ops",
+      "preflight_online_gate": "ops",
+      "queue_lock_stale": "ops",
+      "youtube_quota": "ops",
+      "youtube_api_blocked": "ops",
+      "thumb_uploaded": "upload",
+      "product_prompt_backup": "ops",
+      "product_prompt_restore": "ops",
+      "product_prompt_diff": "ops",
+      "entity_backup": "ops",
+      "entity_restore": "ops",
+      "entity_diff": "ops"
+    }
+  },
+  "mail_lists": {
+    "client": [],
+    "investor": [],
+    "admin": [],
+    "pm": [
+      "worldlens.pm@gmail.com"
+    ]
+  },
+  "docs": {
+    "product_catalog": "ops/template/WEEK/WEEK_CATALOG.json",
+    "rd_catalog": "runs/RD_CATALOG.json",
+    "product_sheet": "docs/PRODUCT_SHEET.md",
+    "command_menu": "ops/COMMAND_MENU.md"
+  }
+}

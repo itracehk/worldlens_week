@@ -1,0 +1,5 @@
+# G02 工作區版控遠端（程式／規則｜≠ G01 文稿庫）
+# 網頁：https://github.com/itracehk/worldlens_week
+# SSH Host＝github.worldlens-week（~/.ssh/worldlens-week_key）
+# 私密＝_PRIVATE-ARCHIVE-OUTSIDE／ops/secrets／成片｜見 .gitignore
+git@github.worldlens-week:itracehk/worldlens_week.git
