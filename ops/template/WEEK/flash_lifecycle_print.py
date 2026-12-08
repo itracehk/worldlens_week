@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """week Maker（O25｜每格＝部件實態；K00＝完整產品樹可發佈）｜口令別名：week maker／影片列表。
 
-正本 HTML：ops/template/WEEK/reports/LIFECYCLE.html（week OUT：8768 week/LIFECYCLE.html）
+正本 HTML：ops/template/WEEK/reports/LIFECYCLE.html（week OUT／MBP：9038 week/LIFECYCLE.html；deploy：9238）
 側車 JSON：同目錄 LIFECYCLE.data.json｜舊 reports/FLASH_LIFECYCLE.html＝redirect stub
 產線區已拆回 reports/PIPELINE_STATUS.html（禁再嵌入本頁）
 O25 瀏覽：`--open`＝file:// 碟上正本 + o25-exec（8766）｜選配 `--http`／`--http --lan`＝8765；側車 JSON 禁 timer 輪詢（會打斷播放器）
@@ -4014,7 +4014,7 @@ _TOPIC_MODAL_HTML = """
     <h2 id="lc-panel-title"></h2>
     <div id="lc-panel-body" class="lc-panel-body"></div>
     <div id="lc-panel-cmds" class="lc-panel-cmds"></div>
-    <p class="lc-panel-hint" id="lc-panel-hint">路徑藍字＝編輯（有 8766）或瀏覽器開檔；無 sidecar＝終端跑 CLI、碟上改檔｜
+    <p class="lc-panel-hint" id="lc-panel-hint">路徑藍字＝編輯（有 o25-exec）或瀏覽器開檔；無 sidecar＝終端跑 CLI、碟上改檔｜
     <a href="#lc-app-guide">應用說明</a> · <a href="#lc-flash-cmds">工序口令</a> ·
     <a href="#lc-o25-sidecar">本機服務</a></p>
   </div>
@@ -4045,7 +4045,7 @@ _TOPIC_MODAL_HTML = """
       <button type="button" class="lc-prompt-btn" id="lc-prompt-preview-btn">預覽 CLI 輸出</button>
       <button type="button" class="lc-prompt-btn lc-prompt-save" id="lc-prompt-save-btn">儲存（先備份）</button>
     </div>
-    <p class="lc-panel-hint" id="lc-prompt-hint">需 o25-exec（8766）｜儲存＝entity_backup week 門牌＋單檔快照</p>
+    <p class="lc-panel-hint" id="lc-prompt-hint">需 o25-exec（MBP 9037｜DEPLOY 9237）｜儲存＝entity_backup week 門牌＋單檔快照</p>
   </div>
 </div>
 """
@@ -4971,7 +4971,7 @@ _TOPIC_UI_JS = r"""
     titleEl.textContent = '本機執行｜未連線';
     bodyEl.textContent =
       '無法連線 o25-exec（' + base + '）。\n' +
-      '重啟步驟：捲到頁底「本機服務重啟（8765／8766）」錨點 #lc-o25-sidecar。\n' +
+      '重啟步驟：捲到頁底「本機服務重啟（MBP 9038／9037）」錨點 #lc-o25-sidecar。\n' +
       '快速：python3 ops/system/o25_local_exec.py --stop\n' +
       '      python3 ops/system/o25_local_exec.py\n' +
       '（區網：加 --lan）';
@@ -7849,7 +7849,7 @@ _TOPIC_UI_JS = r"""
     openConfirm({
       title: '關閉 O25 本機 HTTP',
       lines: [
-        '將停止本機 reports-http 與 o25-exec（week 常見 8768／8767）。',
+        '將停止本機 reports-http 與 o25-exec（MBP＝9038／9037｜DEPLOY＝9238／9237）。',
         '關閉後【執行】、路徑編輯不可用。',
         '要再用：weekMaker 或 python3 ops/system/o25_local_exec.py 再啟',
       ],
@@ -9257,7 +9257,7 @@ def render_html(data: dict[str, Any]) -> tuple[str, dict[str, Any]]:
         _o25_port = int(default_o25_port())
     except Exception:  # noqa: BLE001
         raw = (os.environ.get("WORLDLENS_O25_EXEC_PORT") or "").strip()
-        _o25_port = int(raw) if raw.isdigit() else 8767
+        _o25_port = int(raw) if raw.isdigit() else 9037
     o25_json = json.dumps(
         {"port": _o25_port},
         ensure_ascii=False,

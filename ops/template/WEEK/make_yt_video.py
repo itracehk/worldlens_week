@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import shutil
 import subprocess
@@ -14,6 +15,7 @@ import sys
 import tempfile
 import wave
 from pathlib import Path
+from typing import Any
 
 PKG = Path(__file__).resolve().parent
 OPS = PKG.parents[1]
@@ -42,7 +44,7 @@ TAG_TOKEN_RE = re.compile(r"\[([A-Z$]+)\]")
 SEC_PER_CHAR = 0.16
 
 ASSETS = OPS / "assets" / "icons"
-KEEP_PHRASES_FILE = OPS / "assets" / "lyrics_keep_phrases.txt"
+_LYRICS_CONFIG = PKG / "lyrics.config.json"
 # Shorts 客戶端常抓片頭／成片幀當封面 → 片頭標題卡須＝縮圖版式
 TITLE_CARD_SEC = 1.6
 from flash_video_spec import (  # noqa: E402
@@ -51,8 +53,7 @@ from flash_video_spec import (  # noqa: E402
     WEEK_FRAME_W,
     WEEK_MIN_SEC,
 )
-# 講稿 〔名詞〕＝臨時整詞（顯示／念法去掉括號；換行不拆開）
-# 去括號邏輯正本：ops/keep_markup.py（防 GitHubGitHub／GeminiNeon／中英黏字）
+# 講稿〔名詞〕＝去括／防黏字（keep_markup）；整詞不拆＝只認 lyrics.config.json → keep_phrases
 
 # 激素標籤 → 字元備援（庫裡沒 PNG 時 PIL 畫）
 TAG_ICON: dict[str, tuple[str, tuple[int, int, int]]] = {
@@ -815,23 +816,82 @@ _LATIN_WORD_RE = re.compile(
 )
 
 _KEEP_PHRASES_CACHE: list[str] | None = None
+_KEEP_PHRASES_PATH: Path | None = None
+_LYRICS_CFG_CACHE: dict[str, Any] | None = None
+_LYRICS_REQUIRED_KEYS = ("keep_phrases", "pad_line", "min_phrase_len", "ass_line_join")
+
+
+def load_lyrics_config(path: Path | None = None) -> dict[str, Any]:
+    """正本：ops/template/WEEK/lyrics.config.json（缺檔／缺鍵＝硬失敗；禁 py hardcode）。"""
+    global _LYRICS_CFG_CACHE
+    cfg_path = path or _LYRICS_CONFIG
+    if _LYRICS_CFG_CACHE is not None and path is None:
+        return _LYRICS_CFG_CACHE
+    if not cfg_path.is_file():
+        raise FileNotFoundError(
+            f"缺歌詞設定檔：{cfg_path}（正本 ops/template/WEEK/lyrics.config.json）"
+        )
+    try:
+        data = json.loads(cfg_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise RuntimeError(f"歌詞設定檔無法讀取：{cfg_path}｜{exc}") from exc
+    if not isinstance(data, dict):
+        raise RuntimeError(f"歌詞設定檔格式錯誤（須 object）：{cfg_path}")
+    for key in _LYRICS_REQUIRED_KEYS:
+        if key not in data or data.get(key) is None:
+            raise RuntimeError(f"歌詞設定缺鍵 {key!r}：{cfg_path}")
+        val = data[key]
+        # pad_line 可為全形空白（strip 會變空）；其餘字串禁空
+        if isinstance(val, str) and key != "pad_line" and not val.strip():
+            raise RuntimeError(f"歌詞設定鍵 {key!r} 空白：{cfg_path}")
+    try:
+        int(data["min_phrase_len"])
+    except (TypeError, ValueError) as exc:
+        raise RuntimeError(f"歌詞設定 min_phrase_len 須為整數：{cfg_path}") from exc
+    if path is None:
+        _LYRICS_CFG_CACHE = data
+    return data
+
+
+def _lyrics_pad_line(cfg: dict[str, Any] | None = None) -> str:
+    return str((cfg or load_lyrics_config()).get("pad_line") or "")
+
+
+def _lyrics_min_phrase_len(cfg: dict[str, Any] | None = None) -> int:
+    return int((cfg or load_lyrics_config())["min_phrase_len"])
+
+
+def _lyrics_ass_join(cfg: dict[str, Any] | None = None) -> str:
+    return str((cfg or load_lyrics_config())["ass_line_join"])
+
+
+def _keep_phrases_path(cfg: dict[str, Any] | None = None) -> Path:
+    cfg = cfg or load_lyrics_config()
+    rel = str(cfg.get("keep_phrases") or "").strip()
+    p = Path(rel)
+    if not p.is_absolute():
+        p = OUT / p
+    return p
 
 
 def _load_keep_phrases() -> list[str]:
-    """長詞優先；來自 lyrics_keep_phrases.txt。"""
-    global _KEEP_PHRASES_CACHE
-    if _KEEP_PHRASES_CACHE is not None:
+    """長詞優先；唯一權威＝lyrics.config.json → keep_phrases 檔。"""
+    global _KEEP_PHRASES_CACHE, _KEEP_PHRASES_PATH
+    path = _keep_phrases_path()
+    if _KEEP_PHRASES_CACHE is not None and _KEEP_PHRASES_PATH == path:
         return _KEEP_PHRASES_CACHE
+    if not path.is_file():
+        raise FileNotFoundError(f"缺歌詞整詞表：{path}（見 lyrics.config.json keep_phrases）")
     phrases: list[str] = []
-    if KEEP_PHRASES_FILE.is_file():
-        for line in KEEP_PHRASES_FILE.read_text(encoding="utf-8").splitlines():
-            s = line.strip()
-            if not s or s.startswith("#"):
-                continue
-            phrases.append(s)
+    for line in path.read_text(encoding="utf-8").splitlines():
+        s = line.strip()
+        if not s or s.startswith("#"):
+            continue
+        phrases.append(s)
     # 去重、長詞優先（匹配時先咬長的）
     uniq = sorted(set(phrases), key=lambda p: (-len(p), p))
     _KEEP_PHRASES_CACHE = uniq
+    _KEEP_PHRASES_PATH = path
     return uniq
 
 
@@ -856,26 +916,69 @@ def _keep_phrase_set() -> set[str]:
 
 
 def _is_atomic_token(tok: str) -> bool:
-    """拉丁整詞或中文整詞（表內／〔〕標註）——換行不從中間切開。"""
+    """拉丁整詞或中文整詞（只認 lyrics.config keep_phrases）——換行不從中間切開。"""
     if not tok:
         return False
     if _LATIN_WORD_RE.fullmatch(tok):
         return True
-    if len(tok) >= 2 and tok in _keep_phrase_set():
+    min_len = _lyrics_min_phrase_len()
+    if len(tok) >= min_len and tok in _keep_phrase_set():
         return True
     return False
 
 
-def _clause_tokens(clause: str, extra_keep: list[str] | None = None) -> list[str]:
-    """切成：中文整詞｜拉丁整詞｜單個中日韓／標點字元。"""
-    clause, marked = strip_keep_markup(clause)
+def _join_lyric_page(page: list[str]) -> str:
+    """以 config ass_line_join 接行；keep 整詞跨行則併行（參數只認 lyrics.config.json）。"""
+    cfg = load_lyrics_config()
+    pad = _lyrics_pad_line(cfg)
+    join_with = _lyrics_ass_join(cfg)
+    min_len = _lyrics_min_phrase_len(cfg)
+    lines = [str(ln) for ln in (page or [])]
+    if len(lines) <= 1:
+        return lines[0] if lines else ""
+    phrases = [p for p in _load_keep_phrases() if len(p) >= min_len]
+    changed = True
+    while changed and len(lines) > 1:
+        changed = False
+        i = 0
+        while i < len(lines) - 1:
+            left, right = lines[i], lines[i + 1]
+            # 佔位行不併
+            if not left.replace(pad, "").strip() or not right.replace(pad, "").strip():
+                i += 1
+                continue
+            joined = left + right
+            boundary = len(left)
+            hit = False
+            for phrase in phrases:
+                start = 0
+                while True:
+                    j = joined.find(phrase, start)
+                    if j < 0:
+                        break
+                    if j < boundary < j + len(phrase):
+                        lines[i] = joined
+                        del lines[i + 1]
+                        changed = True
+                        hit = True
+                        break
+                    start = j + 1
+                if hit:
+                    break
+            if hit:
+                break
+            i += 1
+    return join_with.join(lines)
+
+
+def _clause_tokens(clause: str) -> list[str]:
+    """切成：中文整詞（只認 lyrics.config keep_phrases）｜拉丁整詞｜單字／標點。
+
+    〔〕只去括／防黏字；不併入 keep（整詞權威唯 config 指向的表）。
+    """
+    clause, _marked = strip_keep_markup(clause)
     clause = _halfwidth_latin(clause)
-    keep = list(_load_keep_phrases())
-    for w in (extra_keep or []) + marked:
-        w = w.strip()
-        if w and w not in keep:
-            keep.append(w)
-    keep = sorted(set(keep), key=lambda p: (-len(p), p))
+    keep = _load_keep_phrases()
     tokens: list[str] = []
     i = 0
     n = len(clause)
@@ -1127,14 +1230,11 @@ def paginate_lines(lines: list[str], max_per_page: int) -> list[list[str]]:
     return [lines[i : i + max_per_page] for i in range(0, len(lines), max_per_page)]
 
 
-# 豎片底中對齊：空行用全形空格佔行高（禁真空白行被 libass 折掉）
-_LYRIC_PAD_LINE = "\u3000"
-
-
 def _lyric_page_content_weight(page: list[str]) -> int:
+    pad = _lyrics_pad_line()
     w = 0
     for ln in page:
-        t = ln.replace(_LYRIC_PAD_LINE, "").strip()
+        t = ln.replace(pad, "").strip()
         if t:
             w += max(1, len(t))
     return max(1, w)
@@ -1144,9 +1244,10 @@ def fix_lyrics_page_lines(lines: list[str], fixed: int) -> list[str]:
     """豎片固定 N 行／頁；不足 N 在上緣補佔位，最底行與滿頁對齊（Alignment=2）。"""
     if fixed < 1:
         return lines
+    pad = _lyrics_pad_line()
     chunk = list(lines[:fixed])
     while len(chunk) < fixed:
-        chunk.insert(0, _LYRIC_PAD_LINE)
+        chunk.insert(0, pad)
     return chunk
 
 
@@ -1273,7 +1374,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 # 單頁至少 ~0.7s，避免閃太快
                 pe = max(pe, cursor + 0.7)
                 pe = min(pe, end_o - 0.05 * (len(pages) - i - 1))
-            body = "\\N".join(page)
+            body = _join_lyric_page(page)
             lines.append(
                 f"Dialogue: 0,{ass_time(cursor)},{ass_time(pe)},Lyrics,,0,0,0,,{body}\n"
             )

@@ -9,13 +9,35 @@
 ## 下一 chat｜複製開場
 
 ```
-讀 runs/HANDOFF.md｜本收口（G01文稿庫｜2026-12-07_2206）。
-chatlogs/2026-12-07_2206_G01文稿庫.md｜thinkings/2026-12-07_2206_G01文稿庫.md
-G01＝ops/template/WEEK/flash_g01_docs.py｜遠端 week/<video_id>/｜G01a/G01b
-YT＞goods＞DB｜同步YT長片＝預設 ALL｜缺 token_analytics 禁覆寫 privacy
-token_analytics＝ops/secrets/channels/dahang_kuaixun/（已 --auth）
-GitHub week/ 已推 5：1OhyuGGjOXI PdD1DGPYe7g VfD57DSwfT8 VVzp4mp__oQ jStH7_584dc
+讀 runs/HANDOFF.md｜本收口（Maker埠O26｜2026-12-08_1908）。
+chatlogs/2026-12-08_1908_Maker埠O26.md｜thinkings/2026-12-08_1908_Maker埠O26.md
+MBP Maker＝9038／9037｜DEPLOY／Mini＝9238／9237
+O26 已推 MINI_2014:~/worldlens_week_DEPLOY
+Mini 驗：cd ~/worldlens_week_DEPLOY && ./weekMaker.sh --lan
+MBP：./weekMaker.sh --stop 再 ./weekMaker.sh
 ```
+
+## 本 chat｜收口（Maker埠O26｜2026-12-08 19:08）
+
+| 項 | 內容 |
+|---|---|
+| **問答** | `chatlogs/2026-12-08_1908_Maker埠O26.md` |
+| **策略** | `thinkings/2026-12-08_1908_Maker埠O26.md` |
+| **落地** | MBP Maker→903x；O26 本機 DEPLOY＋zip＋rsync Mini（923x） |
+| **口徑** | flash 876x｜MBP week 903x｜DEPLOY／Mini 923x；推 Mini 排除 goods／產品 DB |
+
+**下一動：** Mini `--lan` 人眼驗 Maker；MBP 重啟 weekMaker 用 9038／9037。
+
+## 本 chat｜收口（TTS歌詞設定｜2026-12-08 18:44）
+
+| 項 | 內容 |
+|---|---|
+| **問答** | `chatlogs/2026-12-08_1844_TTS歌詞設定.md` |
+| **策略** | `thinkings/2026-12-08_1844_TTS歌詞設定.md` |
+| **落地** | TTS／lyrics／keep_markup 全面 config 化；整詞表自 flash cp MATCH |
+| **口徑** | 禁 py hardcode；整詞唯一權威＝`lyrics_keep_phrases.txt`；〔〕≠ keep |
+
+**下一動：** 改聲線／整詞／防黏只動三份 config＋兩份 assets；對 flash 再同步時先 cp 整詞正本。
 
 ## 本 chat｜收口（G01文稿庫｜2026-12-07 22:06）
 

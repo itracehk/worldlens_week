@@ -76,8 +76,13 @@ def sync_prompts(atom_mig: Path, *, dry: bool) -> int:
             raise SystemExit(f"缺 atom 檔：{src}")
         body = _remap(_body_from_migration(_read(src)))
         if dest_name == "錄音prompt.md":
+            from tts_chunks import load_tts_config  # noqa: WPS433
+
+            _tts = load_tts_config()
+            _voice = str(_tts.get("voice") or "").strip()
             body = (
-                "- **快訊錄音（匯報規格）：** 文稿 → `tts_chunks.py` → **曉伊 `zh-CN-XiaoyiNeural`** → mp3；"
+                f"- **快訊錄音（匯報規格）：** 文稿 → `tts_chunks.py` → **`{_voice}`**"
+                f"（正本 `tts.config.json`）→ mp3；"
                 "驗收 **＞180s**（否則回 P02 加厚）。\n\n"
                 + body
             )

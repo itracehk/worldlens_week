@@ -54,7 +54,7 @@ def _o25_port_for_page() -> int:
         return int(default_o25_port())
     except Exception:  # noqa: BLE001
         raw = (os.environ.get("WORLDLENS_O25_EXEC_PORT") or "").strip()
-        return int(raw) if raw.isdigit() else 8767
+        return int(raw) if raw.isdigit() else 9037
 
 
 def _flag_in_argv(flag: str) -> bool:

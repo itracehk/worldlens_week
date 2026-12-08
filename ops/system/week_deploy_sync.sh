@@ -4,7 +4,7 @@
 # 硬口徑：不攜帶 goods/ 舊產品、不攜帶產品／事件 DB（空殼可跑；WORLDLENS_DB_STRICT=0）。
 # O26 前置任務：開發中間目錄收入 _PRIVATE-ARCHIVE-OUTSIDE（實體外置＋OUT 內 symlink）。
 # 另不含：chatlogs／thinkings／backup／exports／migration；secrets 僅頻道（國際視野-大亨）。
-# Maker 埠：deploy＝923x（reports-http 9238｜o25-exec 9237），與主庫 8768／8767 錯開。
+# Maker 埠：deploy／Mini＝923x（reports-http 9238｜o25-exec 9237），與 MBP 主庫 9038／9037 錯開。
 #
 # 用法（在 OUT 根）:
 #   OUT_ROOT="$(pwd -L)" /bin/bash ops/system/week_deploy_sync.sh "$DEST"
@@ -315,7 +315,7 @@ if cfg_p.is_file():
 cfg["schema"] = cfg.get("schema") or "worldlens.week_maker.config/v1"
 cfg["reports_http_port"] = 9238
 cfg["o25_port"] = 9237
-cfg["comment"] = "deploy｜923x（reports 9238｜o25 9237）；主庫仍 8768／8767"
+cfg["comment"] = "deploy｜923x（reports 9238｜o25 9237）；MBP 主庫＝9038／9037"
 cfg_p.write_text(json.dumps(cfg, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 print("maker_ports=9238,9237")
 PY
@@ -353,7 +353,7 @@ cat >"$DEST_ABS/DEPLOY.md" <<EOF
 
 1. \`pip3 install --user -r requirements.txt\`（需 \`python3\`、\`ffmpeg\`、Opera／Safari）
 2. 確認 \`ops/secrets/國際視野-大亨/\` 有 OAuth（\`channels/dahang_kuaixun\` → 相對 symlink）
-3. \`./weekMaker.sh\`（埠 **923x**：頁 9238／o25 9237；與主庫 8768／8767 錯開）
+3. \`./weekMaker.sh\`（埠 **923x**：頁 9238／o25 9237；與 MBP 主庫 9038／9037 錯開）
    區網：\`./weekMaker.sh --lan\`｜停：\`./weekMaker.sh --stop\`
 
 ## 硬排除（不攜帶舊數據）

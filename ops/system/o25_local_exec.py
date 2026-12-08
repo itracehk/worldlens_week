@@ -34,10 +34,11 @@ from urllib.parse import urlparse
 from _paths import OUT  # noqa: E402
 
 def default_o25_port() -> int:
-    """未設 env 時依 OUT 分埠，避免 flash／week 同時開互搶。
+    """未設 env 時依 OUT 分埠，避免 flash／week／deploy 互搶。
 
     - worldlens_flash → 8766
-    - worldlens_week → 8767
+    - worldlens_week（MBP 主庫）→ 9037
+    - deploy／Mini（weekMaker.config 覆寫）→ 9237
     - 其他 → 8766
     覆寫：`WORLDLENS_O25_EXEC_PORT=<port>`
     """
@@ -46,7 +47,7 @@ def default_o25_port() -> int:
         return int(raw)
     name = (OUT.name or "").casefold()
     if "week" in name:
-        return 8767
+        return 9037
     return 8766
 
 
@@ -1797,7 +1798,7 @@ def spawn_if_needed(*, port: int = DEFAULT_PORT, bind_host: str = DEFAULT_BIND) 
     bind_host = _validate_bind(bind_host)
     base = f"http://127.0.0.1:{port}"
     if _port_open("127.0.0.1", port):
-        # 僅當 health.out 是本 OUT 才沿用；否則換埠／先 --stop（與 flash 並行時 week=8767）
+        # 僅當 health.out 是本 OUT 才沿用；否則換埠／先 --stop（與 flash 並行時 week=9037）
         try:
             with socket.create_connection(("127.0.0.1", port), timeout=0.5) as sock:
                 sock.sendall(

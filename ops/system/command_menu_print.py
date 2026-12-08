@@ -494,7 +494,7 @@ def render_o25_app_guide_html() -> str:
         ),
         (
             "省力層",
-            "<a href=\"#lc-o25-sidecar\">8765／8766</a>",
+            "<a href=\"#lc-o25-sidecar\">9038／9037</a>",
             "選配；沒開仍可終端＋Finder",
         ),
     )
@@ -534,20 +534,20 @@ def render_o25_app_guide_html() -> str:
 
 
 def render_o25_sidecar_help_html() -> str:
-    """week Maker 頁底｜8765／8766 重啟正本（免到處找）。"""
+    """week Maker 頁底｜MBP 9038／9037（DEPLOY／Mini＝9238／9237）重啟正本。"""
     rows = (
         (
             "reports-http",
-            "8765",
-            "本頁 HTTP、`/goods/…` 開檔預覽",
+            "9038",
+            "本頁 HTTP、`/goods/…` 開檔預覽（DEPLOY＝9238）",
             "python3 ops/system/reports_local_http.py --stop\n"
             "python3 ops/system/reports_local_http.py",
-            "LIFECYCLE 404、`/flash/` 錯",
+            "LIFECYCLE 404、埠衝突",
         ),
         (
             "o25-exec",
-            "8766",
-            "彈層【執行】、Finder 標出 bundle、路徑編輯",
+            "9037",
+            "彈層【執行】、Finder 標出 bundle、路徑編輯（DEPLOY＝9237）",
             "python3 ops/system/o25_local_exec.py --stop\n"
             "python3 ops/system/o25_local_exec.py",
             "Finder 失敗、版本舊、無法連線 o25",
@@ -556,7 +556,7 @@ def render_o25_sidecar_help_html() -> str:
     body: list[str] = [
         '<section id="lc-o25-sidecar" class="lc-survival-steps" '
         'aria-label="本機服務重啟">',
-        '<h3 class="lc-survival-h">本機服務（8765／8766）</h3>',
+        '<h3 class="lc-survival-h">本機服務（MBP 9038／9037｜DEPLOY 9238／9237）</h3>',
         '<p class="meta ops-cmd-hint" style="margin:0 0 8px">'
         "<b>兩服務都是省力層，不是門檻。</b>沒開 o25-exec 仍可照常產片：在終端貼 CLI、"
         "用 Finder／IDE 開碟上 <code>goods/week/…</code>。"
@@ -585,7 +585,7 @@ def render_o25_sidecar_help_html() -> str:
         (
             "把 bundle 丟進瀏覽器 Gemini",
             "Finder 手動開 <code>ops/template/WEEK/export/manual_ai/&lt;slug&gt;/*_bundle.md</code>"
-            "；有 8765 可用【瀏覽器開檔預覽】",
+            "；有 reports-http（9038）可用【瀏覽器開檔預覽】",
         ),
         (
             "選題／寫稿／製片",
@@ -593,7 +593,7 @@ def render_o25_sidecar_help_html() -> str:
         ),
         (
             "改講稿／題目檔",
-            "IDE 開路徑；或只開 8765、不開 8766，用瀏覽器看 <code>/goods/…</code>",
+            "IDE 開路徑；或只開 9038、不開 9037，用瀏覽器看 <code>/goods/…</code>",
         ),
         (
             "兩服務都沒開",
@@ -604,7 +604,7 @@ def render_o25_sidecar_help_html() -> str:
     body.append("</tbody></table>")
     body.append(
         '<h4 class="lc-survival-h" style="margin:14px 0 6px;font-size:13px">'
-        "沒開 o25-exec（8766）仍可（對照）</h4>"
+        "沒開 o25-exec（9037）仍可（對照）</h4>"
     )
     body.append(
         '<table class="lc-survival-tbl"><thead><tr>'

@@ -5,7 +5,7 @@
   python3 ops/system/reports_local_http.py --lan
   python3 ops/system/reports_local_http.py --stop
 
-  week OUT：http://127.0.0.1:8768/week/LIFECYCLE.html（預設埠 8768，避與 flash 8765 混用）
+  week OUT（MBP）：http://127.0.0.1:9038/week/LIFECYCLE.html（預設埠 9038；deploy／Mini＝9238）
   flash OUT：http://127.0.0.1:8765/flash/LIFECYCLE.html
   http://…/COMMAND_MENU.html  （碟上 ops/COMMAND_MENU.html）
   http://…/RESOURCE_MINISTER.html  （reports/）
@@ -44,7 +44,7 @@ def _default_reports_port() -> int:
     raw = (os.environ.get("WORLDLENS_REPORTS_HTTP_PORT") or "").strip()
     if raw.isdigit():
         return int(raw)
-    return 8768 if _is_week_out() else 8765
+    return 9038 if _is_week_out() else 8765
 
 
 DEFAULT_PORT = _default_reports_port()

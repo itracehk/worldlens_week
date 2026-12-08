@@ -1,0 +1,8 @@
+{
+  "schema": "worldlens.lyrics_config/v1",
+  "note": "歌詞整詞／佔位／跨行合併只認本檔（禁 py hardcode；禁第二份 keep 源／禁拿〔〕當整詞權威）",
+  "keep_phrases": "ops/assets/lyrics_keep_phrases.txt",
+  "pad_line": "　",
+  "min_phrase_len": 2,
+  "ass_line_join": "\\N"
+}

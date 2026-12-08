@@ -4,6 +4,6 @@
   "http": true,
   "lan": false,
   "no_sidecar": false,
-  "o25_port": 8767,
-  "reports_http_port": 8768
+  "o25_port": 9037,
+  "reports_http_port": 9038
 }

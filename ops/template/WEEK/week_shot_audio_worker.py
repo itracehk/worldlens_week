@@ -140,24 +140,48 @@ async def _tts_span(
     voice: str,
     rate: str,
     pitch: str,
+    retry_pitch: str,
+    cfg: dict[str, Any] | None,
     td_path: Path,
 ) -> list[Path]:
     from tts_chunks import synth_one  # noqa: WPS433
 
+    if cfg is None:
+        raise RuntimeError("TTS cfg 空白｜須由 resolve_tts_settings 提供")
+    sample_rate = int(cfg["sample_rate"])
+    afade = float(cfg["afade_in_sec"])
     wavs: list[Path] = []
     for i in range(c0, c1):
         text, pause_ms, _tags = chunks[i]
         mp3 = td_path / f"c_{i:03d}.mp3"
-        await synth_one(text, mp3, voice, rate, pitch)
+        await synth_one(
+            text,
+            mp3,
+            voice,
+            rate,
+            pitch,
+            retry_pitch=retry_pitch,
+            cfg=cfg,
+        )
         wav = td_path / f"c_{i:03d}.wav"
-        _ffmpeg("-i", str(mp3), "-ar", "24000", "-ac", "1", "-af", "afade=t=in:st=0:d=0.015", str(wav))
+        _ffmpeg(
+            "-i",
+            str(mp3),
+            "-ar",
+            str(sample_rate),
+            "-ac",
+            "1",
+            "-af",
+            f"afade=t=in:st=0:d={afade}",
+            str(wav),
+        )
         wavs.append(wav)
         sil = td_path / f"p_{i:03d}.wav"
         _ffmpeg(
             "-f",
             "lavfi",
             "-i",
-            "anullsrc=r=24000:cl=mono",
+            f"anullsrc=r={sample_rate}:cl=mono",
             "-t",
             f"{pause_ms / 1000:.3f}",
             str(sil),
@@ -171,12 +195,16 @@ def render_shot_audio(
     run: Path,
     shot_id: int,
     *,
-    voice: str = "zh-CN-XiaoyiNeural",
-    rate: str = "+20%",
-    pitch: str = "+12Hz",
+    voice: str | None = None,
+    rate: str | None = None,
+    pitch: str | None = None,
 ) -> Path:
     """本鏡口播｜正路 shot_pieces/narration.txt → TTS → audio.mp3（禁全集 segs 切片）。"""
     from goods_write_archive import prepare_replace  # noqa: WPS433
+    from tts_chunks import resolve_tts_settings  # noqa: WPS433
+
+    voice, rate, pitch, cfg = resolve_tts_settings(voice=voice, rate=rate, pitch=pitch)
+    retry_pitch = str(cfg.get("retry_pitch") or "").strip()
 
     piece_src = _shot_piece_chunks(run, shot_id)
     narr_source = ""
@@ -203,7 +231,17 @@ def render_shot_audio(
     with tempfile.TemporaryDirectory(prefix="wl_shot_aud_") as td:
         td_path = Path(td)
         wavs = asyncio.run(
-            _tts_span(chunks, c0, c1, voice=voice, rate=rate, pitch=pitch, td_path=td_path)
+            _tts_span(
+                chunks,
+                c0,
+                c1,
+                voice=voice,
+                rate=rate,
+                pitch=pitch,
+                retry_pitch=retry_pitch,
+                cfg=cfg,
+                td_path=td_path,
+            )
         )
         _concat_wavs_to_mp3(wavs, out_mp3)
 

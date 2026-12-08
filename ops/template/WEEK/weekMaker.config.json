@@ -1,10 +1,10 @@
 {
   "schema": "worldlens.week_maker.config/v1",
-  "comment": "weekMaker.sh／--launch 讀取；命令列旗標優先於此檔",
+  "comment": "weekMaker.sh／--launch 讀取；MBP＝903x（reports 9038｜o25 9037）；DEPLOY／Mini＝923x（sync 覆寫）",
   "browser": "Opera",
   "http": true,
   "lan": false,
   "no_sidecar": false,
-  "o25_port": 8767,
-  "reports_http_port": 8768
+  "o25_port": 9037,
+  "reports_http_port": 9038
 }
