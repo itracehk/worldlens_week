@@ -9,13 +9,34 @@
 ## 下一 chat｜複製開場
 
 ```
-讀 runs/HANDOFF.md｜本收口（Maker埠O26｜2026-12-08_1908）。
-chatlogs/2026-12-08_1908_Maker埠O26.md｜thinkings/2026-12-08_1908_Maker埠O26.md
-MBP Maker＝9038／9037｜DEPLOY／Mini＝9238／9237
-O26 已推 MINI_2014:~/worldlens_week_DEPLOY
-Mini 驗：cd ~/worldlens_week_DEPLOY && ./weekMaker.sh --lan
-MBP：./weekMaker.sh --stop 再 ./weekMaker.sh
+讀 runs/HANDOFF.md｜本收口（清缺片｜2026-12-09_0153）。
+chatlogs/2026-12-09_0153_清缺片.md｜thinkings/2026-12-09_0153_清缺片.md
+goods/week 已清：只留 6 集有 yt_upload.mp4
+未完：checkout -b cursor/tts-lyrics-keep-markup → 只 commit 已 staged 21 檔 → 勿 push／勿再 add
+仍在 cursor/g02-workspace-versioning｜字級＝plate_layout.config
 ```
+
+## 本 chat｜收口（清缺片｜2026-12-09 01:53）
+
+| 項 | 內容 |
+|---|---|
+| **問答** | `chatlogs/2026-12-09_0153_清缺片.md` |
+| **策略** | `thinkings/2026-12-09_0153_清缺片.md` |
+| **落地** | 刪 170 缺片 slug；保留 6；create-branch-and-commit **未完成**（staged 仍在） |
+| **口徑** | 有片才留 goods；commit 只認 staged、禁再 add、禁 push |
+
+**下一動：** 新分支 `cursor/tts-lyrics-keep-markup`＋只 commit staged；勿帶入 unstaged／vertex 未追蹤。
+
+## 本 chat｜收口（板字分頁｜2026-12-09 01:42）
+
+| 項 | 內容 |
+|---|---|
+| **問答** | `chatlogs/2026-12-09_0142_板字分頁.md` |
+| **策略** | `thinkings/2026-12-09_0142_板字分頁.md` |
+| **落地** | video_all UI｜歌詞＝TC Regular｜plate_layout.config＋只重渲工人｜Maker 廢日曆改分頁 10 |
+| **口徑** | 禁 chat 幹粗活；字級／字型只認 config；L38＝Vertex→Pillow |
+
+**下一動：** 要調字→改 `plate_layout.config.json` 再按只重渲全鏡／渲全鏡；列表用分頁翻。
 
 ## 本 chat｜收口（Maker埠O26｜2026-12-08 19:08）
 
