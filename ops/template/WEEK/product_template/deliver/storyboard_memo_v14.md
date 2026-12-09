@@ -1,6 +1,5 @@
 # P05 分鏡備忘卡（v14｜橫板 16:9 滿幅實底 #F6F3EC）｜｜{{STUDIO_TITLE}}
 - **產品ID**：`{{PRODUCT_ID}}`
-- **肖像掛庫**：`{{LIBRARY_SLUG}}`
 
 ## 動畫後製與公開資源直連 URI 總規範
 - **背景板（ffmpeg 圖層 1）**：1920×1080，`#F6F3EC`（與 OpenArt 實底同色）

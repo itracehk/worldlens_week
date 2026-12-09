@@ -10,9 +10,8 @@
    - 整檔：`python3 ops/template/WEEK/flash_shot_pieces.py --slug <id> --assemble`  
    - 產出：`deliver/storyboard_memo_v14.md`＋`storyboard_compose.v1.json`（workshop ③ 必須）
 
-2. **②頭像・疊圖**  
-   - K05 庫資源 → `assets/storyboard_refs/`  
-   - K06 OpenArt → `assets/portrait.jpg`
+2. **②疊圖資源**  
+   - K05 庫資源 → `assets/storyboard_refs/`
 
 3. **③逐鏡**（每鏡自洽電影）  
    - `openart.md` → `plate.png`  

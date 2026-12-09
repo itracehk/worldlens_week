@@ -90,14 +90,10 @@ def enqueue(run: Path, *, force: bool = False) -> int:
         return 1
 
     sys.path.insert(0, str(OPS))
-    from portrait_gate import (  # noqa: WPS433
-        pending_ready,
-        resolve_portraits,
-        read_run_library_slug,
-        check_intake_for_run,
-    )
+    from portrait_gate import resolve_portraits, read_run_library_slug  # noqa: WPS433
     from flash_manifest import (  # noqa: WPS433
         build_item_once,
+        sync_item_from_run,
         upsert_item,
         catalog_path,
     )
@@ -110,20 +106,14 @@ def enqueue(run: Path, *, force: bool = False) -> int:
     if not narr_ok:
         return _register_blocked(run, "缺 audio/narration_*.txt（失敗作品仍入庫）")
 
-    ready = force or pending_ready(run)
-    if not ready:
-        _slug, gaps = check_intake_for_run(run)
-        detail = "；".join(gaps) if gaps else "入庫表格不齊"
-        if not _slug:
-            detail = f"未掛庫 slug｜{detail}"
-        return _register_blocked(run, f"portrait_gate: {detail}")
-
     ports = resolve_portraits(run)
-    lib = read_run_library_slug(run) or "?"
-    if not ports:
-        return _register_blocked(run, "無可登記頭像（失敗作品仍入庫）")
-
-    item = build_item_once(run, portrait_file=ports[0], library_slug=lib)
+    lib = read_run_library_slug(run) or ""
+    if ports:
+        item = build_item_once(
+            run, portrait_file=ports[0], library_slug=lib or "?"
+        )
+    else:
+        item = sync_item_from_run(run.name, run)
     upsert_item(run.name, item, enqueue=False)
 
     print(f"OK catalog: {run.name} → {catalog_path()}")

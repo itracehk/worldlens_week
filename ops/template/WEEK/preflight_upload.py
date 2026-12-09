@@ -3,7 +3,7 @@
 上傳前檢查流程（油價重複上架血淚）。
 
 檢查項（全過才准上傳）：
-  0. 禁無頭：run 須有可用圓框頭像（portrait_gate；_likeness 不算）
+  0. 頭像可選（portrait_gate 硬閘已廢｜2026-12-10）
   1. 去重：同 run 已有 video_id → 擋（除非 --force-reupload）
   1b. 重發閘門：本機索引同標題必擋；標題含發布日→不 API 掃全清單；否則僅近 N 頁
   2. 檔案存在且夠大（擋編碼中斷殘檔）
@@ -268,12 +268,12 @@ def preflight(
         )
     checks.append("內容：非空")
 
-    # 0) 禁無頭（硬｜2026-11-19）
+    # 0) 頭像可選（硬閘已廢）
     ports = require_portrait(run, context=f"preflight {run}")
     if ports:
-        checks.append(f"頭像：{ports[0].name} OK")
+        checks.append(f"頭像：{ports[0].name} OK（可選）")
     else:
-        checks.append("頭像：ALLOW_NO_PORTRAIT 放行")
+        checks.append("頭像：無（可選｜不擋上載）")
 
     # 1) 去重（每頻道獨立收據）
     result = upload_result_path(run, channel_key)

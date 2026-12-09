@@ -1535,7 +1535,7 @@ def main() -> None:
         (1080, 1920) if args.vertical else (WEEK_FRAME_W, WEEK_FRAME_H)
     )
     out_mp4 = deliver / ("yt_upload_vertical.mp4" if args.vertical else "yt_upload.mp4")
-    # 禁無頭（硬｜2026-11-19）：無圓框頭像不得出片；緊急才 ALLOW_NO_PORTRAIT=1
+    # 頭像可選（portrait_gate 硬閘已廢｜2026-12-10）
     portraits = require_portrait(run, explicit=args.portrait, context=str(run))
     portrait = portraits[0] if portraits else None
     portrait_label = (args.portrait_label or "").strip() or None

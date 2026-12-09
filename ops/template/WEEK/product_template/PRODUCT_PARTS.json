@@ -12,11 +12,6 @@
       "label": "讲稿",
       "present": true
     },
-    "portrait": {
-      "path": "assets/portrait.jpg",
-      "label": "圆框头像",
-      "present": true
-    },
     "audio": {
       "path": "audio/ep_auto_1p2x.mp3",
       "label": "TTS 音档",

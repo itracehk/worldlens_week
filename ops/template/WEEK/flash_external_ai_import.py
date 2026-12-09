@@ -564,6 +564,12 @@ def run_import(
         ytd = run / "deliver" / "yt_title_desc.txt"
         if wyd.is_file():
             ytd.write_text(wyd.read_text(encoding="utf-8"), encoding="utf-8")
+        try:
+            from flash_week_title_desc import mark_title_desc_imported  # noqa: WPS433
+
+            mark_title_desc_imported(slug, path=ytd)
+        except Exception as exc:  # noqa: BLE001
+            print(f"WARN title_desc import mark: {exc}", flush=True)
 
     if lib_slug:
         assets = run / "assets"

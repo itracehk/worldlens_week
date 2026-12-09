@@ -17,7 +17,7 @@
 | **openart_history_id** |  | |
 | **openart_resource_id** |  | |
 | **added_at** |  | 2026-12-03 |
-| **notes** |  | 出片 OpenArt 頭見 `portraits/{{LIBRARY_SLUG}}/` |
+| **notes** |  | 公開資源 URI；按需掛 `storyboard_refs/` |
 
 ---
 **集內：** `resource_id` 以 compose `RES-01` 為準； `primary_file`＝`RES-01.jpg`； `lib_id`＝`RES-000001`

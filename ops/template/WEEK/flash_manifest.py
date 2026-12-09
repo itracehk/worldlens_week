@@ -691,7 +691,14 @@ def apply_topic_k01(
         topic_brief=topic_brief,
         gate_check=gate_check,
     )
-    return upsert_item(slug, item, enqueue=False)
+    item = upsert_item(slug, item, enqueue=False)
+    try:
+        from flash_week_title_desc import refresh_title_desc_draft  # noqa: WPS433
+
+        refresh_title_desc_draft(slug, reason="k01")
+    except Exception as exc:  # noqa: BLE001
+        print(f"WARN title_desc_draft k01: {exc}", flush=True)
+    return item
 
 
 def apply_topic_k02_lock(slug: str) -> dict[str, Any]:
@@ -775,7 +782,14 @@ def apply_narration_write_snapshot(slug: str, *, note: str = "") -> dict[str, An
             }
         )
     item["narration_uri"] = canon
-    return upsert_item(slug, item, enqueue=False)
+    item = upsert_item(slug, item, enqueue=False)
+    try:
+        from flash_week_title_desc import refresh_title_desc_draft  # noqa: WPS433
+
+        refresh_title_desc_draft(slug, reason="k03")
+    except Exception as exc:  # noqa: BLE001
+        print(f"WARN title_desc_draft k03: {exc}", flush=True)
+    return item
 
 
 def apply_narration_discard(slug: str, *, reason: str = "") -> dict[str, Any]:

@@ -3,31 +3,24 @@
 | 欄位 | 必填 | 值 |
 |------|:----:|-----|
 | **resource_id** | ✓ | `RES-000005` |
-| **kind** | ✓ | `portrait` |
+| **kind** | ✓ | `plate` |
 | **title** | ✓ | {{SUBJECT}} |
-| **alias** | ✓ | {{SUBJECT}}｜Elon Musk｜Tesla／SpaceX |
-| **description** | ✓ | OpenArt 自有頭像｜出片圓框／TTS；禁同人重畫。 |
+| **alias** | ✓ | {{SUBJECT}} |
+| **description** | ✓ | 分鏡疊圖／圓框位（可選自有製作或庫圖；匯報不強制肖像入庫）。 |
 | **primary_file** | ✓ | `source.jpg` |
 | **source_uri** |  | — |
-| **license** | ✓ | 自有製作資產（OpenArt）｜禁重做 |
-| **acquisition** | ✓ | `製作` |
+| **license** | ✓ | 依實際來源填寫 |
+| **acquisition** | ✓ | `製作` 或 `庫` |
 | **lib_id** |  | — |
-| **library_slug** | ✓ | `{{LIBRARY_SLUG}}` |
-| **related_slug** | ✓ | `{{LIBRARY_SLUG}}` |
+| **library_slug** |  | |
+| **related_slug** |  | |
 | **reuse_key** |  | — |
 | **openart_history_id** |  | — |
 | **openart_resource_id** |  | — |
 | **added_at** |  | — |
-| **notes** |  | 同夾：`PROMPT.txt`、`ATTRIBUTION.txt`、`_src_*` |
+| **notes** |  | 同夾：`PROMPT.txt`、`ATTRIBUTION.txt`、`_src_*`（若有） |
 
-## 重用
-
-```bash
-cp resources/portraits/{{LIBRARY_SLUG}}/portrait.jpg goods/week/<slug>/assets/portrait.jpg
-echo {{LIBRARY_SLUG}} > goods/week/<slug>/assets/portrait_library_slug.txt
-```
-
-**模型（備註）：** `** OpenArt`
+**模型（備註）：** `** OpenArt`（可選）
 
 
 ---

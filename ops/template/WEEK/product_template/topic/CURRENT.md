@@ -1,5 +1,5 @@
 # 選題｜{{PRODUCT_ID}}
-- **主角:** {{SUBJECT}}（{{SUBJECT_EN}}）｜`{{LIBRARY_SLUG}}`
+- **主角:** {{SUBJECT}}（{{SUBJECT_EN}}）
 - **studio_title:** {{STUDIO_TITLE}}
 - **階段名稱:** （短標｜階段收束）
 - **階段起訖:** 起點事件 — **收束日／裁示日**

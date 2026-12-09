@@ -1,11 +1,9 @@
 #!/usr/bin/env python3
-"""禁無頭＋入庫表格齊全硬閘（2026-11-19）。
+"""肖像解析（`resolve_portraits` 等）｜**入庫硬閘已廢（2026-12-10）**。
 
-產品單正本：docs/PRODUCT_SHEET.md
-入庫全表驗＝備資源／enqueue 做一次，蓋 goods/week/<slug>/.intake_pass。
-下游工人優先認章（頭檔仍在即可），禁每步重掃 INDEX／全庫。
-FORCE_INTAKE_RECHECK=1 → 強制全表重驗。
-ALLOW_NO_PORTRAIT=1 → 緊急放行。
+廢：`portrait_library_slug.txt`／RES 入庫表／禁無頭／`.intake_pass` 擋產線。
+`require_portrait`＝只回傳 run 內可選頭像路徑，**不** SystemExit。
+備資源／`intake_gaps` 仍供人工對帳；**不**擋上載／`run_episode`。
 """
 from __future__ import annotations
 
@@ -31,6 +29,16 @@ PORTRAIT_ALIAS_RE = re.compile(r"^\s*-\s*\*\*別名：\*\*\s*(.+)", re.M)
 
 def _portrait_library_root() -> Path:
     return OUT / "resources"
+
+
+def week_run_portrait_optional(run: Path) -> bool:
+    """匯報產物樹＝goods/week/<slug>；上載／preflight 不強制入庫肖像表。"""
+    try:
+        p = run.resolve()
+        root = (OUT / "goods" / "week").resolve()
+    except OSError:
+        return False
+    return root in p.parents
 
 
 def resolve_library_portrait(slug: str) -> Path | None:
@@ -206,8 +214,9 @@ def has_usable_portrait(run: Path, explicit: Path | None = None) -> bool:
 
 
 def has_complete_intake(run: Path) -> bool:
-    _slug, gaps = check_intake_for_run(run)
-    return not gaps
+    """廢（2026-12-10）｜恆 True；細項見 `check_intake_for_run`。"""
+    _ = run
+    return True
 
 
 def intake_pass_path(run: Path) -> Path:
@@ -243,10 +252,9 @@ def force_intake_recheck() -> bool:
 
 
 def pending_ready(run: Path, explicit: Path | None = None) -> bool:
-    """待產：有可用頭＋入庫表格齊全（全表）。enqueue 用。"""
-    if not has_usable_portrait(run, explicit):
-        return False
-    return has_complete_intake(run)
+    """廢（2026-12-10）｜enqueue／製片不再等入庫表。"""
+    _ = run, explicit
+    return True
 
 
 def allow_no_portrait_env() -> bool:
@@ -254,36 +262,9 @@ def allow_no_portrait_env() -> bool:
 
 
 def require_portrait(run: Path, *, explicit: Path | None = None, context: str = "") -> list[Path]:
-    """無頭或入庫表格不齊 → SystemExit。全表驗 portrait／庫表。"""
-    ctx = f"（{context}）" if context else ""
-
-    ports = resolve_portraits(run, explicit)
-    slug, gaps = check_intake_for_run(run)
-
-    if ports and not gaps:
-        return ports
-
-    if allow_no_portrait_env():
-        print(
-            "WARN portrait_gate: ALLOW_NO_PORTRAIT=1 — 放行無頭／表格不齊（僅緊急）",
-            flush=True,
-        )
-        return ports
-
-    if not ports:
-        raise SystemExit(
-            "檢查失敗［禁無頭］：找不到可用圓框頭像"
-            f"{ctx}。須庫內 portrait.* 並掛 "
-            "assets/portrait_library_slug.txt；_likeness 不算。"
-            "先「備資源」入庫再掛隊（見 docs/PRODUCT_SHEET.md）。"
-        )
-
-    detail = "；".join(gaps) if gaps else "入庫表格不齊"
-    who = slug or "?"
-    raise SystemExit(
-        f"檢查失敗［入庫表格］：slug={who}{ctx} — {detail}。"
-        "補齊後重新 intake_enqueue（產品單 docs/PRODUCT_SHEET.md）。"
-    )
+    """回傳 run 內可選頭像；硬閘已廢（2026-12-10），永不 SystemExit。"""
+    _ = context
+    return resolve_portraits(run, explicit)
 
 
 def main() -> None:
@@ -311,20 +292,18 @@ def main() -> None:
         print("NO_INTAKE_PASS")
         sys.exit(2)
     if args.check:
-        if pending_ready(run):
-            ports = resolve_portraits(run)
-            slug = read_run_library_slug(run)
-            write_intake_pass(run, slug=slug or "?", portrait=ports[0])
-            print(f"OK portrait+intake: slug={slug} file={ports[0]} stamped")
-            sys.exit(0)
-        slug, gaps = check_intake_for_run(run)
-        if not has_usable_portrait(run):
-            print("NO_PORTRAIT")
+        ports = resolve_portraits(run)
+        slug = read_run_library_slug(run) or ""
+        if ports:
+            print(f"OK portrait_gate（閘已廢）: slug={slug or '—'} file={ports[0]}")
         else:
-            print("INCOMPLETE_INTAKE:" + ";".join(gaps))
-        sys.exit(2)
+            print("OK portrait_gate（閘已廢）: 無 run 頭像｜可繼續產線")
+        sys.exit(0)
     ports = require_portrait(run, context=str(run))
-    print(f"OK portrait: {ports[0]}")
+    if ports:
+        print(f"OK portrait: {ports[0]}")
+    else:
+        print("OK portrait: （無｜閘已廢）")
 
 
 if __name__ == "__main__":

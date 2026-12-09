@@ -663,7 +663,17 @@ def _build_produce_kit(
     if not watch_uri and vid:
         watch_uri = f"https://www.youtube.com/watch?v={vid}"
     local_href = _href(mp4_rel)
-    yt_studio_title, yt_desc, has_yt_desc = _read_yt_studio_meta(run)
+    lc0 = item.get("lifecycle") if isinstance(item.get("lifecycle"), dict) else {}
+    pl0 = lc0.get("topic_payload") if isinstance(lc0.get("topic_payload"), dict) else {}
+    exp_studio_title = str(
+        pl0.get("studio_title") or yt.get("title") or disp_title or ""
+    ).strip()
+    yt_studio_title, yt_desc, has_yt_desc = _read_yt_studio_meta(
+        run, expected_title=exp_studio_title
+    )
+    title_desc_stale = bool(pl0.get("title_desc_stale")) or (
+        (run / "deliver" / "title_desc_STALE.txt").is_file() and not has_yt_desc
+    )
     can_view_video = has_mp4 or bool(watch_uri)
     video_view_href = local_href or watch_uri
     video_view_online = not has_mp4 and bool(watch_uri)
@@ -854,6 +864,7 @@ def _build_produce_kit(
         "yt_studio_title": yt_studio_title,
         "yt_desc": yt_desc,
         "has_yt_desc": has_yt_desc,
+        "title_desc_stale": title_desc_stale,
         "chat_public": chat_cmd("影片備公開資源", slug),
         "cli_public": cli_k05_public(slug),
         "cli_resources_sync": cli_resources_sync_goods(slug),
@@ -1936,12 +1947,18 @@ def _collect_audio_shots(
     return rows
 
 
-def _read_yt_studio_meta(run: Path) -> tuple[str, str, bool]:
+def _read_yt_studio_meta(
+    run: Path, *, expected_title: str = ""
+) -> tuple[str, str, bool]:
     """deliver/yt_title_desc.txt → Studio【標題】＋【說明】（⑥待發／⑦上載核對）。"""
     path = run / "deliver" / "yt_title_desc.txt"
     if not path.is_file():
+        alt = run / "deliver" / "week_yt_title_desc.txt"
+        path = alt if alt.is_file() else path
+    if not path.is_file():
         return "", "", False
-    lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
+    raw = path.read_text(encoding="utf-8", errors="replace")
+    lines = raw.splitlines()
     title, desc = "", ""
     for i, line in enumerate(lines):
         s = line.strip()
@@ -1951,7 +1968,12 @@ def _read_yt_studio_meta(run: Path) -> tuple[str, str, bool]:
             rest = "\n".join(lines[i + 1 :]).strip()
             parts = re.split(r"\n#", rest, maxsplit=1)
             desc = parts[0].strip()
-    ok = bool(desc or title)
+    try:
+        from flash_week_title_desc import studio_copy_ready  # noqa: WPS433
+
+        ok = studio_copy_ready(raw, expected_title=expected_title)
+    except Exception:
+        ok = bool(desc or title)
     return title, desc, ok
 
 
@@ -7878,6 +7900,13 @@ _TOPIC_UI_JS = r"""
         titleEl.textContent = kitDisplayTitle(kit, slug) + '｜Studio 說明';
         const lines = [];
         const stTitle = cleanDisplayTitle(kit.yt_studio_title) || kitDisplayTitle(kit, slug);
+        if (!kit.has_yt_desc) {
+          lines.push(
+            '⚠ 說明為草稿或未對題｜禁直接貼 Studio',
+            '→ 依 prompts/發佈prompt.md 補滿後，刪 deliver/title_desc_STALE.txt 與稿末 title_desc_status=draft',
+            ''
+          );
+        }
         if (stTitle && stTitle !== slug) {
           lines.push('【標題】', stTitle, '');
         }
@@ -7885,8 +7914,10 @@ _TOPIC_UI_JS = r"""
         bodyEl.style.whiteSpace = 'pre-wrap';
         bodyEl.textContent = lines.join('\n');
         cmdsEl.classList.remove('hidden');
-        if (kit.yt_desc) cmdsEl.appendChild(mkCopy('複製說明', kit.yt_desc));
-        if (stTitle && stTitle !== slug) {
+        if (kit.yt_desc && kit.has_yt_desc) {
+          cmdsEl.appendChild(mkCopy('複製說明', kit.yt_desc));
+        }
+        if (stTitle && stTitle !== slug && kit.has_yt_desc) {
           cmdsEl.appendChild(mkCopy('複製標題', stTitle));
         }
       } else if (act === 'manual-publish') {

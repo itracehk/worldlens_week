@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-lc-generated="2026-12-09T15:40:59Z"><head><meta charset="utf-8"/>
+<html lang="zh-Hant" data-lc-generated="2026-12-09T17:56:58Z"><head><meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <title>week Maker</title>
 <style>
@@ -4683,6 +4683,13 @@ document.querySelectorAll('button.cmd').forEach(btn=>{
         titleEl.textContent = kitDisplayTitle(kit, slug) + '｜Studio 說明';
         const lines = [];
         const stTitle = cleanDisplayTitle(kit.yt_studio_title) || kitDisplayTitle(kit, slug);
+        if (!kit.has_yt_desc) {
+          lines.push(
+            '⚠ 說明為草稿或未對題｜禁直接貼 Studio',
+            '→ 依 prompts/發佈prompt.md 補滿後，刪 deliver/title_desc_STALE.txt 與稿末 title_desc_status=draft',
+            ''
+          );
+        }
         if (stTitle && stTitle !== slug) {
           lines.push('【標題】', stTitle, '');
         }
@@ -4690,8 +4697,10 @@ document.querySelectorAll('button.cmd').forEach(btn=>{
         bodyEl.style.whiteSpace = 'pre-wrap';
         bodyEl.textContent = lines.join('\n');
         cmdsEl.classList.remove('hidden');
-        if (kit.yt_desc) cmdsEl.appendChild(mkCopy('複製說明', kit.yt_desc));
-        if (stTitle && stTitle !== slug) {
+        if (kit.yt_desc && kit.has_yt_desc) {
+          cmdsEl.appendChild(mkCopy('複製說明', kit.yt_desc));
+        }
+        if (stTitle && stTitle !== slug && kit.has_yt_desc) {
           cmdsEl.appendChild(mkCopy('複製標題', stTitle));
         }
       } else if (act === 'manual-publish') {

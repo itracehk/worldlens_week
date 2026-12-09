@@ -2,7 +2,7 @@
 """快訊備自製資源：製作類新人頭收尾＋驗單登記庫。
 
 前置（chat／OpenArt）：生成大頭 → `portrait_intake.py` 入庫。
-本工人：portrait_gate --check → intake_enqueue（僅寫 catalog；**不入隊**）。
+本工人：portrait_gate --check（已廢閘｜恆過）→ intake_enqueue（僅寫 catalog；**不入隊**）。
 """
 from __future__ import annotations
 

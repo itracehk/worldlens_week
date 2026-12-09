@@ -287,7 +287,6 @@ PLACEHOLDER_HEADER = "schema=worldlens.flash.part_placeholder/v1\n"
 _PARTS_META: list[tuple[str, str, str]] = [
     ("topic/CURRENT.md", "topic", "选题正本"),
     ("audio/narration_v2_hormone.txt", "narration", "讲稿"),
-    ("assets/portrait.jpg", "portrait", "圆框头像"),
     ("audio/ep_auto_1p2x.mp3", "audio", "TTS 音档"),
     ("deliver/yt_upload.mp4", "video", "横板成片"),
     ("deliver/week_thumb.jpg", "thumb", "匯報封面"),
@@ -391,7 +390,7 @@ def _write_template_topic_shell(tpl: Path) -> None:
     body = "\n".join(
         [
             "# 選題｜{{PRODUCT_ID}}",
-            "- **主角:** {{SUBJECT}}（{{SUBJECT_EN}}）｜`{{LIBRARY_SLUG}}`",
+            "- **主角:** {{SUBJECT}}（{{SUBJECT_EN}}）",
             "- **studio_title:** {{STUDIO_TITLE}}",
             "- **階段名稱:** （短標｜階段收束）",
             "- **階段起訖:** 起點事件 — **收束日／裁示日**",
@@ -540,7 +539,6 @@ def _finalize_one_shot_movie_template(tpl: Path) -> None:
                 [
                     "# P05 分鏡｜RES 總表頭（可選）",
                     "- **產品ID**：`{{PRODUCT_ID}}`",
-                    "- **肖像掛庫**：`{{LIBRARY_SLUG}}`",
                     "",
                 ]
             ),
@@ -550,10 +548,6 @@ def _finalize_one_shot_movie_template(tpl: Path) -> None:
 
 
 def _ensure_template_min_binary_parts(tpl: Path) -> None:
-    port = tpl / "assets" / "portrait.jpg"
-    if not port.is_file() or port.stat().st_size < 128:
-        port.parent.mkdir(parents=True, exist_ok=True)
-        port.write_bytes(_MIN_JPEG)
     vid = tpl / "deliver" / "yt_upload.mp4"
     if vid.is_file() and vid.stat().st_size > 65536:
         vid.unlink(missing_ok=True)
@@ -786,11 +780,6 @@ def promote_run_to_product_template(
             if p.is_file():
                 p.unlink(missing_ok=True)
 
-    pls = tpl / "assets" / "portrait_library_slug.txt"
-    if library_slug:
-        pls.parent.mkdir(parents=True, exist_ok=True)
-        pls.write_text("{{LIBRARY_SLUG}}\n", encoding="utf-8")
-
     readme = tpl / "README.md"
     readme.write_text(
         "\n".join(
@@ -886,9 +875,10 @@ def clone_product_from_template(
         else:
             shutil.copy2(src, dest)
         _clear_legacy_placeholder_sidecar(dest)
-    if library_slug and str(library_slug).strip():
-        pls = run / "assets" / "portrait_library_slug.txt"
-        pls.write_text(f"{library_slug.strip()}\n", encoding="utf-8")
+    wyd = run / "deliver" / "week_yt_title_desc.txt"
+    ytd = run / "deliver" / "yt_title_desc.txt"
+    if wyd.is_file() and (force or not _dest_nonempty(ytd)):
+        ytd.write_text(wyd.read_text(encoding="utf-8"), encoding="utf-8")
     # LIFECYCLE 製片 workshop ③ 鏈：須 deliver/storyboard_compose.v1.json（由 shot_pieces 組裝）
     _assemble_storyboard_from_shot_pieces(run, product_id, force=force)
     _write_product_parts_json(run, product_id)

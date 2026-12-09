@@ -112,12 +112,7 @@ catalog_fail() {
 
 if [[ "$DO_PRODUCE" -eq 1 ]]; then
   catalog_stage producing
-  _RUN_LOG_STAGE "portrait_gate"
-  # portrait_gate 全表驗（無隊列／無 .intake_pass）
-  python3 ops/template/WEEK/portrait_gate.py --run "$RUN_PATH" || {
-    catalog_fail "portrait_gate"
-    exit 1
-  }
+  # portrait_gate 硬閘已廢（2026-12-10）；頭像／庫表不擋製片
 
   NARR=""
   for c in narration_v2_hormone.txt narration_chunks.txt; do

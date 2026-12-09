@@ -235,6 +235,12 @@ def main() -> int:
     from goods_write_archive import write_text as goods_write_text  # noqa: WPS433
 
     goods_write_text(target, narration)
+    try:
+        from flash_week_title_desc import refresh_title_desc_draft  # noqa: WPS433
+
+        refresh_title_desc_draft(bundle["slug"], reason="vertex_narration")
+    except Exception as exc:  # noqa: BLE001
+        print(f"WARN title_desc_draft vertex_narration: {exc}", flush=True)
     (dest / "narration_v2_hormone.txt").write_text(narration, encoding="utf-8")
     (dest / "meta.json").write_text(
         json.dumps(
