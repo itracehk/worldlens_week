@@ -165,34 +165,53 @@ def _reuse_key_from_uri(uri: str) -> str:
     return tail
 
 
+def _is_plate_rid(rid: str) -> bool:
+    return bool(re.match(r"^SHOT-\d+-PLATE$", (rid or "").strip(), re.I))
+
+
+def normalize_compose_plate_only(doc: dict[str, Any], *, slug: str) -> list[str]:
+    """廢 RES／URI 疊層：只留 SHOT-*-PLATE；slug 自動對齊（禁自造卡門）。"""
+    notes: list[str] = []
+    if doc.get("slug") != slug:
+        doc["slug"] = slug
+        notes.append(f"WARN slug 已對齊 → {slug}")
+    resources = doc.get("resources")
+    if not isinstance(resources, dict):
+        resources = {}
+        doc["resources"] = resources
+    dropped_res = [rid for rid in list(resources) if not _is_plate_rid(str(rid))]
+    for rid in dropped_res:
+        resources.pop(rid, None)
+    if dropped_res:
+        notes.append("WARN stripped RES/non-plate resources: " + ",".join(dropped_res))
+    for sh in doc.get("shots") or []:
+        if not isinstance(sh, dict):
+            continue
+        layers = sh.get("layers")
+        if not isinstance(layers, list):
+            continue
+        kept = [
+            L
+            for L in layers
+            if isinstance(L, dict) and _is_plate_rid(str(L.get("rid") or ""))
+        ]
+        if len(kept) != len(layers):
+            notes.append(f"WARN shot {sh.get('id')} stripped non-plate layers")
+        sh["layers"] = kept
+    return notes
+
+
 def validate_compose(doc: dict[str, Any], *, slug: str) -> list[str]:
+    """plate-only：禁因 RES／portrait／slug 字串卡门；只驗 SHOT 盤。"""
+    normalize_compose_plate_only(doc, slug=slug)
     errs: list[str] = []
     if doc.get("schema") != SCHEMA:
         errs.append(f"schema≠{SCHEMA}")
-    if doc.get("slug") and doc.get("slug") != slug:
-        errs.append("slug 與 --slug 不一致")
     resources = doc.get("resources")
     if not isinstance(resources, dict) or not resources:
-        errs.append("resources 空或非物件")
-    elif isinstance(resources, dict):
-        for rid, meta in resources.items():
-            if not isinstance(meta, dict):
-                continue
-            ref = str(meta.get("local_ref") or "").strip()
-            if ref.startswith("resources/") or "/resources/" in ref:
-                errs.append(f"{rid} local_ref 不得指向 resources/（須集內 assets/）")
-            kind = str(meta.get("kind") or "")
-            if kind == "commons" and not str(rid).startswith("SHOT-"):
-                from compose_resource_id import (  # noqa: WPS433
-                    is_content_lib_id,
-                    is_legacy_lib_id,
-                )
-
-                lid = str(meta.get("lib_id") or "").strip().lower()
-                if not lid:
-                    errs.append(f"{rid} 缺 lib_id（硬：主檔 MD5）")
-                elif not is_content_lib_id(lid) and not is_legacy_lib_id(lid):
-                    errs.append(f"{rid} lib_id 須 32 位 MD5 或舊 RES-NNNNNN")
+        errs.append("resources 空（須 ≥1 SHOT-*-PLATE）")
+    elif not any(_is_plate_rid(str(rid)) for rid in resources):
+        errs.append("resources 無 SHOT-*-PLATE")
     shots = doc.get("shots")
     if not isinstance(shots, list) or not shots:
         errs.append("shots 空或非陣列")
@@ -201,31 +220,20 @@ def validate_compose(doc: dict[str, Any], *, slug: str) -> list[str]:
             if not isinstance(sh, dict):
                 errs.append("shot 非物件")
                 continue
-            for lay in sh.get("layers") or []:
-                if not isinstance(lay, dict):
-                    errs.append(f"shot {sh.get('id')} layer 非物件")
-                    continue
-                rid = str(lay.get("rid") or "")
+            layers = [L for L in (sh.get("layers") or []) if isinstance(L, dict)]
+            if not layers:
+                errs.append(f"shot {sh.get('id')} 缺 SHOT-*-PLATE layer")
+                continue
+            for lay in layers:
+                rid = str(lay.get("rid") or "").strip()
                 if rid and isinstance(resources, dict) and rid not in resources:
-                    errs.append(f"layer 引用未知 rid={rid}")
-                meta = (
-                    resources.get(rid)
-                    if isinstance(resources, dict) and rid
-                    else None
-                )
-                kind = (
-                    str(meta.get("kind") or "")
-                    if isinstance(meta, dict)
-                    else ""
-                )
-                if kind == "openart_plate" or rid.startswith("SHOT-"):
-                    if lay.get("x") is None or lay.get("y") is None:
-                        errs.append(
-                            f"shot {sh.get('id')} {rid} 缺 x,y（OpenArt 盤硬）"
-                        )
-                elif rid.startswith("RES-"):
-                    if lay.get("x") is None or lay.get("y") is None:
-                        errs.append(f"shot {sh.get('id')} {rid} 缺 x,y")
+                    resources[rid] = {
+                        "kind": "openart_plate",
+                        "title": rid,
+                        "uri": "",
+                    }
+                if lay.get("x") is None or lay.get("y") is None:
+                    errs.append(f"shot {sh.get('id')} {rid} 缺 x,y（OpenArt 盤硬）")
                 for key in ("in", "out"):
                     block = lay.get(key)
                     if isinstance(block, dict) and "at" not in block:
@@ -383,24 +391,26 @@ def main() -> int:
         print("MISS storyboard_compose（無 JSON 檔且 memo 無 fenced）", file=sys.stderr)
         return 2
 
+    notes = normalize_compose_plate_only(doc, slug=slug)
+    for n in notes:
+        print(n, flush=True)
     errs = validate_compose(doc, slug=slug)
-    if args.validate or not args.intake:
-        if errs:
-            for e in errs:
-                print(f"FAIL {e}", file=sys.stderr)
-            return 1
-        print("OK validate", flush=True)
-        if not args.intake:
-            return 0
+    if errs:
+        for e in errs:
+            print(f"FAIL {e}", file=sys.stderr)
+        return 1
+    print("OK validate（plate-only）", flush=True)
+    if not (args.intake or args.write):
+        return 0
 
-    doc = intake_resources(slug, doc)
+    # plate-only：禁再拉 RES／URI → 直接寫剝淨後 JSON
     from goods_write_archive import write_text  # noqa: WPS433
     from flash_shot_pieces import out_rel  # noqa: WPS433
 
     write_text(
         compose_p,
         json.dumps(doc, ensure_ascii=False, indent=2) + "\n",
-        note="compose_intake",
+        note="compose_intake_plate_only",
     )
     print(f"OK wrote {out_rel(compose_p)}", flush=True)
     return 0

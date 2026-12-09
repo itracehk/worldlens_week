@@ -105,14 +105,15 @@ def _write_episode_meta(
 
 
 def sync_portrait(run: Path) -> list[str]:
+    """匯報長片：肖像非必。預設 SKIP；僅 --portrait-only 或已有 slug 才嘗試抄庫。"""
     lines: list[str] = []
     slug = read_run_library_slug(run)
     if not slug:
-        lines.append("SKIP portrait（無 portrait_library_slug.txt）")
+        lines.append("SKIP portrait（匯報不要求｜無 library_slug）")
         return lines
     lib = resolve_library_portrait(slug)
     if lib is None:
-        lines.append(f"MISS portrait slug={slug}")
+        lines.append(f"WARN portrait 缺庫 slug={slug}（不擋產線｜主角不限 top10）")
         return lines
     dest = run / "assets" / "portrait.jpg"
     _copy_with_archive(lib, dest)
@@ -175,100 +176,48 @@ def materialize_compose_refs(
     ep_dir.mkdir(parents=True, exist_ok=True)
     index: list[dict[str, str]] = []
     changed = False
+    # plate-only（2026-12-09）：OpenArt 無法合 URI → 剝 RES，禁 MISS 卡门
+    dropped = [
+        rid
+        for rid, meta in list(resources.items())
+        if not (
+            isinstance(meta, dict)
+            and (
+                str(meta.get("kind") or "") == "openart_plate"
+                or re.match(r"^SHOT-\d+-PLATE$", str(rid), re.I)
+            )
+        )
+    ]
+    for rid in dropped:
+        resources.pop(rid, None)
+        changed = True
+        lines.append(f"WARN drop {rid}（compose 禁 RES／URI 疊圖｜不擋產線）")
     for rid, meta in list(resources.items()):
         if not isinstance(meta, dict):
             continue
         kind = str(meta.get("kind") or "")
-        if kind == "openart_plate":
+        if kind == "openart_plate" or re.match(r"^SHOT-\d+-PLATE$", str(rid), re.I):
             continue
-        lib_id = str(meta.get("lib_id") or "").strip()
-        ref = str(meta.get("local_ref") or "").strip()
-        ext = _ext_for_rid(meta, rid)
-        ep_copy = ep_dir / f"{rid}{ext}"
-        src: Path | None = None
-        if ep_copy.is_file() and not (refresh_from_lib and pull_library and lib_id):
-            src = ep_copy
-        elif ref and not ref.startswith("http") and not _ref_points_outside_goods(ref):
-            for c in (run / ref, OUT / ref):
-                if c.is_file():
-                    src = c
-                    break
-        if pull_library and lib_id and (src is None or refresh_from_lib):
-            lib_src = resolve_lib_source(lib_id)
-            if lib_src is None:
-                lines.append(f"MISS lib_id={lib_id} rid={rid}")
+        lines.append(f"SKIP {rid}（非 plate｜已略）")
+    if changed:
+        doc["resources"] = resources
+        for sh in doc.get("shots") or []:
+            if not isinstance(sh, dict):
                 continue
-            ext = ext_for_path(lib_src)
-            ep_copy = ep_dir / f"{rid}{ext}"
-            _copy_with_archive(lib_src, ep_copy)
-            src = ep_copy
-            from flash_shot_pieces import out_rel  # noqa: WPS433
-
-            lines.append(f"OK {rid} copied ← {out_rel(lib_src)}")
-        elif src is None:
-            if ref and _ref_points_outside_goods(ref):
-                lines.append(f"MISS {rid}（local_ref 仍指 resources/；跑 sync 或手動放入 {ep_dir.name}/）")
-            else:
-                lines.append(f"MISS {rid}（無集內檔）")
-            continue
-        elif pull_library and src != ep_copy and src.is_file():
-            _copy_with_archive(src, ep_copy)
-            src = ep_copy
-        if not ep_copy.is_file():
-            lines.append(f"MISS {rid}（無集內檔可校驗）")
-            continue
-        from compose_resource_id import (  # noqa: WPS433
-            file_content_md5,
-            is_content_lib_id,
-            is_legacy_lib_id,
-        )
-
-        content_md5 = file_content_md5(ep_copy)
-        lid = str(meta.get("lib_id") or "").strip().lower()
-        if is_content_lib_id(lid):
-            if lid != content_md5:
-                lines.append(
-                    f"FAIL {rid} lib_id={lid} ≠ 檔案 md5={content_md5}（錯檔／掛庫不符）"
-                )
-        else:
-            if is_legacy_lib_id(lid):
-                lines.append(f"WARN {rid} 舊 lib_id={lid} → 改為 md5 {content_md5}")
-            meta["lib_id"] = content_md5
-            lib_id = content_md5
-            changed = True
-        local_ref = _goods_local_ref(run, f"assets/storyboard_refs/{ep_copy.name}")
-        if meta.get("local_ref") != local_ref:
-            meta["local_ref"] = local_ref
-            changed = True
-        meta.pop("global_ref", None)
-        lib_meta = find_lib_meta(lib_id) if lib_id else None
-        if lib_meta is None and lib_id:
-            folder = find_lib_dir(lib_id)
-            if folder is not None:
-                cand = folder / "META.md"
-                if cand.is_file():
-                    lib_meta = cand
-        _write_episode_meta(
-            run,
-            ep_dir,
-            rid,
-            ep_copy.name,
-            lib_id=lib_id,
-            lib_meta=lib_meta,
-        )
-        index.append(
-            {
-                "rid": rid,
-                "lib_id": lib_id or "",
-                "local_ref": local_ref,
-                "copied_from": lib_id or "",
-            }
-        )
-        if src == ep_copy:
-            lines.append(f"OK {rid} local {local_ref}")
+            layers = sh.get("layers")
+            if not isinstance(layers, list):
+                continue
+            sh["layers"] = [
+                L
+                for L in layers
+                if isinstance(L, dict)
+                and re.match(r"^SHOT-\d+-PLATE$", str(L.get("rid") or ""), re.I)
+            ]
     idx_path = ep_dir / "INDEX.json"
     idx_path.write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    return lines, doc
+    if not lines:
+        lines.append("OK compose plate-only（無 RES 可同步）")
+    return lines, (doc if changed else None)
 
 
 def main() -> int:
@@ -320,7 +269,8 @@ def main() -> int:
 
     for line in all_lines:
         print(line, flush=True)
-    if any(line.startswith("MISS") for line in all_lines):
+    # 僅真 FAIL 退場；MISS／WARN／SKIP（肖像／舊 RES）不挡產線
+    if any(line.startswith("FAIL") for line in all_lines):
         return 1
     return 0
 

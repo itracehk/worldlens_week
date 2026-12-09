@@ -37,14 +37,31 @@ def cli_open_product() -> str:
 
 
 def cli_k01_for_slug(slug: str) -> str:
-    s = slug.strip()
-    return (
-        f'{out_root_prefix()} WEEK_RUN_SLUG={s} '
-        "FORCE_AUTO_TOPIC=1 /bin/bash ops/template/WEEK/cron/flash_auto_topic.sh"
-    )
+    """K01｜依 write_ai.config 分派（Cursor SDK／Vertex）。"""
+    try:
+        from write_ai_config import cli_topic  # noqa: WPS433
+
+        return cli_topic(slug)
+    except Exception:  # noqa: BLE001
+        s = slug.strip()
+        return (
+            f'{out_root_prefix()} WEEK_RUN_SLUG={s} '
+            "FORCE_AUTO_TOPIC=1 /bin/bash ops/template/WEEK/cron/flash_auto_topic.sh"
+        )
 
 
 def cli_k01_auto() -> str:
+    """K01 無 slug｜依 write_ai.config 分派（toolbar／口令表）。"""
+    try:
+        from write_ai_config import provider_for_stage  # noqa: WPS433
+
+        if provider_for_stage("topic") == "vertex":
+            return (
+                f"{out_root_prefix()} python3 ops/template/WEEK/cron/flash_write_ai_run.py "
+                "--stage topic --emit"
+            )
+    except Exception:  # noqa: BLE001
+        pass
     return (
         f"{out_root_prefix()} FORCE_AUTO_TOPIC=1 "
         "/bin/bash ops/template/WEEK/cron/flash_auto_topic.sh"
@@ -52,6 +69,19 @@ def cli_k01_auto() -> str:
 
 
 def cli_k01_auto_with_slug() -> str:
+    """多機｜先配號再選題｜依 write_ai.config。"""
+    try:
+        from write_ai_config import provider_for_stage  # noqa: WPS433
+
+        if provider_for_stage("topic") == "vertex":
+            # 先配號再 write_ai（Cursor／Vertex 同形）
+            return (
+                f"{out_root_prefix()} WEEK_RUN_SLUG=$({cli_allocate()}) "
+                "python3 ops/template/WEEK/cron/flash_write_ai_run.py "
+                '--stage topic --slug "$WEEK_RUN_SLUG" --emit'
+            )
+    except Exception:  # noqa: BLE001
+        pass
     return (
         f"{out_root_prefix()} WEEK_RUN_SLUG=$({cli_allocate()}) "
         "FORCE_AUTO_TOPIC=1 /bin/bash ops/template/WEEK/cron/flash_auto_topic.sh"
@@ -67,11 +97,17 @@ def cli_k02_lock(slug: str) -> str:
 
 
 def cli_k03(slug: str) -> str:
-    s = slug.strip()
-    return (
-        f'{out_root_prefix()} WEEK_RUN_SLUG={s} '
-        "/bin/bash ops/template/WEEK/cron/flash_auto_narration_once.sh"
-    )
+    """K03｜依 write_ai.config 分派（Cursor SDK／Vertex）。"""
+    try:
+        from write_ai_config import cli_narration  # noqa: WPS433
+
+        return cli_narration(slug)
+    except Exception:  # noqa: BLE001
+        s = slug.strip()
+        return (
+            f'{out_root_prefix()} WEEK_RUN_SLUG={s} '
+            "/bin/bash ops/template/WEEK/cron/flash_auto_narration_once.sh"
+        )
 
 
 def cli_k04_pass(slug: str) -> str:
@@ -79,6 +115,69 @@ def cli_k04_pass(slug: str) -> str:
     return (
         f"python3 ops/template/WEEK/flash_narration_pass.py --slug {s} "
         '--note "文稿過"'
+    )
+
+
+def cli_p05_storyboard(slug: str, *, export: bool = False) -> str:
+    """P05｜寫整檔 memo＋compose（write_ai／Vertex｜預設不拆鏡）。"""
+    try:
+        from write_ai_config import cli_storyboard  # noqa: WPS433
+
+        return cli_storyboard(slug, export=export)
+    except Exception:  # noqa: BLE001
+        s = slug.strip()
+        extra = "" if not export else " --export"
+        no_ex = " --no-export" if not export else ""
+        return (
+            f'{out_root_prefix()} python3 ops/template/WEEK/cron/flash_write_ai_run.py '
+            f"--stage storyboard --slug {s}{extra}{no_ex}"
+        )
+
+
+def cli_l36_split(slug: str) -> str:
+    """L36｜拆鏡：整檔 memo＋compose → deliver/shot_pieces/shot_NN/。"""
+    s = slug.strip()
+    return (
+        f'{out_root_prefix()} python3 ops/template/WEEK/flash_shot_pieces.py '
+        f"--slug {s} --export"
+    )
+
+
+def cli_l37_assemble(slug: str) -> str:
+    """L37｜組整檔：shot_pieces → storyboard_memo＋compose。"""
+    s = slug.strip()
+    return (
+        f'{out_root_prefix()} python3 ops/template/WEEK/flash_shot_pieces.py '
+        f"--slug {s} --assemble"
+    )
+
+
+def cli_l38_plates(slug: str, shot: int | None = None) -> str:
+    """L38｜依 write_ai.config stages.plates 分派 OpenArt／Vertex。"""
+    try:
+        from write_ai_config import cli_plates  # noqa: WPS433
+
+        return cli_plates(slug, shot=shot)
+    except Exception:  # noqa: BLE001
+        s = slug.strip()
+        extra = f" --shot {int(shot)}" if shot and int(shot) > 0 else ""
+        return (
+            f'{out_root_prefix()} python3 ops/template/WEEK/cron/flash_plates_run.py '
+            f"--slug {s}{extra}"
+        )
+
+
+def cli_plate_render(slug: str, shot: int | None = None) -> str:
+    """已有 plate_layout → 只重渲 plate.png（$0｜無 Vertex｜字級認 plate_layout.config.json）。"""
+    s = slug.strip()
+    if shot and int(shot) > 0:
+        return (
+            f'{out_root_prefix()} python3 ops/template/WEEK/week_plate_layout.py '
+            f"--slug {s} --render-shot {int(shot)}"
+        )
+    return (
+        f'{out_root_prefix()} python3 ops/template/WEEK/week_plate_layout.py '
+        f"--slug {s} --render-shots"
     )
 
 
@@ -92,11 +191,11 @@ def cli_k05_public(slug: str) -> str:
 
 
 def cli_resources_sync_goods(slug: str, *, refresh: bool = False) -> str:
-    """本集畫面元素：自 resources/ 抄入 goods（分鏡 RES＋頭像）。"""
+    """本集分鏡 RES→goods（--compose-only｜匯報禁抄快訊頭像鏈）。"""
     extra = " --refresh-from-library" if refresh else ""
     return (
         f"{out_root_prefix()} python3 ops/template/WEEK/resources_sync_goods.py "
-        f"--run {run_rel(slug)}{extra}"
+        f"--run {run_rel(slug)} --compose-only{extra}"
     )
 
 
@@ -376,19 +475,35 @@ def cli_sync_deploy() -> str:
     )
 
 
-def cli_g01_push_all() -> str:
-    """G01a｜手動上載可公開文稿→GitHub（失敗只 skip）。"""
+def cli_g01_push() -> str:
+    """G01a｜文稿倉推 GitHub（worldlens_flash_goods_text｜goods/week）。"""
     return (
-        f"{out_root_prefix()} python3 ops/template/WEEK/flash_g01_docs.py --push-all"
+        f"{out_root_prefix()} python3 ops/template/WEEK/flash_g01_goods_text.py --push"
     )
+
+
+def cli_g01_pull() -> str:
+    """G01b｜文稿倉拉 GitHub（worldlens_flash_goods_text）。"""
+    return (
+        f"{out_root_prefix()} python3 ops/template/WEEK/flash_g01_goods_text.py --pull"
+    )
+
+
+def cli_g01_status() -> str:
+    """G01c｜文稿倉版控狀態。"""
+    return (
+        f"{out_root_prefix()} python3 ops/template/WEEK/flash_g01_goods_text.py --status"
+    )
+
+
+def cli_g01_push_all() -> str:
+    """相容舊名｜同 cli_g01_push。"""
+    return cli_g01_push()
 
 
 def cli_g01_pull_all() -> str:
-    """G01b｜手動下傳 GitHub 文稿→goods（--force｜手改遠端後覆寫）。"""
-    return (
-        f"{out_root_prefix()} python3 ops/template/WEEK/flash_g01_docs.py "
-        "--pull-all --force"
-    )
+    """相容舊名｜同 cli_g01_pull。"""
+    return cli_g01_pull()
 
 
 def cli_g02_push() -> str:

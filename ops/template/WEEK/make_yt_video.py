@@ -1383,7 +1383,15 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
 
 def pick_ass_font() -> str:
-    return "PingFang SC"
+    """ASS Fontname｜正本 lyrics.config.json → ass.font（禁 hardcode）。"""
+    try:
+        ass = load_lyrics_config().get("ass") or {}
+        font = str(ass.get("font") or "").strip()
+        if font:
+            return font
+    except Exception:  # noqa: BLE001
+        pass
+    return "PingFang TC"
 
 
 def mux_with_art(

@@ -1,0 +1,750 @@
+你是「國際視野匯報」P05 分鏡工人。任務＝**A2 整檔**：所有鏡寫進 **一個 memo** ＋ **一個 compose**（成對）。
+
+【產品ID】`2026-12-08_celeb-slot-host-7000a2`
+【大標】巴黎·傑克森｜百萬訴訟與六億信託案｜2026年12月8日
+【規格】橫板 16:9 匯報**長片**（口播＞180s｜非 Shorts）；**不要求**肖像庫／`library_slug`（現值＝`paris-jackson`｜可空）
+
+【輸出硬｜只准兩段 FILE｜禁每鏡件包】
+- **准**：整檔 `storyboard_memo_v14.md`（內含多個 `## 分鏡 N`）＋整檔 `storyboard_compose.v1.json`（`shots[]` 含全部鏡）
+- **禁**：`shot_NN/memo.md`、`shot_NN/compose.json`、逐鏡四件、目錄樹交件
+- 本機工人之後會用 `flash_shot_pieces --export` 拆成每鏡 memo／compose；你**不要**自己拆。
+
+用下列標記；每段後面接一個 markdown／json 圍欄。禁前言、禁解說、禁只交半套。
+
+## FILE: `goods/week/2026-12-08_celeb-slot-host-7000a2/deliver/storyboard_memo_v14.md`
+```markdown
+（完整 storyboard_memo_v14｜各 ## 分鏡 N｜OpenArt Prompt 含要畫的肖像／圖表／數字｜禁 RES 疊層軸）
+```
+
+## FILE: `goods/week/2026-12-08_celeb-slot-host-7000a2/deliver/storyboard_compose.v1.json`
+```json
+（完整 storyboard_compose/v1｜canvas 1920×1080 bg #F6F3EC｜resources／layers **只准 SHOT-*-PLATE**）
+```
+
+【結構硬】
+- 依講稿切 **6～8 鏡**（階段章；禁按日七鏡週記）；全部寫進上述兩檔。
+- **一鏡＝自洽小電影**：圖層 2 每鏡從 `00:00` 起；JSON 各 shot 的 `layers[].in.at` 同本鏡零點。
+- memo 與 compose **鏡數／鏡名／rid／xywh 對齊**。
+- **compose 禁 RES／URI 疊圖（硬）：** OpenArt 無法把外部 URI 合進生圖；`resources`／`layers[].rid` **只准** `SHOT-NN-PLATE`（`kind=openart_plate`）。肖像／logo／圖表／數字 → **寫進 OpenArt Prompt 畫進 plate**。
+- 新稿 PLATE：`x=0 y=0 w=1920 h=1080`；每鏡 layers **恰一筆** plate。
+- 禁 JSON：`RES-*`、`commons` URI、`duration_sec`、`global_in`、`global_out`、全片秒當 `in.at`。
+- 禁 Shorts 短稿思維；橫板 16:9 匯報長片。
+- slug 字串必須＝`2026-12-08_celeb-slot-host-7000a2`（一字不差）。
+
+【本集選題】
+- knife: 洛杉磯法院於2026年11月30日（12月4日公開）裁定，邁克爾·傑克森遺產委員會必須在30天內向其女兒巴黎·傑克森支付104萬美元律師費，正式確認她為保護信託基金免受執行人濫用而進行的抗爭取得階段性勝利。
+- brief: 邁克爾·傑克森逝世17年後，其高達20億美元的遺產信託仍未足額撥付，導致三名子女（巴黎、普林斯、比吉）與遺產執行人約翰·布蘭卡爆發激烈內鬥。
+巴黎·傑克森指控執行人布蘭卡利用遺產資金過著奢華生活（如用私人飛機進行個人旅行），並支付律師巨額未授權獎金，涉嫌財務管理不善與濫用職權。
+本次裁決中，法官認定巴黎的訴訟成功為遺產受益人收回並保護了至少175萬美元資產，因此判令遺產委員會全額報銷其百萬美元訴訟費，為這場涉及6億美元信託撥付的豪門宮鬥落槌了關鍵的階段性成果。
+
+## topic/CURRENT.md
+# 快訊選題｜產品ID=2026-12-08_celeb-slot-host-7000a2
+大標：巴黎·傑克森｜百萬訴訟與六億信託案｜2026年12月8日
+
+## 要点
+
+刀：洛杉磯法院於2026年11月30日（12月4日公開）裁定，邁克爾·傑克森遺產委員會必須在30天內向其女兒巴黎·傑克森支付104萬美元律師費，正式確認她為保護信託基金免受執行人濫用而進行的抗爭取得階段性勝利。
+
+vs public：近窗無同人同軸，傑克森家族信託案為首次選題｜可過
+
+邁克爾·傑克森逝世17年後，其高達20億美元的遺產信託仍未足額撥付，導致三名子女（巴黎、普林斯、比吉）與遺產執行人約翰·布蘭卡爆發激烈內鬥。
+巴黎·傑克森指控執行人布蘭卡利用遺產資金過著奢華生活（如用私人飛機進行個人旅行），並支付律師巨額未授權獎金，涉嫌財務管理不善與濫用職權。
+本次裁決中，法官認定巴黎的訴訟成功為遺產受益人收回並保護了至少175萬美元資產，因此判令遺產委員會全額報銷其百萬美元訴訟費，為這場涉及6億美元信託撥付的豪門宮鬥落槌了關鍵的階段性成果。
+
+gate：門檻自檢｜①過｜②過｜③過｜④過｜⑥過（洛杉磯法院裁定遺產執行人須支付巴黎·傑克森百萬美元律師費，階段性確認其對抗執行人、保護遺產信託的法律勝利）
+
+## narration_v2_hormone.txt
+# 匯報｜巴黎·傑克森｜百萬訴訟與六億信託案｜聽眾＝八卦中產｜目標時長：180秒以上｜橫板長片
+[DA] 頂級豪門的體面底下，往往藏著最算計的權力博弈。 |1000
+[DA] 就在最近，一場涉及六億美元信託基金的家族風波，迎來了關鍵的階段性落槌。 |1200
+[CO] 〔洛杉磯法院〕做出裁決，要求遺產委員會在三十天內，向〔邁克爾·傑克森〕的女兒支付高達一百零四萬美元的訴訟費。 |1500
+[CO] 這不單單是一筆律師費的報銷，更是繼承人與遺產執行人對抗十七年來，贏得的第一場實質性勝利。 |1200
+[AD] 也許你曾在音樂播放清單裡聽過那位流行天王的經典歌曲，或者在時尚紅毯上見過他女兒的身影。 |1000
+[AD] 但你可能不知道，在那些閃光燈背後，這個高達二十億美元的龐大帝國，至今仍被牢牢控制在職業經理人手中。 |1500
+[TR] 故事要從十七年前流行天王離世時說起。 |1000
+[TR] 當時留下的巨額遺產被放入了信託基金，旨在保護他的三個孩子，也就是〔巴黎·傑克森〕、〔普林斯〕與〔比吉〕。 |1500
+[TR] 然而，這筆如今估值高達二十億美元的龐大資產，卻始終未能足額撥付給繼承人們。 |1200
+[DE] 掌控這座金山的，是遺產執行人〔約翰·布蘭卡〕，他就像是這個帝國的攝政王。 |1500
+[DE] 繼承人們與這位執行人之間，因為信託基金的控制權，爆發了長達數年的激烈內鬥。 |1200
+[DE] 體面背後，是關於私人飛機、奢華旅行以及未授權獎金的重重算計。 |1500
+[$$] 根據〔洛杉磯法院〕在二〇二六年十一月三十日做出、並於十二月四日正式公開的裁定。 |1500
+[$$] 法官明確指出，遺產委員會必須在三十天內，全額支付〔巴黎·傑克森〕在訴訟中花費的一百零四萬美元律師費。 |1500
+[$$] 法庭文件顯示，這項裁決的依據非常具體。 |1000
+[$$] 法官認定，〔巴黎·傑克森〕此前發起的法律行動，並非無理取鬧，而是成功為所有遺產受益人收回並保護了至少一百七十五萬美元的資產。 |1800
+[$$] 這意味著，她用法律武器阻止了執行人對信託基金的進一步蠶食，為家族爭回了真金白銀。 |1500
+[CO] 這場官司撕開了頂級豪門與職業受託人之間的利益裂縫。 |1200
+[CO] 〔巴黎·傑克森〕在訴訟中提出指控，直指執行人〔約翰·布蘭卡〕涉嫌財務管理不善與濫用職權。 |1500
+[CO] 她指出，執行人一邊卡著繼承人們的信託撥付，一邊卻利用遺產資金過著極其奢華的生活，甚至頻繁使用私人飛機進行個人旅行。 |1800
+[CO] 更讓人難以接受的是，執行人還涉嫌向其合作的律師支付了巨額且未經授權的獎金。 |1500
+[AD] 對於傑克森家族的三個孩子來說，這不僅僅是錢的問題，更是對父親遺產控制權的爭奪。 |1200
+[AD] 究竟是執行人在利用合理避稅的藉口進行權力鉗制，還是繼承人們在維護自己應得的權益？ |1500
+[AD] 這次的百萬美元律師費裁決，無疑給了執行人一記響亮的警鐘，也讓外界看清了信託基金內部的混亂。 |1500
+[TR] 不過，這場豪門宮鬥距離真正的終局，顯然還有一段路要走。 |1200
+[TR] 我們需要冷靜地看清，這次的法庭判決，僅僅是一次關於律師費與部分資產追回的階段性裁定。 |1500
+[TR] 那筆涉及六億美元、至今仍未足額撥付的信託基金主體訴訟，依然在法律的泥潭中拉扯。 |1500
+[TR] 執行人依然掌握著龐大的管理權限，繼承人們想要徹底拿回控制權，依然面臨重重阻礙。 |1500
+[DE] 關注這場豪門博弈，請幫忙記住這兩件核心事實。 |1200
+[DE] 第一，信託基金雖然能隔離風險，但如果遇到強勢且缺乏約束的執行人，繼承人甚至需要自掏百萬訴訟費才能維護基本權益。 |1800
+[DE] 第二，這次裁決只是階段性勝利，六億美元信託的最終歸屬與撥付，依然是這個二十億美元帝國最大的懸念。 |1800
+[DE] 關於這場信託撥付的後續進展，我們另篇再報。 |1500
+
+## P05 告示（摘錄）
+<!-- 正本：ops/template/WEEK/prompts/P05_分鏡外AI告示.md｜匯報 P05｜貼外 AI 用 -->
+# P05｜分鏡｜外 AI 必讀（貼在講稿前）
+
+## 【外 AI 必遵｜開場三句】
+
+1. **YouTube 上片 `yt_upload.mp4`＝多支小電影串接**（工人 `--merge-shots`／concat），**不是**你一次寫成的一支長片。
+2. **一鏡＝一支自洽電影（片長不限）**：該鏡自己的旁白、memo、compose、RES、**標題／說明**、畫面、口播、成片；**關掉其他鏡仍須能聽懂、看懂、渲得出**。**禁**當成 YouTube Shorts 時長／規格限制。
+3. **你的交件＝每鏡四件**（`narration.txt`＋`memo.md`＋`compose.json`＋`res.md`）；工人另產 `title_desc.txt`（本鏡電影門牌）。**禁**只交一份整本講稿／整本 memo／整本 compose。
+
+## 標竿集（照此結構交件）
+
+工序標竿：**`goods/week/2026-12-02_celeb-slot-host-f27b4d/`**（匯入→export/assemble→**split**→Workshop 逐鏡 OpenArt／口播／錄像→merge）。終態：六鏡齊 **`openart.md`** + 整檔 memo／compose；**`openart` 本機 split**，外 AI 不寫。
+
+## 你在寫什麼（硬｜2026-12-04｜分鏡獨立件）
+
+- **主交件＝每鏡四件**（禁只丟一份整本 memo／整本 compose／整份講稿當唯一產物）：
+  - `shot_NN/narration.txt`｜**本鏡旁白件**（本鏡口播全文；自洽）
+  - `shot_NN/memo.md`｜**本鏡 memo 章**（含 `## 分鏡 N｜…`；自洽）
+  - `shot_NN/compose.json`｜**本鏡 compose**（`shots` **只含本鏡**；`resources` **只含本鏡用到的 rid**）
+  - `shot_NN/res.md`｜**本鏡 RES／盤表**（本鏡小電影用得到的資源）
+- **工人補齊電影門牌（硬）：** `shot_NN/title_desc.txt`＝【標題】＋【說明】＋【標籤】（格式同全集 `week_yt_title_desc`；標題＝`名｜本鏡題｜日期`，禁「一週」入標題圈；**說明＝整段本鏡口播，片長不限**）
+- 放集內 `out_source/shot_pieces/shot_NN/` 等候匯入；可另附 `_memo_header.md`（檔首 RES 總表）。
+- **整檔交（推薦簡法 A2）：** **`storyboard_memo_v14.md`** ＋ **`storyboard_compose.v1.json`** → 本機**匯入** → **`flash_shot_pieces --export`** → **`flash_storyboard_split` 產 openart**（三步各一工人）。
+- **件包交：** 每鏡四件放 `shot_NN/` → 匯入 **`--assemble` 組整檔** → split 產 openart。
+- **主檔始終分開：** 選題／全文講稿／標題說明；**禁**只交半套 shot_pieces。
+- **不是** 做一支連續全片影片、不是一支全片 master 時間軸、不是一次過描述「235 秒整片動畫」。
+- **自洽檢驗：** 若只給人 `shot_03` 夾，應能單獨做出 `movie.mp4`＋讀懂標題說明；勿寫「同上鏡／見全片／承接上段未交代資源」。
+
+## 產線怎麼用你的手稿（硬）
+
+**心智模型（硬）：** 一支 YouTube 上片＝**多支自洽電影串接**。  
+**一鏡＝一支自洽電影**（片長不限；旁白、memo、compose、RES、`title_desc`、plate、audio、movie）；缺關鍵件＝該鏡不完整，**不能**靠「全片上下文」補洞。
+
+1. **匯入件包** → 組 `storyboard_memo_v14.md`＋`storyboard_compose.v1.json`（工人拼圖用；審片仍按鏡）
+2. **每鏡獨立**：OpenArt → `plate.png` → 口播 `audio.mp3` → **`movie.mp4`**（＝該鏡電影）＋`title_desc.txt`
+3. **人眼審** 各鏡電影（標題／說明／聽口播／看畫面）
+4. **全部通過後** 工人才 **concat** 成 `yt_upload.mp4`
+
+你規劃的是 **N 支可單獨上審的電影**，不是一條不可拆的長片腳本，也**不是** Shorts 時長規格。
+
+**成片（硬）**：每鏡 `layers[].out`＝動畫節奏結束點；**本鏡口播未結束前畫面凍結在最後合成狀態**（工人 `WEEK_COMPOSE_HOLD_FRAME`，預設開）。JSON `t1`／memo 表頭片長＝**口播 cue 長**，可長於動畫結束時刻。
+
+## 時間軸（硬｜最常錯）
+
+### 每一鏡的開始時間點都是 `00:00`（硬）
+
+- **鏡 1、鏡 2、……鏡 N 各自獨立**：工人把每一鏡當 **一支從頭播的電影** 渲染；**鏡與鏡之間不共用時間碼**。
+- 因此：**每一鏡內**，第一個動畫／圖層 2 事件 **必從 `00:00` 起算**（主盤 `SHOT-NN-PLATE` 進場＝`00:00`，不是全片 `01:02`）。
+- 鏡內後續事件只用 **本鏡** `00:xx`（例 `00:14`、`00:32`），**上限 ≤ 本鏡口播長**，勿寫到全片 `03:26`。
+- compose JSON：**每個 `shots[]` 一鏡**；該鏡所有 `layers[].in.at`／`out.at` 皆以 **該鏡 `00:00.000` 為零點**，與 memo 圖層 2 逐字對齊。
+
+| 位置 | 時鐘 |
+|------|------|
+| 鏡標題 `（MM:SS – MM:SS）` | **僅人讀**：全片口播錨點（對講稿用） |
+| **圖層 2** 每一條 `00:xx` | **本鏡專用**；**開場必 `00:00`** |
+| JSON `layers[].in.at` | **同圖層 2**（本鏡、`00:00` 起） |
+
+## 盤定位（硬｜plate-only｜2026-12-09）
+
+- **畫布**：合成 **1920×1080**，原點 **左上 (0,0)**。
+- **只准 `SHOT-NN-PLATE`**：每鏡圖層 2／JSON **一筆**；必給 **`x y w h`**；新稿預設 **`0 0 1920 1080`**。
+- **禁 `RES-*`／URI 疊圖**：OpenArt 合不了外部資源；肖像／logo／圖表 → **畫進 Prompt／plate**。
+- **禁卡门**：缺肖像庫、缺庫 slug、舊 RES 殘層 → 工人 **剝／WARN**，**不擋**拆鏡／成片。
+- memo 圖層 2 與 compose **同一組 plate 數字**。
+
+**禁**
+
+- 圖層 2 寫全片時間（例鏡 2 進場 `01:02`）
+- 「動畫節奏」在圖層 2 混寫 `00:16（全片 00:50）` 當主要時鐘
+- JSON：`duration_sec`、`global_in`、`global_out`、全片秒數當 `in.at`
+- 用講稿 header「目標時長 235s」當成片／各鏡片長真值（**以錄音口播 cue 為準**）
+
+## 任務書全文
+
+必讀：`ops/template/WEEK/prompts/分鏡外AI再製prompt.md`（與本告示＋講稿＋**正確 slug** 一併貼給外 AI）。
+
+## 匯入
+
+**路徑 A｜分檔（仍支援）：** `out_source/shot_pieces/shot_01/`…`shot_NN/`（四件齊）→  
+`flash_external_ai_import.py --dir goods/week/<slug>/out_source` 或 O25「从 out_source 匯入」。
+
+**路徑 B｜全流程 WEEK_FULL：** 單檔 `WEEK_FULL_<slug>….md` → `flash_week_full_unpack.py --import`  
+（或 `flash_external_ai_import.py --week-full <總包>`）。
+
+**相容：** 單檔 **`storyboard_memo_v14.md`** → `out_source/` 根 → 同口令匯入（再視需要 `--export` 拆件）。
+
+## 分鏡外AI再製（摘錄）
+<!-- 正本：ops/template/WEEK/prompts/分鏡外AI再製prompt.md｜匯報 P05｜外 AI 單檔貼上｜2026-12-04 -->
+# 匯報 P05｜外 AI 再製分鏡（任務書｜每鏡＝自洽小片）
+
+**用途：** 貼給外 AI（Gemini／Google AI 等）→ 產出可入庫的 **每鏡獨立四件**。  
+**正本細則：** `分鏡prompt.md`｜`分鏡memo寫作規範.md`｜`short畫面佈局prompt.md`｜`分鏡合成機械軸.md`  
+**必先貼：** `ops/template/WEEK/prompts/P05_分鏡外AI告示.md`  
+**組件工人：** `flash_shot_pieces.py --assemble`｜`--export`
+
+---
+
+## 【外 AI 必遵｜開場｜請逐字遵守】
+
+> **YouTube 成片＝combine of shots。**  
+> **One shot = one small self-contained movie.**  
+> 每一鏡必須自洽：旁白、畫面說明、compose、RES 齊全；**不可**依賴「全片上下文」才能渲／才能懂。  
+> 你的工作＝寫出 **N 支可單獨渲染的自洽電影規格（片長不限，非 Shorts）**；工人之後才把它們 **串成** `yt_upload.mp4`。  
+> **禁止**只輸出：一份整本 `narration`、一份整本 `storyboard_memo_v14.md`、一份含全部鏡的 `compose.json` 當唯一交件。
+
+---
+
+## 0. 產線模型（硬）
+
+| 單位 | 是什麼 | 你交什麼 |
+|------|--------|----------|
+| **一鏡** | 一支小電影 `shot_NN.mp4` | 四件：`narration.txt`＋`memo.md`＋`compose.json`＋`res.md` |
+| **上片** | `yt_upload.mp4` | **你不交**；工人 `--merge-shots` 串接各鏡小片 |
+
+流程：每鏡四件 → 匯入／組整檔 → 每鏡渲 `shot_NN.mp4` → 人眼審 → **concat**＝YT。
+
+---
+
+## 1. 你扮演的角色
+
+你是 **國際視野匯報** 的 P05 分鏡編劇＋**每鏡小片規格書作者**。依講稿切 **6～8 鏡**；**每一鏡＝一支自洽小電影的完整規格**。每鏡必交四件。輸出：`out_source/shot_pieces/shot_NN/`。**禁**週記「每天一鏡」；**禁**抽象無字空圖；靜幀須可讀繁中。  
+**自洽：** 單獨抽出 `shot_K` 四件，應能做出該鏡小片；勿「同上」「見檔首未抄進本鏡 res」「承接上鏡未結束的 layer」。
+
+---
+
+## 2. 貼給模型的輸入（人備好再貼）
+
+| 必帶 | 內容 |
+|------|------|
+| **定題** | `topic/CURRENT.md` 或標題＋主角〔名〕（不限 top10｜長片＞180s） |
+| **講稿** | `audio/narration_*.txt` 全文（保留 `|毫秒` 若有） |
+| **產品 ID** | `goods/week/<slug>` 的 slug 字串 |
+| **肖像／庫 slug** | **選配**（匯報可不掛；禁因缺頭擋件） |
+
+| 選帶 | 用途 |
+|------|------|
+| 舊版 `shot_pieces/shot_NN/*` 或整本 memo | **改版**：結構不變，只改文案／鏡數／資源；**仍按鏡交四件** |
+| TTS 分段長度或試聽稿 | 校準各鏡表頭 `（MM:SS – MM:SS）`（片長以口播 cue 為準） |
+| K05 已定的 Commons URI | 寫入 `_memo_header` RES 表，**並抄進各鏡 `res.md`／compose.resources**（本鏡自洽） |
+
+---
+
+## 3. 產出格式（硬｜缺一＝不可入庫｜**主＝每鏡四件**）
+
+目錄樹（交件根＝`out_source/shot_pieces/`）：
+
+```text
+shot_pieces/
+  _memo_header.md          ← 檔首（產品ID／肖像／RES 總表｜一次）
+  shot_01/
+    narration.txt          ← 本鏡旁白件（口播原文；可含 |毫秒）
+    memo.md                ← 僅本鏡「## 分鏡 1｜…」章
+    compose.json           ← 僅本鏡 shots[0]＋本鏡用到的 resources
+    res.md                 ← 本鏡 RES／SHOT-PLATE 表
+  shot_02/ …
+```
+
+### 3.1 `_memo_header.md`（一次）
+
+```markdown
+# P05 分鏡備忘卡（v14｜橫板 16:9 滿幅實底 #F6F3EC｜長片＞180s）｜〔主角名〕｜〔本集短題〕
+- **產品ID**：`<slug>`
+- **肖像／庫 slug**：選配（可空｜不限 top10）
+
+## 動畫後製總規範（plate-only｜2026-12-09）
+- **背景板（ffmpeg 圖層 1）**：1920×1080，`#F6F3EC`
+- **OpenArt**：每鏡 → `SHOT-NN-PLATE`（滿幅實底；肖像／logo／圖表**入畫**）
+- **製作單位（硬）**：**一鏡＝一個獨立合成單元**
+- **圖層 2**：只寫 `SHOT-NN-PLATE` 進出（本鏡 `00:00` 起）；**禁 RES／URI 疊層**
+- **不擋產線**：缺肖像庫／庫 slug／舊 RES → WARN，禁自造卡门
+```
+
+### 3.2 每鏡 `memo.md`（結構固定｜一檔一鏡）
+
+```markdown
+## 分鏡 N｜〔段名〕（MM:SS – MM:SS）
+
+- **對應講稿**：…（關鍵數字日期勿省｜與同鏡 narration.txt 一致）
+- **UI 版面配置與動畫拆層**：
+  - **背景板**：`#F6F3EC`（ffmpeg｜非生圖）
+  - **OpenArt 資源**：`SHOT-NN-PLATE`｜標題＋①②③＋主圖表（滿幅實底 `#F6F3EC`）
+  - **圖層 2（進出背景板｜本鏡 0:00）**：
+    - `00:00` ＋ `SHOT-NN-PLATE` ＋ `effect` ＋ **`x=0 y=0 w=1920 h=1080`**
+  - **動畫節奏建議**：…（**只用本鏡 `00:xx`**）
+  - **成片底欄**：…
+- **AI 視覺生成 Prompt**：
+  > （見 §4 固定殼；要畫元素入畫；禁 RES 軸）
+```
+
+講稿「另篇／下階」→ **獨立一鏡四件**。結尾鏡標題含「結尾｜帶走這兩件」。
+
+### 3.3 每鏡 `compose.json`（一檔一鏡｜禁整片 shots[]）
+
+```json
+{
+  "schema": "worldlens.storyboard_compose/v1",
+  "slug": "<slug>",
+  "canvas": { "w": 1920, "h": 1080, "bg": "#F6F3EC", "fps": 25 },
+  "resources": { "SHOT-NN-PLATE": { "kind": "openart_plate" } },
+  "shots": [ { "id": N, "name": "…", "t0": "00:00.000", "t1": "00:xx.000", "layers": [ ] } ],
+  "piece": { "shot_id": N, "kind": "shot_piece" }
+}
+```
+
+- `resources`／`shots` **只含本鏡**；他鏡資料勿塞進本檔。
+- JSON 細節見 `分鏡合成機械軸.md`。
+
+**JSON 禁（硬｜寫錯＝工人對不上）**
+
+- **禁** `duration_sec`／`global_in`／`global_out`／全片單一時間軸
+- **禁** `layers[].in.at` 用全片絕對秒；**必** `MM:SS.sss` **本鏡相對**
+- **禁** 自創 schema；**必** `worldlens.storyboard_compose/v1`＋`canvas`＋`shots[].id`
+- **禁** 把 6～8 鏡全塞進同一個 `compose.json`（那是工人 assemble 後的整檔）
+
+### 3.4 每鏡 `narration.txt`／`res.md`
+
+- **narration.txt**：本鏡口播全文（與 memo「對應講稿」對齊；可含 `|毫秒`）
+- **res.md**：本鏡 `SHOT-NN-PLATE`（可註「plate-only｜無 RES」）
+
+### 3.5 相容（非正路）
+
+若工具一次只能吐單檔，可另附整份 `storyboard_memo_v14.md`＋檔尾 compose；入庫後本機 `--export` 拆成件。**評分仍以件齊為準。**
+
+---
+
+## 4. AI 視覺生成 Prompt｜固定殼（每鏡必套、只替換〔〕內容）
+
+> 扁平商業資訊圖元素（非抽象藝術、非無字 logo），16:9 橫板滿幅資訊圖，實底畫布色 #F6F3EC 奶油米（禁透明底、禁棋盤格、禁純白底）。主視覺偏上與中部、底部留白給字幕；勿縮成小方塊置中。字級硬規（必守）：標題超大粗體置頂；標題下三條要點字級加大（約標題六至七成）、禁細小字；圖表錨點與數字粗體大標；手機可讀。**上方居中超大標題「〔標題〕」（必畫字）。標題下三條大字要點「①…」「②…」「③…」（必畫字）。**中部：（〔圖表敘述＋每節點繁中大字標籤／數字〕，必畫字）。肖像／logo 若需要 → **直接畫進本圖**（禁另層 RES）。低飽和海軍藍／霧金／鼠尾草。無描邊外框。繁中大字清晰可讀、資訊完整。Flat infographic on solid cream canvas #F6F3EC. Do NOT paint resolution, coordinates, or file-format text into the image.
+
+**禁：** 透明／RGBA 鏤空／棋盤格／純白底；禁「無文字」「勿寫字」；**禁**把 `x∈…`、`1920×1080 PNG`、解析度等規格字寫進 Prompt 當會入畫的句子（模型會畫成正文）。compose 落點 px 只寫 JSON／圖層 2。
+
+---
+
+## 5. 雙時鐘對照（硬｜易錯）
+
+| 寫在哪 | 用什麼時鐘 | 例 |
+|--------|------------|-----|
+| 鏡標題 `（… – …）` | **全片**口播錨點 | `（03:12 – 03:55）` |
+| **圖層 2** 每條 `00:xx` | **本鏡 0:00** | 全片 `03:26` 且本鏡自 `03:12` 起 → 圖層 2 寫 **`00:14`** |
+| JSON `layers[].in.at` | **同圖層 2**（本鏡相對） | `"at": "00:14.000"` |
+
+工人：**每鏡獨立渲染** → 人眼審 `storyboard_shots/shot_NN.mp4` → 通過後才合併 `yt_upload.mp4`。**禁**臆造全片時間比例縮放。
+
+**動畫節奏建議｜反例（禁）**：圖層 2 已寫 `00:14`，同段又寫「00:14（全片 03:26）」當兩套時鐘混在一起；或 JSON `global_in: 204` 搭配鏡內 `in.at: 0`。
+
+---
+
+## 6. 資源（摘要｜plate-only）
+
+- 每鏡 OpenArt 盤：**`SHOT-NN-PLATE`**（圖層 2 唯一准許）。
+- **禁** compose `RES-*`；缺肖像庫／slug **不擋**交件。
+
+---
+
+## 7. 自檢（交件前）
+
+- [ ] 鏡數 6～8，階段章非週記
+- [ ] **每鏡四件齊**：`narration.txt`／`memo.md`／`compose.json`／`res.md`
+- [ ] 每鏡 compose **只含本鏡**＋**僅** `SHOT-*-PLATE`
+- [ ] 圖層 2 時間皆 **≤ 本鏡長度**、自 `00:00` 起
+- [ ] 每鏡 AI Prompt 套 **實底 `#F6F3EC` 固定殼**＋繁中入畫
+- [ ] 每鏡 compose `in.at` 與 memo 一致、**無** `global_*`／`RES-*`
+- [ ] `SHOT-NN-PLATE` **含整數 `x y w h`**（預設滿幅）
+- [ ] 結尾鏡 01／02 雙欄；標題圈禁「一週」系列名
+
+---
+
+## 8. 入庫後（人／工人，非外 AI）
+
+1. 件包放 `goods/week/<slug>/out_source/shot_pieces/` → O25 匯入（或 `flash_external_ai_import --dir goods/week/<slug>/out_source`）
+2. 工人組整檔：`flash_shot_pieces.py --slug <id> --assemble`
+3. `flash_storyboard_compose_intake.py --slug <id> --validate`（或 `--intake`）
+4. split／OpenArt → `flash_storyboard_openart.py --doc …`
+4. `week_capcut_worker.py --run goods/week/<slug> --render-shots` → 審各鏡 → `--merge-shots`
+
+## memo 寫作規範（摘錄）
+<!-- 正本：ops/template/WEEK/prompts/分鏡memo寫作規範.md｜P05 memo｜2026-12-03 -->
+# P05｜分鏡 memo 寫作規範（`storyboard_memo_v14.md`）
+
+**適用：** 匯報 `goods/week/<slug>/deliver/storyboard_memo_v14.md`  
+**讀者：** 外 AI、編輯、PM  
+**配套：** 工序口徑 `分鏡prompt.md`｜合成 `分鏡合成機械軸.md`｜版面 `short畫面佈局prompt.md`  
+**外 AI：** `prompts/P05_分鏡外AI告示.md` ＋ `分鏡外AI再製prompt.md`（**分鏡獨立**出片、審核後合併；禁一次過全片時間軸）
+
+---
+
+## 1. 核心原則（硬）
+
+1. **一稿正本**：memo 寫完即給產線；**禁** Agent／工人為 OpenArt「拆句改檔」。
+2. **叙述與機械軸並行**：人讀 **memo**；工人疊層 **`storyboard_compose.v1.json`**（時間／effect **只認 JSON**）。
+3. **圖層（硬｜2026-12-09）**：**背景板**＝`#F6F3EC`；**OpenArt**＝`SHOT-NN-PLATE`（標題①②③＋圖表／肖像／logo **一律入畫**）；**圖層 2 只寫盤進出**（禁 `RES-xx` URI 疊層｜OpenArt 合不了）。
+4. **同一畫面可寫兩遍**：圖層 2 與 **AI Prompt** 可重複；要畫的元素寫進 Prompt，**勿**另開 RES 軸。
+
+---
+
+## 2. 檔名與前置
+
+| 項目 | 規範 |
+|------|------|
+| 路徑 | `goods/week/<slug>/deliver/storyboard_memo_v14.md` |
+| 標題行 | `# P05 分鏡備忘卡（v14｜橫板 16:9 畫布實底 #F6F3EC）｜…` |
+| 前置 | P01 定題、P02 講稿已定或近定 |
+| 鏡數 | **6～8**；講稿「另篇／下階」→ 獨立一鏡 |
+
+---
+
+## 3. 檔首必備（全片一次）
+
+```markdown
+## 動畫後製總規範（plate-only｜2026-12-09）
+- **背景板（ffmpeg）**：成片 **1920×1080（16:9）**，底 **`#F6F3EC`**
+- **OpenArt**：每鏡一張 **滿幅實底** → `shot_pieces/…/plate.png` → **`SHOT-NN-PLATE`**
+- **圖層 2**：只寫 **`SHOT-NN-PLATE`** 進出（本鏡 `00:00` 起）；**禁** RES／URI 疊層
+- **雙時鐘**：表頭 `（MM:SS – MM:SS）`＝全片錨點；圖層 2 ＝本鏡相對
+- **肖像／logo／圖表**：寫進各鏡 OpenArt Prompt **入畫**；匯報可不掛 portrait／庫 slug（**不擋**產線）
+```
+
+---
+
+## 4. 每鏡必備欄位（硬）
+
+```markdown
+## 分鏡 N｜〔段名〕（00:00 – 00:xx）
+
+- **對應講稿**：…（關鍵數字／日期勿省）
+- **UI 版面配置與動畫拆層**：
+  - **背景板**：`#F6F3EC` 全幅（compose；memo 一句即可）
+  - **OpenArt 主視覺（資源）**：`SHOT-NN-PLATE`｜標題＋①②③＋主圖表（**滿幅實底 `#F6F3EC`**；Prompt 見下）
+  - **圖層 2（動態合成｜進出背景板｜本鏡 0:00）**：
+    - `00:00` ＋ **`SHOT-NN-PLATE`** ＋ `effect` ＋ **`x=0 y=0 w=1920 h=1080`**
+  - **動畫節奏建議**：與圖層 2 對齊（供人眼；**工人只認 JSON**）
+  - **成片底欄**：階段進度 …｜…
+- **AI 視覺生成 Prompt**：…（一整段；肖像／logo／圖表入畫；禁 RES 軸）
+```
+
+### 畫面內容（每鏡）
+
+- 短標題、①②③ 要點、主圖表節點標籤：**須入畫、可讀繁中、字級加大**（見 `分鏡prompt.md`）
+- **禁**抽象無字圖、透明／RGBA 鏤空底、純白底、棋盤格
+
+---
+
+## 5. AI 視覺生成 Prompt（套殼）
+
+在固定殼上填入本鏡標題、要點、圖表文案；**必**含實底 `#F6F3EC` 與末句  
+`Flat infographic on solid cream canvas #F6F3EC. Do NOT paint resolution, coordinates, or file-format text into the image.`
+
+固定殼正文見 **`分鏡prompt.md` §「AI 視覺生成 Prompt｜固定殼」**。
+
+- 頭像／logo／數字 **畫進 Prompt**；**禁**另層 RES
+- **禁** `transparent PNG`／`x∈…`／解析度字串寫進會入畫的 Prompt 句
+
+---
+
+## 6. 交件清單（與 memo 同批）
+
+| 產物 | 誰寫 | 說明 |
+|------|------|------|
+| `storyboard_memo_v14.md` | 人／外 AI | 本規範 |
+| `storyboard_compose.v1.json` | 人／Vertex／intake | 每鏡 **僅** `SHOT-*-PLATE` layer（plate-only） |
+| `storyboard_openart_batches/batch_NN.md` | split 或手貼 | 正文＝各鏡 AI Prompt |
+| `shot_pieces/…/plate.png` | OpenArt 工人 | 登 `SHOT-NN-PLATE` |
+
+**MISS 條件：** 無 compose／無 plate layer／無 OpenArt Prompt。**不**因缺 RES／portrait／庫 slug 擋線。
+
+---
+
+## 7. 產線讀 memo（執行時、不改字）
+
+| 階段 | 行為 |
+|------|------|
+| OpenArt | `--doc` batch／memo 鏡段；剥 URI 後生 **`shot_NN.png`→`SHOT-NN-PLATE`** |
+| compose intake / validate | 自動剝 RES；只驗 `SHOT-*-PLATE`；slug 自動對齊 |
+| 預覽 | `--compose-overlays --preview-sec N`；全鏡 `--render-shots` → `--merge-shots` |
+
+---
+
+## 8. 禁（寫 memo）
+
+- 用週記式「每天一鏡」取代階段章
+- compose／圖層 2 寫 `RES-*`／URI 疊層
+- 因缺肖像庫／庫 slug 自造卡门擋拆鏡／成片
+- 改 memo 方便工人（拆檔＝工人責任）
+
+---
+
+## 9. 範本實例
+
+集內參考：`goods/week/2026-12-05_celeb-slot-host-22adae/deliver/storyboard_memo_v14.md`（**實底固定殼**）；`f27b4d`＝舊透明殼範例，勿再套。
+
+## 分鏡prompt（摘錄）
+<!-- 正本：ops/template/WEEK/prompts/分鏡prompt.md｜匯報 P05｜2026-12-03｜16:9 透明元素＋公開資源 URI -->
+# 分鏡
+
+# PROMPT｜匯報｜P05b 分鏡正文（storyboard memo）
+
+前置：**P01 已定題**｜**P02 講稿已定或近定**。  
+**寫 memo 正本（硬）**＝`分鏡memo寫作規範.md`（結構／欄位／交件／禁則）。  
+版面硬規＝`short畫面佈局prompt.md`（P05a）。本檔＝工序口徑＋固定殼（P05b）。  
+**外 AI 整份再製（硬｜2026-12-04）**＝先貼 **`prompts/P05_分鏡外AI告示.md`** ＋ **`分鏡外AI再製prompt.md`** ＋講稿／定題／**正確 slug**；產物進 `out_source/`。**分鏡獨立製作→審各鏡→合併**；禁全片 master 時間軸／`global_in`／`duration_sec`。
+
+## 取消禁字（硬｜首條｜2026-12-02）
+
+- **取消**一切「禁字／無文字／無長文／少文字硬／只許幾何暗示」口徑。
+- 靜幀 **必須有可讀繁中**：短標題、①②③ 要點、節點／數字標籤——以人眼掃得懂為準。
+- **禁**在「AI 視覺生成 Prompt」裡再寫「無文字段落」「無可讀長文」「勿寫字」等導致抽象空圖的句子。
+- 仍要：數字／專名準；少套話；**禁抽象無字 logo 畫**。
+
+## 本步產出
+
+- **正本（產線讀）：** `deliver/storyboard_memo_v14.md`＋`deliver/storyboard_compose.v1.json`
+- **分鏡獨立件（外 AI／人眼改單鏡｜硬｜2026-12-04）：** `deliver/shot_pieces/shot_NN/{narration.txt,memo.md,compose.json,res.md}`  
+  - 拆：`flash_shot_pieces.py --slug <id> --export`｜組：`--assemble`
+  - 外 AI 交件正路＝`out_source/shot_pieces/`（**禁**只交整份講稿／memo／compose 當唯一產物）
+- **鏡數：** **6～8**；講稿「另篇／下階」→ **獨立一鏡**
+- **命名：** 開場｜日常連結｜階段…｜（可選）下階｜結尾兩件
+
+## 口徑（硬）
+
+- **階段章**；禁按日七鏡週記。
+- 每鏡對應講稿（關鍵數字／日期勿省）。
+- **資訊圖優先：** 可掃讀圖＋字；不是裝飾抽象畫。
+- **成片另疊：** ASS 歌詞可後製；靜幀以資訊清楚為先（標題／要點／標籤**須入畫**）。
+- **動畫友善（硬｜2026-12-09）：** ffmpeg **圖層 1**＝滿幅 `#F6F3EC`；OpenArt 主視覺 **同色滿幅實底**。**圖層 2 只准 `SHOT-NN-PLATE`**（禁 RES／URI 疊圖｜OpenArt 合不了外部資源）。
+
+## 靜幀畫布（硬｜2026-12-04）
+
+- **比例（硬）：** **橫板 16:9**＝**1920×1080**（YouTube 橫片安全區）；**廢** 1:1 滿幅中卡生圖。各鏡同一比例。
+- **生圖＝畫布實底（硬）：** OpenArt 輸出 **滿幅實底 `#F6F3EC`／RGB(246,243,236)**（與 ffmpeg 圖層 1 同色）；**禁**透明／RGBA 鏤空／棋盤格／純白底。
+- **構圖（硬｜寫進 Prompt 用白話，禁座標公式）：** 主視覺偏上與中部、底部留白給 ASS 歌詞；勿縮成小方塊置中。**禁**把 `x∈…`、`1920×1080 PNG`、解析度／檔名等**規格字畫進畫面**（模型會當正文繪出）。compose 落點 px 只寫在 **圖層 2／JSON**（見 `分鏡合成機械軸.md`），**不寫進** AI 視覺 Prompt。
+- **雙時鐘（硬）：** 鏡標題 `（MM:SS – MM:SS）`＝**全片**錨點；**圖層 2** 與 compose JSON `layers[].in.at`＝**本鏡 `00:00` 起**（全片 `03:26`、本鏡自 `03:12`→圖層 2 寫 `00:14`）。「動畫節奏」可括註全片時間供編輯。
+- **入庫／成片（硬）：** OpenArt → **`shot_pieces/…/plate.png`** 登 **`SHOT-NN-PLATE`**；ffmpeg **圖層 1**＝`#F6F3EC`；**圖層 2**＝**僅**盤 `in`/`out`＋**`x y w h`**（見 `分鏡合成機械軸.md`）。肖像／logo／圖表 → **畫進 Prompt／plate**。
+- **盤落點（硬）：** JSON **必寫** `SHOT-NN-PLATE` 整數 `x y w h`；新稿預設 **`0 0 1920 1080`**。**禁** RES 層；**禁**缺 plate 因 portrait／slug 卡门。
+- **字級（硬｜手機可讀）：** 標題**超大粗體**置頂；①②③ 要點約標題**六至七成**、**禁細小字**；圖表錨點／數字**粗體大標**。
+- **禁外框**（金／描邊／相框／卡框／螢幕框）。
+- **必須中文 Prompt**（可末句英補：solid cream canvas `#F6F3EC`；**禁**寫 `transparent PNG`／座標公式進 Prompt）。
+
+## memo 一稿｜產線分流（硬｜2026-12-03）
+
+寫作結構／欄位模板／交件清單／禁則 → **`分鏡memo寫作規範.md`**（P05 memo 正本）。
+
+執行摘要：memo **一字不改給產線**；OpenArt 送前工人剝 URI；compose **只認 JSON**；K05 見 `備公開資源prompt.md`。
+
+## 每鏡畫面必有（硬）
+
+1. **短標題**（中卡標題入畫｜超大）
+2. **①②③ 要點**（入畫｜大字）
+3. **主圖表**＋各錨點**可讀繁中／數字**（大標籤）
+4. 可選相關小圖示；禁無關大頭像搶版
+
+## AI 視覺生成 Prompt｜固定殼（每鏡必套）
+
+> 扁平商業資訊圖元素（非抽象藝術、非無字 logo），16:9 橫板滿幅資訊圖，實底畫布色 #F6F3EC 奶油米（禁透明底、禁棋盤格、禁純白底）。主視覺偏上與中部、底部留白給字幕；勿縮成小方塊置中。字級硬規（必守）：標題超大粗體置頂；標題下三條要點字級加大（約標題六至七成）、禁細小字；圖表錨點與數字粗體大標；手機可讀。**上方居中超大標題「……」（必畫字）。標題下三條大字要點「①…」「②…」「③…」（必畫字）。**中部：（具體圖表＋每節點繁中大字標籤／數字，必畫字）。肖像／logo／角標若需要 → **直接畫進本圖**（禁另層 RES／URI 疊加）。低飽和海軍藍／霧金／鼠尾草。無描邊外框。繁中大字清晰可讀、資訊完整。Flat infographic on solid cream canvas #F6F3EC. Do NOT paint resolution, coordinates, or file-format text into the image.
+
+## 每鏡欄位
+
+```markdown
+## 分鏡 N｜〔段名〕（00:00 – 00:xx）
+- **對應講稿**：…
+- **UI 版面配置與動畫拆層**：
+  - **背景板**：`#F6F3EC`（ffmpeg｜非生圖）
+  - **OpenArt 資源**：`SHOT-NN-PLATE`｜標題＋①②③＋主圖表（滿幅實底 `#F6F3EC`）
+  - **圖層 2（進出背景板｜本鏡 0:00）**：`00:00` 起 ＋ **`SHOT-NN-PLATE`** ＋ `effect` ＋ **`x y w h`**（預設 `0 0 1920 1080`）
+  - **動畫節奏建議**：與圖層 2 對齊…
+  - **成片底欄**：…
+- **AI 視覺生成 Prompt**：（套固定殼；16:9 滿幅實底 `#F6F3EC`；要畫的元素入畫；**禁**透明底；**禁** RES 疊層軸）
+```
+
+## 結尾鏡
+
+- 「結尾｜帶走這兩件」；左右雙欄「01／02」；欄內寫入兩條帶走要旨（可讀短句｜大字）。
+
+## compose 資源（硬｜2026-12-09｜plate-only）
+
+| 層級 | 格式 | 用途 |
+|------|------|------|
+| **本集 compose** | `SHOT-NN-PLATE` | JSON `resources`／`layers[].rid` **唯一准許** |
+| **肖像／logo** | 畫進 OpenArt Prompt | **禁** `RES-*`、禁 `storyboard_refs` 當合成輸入 |
+| **掛庫（選）** | `library_slug` | 匯報長片＞180s｜**可不掛**｜主角不限 top10｜缺肖像 **不擋** |
+
+## 機械軸（硬｜plate-only）
+
+- **必交付：** `deliver/storyboard_compose.v1.json`（schema 見 `分鏡合成機械軸.md`）。
+- **入出點／effect** 只認 JSON；每鏡 **一筆** `SHOT-NN-PLATE`。
+- 工人：`flash_storyboard_compose_intake.py --validate`（自動剝 RES、對齊 slug）。
+
+## 外 AI 再製｜貼什麼、收什麼
+
+| 貼給外 AI | 收回存檔 |
+|-----------|----------|
+| `分鏡外AI再製prompt.md`（任務書）＋講稿＋定題＋slug＋（選）舊 memo／舊件 | **正路：** `out_source/shot_pieces/shot_NN/` 四件＋`_memo_header.md`；匯入後 `--assemble` → 整檔 memo／compose |
+| （相容）同上 | 整份 `storyboard_memo_v14.md`（再 `--export` 拆件） |
+
+改版＝附舊 **件** 或舊 memo，要求 **欄位結構不變**、圖層 2＝**本鏡時鐘**、Prompt＝**px 圖片區**。入庫後 `flash_storyboard_compose_intake --validate` → OpenArt → `--render-shots` 審鏡 → `--merge-shots`。
+
+## 生圖
+
+- 生圖句＝memo「AI 視覺生成 Prompt」原文；送 OpenArt 前工人剝 wikimedia／嵌入句（見 **memo 一稿｜產線分流**）；工人禁再包工序殼。
+- `flash_storyboard_split` → `flash_storyboard_openart.py --doc <batch>`（OpenArt **16:9**；入庫後 cream fill）。
+- 關填色（除錯）：`WEEK_STORYBOARD_CREAM_FILL=0`。
+- OpenArt 出圖後：各鏡登記為 `SHOT-NN-PLATE`；**一鏡多圖素** 可拆多 `rid` 入庫（向量圖、圖表、頭像），禁只當「頭像庫」特例。
+
+## 畫面佈局（摘錄）
+<!-- 正本：ops/template/WEEK/prompts/short畫面佈局prompt.md｜匯報規格｜2026-12-05｜16:9 滿幅實底與 ffmpeg 圖層1 同色 -->
+# 橫板備忘卡佈局 M10
+
+# PROMPT｜匯報｜P05 畫面備忘卡（v14）
+
+前置：**P04 試聽過關**。橫板 **1920×1080**；禁豎版短影音佈局混用。
+
+## 總則
+
+- 成片時長＝口播（**＞180s**｜匯報長片）。
+- **廢必肖像：** 臉／主角圖若需要 → **畫進 OpenArt plate**；**禁**因缺 `portrait.jpg`／庫 slug 擋產線；主角**不限** top10。
+- 視覺類型：**橫板影片資訊層**（頂欄＋中章內容＋底欄歌詞日曆）。
+- **全部畫面禁外框（硬｜2026-12-01）：** 禁金／白／彩邊、矩形描邊、相框、賀卡框、卡片邊線、螢幕框、UI 金線；滿幅內容＋底色，**無邊框裝飾**。
+
+## 版面骨架（成片合成｜≠ OpenArt 靜幀）
+
+| 區塊 | 規格 |
+|---|---|
+| **頂欄** | 成片層：「〔名〕｜國際視野匯報」（禁「的一週」）；圓頭＝選配；**靜幀可不畫頂欄** |
+| **中卡** | 開場章 → **階段段落章**（3～4 段）→ **結尾章**；關鍵段可字重／淡底強調（**禁任何外框線**） |
+| **章內容** | **圖表＋可讀繁中（硬｜取消禁字）**：短標題＋①②③ 要點＋圖表／數字錨；禁抽象無字空圖；套話長文仍少用 |
+| **靜幀輸出（硬｜2026-12-09）** | **16:9（1920×1080）滿幅實底 `#F6F3EC`**；主視覺偏上與中部、**底欄留白給 ASS 歌詞**；**圖層 2 只准 `SHOT-NN-PLATE`**（禁 RES／URI 疊圖）；肖像／logo 入畫；**禁**透明 PNG 主盤／棋盤格 |
+| **結尾兩件** | 左右大區純文案意向；①② **禁 icon**；**禁描邊外框** |
+| **結尾標題字** | 「結尾｜帶走這兩件」（禁「刺」「收束」當大標） |
+| **底欄（成片）** | **歌詞一行＝ASS（P04）**＋可選階段進度格；**禁畫進 OpenArt 靜幀** |
+| **進度格** | 標階段名（例「空窗｜定錨｜帶走」）；**禁** 7 日曆按日亮燈 |
+
+## Icon 規則
+
+- 只放本段點到的人／品牌（入畫即可）；**無**必掛庫頭。
+- **禁一切外框線／描邊矩形**；內容勿貼螢幕邊。
+- **歌詞＝合成層（硬）：** AI 靜幀 **禁**預留歌詞色帶／底欄空白／進度格；勿用「給歌詞留白」壓縮中卡。
+
+## 時軸
+
+- 章切換＝語音時間＋講稿 `|毫秒` 停頓。
+- 歌詞翻頁＝同一句子內分頁時長（字數權重）。
+
+## 資產
+
+- 付費新頭像：記帳；同人 **只重用庫**。
+- **公開資源：** 分鏡 Prompt 可嵌入 Commons／Wiki **直連 URI**（見 `分鏡prompt.md`）；後製拆層對位。
+
+- **工人（橫板）：** `package_episode` → `make_yt_video --lyrics`（**禁 `--vertical`**）或 run 內 `render_preview_memo.py`（備忘卡 v14；待每集腳本）。
+- **參考：** `preview_memo_v14_full.mp4`｜`week_lyric_display.py`｜`keep_markup.py`
+
+## 合成機械軸（摘錄）
+<!-- 正本：ops/template/WEEK/prompts/分鏡合成機械軸.md｜P05 合成工人｜2026-12-09 廢 RES 疊層 -->
+# P05｜分鏡合成機械軸（工人唯一可執行格式）
+
+## 分工（硬）
+
+| 給人看 | 給工人看 |
+|--------|----------|
+| `storyboard_memo_v14.md` 叙述、講稿對照、OpenArt 長 Prompt（**一稿不改**） | **`deliver/storyboard_compose.v1.json`**（本檔 schema） |
+| 鏡內 **圖層 2** ＝**OpenArt 盤**進出背景板 | **每鏡 `layers[]`** 只含 `SHOT-NN-PLATE`（`in`／`out`／`effect`） |
+
+## 圖層語意（硬｜memo ↔ compose）
+
+| 名稱 | 是什麼 | compose 怎麼寫 |
+|------|--------|----------------|
+| **背景板**（memo 勿叫「圖層 1 生圖」） | ffmpeg `color`＝`canvas.bg`（例 `#F6F3EC`） | **不**進 `layers[]` |
+| **OpenArt 滿幅資訊圖** | 本集 `shot_pieces/…/plate.png`；**實底 `#F6F3EC`**；登記 **`SHOT-NN-PLATE`** | `resources` 一筆 ＋ `layers[]` **僅此一筆**（常 **滿幅 1920×1080**） |
+
+### 廢 RES／URI 疊圖（硬｜2026-12-09）
+
+- **OpenArt 無法**把 Commons／logo **URI** 合成進生圖工作流。
+- **compose 禁** `RES-*`：`resources`／`layers[].rid` **只准** `SHOT-NN-PLATE`（`kind=openart_plate`）。
+- 肖像、logo、圖表、數字 → **畫進 OpenArt Prompt／plate 畫面**；**禁**另層 RES 疊加、禁 `storyboard_refs` 當合成輸入。
+- 舊稿若仍有 `RES-*`：合成工人可略過或當相容；**新寫必 plate-only**。
+
+**禁**只靠自然語言跑合成；**缺 OpenArt 盤的 `layers[]` 進出**＝與背景板脫節。無 compose JSON＝工人 **MISS**。寫 memo：**`分鏡memo寫作規範.md`**。
+
+### 實底（硬）
+
+- **圖層 1：** ffmpeg **背景板** `canvas.bg`＝`#F6F3EC`。
+- **OpenArt `SHOT-NN-PLATE`：** **滿幅實底 `#F6F3EC`**；主標題①②③＋圖表**須入畫**；**禁**透明／RGBA 鏤空／棋盤格。
+- **舊片相容：** `WEEK_STORYBOARD_CREAM_FILL=1`／透明舊盤僅救舊 `goods`；**新寫禁透明主盤**。
+
+## 審片／試剪正本（硬）
+
+- **正確作法**＝`deliver/storyboard_compose_preview_<秒數>s.mp4`（`week_capcut_worker --compose-overlays --preview-sec N`）。
+- 含：**圖層 1 背景板** ＋ **OpenArt 盤 `in/out`**（與 compose 同一時鐘）。
+- **旁路試剪**＝`storyboard_capcut_preview.mp4`（粗看節奏／歌詞，**不作**成片審核依據）。
+
+## 產物路徑
+
+- `goods/week/<slug>/deliver/storyboard_compose.v1.json`
+- OpenArt 成片：`deliver/shot_pieces/shot_NN/plate.png` → `SHOT-NN-PLATE`
+
+## Schema：`worldlens.storyboard_compose/v1`（plate-only）
+
+```json
+{
+  "schema": "worldlens.storyboard_compose/v1",
+  "slug": "<產品ID>",
+  "canvas": { "w": 1920, "h": 1080, "bg": "#F6F3EC", "fps": 25 },
+  "resources": {
+    "SHOT-01-PLATE": {
+      "reuse_key": "openart-<slug>-shot-01",
+      "kind": "openart_plate",
+      "uri": "deliver/shot_pieces/shot_01/plate.png",
+      "title": "鏡1 OpenArt 滿幅資訊圖",
+      "local_ref": "deliver/shot_pieces/shot_01/plate.png"
+    }
+  },
+  "shots": [
+    {
+      "id": 1,
+      "name": "開場｜雙軌定案總覽",
+      "t0": "00:00.000",
+      "t1": "00:34.000",
+      "layers": [
+        {
+          "rid": "SHOT-01-PLATE",
+          "z": 10,
+          "x": 0,
+          "y": 0,
+          "w": 1920,
+          "h": 1080,
+          "in": { "at": "00:00.000", "effect": "fade", "dur_sec": 0.3 },
+          "out": { "at": "00:34.000", "effect": "cut", "dur_sec": 0 }
+        }
+      ]
+    }
+  ]
+}
+```
+
+### 欄位（硬）
+
+- **時間（硬｜本鏡 0:00）：** 表頭 `（MM:SS–MM:SS）`＝全片編輯錨點；**`layers[].in.at` / `out.at` 一律本鏡相對**（`00:00` 起）。工人＝**每鏡獨立渲染再 concat**；片長＝該鏡口播 cue 實長。
+- **動畫結束≠鏡結束（硬）：** `out.at` 標運鏡結束；口播更長則凍結至 cue 結束。
+- **口播切鏡（硬）：** 逐鏡 `--render-shots` **唯** memo **`對應講稿`** 對齊 TTS chunk。
+- **落點（硬）：** 每條 `layers[]`（僅 `SHOT-NN-PLATE`）必整數 **`x` `y` `w` `h`**；新稿預設 **`0 0 1920 1080`**。
+- **effect：** `cut`｜`fade`｜`slide_left`｜`slide_up`｜`scale_in`｜`ken_burns`（僅 `openart_plate`）。
+- **kind（新稿）：** 只准 `openart_plate`。
+- **禁：** `RES-*`、`commons` URI 疊層、`storyboard_refs` 當合成輸入、`duration_sec`／`global_in`／`global_out`。
+
+## 外 AI 產出規則（與 memo 並存）
+
+1. 照 `分鏡prompt.md` 寫完整 memo（人眼＋OpenArt Prompt；**要畫的元素寫進 Prompt，勿另開 RES**）。
+2. **另輸出** `storyboard_compose.v1.json`：每鏡 **一個** `SHOT-NN-PLATE` resource ＋ **一條** layer。
+3. memo 圖層 2 **只寫** `SHOT-NN-PLATE` 進出；**禁** `RES-xx` 淡入敘事當合成軸。
+
+## 工人鏈
+
+```bash
+OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/flash_storyboard_compose_intake.py \
+  --slug <產品ID> --validate
+
+OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/week_capcut_worker.py \
+  --slug <產品ID> --compose-overlays --preview-sec 8
+```
+
+任務：只輸出上述 **兩個** FILE 段（一整份 memo＋一整份 compose）；勿逐鏡拆檔、勿生圖、勿 ffmpeg、勿 OpenArt CLI。

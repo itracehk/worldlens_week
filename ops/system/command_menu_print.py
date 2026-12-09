@@ -451,9 +451,9 @@ def render_o25_app_guide_html() -> str:
             "手改優先；Gemini 分散上傳 prompts＝餵法 A",
         ),
         (
-            "工序索引",
+            "工序索引＋Plan B",
             "<code>prompts/00_手動工序索引.md</code>",
-            "手動分檔逐步表＝餵法 B",
+            "手動分檔＝餵法 B｜<strong>Plan B</strong>＝K00 後手替檔＋①M01／③M10／CapCut 蓋 yt_upload（H00）",
         ),
         (
             "階段 bundle",
@@ -475,7 +475,27 @@ def render_o25_app_guide_html() -> str:
         (
             "看工序 I/O",
             "點表各格",
-            "輸入／CLI／輸出；正本 <code>flash_step_io.py</code>",
+            "輸入／何時／如何用／CLI／輸出；正本 <code>flash_step_io.py</code>",
+        ),
+        (
+            "Plan B 純手工",
+            "口令 <b>H00</b>／頁底「純手工」組｜workshop ①M01／③M10",
+            "K00→手替 topic／講稿／memo／compose／plate／mp3／mp4→TTS／ffmpeg；可 CapCut 手剪 yt_upload 再發佈；不靠寫作 AI",
+        ),
+        (
+            "寫作／製圖 AI 切換",
+            "頂欄【寫作AI】或改 <code>write_ai.config.json</code>",
+            "寫作＝provider／stages.topic|narration|storyboard；製圖＝stages.plates（openart｜vertex）｜可關＝走 Plan B",
+        ),
+        (
+            "選題／寫稿／分鏡 CLI",
+            "①②③格彈層【CLI｜複製】",
+            "<code>flash_write_ai_run --stage topic|narration|storyboard</code>",
+        ),
+        (
+            "製圖 L38 CLI",
+            "workshop【L38】／③製圖",
+            "<code>flash_plates_run --slug …</code>（讀 stages.plates）",
         ),
         (
             "外 AI 選題／寫稿",
@@ -485,7 +505,7 @@ def render_o25_app_guide_html() -> str:
         (
             "外 AI 分鏡／頭像",
             "③格【外AI分鏡／外AI頭像】",
-            "同上；本機製＝OpenArt CLI",
+            "同上；本機製圖另見 L38／stages.plates",
         ),
         (
             "口令複製",
@@ -496,6 +516,43 @@ def render_o25_app_guide_html() -> str:
             "省力層",
             "<a href=\"#lc-o25-sidecar\">9038／9037</a>",
             "選配；沒開仍可終端＋Finder",
+        ),
+    )
+    rows_write_ai = (
+        (
+            "改供應商（正本）",
+            "手改 <code>ops/template/WEEK/write_ai.config.json</code>",
+            "何時：要換 Cursor／Vertex／OpenArt；不必跑 py",
+        ),
+        (
+            "K01 選題",
+            "<code>flash_write_ai_run --stage topic --slug … --emit</code>",
+            "何時：已有產品目錄要自動選題",
+        ),
+        (
+            "K03 寫稿",
+            "<code>flash_write_ai_run --stage narration --slug … --emit</code>",
+            "何時：題已定要寫講稿",
+        ),
+        (
+            "P05 分鏡",
+            "<code>flash_write_ai_run --stage storyboard --slug … --no-export</code>",
+            "何時：講稿齊要寫整檔 memo＋compose（不拆鏡）",
+        ),
+        (
+            "L36 拆鏡",
+            "<code>flash_shot_pieces --slug … --export</code>",
+            "何時：P05 後、製圖前；$0",
+        ),
+        (
+            "L38 製圖",
+            "<code>flash_plates_run --slug … [--shot N]</code>",
+            "何時：要 plate.png；分派讀 stages.plates",
+        ),
+        (
+            "只重渲 plate",
+            "<code>week_plate_layout --slug … --render-shots</code>",
+            "何時：已有 plate_layout；$0 不燒 Vertex",
         ),
     )
     feed = (
@@ -528,6 +585,23 @@ def render_o25_app_guide_html() -> str:
         "<th>要做的事</th><th>在哪</th><th>備註</th></tr></thead><tbody>"
     )
     for a, b, c in rows_use:
+        parts.append(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>")
+    parts.append("</tbody></table>")
+    parts.append(
+        '<h4 class="lc-survival-h" style="margin:12px 0 6px;font-size:13px">'
+        "寫作／製圖 AI｜CLI 何時用</h4>"
+    )
+    parts.append(
+        '<p class="meta ops-cmd-hint" style="margin:0 0 6px">'
+        "正本設定＝<code>write_ai.config.json</code>；頂欄按鈕／"
+        "<code>write_ai_config.py</code>＝同檔讀寫。"
+        "各格彈層另有【何時用】【如何用｜CLI】。</p>"
+    )
+    parts.append(
+        '<table class="lc-survival-tbl"><thead><tr>'
+        "<th>要做的事</th><th>CLI／路徑</th><th>何時</th></tr></thead><tbody>"
+    )
+    for a, b, c in rows_write_ai:
         parts.append(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>")
     parts.append("</tbody></table></section>")
     return "\n".join(parts)

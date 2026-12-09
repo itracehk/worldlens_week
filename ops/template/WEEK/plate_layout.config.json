@@ -1,0 +1,53 @@
+{
+  "schema": "worldlens.plate_layout_config/v1",
+  "note": "plate 字級／色／字型／間距只認本檔（禁 py hardcode；改完 --slug --render-shots 重渲）",
+  "canvas": { "w": 1920, "h": 1080, "bg": "#F6F3EC" },
+  "colors": {
+    "ink": "#1C2430",
+    "muted": "#5A6470",
+    "accent": "#244878",
+    "bar": "#466E96",
+    "card": "#FFFFFF",
+    "card_outline": "#DCD6CC",
+    "bar_track": "#E6EAEE",
+    "step_fill": "#ECF2F8"
+  },
+  "fonts": {
+    "candidates": [
+      { "path": "/System/Library/Fonts/PingFang.ttc", "index": 1, "note": "TC Regular" },
+      { "path": "/System/Library/Fonts/PingFang.ttc", "index": 2, "note": "SC Regular" },
+      { "path": "/System/Library/Fonts/PingFang.ttc", "index": 0, "note": "HK Regular" },
+      { "path": "/System/Library/Fonts/STHeiti Medium.ttc", "index": 0 },
+      { "path": "/System/Library/Fonts/Supplemental/Songti.ttc", "index": 0 },
+      { "path": "/Library/Fonts/Arial Unicode.ttf" },
+      { "path": "/System/Library/Fonts/Hiragino Sans GB.ttc", "index": 0 }
+    ],
+    "sizes": {
+      "title": 72,
+      "bullet": 52,
+      "label": 46,
+      "note": 42,
+      "footer": 32
+    }
+  },
+  "layout": {
+    "margin_x": 80,
+    "safe_bottom": 100,
+    "footer_h": 44,
+    "title_line_h": 84,
+    "bullet_line_h": 62,
+    "bullet_gap": 4,
+    "after_title_gap": 6,
+    "after_bullets_gap": 10,
+    "bars": {
+      "row_h_min": 64,
+      "row_h_max": 96,
+      "bar_h": 36,
+      "note_col_w": 240,
+      "label_col_frac": 0.3,
+      "gap": 16
+    },
+    "two_col": { "label_line_h": 52, "note_line_h": 46 },
+    "steps": { "label_line_h": 52, "note_line_h": 46 }
+  }
+}

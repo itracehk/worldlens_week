@@ -65,7 +65,11 @@ _RUNTIME_K03 = [
 ]
 
 _DEPS_WRITE_AI = [
-    "cursor-sdk + ops/secrets/.../cursor_api_key 或 CURSOR_API_KEY",
+    "write_ai.config.json｜寫作 provider＝cursor_sdk｜vertex；製圖 stages.plates＝openart｜vertex｜null→vertex",
+    "正本＝改 JSON；Maker 頂欄寫作AI／API＝同檔；不必跑 py 才切",
+    "cursor_sdk：cursor-sdk + ops/secrets/.../cursor_api_key 或 CURSOR_API_KEY",
+    "vertex：ops/secrets/vertex/.env＋sa.json（google-genai）",
+    "openart（僅 plates）：OpenArt credits＋shot_NN/openart.md（先 split）",
     "WORLDLENS_FACTORY_MODEL_ID｜WORLDLENS_FACTORY_API_KEY（見 factory_ai_model.py）",
     "product_prompt_gate（缺 PROMPT 軟下線）",
     "python3 ops/template/WEEK/flash_topic_register.py",
@@ -116,13 +120,17 @@ def _io_sections(spec: dict[str, Any], slug: str) -> list[str]:
         lines.append("· " + _sub_slug(note, slug))
         lines.append("")
     block("【運行時另讀｜不併入 SDK 首則】", spec.get("runtime_reads") or [])
+    block("【何時用】", spec.get("when") or [])
+    block("【如何用｜CLI】", spec.get("how") or [])
     block("【用語｜別跟已廢鎖題搞混】", spec.get("glossary") or [])
     sdk = (spec.get("sdk_shell") or "").strip()
     if sdk:
         lines.extend(["【無頭 SDK 任務殼】", "· " + _sub_slug(sdk, slug), ""])
     cli = _sub_slug(str(spec.get("cli") or ""), slug)
     if cli:
-        lines.extend(["【CLI】", cli, ""])
+        code = str(spec.get("cmd") or "").strip() or _cli_cmd_name(cli)
+        head = "【CLI｜複製】" + (f"｜代號 {code}" if code else "")
+        lines.extend([head, cli, ""])
     alt = _sub_slug(str(spec.get("alt") or ""), slug).strip()
     if alt:
         lines.extend(["【或】", alt])
@@ -158,6 +166,7 @@ STEP_IO: dict[str, dict[str, Any]] = {
         ),
     },
     "K01": {
+        "cmd": "K01",
         "title": "影片選題（K01）",
         "inputs": [
             "goods/week/<slug>/ 已存在（K00 或 slot）",
@@ -175,9 +184,18 @@ STEP_IO: dict[str, dict[str, Any]] = {
         "chat_compose": _CHAT_COMPOSE_NOTE,
         "runtime_reads": list(_RUNTIME_K01),
         "sdk_shell": _SDK_K01,
+        "when": [
+            "已有產品目錄（K00／slot）要自動選 1 題時",
+            "Maker ①格【選題】／靜默 cron｜依 write_ai.config provider／stages.topic",
+        ],
+        "how": [
+            "入口＝flash_write_ai_run --stage topic（分派 Cursor SDK 或 Vertex）",
+            "切供應商＝改 ops/template/WEEK/write_ai.config.json（provider 或 stages.topic）",
+            "cursor_sdk→flash_auto_topic；vertex→flash_vertex_topic",
+        ],
         "cli": (
-            'OUT_ROOT="$(pwd -L)" WEEK_RUN_SLUG=<slug> FORCE_AUTO_TOPIC=1 '
-            "/bin/bash ops/template/WEEK/cron/flash_auto_topic.sh"
+            'OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/cron/flash_write_ai_run.py '
+            "--stage topic --slug <slug> --emit"
         ),
         "alt": (
             "無 token：python3 ops/template/WEEK/flash_manual_ai_bundle.py "
@@ -194,6 +212,7 @@ STEP_IO: dict[str, dict[str, Any]] = {
         ],
     },
     "K03": {
+        "cmd": "K03",
         "title": "影片寫文稿（K03）",
         "inputs": [
             "goods/week/<slug>/topic/CURRENT.md（硬｜勿換題）",
@@ -210,9 +229,18 @@ STEP_IO: dict[str, dict[str, Any]] = {
         "chat_compose": _CHAT_COMPOSE_NOTE + "｜寫稿段以 寫文稿＋禁詞 為主",
         "runtime_reads": list(_RUNTIME_K03),
         "sdk_shell": _SDK_K03,
+        "when": [
+            "題已定、要寫／重寫講稿時（＞180s 匯報長片）",
+            "Maker ②格【寫稿】／靜默 cron｜依 write_ai.config provider／stages.narration",
+        ],
+        "how": [
+            "入口＝flash_write_ai_run --stage narration",
+            "切供應商＝改 write_ai.config.json（provider 或 stages.narration）",
+            "cursor_sdk→flash_auto_narration_once；vertex→flash_vertex_narration",
+        ],
         "cli": (
-            'OUT_ROOT="$(pwd -L)" WEEK_RUN_SLUG=<slug> '
-            "/bin/bash ops/template/WEEK/cron/flash_auto_narration_once.sh"
+            'OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/cron/flash_write_ai_run.py '
+            "--stage narration --slug <slug> --emit"
         ),
         "alt": (
             "無 token：flash_manual_ai_bundle.py --slug <slug> --step K03 --write"
@@ -223,50 +251,149 @@ STEP_IO: dict[str, dict[str, Any]] = {
         ),
     },
     "P05": {
-        "title": "匯報分鏡正文（L35｜口令 匯報分鏡）",
+        "cmd": "P05",
+        "title": "匯報分鏡正文（P05｜整檔 memo＋compose）",
         "inputs": [
             "goods/week/<slug>/topic/CURRENT.md",
-            "goods/week/<slug>/audio/narration_v2_hormone.txt",
-            "（正路）goods/week/<slug>/deliver/shot_pieces/shot_NN/{memo,compose,res,narration}.…",
-            "（外 AI）goods/week/<slug>/out_source/shot_pieces/shot_NN/…",
+            "goods/week/<slug>/audio/narration_v2_hormone.txt（硬｜缺講稿停）",
         ],
         "outputs": [
-            "（正路）goods/week/<slug>/deliver/shot_pieces/shot_NN/（一鏡一電影文字＋媒體）",
-            "goods/week/<slug>/deliver/storyboard_memo_v14.md（flash_shot_pieces --assemble）",
-            "goods/week/<slug>/deliver/storyboard_compose.v1.json（同上｜LIFECYCLE workshop ③ 閘）",
-            "goods/week/<slug>/assets/storyboard_refs/（K05 本集資源副本）",
-            "各鏡 deliver/shot_pieces/shot_NN/openart.md → plate（--doc 一鏡一檔）",
-            "audio.mp3→movie.mp4；--merge-shots→yt_upload.mp4",
-            "（旁路）storyboard_openart_batches/*.md→openart --doc",
-            "（選配）ops/template/WEEK/export/manual_ai/<slug>/P05_bundle.md",
+            "goods/week/<slug>/deliver/storyboard_memo_v14.md（整檔｜含多 ## 分鏡 N）",
+            "goods/week/<slug>/deliver/storyboard_compose.v1.json（整檔 shots[]）",
+            "（本步不拆鏡｜拆鏡＝L36）",
         ],
-        "deps": [
-            "① import：flash_external_ai_import.py --dir …/out_source --confirm-overwrite（單工｜只 goods；庫＝--sync-catalog）",
-            "② A2 拆鏡：flash_shot_pieces.py --slug <slug> --export｜件包：--assemble",
-            "③ openart 句：flash_storyboard_split.py --run goods/week/<slug>",
-            "④ 製圖：flash_storyboard_openart.py --doc …/shot_NN/openart.md",
-            "總包：flash_week_full_unpack.py --file WEEK_FULL_*.md --import",
-            "或 import --week-full <總包.md>",
+        "deps": _DEPS_WRITE_AI
+        + [
+            "vertex→flash_vertex_storyboard｜cursor_sdk→flash_auto_storyboard_once（FLASH_STAGE=storyboard）",
             "（選配）week_storyboard_cmd --bundle｜flash_manual_ai_bundle --step P05",
         ],
         "prompts_affecting": [
-            "ops/template/WEEK/prompts/快訊產品通路prompt.md",
-            "ops/template/WEEK/prompts/00_手動工序索引.md",
+            "ops/template/WEEK/prompts/P05_分鏡外AI告示.md",
+            "ops/template/WEEK/prompts/分鏡外AI再製prompt.md",
+            "ops/template/WEEK/prompts/分鏡memo寫作規範.md",
             "ops/template/WEEK/prompts/分鏡prompt.md",
             "ops/template/WEEK/prompts/分鏡合成機械軸.md",
             "ops/template/WEEK/prompts/short畫面佈局prompt.md",
-            "ops/template/WEEK/prompts/選題寫稿外AI通路prompt.md",
+        ],
+        "when": [
+            "講稿已有、要寫整檔分鏡 memo＋compose 時（製 plate 之前）",
+            "Maker ③格【分鏡】／P05｜依 write_ai.config provider／stages.storyboard",
+        ],
+        "how": [
+            "入口＝flash_write_ai_run --stage storyboard --no-export（預設不拆鏡）",
+            "切供應商＝改 write_ai.config.json；要連做拆鏡才加 --export（另工 L36）",
+            "vertex→flash_vertex_storyboard；cursor_sdk→flash_auto_storyboard_once",
         ],
         "cli": (
-            'OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/week_storyboard_cmd.py '
-            "--slug <slug> --bundle --write"
+            'OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/cron/flash_write_ai_run.py '
+            "--stage storyboard --slug <slug> --no-export"
         ),
         "alt": (
-            "手動：貼分鏡prompt+short畫面佈局；勿 bundle 亦可"
+            "L36 拆鏡：python3 ops/template/WEEK/flash_shot_pieces.py --slug <slug> --export｜"
+            "L37 組整檔：--assemble｜外 AI：manual_ai P05 bundle"
         ),
         "manual_ai_bundle": (
             "python3 ops/template/WEEK/flash_manual_ai_bundle.py "
             "--slug <slug> --step P05 --write"
+        ),
+    },
+    "L35": {
+        "cmd": "L35",
+        "title": "外AI分鏡包（只產 bundle｜不寫 goods）",
+        "inputs": [
+            "本集 topic／講稿（bundle 內嵌現況）",
+            "ops/template/WEEK/prompts／P05 相關分檔",
+        ],
+        "outputs": [
+            "ops/template/WEEK/export/manual_ai/<slug>/P05_bundle.md（給 Gemini 等｜非部件）",
+        ],
+        "deps": ["flash_manual_ai_bundle.py --step P05 --write（$0）"],
+        "when": ["要用外 AI 寫分鏡、先打包 prompt＋現況時"],
+        "how": [
+            "只產 bundle；外 AI 寫回後再匯入／手貼",
+            "≠ P05 本機寫整檔（那是 flash_write_ai_run --stage storyboard）",
+        ],
+        "cli": (
+            'OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/flash_manual_ai_bundle.py '
+            "--slug <slug> --step P05 --write"
+        ),
+        "alt": "手貼：P05_分鏡外AI告示＋分鏡外AI再製prompt＋講稿",
+    },
+    "L36": {
+        "cmd": "L36",
+        "title": "拆鏡（整檔→shot_pieces）",
+        "inputs": [
+            "deliver/storyboard_memo_v14.md",
+            "deliver/storyboard_compose.v1.json",
+        ],
+        "outputs": [
+            "deliver/shot_pieces/shot_NN/{memo,compose,…}",
+        ],
+        "deps": ["flash_shot_pieces.py --export（$0｜不燒寫作 AI）"],
+        "when": [
+            "P05 整檔已寫好、要進逐鏡製圖／口播／錄像前",
+        ],
+        "how": [
+            "只拆檔；禁代跑 L38／OpenArt／split openart 句",
+        ],
+        "cli": (
+            'OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/flash_shot_pieces.py '
+            "--slug <slug> --export"
+        ),
+        "alt": "組回整檔＝同工人 --assemble（L37）",
+    },
+    "L37": {
+        "cmd": "L37",
+        "title": "組整檔（shot_pieces→memo＋compose）",
+        "inputs": ["deliver/shot_pieces/shot_NN/…"],
+        "outputs": [
+            "deliver/storyboard_memo_v14.md",
+            "deliver/storyboard_compose.v1.json",
+        ],
+        "deps": ["flash_shot_pieces.py --assemble"],
+        "when": ["手改過每鏡件包、要組回整檔給預覽／閘門時"],
+        "how": ["只組檔；$0"],
+        "cli": (
+            'OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/flash_shot_pieces.py '
+            "--slug <slug> --assemble"
+        ),
+        "alt": "",
+    },
+    "L38": {
+        "cmd": "L38",
+        "title": "製圖 plate（分派 OpenArt／Vertex）",
+        "inputs": [
+            "（vertex）P05 整檔＋L36 拆鏡後之 shot_pieces／memo",
+            "（openart）各鏡 deliver/shot_pieces/shot_NN/openart.md（先 flash_storyboard_split）",
+        ],
+        "outputs": [
+            "（vertex）shot_NN/plate_layout.v1.json ＋ plate.png",
+            "（openart）shot_NN/plate.png（OpenArt 生圖）",
+        ],
+        "deps": [
+            "write_ai.config.json｜stages.plates＝openart｜vertex｜null→vertex（不繼承 cursor_sdk）",
+            "入口＝flash_plates_run.py（禁直當唯一正本；可 --provider 覆寫單次）",
+            "vertex→flash_vertex_plates；openart→flash_storyboard_openart --doc（禁代 split）",
+            "只重渲＝week_plate_layout.py（須已有 layout｜$0）",
+        ],
+        "when": [
+            "分鏡文字齊、要產每鏡 plate.png 時（口播／錄像之前）",
+            "Maker workshop【L38 製圖】／全鏡鈕",
+        ],
+        "how": [
+            "改 stages.plates 於 write_ai.config.json（正本；不是必須跑 py）",
+            "全鏡：flash_plates_run --slug <slug>",
+            "單鏡：同 CLI 加 --shot N",
+            "openart 缺 openart.md＝MISS（先 split；本工人不代跑）",
+        ],
+        "cli": (
+            'OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/cron/flash_plates_run.py '
+            "--slug <slug>"
+        ),
+        "alt": (
+            "單鏡加 --shot N｜只重渲："
+            "python3 ops/template/WEEK/week_plate_layout.py --slug <slug> --render-shots｜"
+            "直呼舊路（不經 config）：flash_vertex_plates／flash_storyboard_openart --doc"
         ),
     },
     "K02": {
@@ -409,51 +536,81 @@ STEP_IO: dict[str, dict[str, Any]] = {
         "alt": "分格點 M01／M10",
     },
     "M01": {
-        "title": "影片錄音",
+        "cmd": "M01",
+        "title": "影片錄音（TTS｜Plan B 可手丟 mp3）",
         "inputs": [
-            "goods/week/<slug>/audio/narration_v2_hormone.txt",
-            "assets/portrait.jpg（portrait_gate）",
+            "匯報正路：deliver/shot_pieces/shot_NN/memo.md（或 hormone 切段）",
+            "或整集：audio/narration_v2_hormone.txt",
+            "Plan B：可直接手丟 shot_NN/audio.mp3｜跳過 TTS",
         ],
-        "outputs": ["goods/week/<slug>/audio/ep_auto_1p2x.mp3"],
-        "deps": _DEPS_M01,
+        "outputs": [
+            "deliver/shot_pieces/shot_NN/audio.mp3（逐鏡①）",
+            "（可選）audio/ep_auto_1p2x.mp3＝併軌試聽｜YT 不靠此",
+        ],
+        "deps": [
+            "Edge TTS（run_episode / tts_chunks.py）",
+            "ops/template/WEEK/prompts/讀音分割prompt.md｜多音字替換規則",
+            "ops/template/WEEK/tts_chunks.py",
+            ".cursor/rules/shorts-cover.mdc｜歌詞字級／禁拆拉丁（製片規範）",
+            "week_shot_audio_worker.py（分鏡口播）",
+        ],
         "prompts_affecting": [
             "ops/template/WEEK/prompts/錄音prompt.md",
             "ops/template/WEEK/prompts/讀音分割prompt.md",
             "goods/week/<slug>/audio/narration_*.txt｜念法正本",
         ],
+        "when": [
+            "手改／手丟講稿或 memo 後要 TTS",
+            "Plan B：已有手錄／外製 mp3→直接覆蓋 shot_NN/audio.mp3 即可（可不再按①）",
+        ],
+        "how": [
+            "Maker 逐鏡①口播｜M01，或 --render-shots 全鏡",
+            "手丟 mp3＝覆寫前自行 archive／備份",
+        ],
         "cli": (
-            'OUT_ROOT="$(pwd -L)" /bin/bash ops/template/WEEK/run_episode.sh '
-            "goods/week/<slug> --audio-only"
+            'OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/week_shot_audio_worker.py '
+            "--run goods/week/<slug> --render-shots"
         ),
-        "alt": "",
+        "alt": (
+            'OUT_ROOT="$(pwd -L)" /bin/bash ops/template/WEEK/run_episode.sh '
+            "goods/week/<slug> --audio-only｜舊整集鏈"
+        ),
     },
     "M10": {
-        "title": "影片錄像",
+        "cmd": "M10",
+        "title": "影片錄像（ffmpeg｜Plan B 可手丟／CapCut）",
         "inputs": [
-            "goods/week/<slug>/audio/*1p2x*.mp3",
-            "assets/portrait.jpg",
-            "audio/narration_*.txt",
-            "deliver/yt_title_desc.txt｜README 貼簽",
+            "逐鏡：shot_NN/audio.mp3＋plate.png＋compose／memo",
+            "Plan B：可手丟 plate.png／shot.mp4；或 CapCut 手剪後覆蓋 yt_upload.mp4",
         ],
         "outputs": [
-            "goods/week/<slug>/deliver/yt_upload.mp4",
-            "deliver/lyrics_vertical.ass",
-            "deliver/yt_title_desc.txt（package_episode 刷新）",
+            "deliver/shot_pieces/shot_NN/shot.mp4（③錄像）",
+            "deliver/yt_upload.mp4（併片或手剪正本）",
         ],
-        "deps": ["make_yt_video.py", "ffmpeg"],
+        "deps": ["week_capcut_worker.py", "ffmpeg"],
         "prompts_affecting": [
             "ops/template/WEEK/prompts/short畫面佈局prompt.md",
             "ops/template/WEEK/prompts/歌詞prompt.md",
-            "ops/template/WEEK/title_layout.py｜封面三行規則",
+            "ops/template/WEEK/prompts/分鏡合成機械軸.md",
             ".cursor/rules/shorts-cover.mdc",
             ".cursor/rules/no-yizhou-brand.mdc｜標題禁「一週」",
         ],
-        "runtime_reads": ["goods/week/<slug>/README.md｜圓框貼簽"],
+        "when": [
+            "各鏡已有口播 mp3＋畫面要出 shot mp4",
+            "Plan B：CapCut／他軟手剪成片→覆蓋 deliver/yt_upload.mp4 後再 M02（上次用法）",
+        ],
+        "how": [
+            "Maker 逐鏡③錄像｜M10 → 併成YT成片",
+            "手剪：改完 yt_upload.mp4 直接發佈；禁被 AI／自動鏈無故覆寫（先 archive）",
+        ],
         "cli": (
-            'OUT_ROOT="$(pwd -L)" /bin/bash ops/template/WEEK/run_episode.sh '
-            "goods/week/<slug> --video-only"
+            'OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/week_capcut_worker.py '
+            "--run goods/week/<slug> --render-shots"
         ),
-        "alt": "",
+        "alt": (
+            'OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/week_capcut_worker.py '
+            "--run goods/week/<slug> --merge-shots｜或手覆蓋 yt_upload.mp4"
+        ),
     },
     "K07": {
         "title": "（廢）成片過",
@@ -521,15 +678,43 @@ STEP_IO: dict[str, dict[str, Any]] = {
         "alt": "--dry-run",
     },
     "H00": {
-        "title": "影片純手工（無庫）",
-        "inputs": ["product_template 或手複製樹"],
-        "outputs": ["M01→M10→M02 部件齊"],
-        "prompts_affecting": ["各步見 K01–M02 彈層 prompts_affecting"],
+        "cmd": "H00",
+        "title": "Plan B｜純手工（K00 後手替檔＋TTS／ffmpeg｜可跳過寫作AI）",
+        "inputs": [
+            "K00 開產品 → goods/week/<slug>/ 骨架（product_template clone）",
+            "手替任一：topic/CURRENT.md｜audio/narration_v2_hormone.txt",
+            "手替分鏡：deliver/storyboard_memo_v14.md｜storyboard_compose.v1.json",
+            "或逐鏡：deliver/shot_pieces/shot_NN/{memo.md,compose.json,plate.png,audio.mp3,shot.mp4}",
+            "可手丟整段：deliver/yt_upload.mp4（CapCut／他軟剪完蓋回）",
+        ],
+        "outputs": [
+            "部件齊即可 M01→M10→M02｜不強制 K01/K03/P05/L38",
+            "①口播｜M01＝TTS（week_shot_audio）｜可跳過若已手丟 mp3",
+            "③錄像｜M10＝ffmpeg／week_capcut｜可跳過若已手丟 shot.mp4／yt_upload.mp4",
+        ],
+        "when": [
+            "寫作AI／Vertex 貴或不穩→改手貼／外AI／CapCut",
+            "只要成片能上：骨架＋手檔＋（選）TTS／ffmpeg 即可",
+        ],
+        "how": [
+            "1) K00 開產品",
+            "2) Finder／編輯器覆寫上列路徑（覆寫前自行留副本）",
+            "3) 要 TTS：workshop ①口播｜M01；要出片：③錄像｜M10→併成YT",
+            "4) 要手剪：CapCut 開 yt_upload.mp4→另存蓋回 deliver/yt_upload.mp4→M02 發佈",
+            "5) 禁：未 public 鎖門擋手替；已 public 才禁覆寫工序",
+        ],
+        "prompts_affecting": [
+            "ops/template/WEEK/prompts/00_手動工序索引.md｜Plan B",
+            "各步見 K00／M01／M10／M02",
+        ],
         "cli": (
-            'OUT_ROOT="$(pwd -L)" /bin/bash ops/template/WEEK/run_episode.sh '
-            "goods/week/<slug> --upload-only --channel <channel>"
+            'OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/flash_open_product.py '
+            "--slug <slug>"
         ),
-        "alt": "工序細項見各格製作按鈕",
+        "alt": (
+            "手複製 product_template/ → goods/week/<slug>/；"
+            "再 M01／M10 或直接蓋 yt_upload.mp4 後 M02"
+        ),
     },
     "G02": {
         "title": "工作區版控（GitHub｜≠文稿）",
@@ -546,32 +731,90 @@ STEP_IO: dict[str, dict[str, Any]] = {
             'OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/flash_g02_workspace.py --status\n'
             'OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/flash_g02_workspace.py --push'
         ),
-        "alt": "Maker 頂欄 G02 推／查｜頁底 G02a／G02b｜≠ G01 文稿庫",
+        "alt": "Maker 頁底 #lc-toolbar-bottom｜G02 推／查｜≠ G01 文稿庫",
     },
     "G01": {
-        "title": "文稿旁路（可公開｜不擋工序）",
+        "title": "文稿倉（goods_text｜與快訊共用｜不擋工序）",
         "inputs": [
-            "已上載且 privacy=public 的 goods/week/<slug>",
-            "audio/narration_*.txt",
-            "deliver/yt_title_desc.txt",
-            "遠端：G01_REMOTE.txt（git@github.worldlens-docs:…）",
+            "OUT/goods → symlink worldlens_flash_goods_text/goods",
+            "goods/week/<slug> 文字（topic／narration／yt_title_desc 等）",
+            "遠端：G01_REMOTE.txt（git@github.worldlens_flash_goods_text:…）",
         ],
         "outputs": [
-            "遠端 week/<video_id>/ 只收 narration／script_clean／yt_title_desc／public.txt",
-            "禁目錄、README、收據全文、studio 網址、secrets、mp3、mp4",
+            "itracehk/worldlens_flash_goods_text 倉 goods/week／goods/flash",
+            "禁媒體／secrets（見該倉 .gitignore）",
         ],
         "cli": (
-            'OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/flash_g01_docs.py --push-all\n'
-            'OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/flash_g01_docs.py '
-            "--pull-all --force"
+            'OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/flash_g01_goods_text.py --status\n'
+            'OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/flash_g01_goods_text.py --push\n'
+            'OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/flash_g01_goods_text.py --pull'
         ),
         "alt": (
-            "Maker 頂欄＝G01 上載／下傳；頁底口令 G01a／G01b。"
-            "GitHub 可手改文稿後用下傳 --force 拉回。"
-            "失敗／沒遠端＝skip｜不上 preflight｜不同步成片。"
+            "Maker 頂欄＝G01 推／拉；頁底口令 G01a／G01b／G01c。"
+            "GitHub 可手改文稿後用 --pull 拉回。"
+            "失敗／沒遠端＝skip。"
         ),
     },
 }
+
+
+def _cli_cmd_name(cli: str) -> str:
+    """代號＝英數口令碼（K01／M10／L38…）。"""
+    s = cli or ""
+    if any(x in s for x in ("flash_plates_run", "flash_vertex_plates", "flash_storyboard_openart")):
+        return "L38"
+    if "week_plate_layout" in s:
+        return "L38"
+    if "week_capcut_worker" in s:
+        return "M10"
+    if "week_shot_audio_worker" in s:
+        return "M01"
+    if "flash_write_ai_run" in s:
+        if "--stage topic" in s:
+            return "K01"
+        if "--stage narration" in s:
+            return "K03"
+        if "--stage storyboard" in s:
+            return "P05"
+    if "flash_manual_ai_bundle" in s:
+        if "--step P05" in s or "--step=P05" in s:
+            return "L35"
+        if "--step K03" in s:
+            return "K03"
+        if "--step K01" in s:
+            return "K01"
+        if "--step K06" in s:
+            return "K06"
+        if "--step FULL" in s:
+            return "K00"
+        return "L35"
+    if "flash_shot_pieces" in s and "--export" in s:
+        return "L36"
+    if "flash_shot_pieces" in s and "--assemble" in s:
+        return "L37"
+    if "flash_prepare_public" in s or "resources_sync_goods" in s:
+        return "K05"
+    if "flash_prepare_custom" in s or "portrait_intake" in s:
+        return "K06"
+    if "flash_open_product" in s:
+        return "K00"
+    if "--thumb-only" in s:
+        return "M03"
+    if "flash_youtube_upload" in s or "--upload-only" in s:
+        return "M02"
+    if "run_episode.sh" in s and "--audio-only" in s:
+        return "M01"
+    if "run_episode.sh" in s and "--video-only" in s:
+        return "M10"
+    if "run_episode.sh" in s:
+        return "M00"
+    if "flash_g01_goods_text" in s or "flash_g01_docs" in s:
+        return "G01"
+    if "flash_g02_workspace" in s:
+        return "G02"
+    if "week_deploy_sync" in s:
+        return "O26"
+    return ""
 
 
 def _sub_slug(text: str, slug: str) -> str:

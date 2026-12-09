@@ -8,6 +8,7 @@ FORCE_AUTO_TOPIC=1 → 忽略今日已鎖。
 FORCE_PERSON=<中文名 英文｜或 slug> → 本槽鎖該人（須近≈72h 新刀；無刀則失敗停，禁換皮亂鎖別人）。
 WEEK_RUN_SLUG=<產品ID> → 全程必帶（殼未設則 `flash_run_slug_allocate` 先配 slot）。
   slot→新題選題＋寫稿；已定題→只寫／全流程不重鎖題。多機＝先配號同名 export 接力。
+FLASH_STAGE=storyboard → P05 只寫整檔 memo＋compose（靜默／cron｜write_ai cursor_sdk）。
 選題硬規正本＝同包 `PROMPT.md`＋`prompts/` 分檔（成長窗／禁冷門跟它所掛；本檔＝工人殼，禁另寫選題規）。
 prompt 瘦身（2026-11-22）：禁內嵌整份 PROMPT／工具鏈；改短任務＋必讀路徑（Agent 按需 Read）。
 選模 env（2026-11-30）：`WORLDLENS_FACTORY_MODEL_ID`｜`WORLDLENS_FACTORY_FAST`｜`WORLDLENS_FACTORY_API_KEY` → `ops/system/factory_ai_model.py`。
@@ -107,10 +108,10 @@ def build_prompt(*, full: bool, force_person: str = "") -> str:
 - `ops/system/docs/BANNED_WORDS.md`（僅寫稿時）
 - `runs/HANDOFF.md`（只讀「產線現況／下一動」與近題；禁整庫廣掃）
 - 比刀：**禁整檔讀** `WEEK_CATALOG.json`；近題＝`goods/week/*/topic/CURRENT.md` 或管家報表；庫僅鏡像
-- **廢 top10 硬閘**；題材主軸＝帝王豪門宮鬥＋階段收束（`選題prompt.md`）；聽眾＝八卦中產（P00）
+- **廢 top10 硬閘**；主角**不限**舊白名單；題材主軸＝帝王豪門宮鬥＋階段收束（`選題prompt.md`）；聽眾＝八卦中產（P00）；口播**＞180s**
 - **審美疲勞**＝`TOPIC_PERSON_DEPRIORITIZE.json`（**黃仁勳**禁 auto；**AI算力非每日必跟**）；例外＝`FORCE_PERSON`／LOCK
 - **禁教育改口味**：服務八卦中產偏好；禁冷門硬塞
-- 肖像門檻：`ops/assets/portraits/`（auto 只鎖已有 library_slug 頭像者；詳 PROMPT 頭牌門檻④）
+- **廢必肖像**：`library_slug`／頭像庫＝選配；④＝公開事實可核（非必掛頭）
 """
     if not full:
         run_hint = ""
@@ -262,6 +263,33 @@ def build_narration_prompt(*, run_slug: str, run_rel: str) -> str:
 """
 
 
+def build_storyboard_prompt(*, run_slug: str, run_rel: str) -> str:
+    """P05 整檔分鏡（memo＋compose）；FLASH_STAGE=storyboard｜靜默 cron。"""
+    must_read = """必讀（用工具讀檔，禁猜）：
+- `ops/template/WEEK/prompts/P05_分鏡外AI告示.md`
+- `ops/template/WEEK/prompts/分鏡外AI再製prompt.md`
+- `ops/template/WEEK/prompts/分鏡memo寫作規範.md`
+- `ops/template/WEEK/prompts/分鏡prompt.md`
+- `ops/template/WEEK/prompts/分鏡合成機械軸.md`
+- `ops/template/WEEK/prompts/short畫面佈局prompt.md`
+- 本集：`topic/CURRENT.md`＋`audio/narration_v2_hormone.txt`（缺講稿＝停）
+- **禁**新選題、**禁**寫講稿、**禁** `flash_shot_pieces --export`、**禁** OpenArt／plates／ffmpeg／上載
+"""
+    return f"""你是 Worldlens OUT 無頭 Agent。任務＝**P05 分鏡 A2 整檔 only**（產品ID＝`{run_slug}`）。
+
+{must_read}
+目錄（硬）＝`{run_rel}/`。
+【輸出硬｜只准兩檔｜禁每鏡件包】
+1. 寫／覆寫 `{run_rel}/deliver/storyboard_memo_v14.md`（內含多個 `## 分鏡 N`｜6～8 鏡｜橫板匯報長片）。
+2. 寫／覆寫 `{run_rel}/deliver/storyboard_compose.v1.json`（`shots[]` 對齊 memo｜canvas 1920×1080｜resources／layers **只准 SHOT-*-PLATE**）。
+3. **禁**寫 `shot_pieces/shot_NN/*`；拆鏡另工人。
+4. compose **禁 RES／URI 疊圖**；肖像／圖表寫進 OpenArt Prompt 畫進 plate。
+5. 新稿 PLATE：`x=0 y=0 w=1920 h=1080`；每鏡 layers 恰一筆 plate。
+6. **勿** emit、**勿** marker、**勿**入隊。
+7. 回覆≤6 行：產品ID／兩檔路徑／鏡數。
+"""
+
+
 def main() -> int:
     os.chdir(OUT)
     # 發現閘：缺 PROMPT_FLASH＝軟下線（cron 安靜停；禁空轉燒 token）
@@ -277,14 +305,23 @@ def main() -> int:
     except Exception as err:  # noqa: BLE001
         log(f"WARN product_prompt_gate: {type(err).__name__}: {err}")
     run_slug = (os.environ.get("WEEK_RUN_SLUG") or "").strip()
+    flash_stage = (os.environ.get("FLASH_STAGE") or "").strip().lower()
+    storyboard_only = flash_stage in ("storyboard", "p05", "memo")
     force = (os.environ.get("FORCE_AUTO_TOPIC") or "").strip() in ("1", "true", "TRUE", "yes")
     full = (os.environ.get("FULL_PIPELINE") or "").strip() in ("1", "true", "TRUE", "yes")
     force_person = (os.environ.get("FORCE_PERSON") or "").strip()
     slug_kind = _slug_kind(run_slug) if run_slug else ""
-    full_assigned = bool(run_slug) and full and slug_kind == "assigned"
-    full_existing = bool(run_slug) and full and slug_kind == "existing"
-    topic_assigned = bool(run_slug) and not full and slug_kind == "assigned"
-    narration_only = bool(run_slug) and not full and slug_kind == "existing"
+    full_assigned = bool(run_slug) and full and slug_kind == "assigned" and not storyboard_only
+    full_existing = bool(run_slug) and full and slug_kind == "existing" and not storyboard_only
+    topic_assigned = (
+        bool(run_slug) and not full and slug_kind == "assigned" and not storyboard_only
+    )
+    narration_only = (
+        bool(run_slug) and not full and slug_kind == "existing" and not storyboard_only
+    )
+    if storyboard_only and not run_slug:
+        log("FAIL: FLASH_STAGE=storyboard 需要 WEEK_RUN_SLUG")
+        return 2
     if run_slug:
         force_person = ""
     if run_slug and not force:
@@ -292,7 +329,7 @@ def main() -> int:
     if already_locked_today() and not force and not run_slug:
         log("SKIP: 今日已有自動鎖題")
         return 0
-    if force and already_locked_today():
+    if force and already_locked_today() and not storyboard_only:
         log("FORCE: 忽略今日已鎖，重跑" + ("全流程" if full else "選題"))
     if force_person:
         log(f"FORCE_PERSON: {force_person}")
@@ -322,7 +359,13 @@ def main() -> int:
         run_path = OUT / run_rel
         if not run_path.is_dir():
             run_path.mkdir(parents=True, exist_ok=True)
-        if full_assigned:
+        if storyboard_only:
+            narr = run_path / "audio" / "narration_v2_hormone.txt"
+            if not narr.is_file() or narr.stat().st_size < 40:
+                log(f"MISS_NARRATION: {narr.relative_to(OUT)}（先寫稿）")
+                return 3
+            prompt = build_storyboard_prompt(run_slug=run_slug, run_rel=run_rel)
+        elif full_assigned:
             prompt = build_full_assigned_prompt(run_slug=run_slug, run_rel=run_rel)
         elif full_existing:
             prompt = build_full_existing_prompt(run_slug=run_slug, run_rel=run_rel)
@@ -347,6 +390,7 @@ def main() -> int:
         f"START local agent cwd={OUT} full={full} kind={slug_kind or '-'} "
         f"full_assigned={full_assigned} full_existing={full_existing} "
         f"topic_assigned={topic_assigned} narration_only={narration_only} "
+        f"storyboard_only={storyboard_only} "
         f"run_slug={run_slug or '-'} "
         f"person={force_person or '-'} openart_mcp={1 if full else 0} "
         f"{model_bit}"

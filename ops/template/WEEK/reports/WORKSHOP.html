@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>製片workshop</title>
+</head><body>
+<p>轉往製片workshop…</p>
+<script>
+(function () {
+  var qs = new URLSearchParams(location.search);
+  var slug = (qs.get('slug') || '').trim();
+  var dest = new URL('LIFECYCLE.html', location.href);
+  if (slug) dest.searchParams.set('workshop', slug);
+  location.replace(dest.href);
+})();
+</script>
+</body></html>

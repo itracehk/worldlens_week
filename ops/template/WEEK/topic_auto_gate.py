@@ -88,12 +88,8 @@ def check_person_deprioritize(item: dict) -> tuple[bool, str]:
 
 
 def check_top10_allow(item: dict) -> tuple[bool, str]:
-    """廢 top10 硬閘（2026-12-04）；保留函式供舊腳本 import。"""
-    port = item.get("portrait") if isinstance(item.get("portrait"), dict) else {}
-    lib = str(port.get("library_slug") or "").strip()
-    if not lib:
-        return False, "缺 portrait.library_slug（須可掛庫）"
-    return True, "廢 top10｜library_slug OK"
+    """廢 top10＋廢必掛肖像（2026-12-09）；匯報長片主角不限名單。"""
+    return True, "廢 top10｜肖像非必｜library_slug 可空"
 FORBIDDEN_RE = (
     re.compile(r"①\s*[–\-—]\s*④"),
     re.compile(r"①.{0,4}④.{0,6}過"),

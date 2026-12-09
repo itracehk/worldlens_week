@@ -360,31 +360,34 @@
       },
       {
         "cmd": "影片純手工",
-        "do": "【無 DB 生存】正本＝`goods/week/<產品ID>/`；可刪 WEEK_CATALOG／事件 DB／CHANGES／UPLOAD_CATALOG。**工序：**① K00 開樹或手複製 `product_template` → 手改 topic／講稿／頭像／deliver ② **影片錄音**（M01）③ **影片錄像**（M10）④ **影片發佈**（M02；無 CHANNEL_CATALOG 須 `--channel`＋secrets）。庫＝可選鏡像（`WEEK_CATALOG_RECORD=0`）；嚴格對帳＝`WORLDLENS_DB_STRICT=1`。**禁**隊列／AI 廣掃 goods。",
+        "do": "【Plan B｜H00】K00 開產品後手替全部：topic／narration／memo／compose／plate／mp3／mp4。**①口播｜M01**＝TTS（`week_shot_audio_worker`｜可手丟 mp3）；**③錄像｜M10**＝ffmpeg（`week_capcut_worker`｜可手丟 shot.mp4）。亦可 **CapCut 手剪** `deliver/yt_upload.mp4` 蓋回再 **M02**。不依賴寫作 AI／Vertex。無 DB 亦可（`WEEK_CATALOG_RECORD=0`）。詳 `prompts/00_手動工序索引.md` Plan B｜`flash_step_io` H00。",
         "tools": [
           "ops/template/WEEK/flash_open_product.py",
-          "ops/template/WEEK/flash_product_scaffold.py",
-          "ops/template/WEEK/run_episode.sh"
+          "ops/template/WEEK/week_shot_audio_worker.py",
+          "ops/template/WEEK/week_capcut_worker.py",
+          "ops/template/WEEK/prompts/00_手動工序索引.md"
         ],
         "ext": [
           "Edge TTS",
           "ffmpeg",
+          "CapCut（可選手剪）",
           "YouTube Data API"
         ],
-        "cost": "免費 $0＋YouTube quota",
-        "cost_note": "純工人；無 Cursor 選題亦可",
+        "cost": "免費 $0＋YouTube quota（手剪＝本機）",
+        "cost_note": "純工人／手替檔；無 Cursor／Vertex 亦可出片",
         "pick": "H00",
-        "do_card": "影片｜無庫純手工（goods 正本）",
+        "do_card": "影片｜Plan B 純手工（手替＋M01／M10）",
         "product_code": "week",
         "aliases": [
           "H0",
+          "Plan B",
           "影片純手工",
           "快訊純手工",
           "生存製片",
           "無庫製片"
         ],
         "scope": "product",
-        "local_cli": "〔無單段工人｜須 Cursor chat 或下方 SDK 全流程〕",
+        "local_cli": "OUT_ROOT=\"$(pwd -L)\" python3 ops/template/WEEK/flash_open_product.py --slug <產品ID>  # 再手替檔→M01／M10 或蓋 yt_upload→M02",
         "product_uid": "week"
       },
       {
@@ -1371,16 +1374,17 @@
       },
       {
         "pick": "G01a",
-        "cmd": "G01上載文稿",
+        "cmd": "G01推文稿",
         "aliases": [
           "G01a",
           "文稿推GitHub",
-          "G01 push"
+          "G01 push",
+          "G01上載文稿"
         ],
-        "do": "【G01｜旁路｜非閘門】把本機 **privacy=public** 且有講稿的集推到 `itracehk/worldlens-docs` 的 `week/<video_id>/`（只 narration／yt_title_desc／public.txt）。失敗只 `[G01] skip`，不擋上載／同步。遠端可 public。SSH＝`git@github.worldlens-docs:…`（`~/.ssh/worldlens-docs_key`）。GitHub 上可手改文稿；改完用 **G01b** 下傳。",
-        "do_card": "G01｜文稿→GitHub｜手動上載",
+        "do": "【G01｜旁路｜非閘門】推 `goods/week` 文字到 `itracehk/worldlens_flash_goods_text`（與快訊共用 goods/；OUT/goods symlink）。禁媒體／secrets。SSH＝`git@github.worldlens_flash_goods_text:…`。失敗只 `[G01] skip`。",
+        "do_card": "G01｜文稿→GitHub｜推送",
         "tools": [
-          "ops/template/WEEK/flash_g01_docs.py",
+          "ops/template/WEEK/flash_g01_goods_text.py",
           "ops/template/WEEK/G01_REMOTE.txt"
         ],
         "ext": [
@@ -1389,20 +1393,21 @@
         "cost": "免費 $0",
         "cost_note": "git push；不打 YT／Cursor",
         "scope": "cross_product",
-        "local_cli": "OUT_ROOT=\"$(pwd -L)\" python3 ops/template/WEEK/flash_g01_docs.py --push-all"
+        "local_cli": "OUT_ROOT=\"$(pwd -L)\" python3 ops/template/WEEK/flash_g01_goods_text.py --push"
       },
       {
         "pick": "G01b",
-        "cmd": "G01下傳文稿",
+        "cmd": "G01拉文稿",
         "aliases": [
           "G01b",
           "文稿拉GitHub",
-          "G01 pull"
+          "G01 pull",
+          "G01下傳文稿"
         ],
-        "do": "【G01｜旁路｜非閘門】從 `worldlens-docs` **拉回**文稿到 goods/week。Maker 手動鈕＝`--pull-all --force`（接受 GitHub 手改覆寫本機講稿）。同步YT>goods 內建缺稿才 pull（不 force）。失敗只 skip。",
-        "do_card": "G01｜GitHub→文稿｜手動下傳",
+        "do": "【G01｜旁路｜非閘門】從 `worldlens_flash_goods_text` pull 到本機 goods/week（symlink 實樹）。GitHub 手改後用本口令拉回。失敗只 skip。",
+        "do_card": "G01｜文稿←GitHub｜拉取",
         "tools": [
-          "ops/template/WEEK/flash_g01_docs.py",
+          "ops/template/WEEK/flash_g01_goods_text.py",
           "ops/template/WEEK/G01_REMOTE.txt"
         ],
         "ext": [
@@ -1411,7 +1416,29 @@
         "cost": "免費 $0",
         "cost_note": "git fetch／pull；不打 YT／Cursor",
         "scope": "cross_product",
-        "local_cli": "OUT_ROOT=\"$(pwd -L)\" python3 ops/template/WEEK/flash_g01_docs.py --pull-all --force"
+        "local_cli": "OUT_ROOT=\"$(pwd -L)\" python3 ops/template/WEEK/flash_g01_goods_text.py --pull"
+      },
+      {
+        "pick": "G01c",
+        "cmd": "G01查文稿",
+        "aliases": [
+          "G01c",
+          "G01 status",
+          "文稿倉狀態"
+        ],
+        "do": "【G01】印 G01 遠端、goods symlink、worldlens_flash_goods_text git status；檢查禁區是否被追蹤。",
+        "do_card": "G01｜文稿倉｜狀態",
+        "tools": [
+          "ops/template/WEEK/flash_g01_goods_text.py",
+          "ops/template/WEEK/G01_REMOTE.txt"
+        ],
+        "ext": [
+          "GitHub"
+        ],
+        "cost": "免費 $0",
+        "cost_note": "只讀 status",
+        "scope": "cross_product",
+        "local_cli": "OUT_ROOT=\"$(pwd -L)\" python3 ops/template/WEEK/flash_g01_goods_text.py --status"
       },
       {
         "pick": "G02b",
@@ -1786,6 +1813,49 @@
         "scope": "product",
         "local_cli": "OUT_ROOT=\"$(pwd -L)\" python3 ops/template/WEEK/week_storyboard_cmd.py --slug <slug> --bundle --write",
         "product_uid": "week"
+      },
+      {
+        "cmd": "匯報拆鏡",
+        "do": "L36｜整檔 storyboard_memo＋compose → deliver/shot_pieces/shot_NN/（memo／compose／narration／res）。前置＝P05 整檔已寫。",
+        "tools": [
+          "ops/template/WEEK/flash_shot_pieces.py"
+        ],
+        "ext": [],
+        "cost": "免費 $0",
+        "cost_note": "只拆檔；生圖另 OpenArt",
+        "pick": "L36",
+        "do_card": "匯報｜④c拆鏡",
+        "product_code": "week",
+        "aliases": [
+          "L36",
+          "拆鏡",
+          "shot_pieces export",
+          "A2 export"
+        ],
+        "scope": "product",
+        "local_cli": "OUT_ROOT=\"$(pwd -L)\" python3 ops/template/WEEK/flash_shot_pieces.py --slug <slug> --export",
+        "product_uid": "week"
+      },
+      {
+        "cmd": "匯報組整檔",
+        "do": "L37｜deliver/shot_pieces → 整檔 storyboard_memo＋compose（覆寫前 archive）。",
+        "tools": [
+          "ops/template/WEEK/flash_shot_pieces.py"
+        ],
+        "ext": [],
+        "cost": "免費 $0",
+        "pick": "L37",
+        "do_card": "匯報｜④d組整檔",
+        "product_code": "week",
+        "aliases": [
+          "L37",
+          "組整檔",
+          "assemble",
+          "shot_pieces assemble"
+        ],
+        "scope": "product",
+        "local_cli": "OUT_ROOT=\"$(pwd -L)\" python3 ops/template/WEEK/flash_shot_pieces.py --slug <slug> --assemble",
+        "product_uid": "week"
       }
     ],
     "menu_browser": "Opera",
@@ -1908,10 +1978,11 @@
       },
       {
         "id": "xl_g01",
-        "title": "文稿旁路｜G01（GitHub｜非閘門）",
+        "title": "文稿倉｜G01（goods_text｜非閘門）",
         "picks": [
           "G01a",
-          "G01b"
+          "G01b",
+          "G01c"
         ]
       },
       {

@@ -1,6 +1,6 @@
 # 項目資源全景（給人看｜打開即知｜不必問 AI）
 
-> 機器 DB：`ops/template/WEEK/WEEK_CATALOG.json` ｜ 更新：`2026-12-04T19:50:18Z` ｜ 管家：`ops/catalog_steward.py`
+> 機器 DB：`ops/template/WEEK/WEEK_CATALOG.json` ｜ 更新：`2026-12-08T15:47:24Z` ｜ 管家：`ops/catalog_steward.py`
 
 ## 怎麼用
 
@@ -15,18 +15,13 @@
 
 ## 代辦（一眼｜不必問 AI）
 
-1. **修 failed ×1**（本機審後再上載）
-2. queue 空 → **MBP 選題**開新一輪（或先清 blocked）
+1. queue 空 → **MBP 選題**開新一輪（或先清 blocked）
 
 ## 卡點／阻塞
 
 - **queue 待產**：0（空）
 - **blocked**（已入庫、未入隊）×0
-- **failed** ×1
-
-| run | last_error |
-|-----|------------|
-| `2026-12-05_celeb-slot-host-22adae` | youtube_upload |
+- **failed** ×0
 
 ---
 
@@ -148,7 +143,7 @@
 
 ---
 
-## 各集片子（174）｜queue=0
+## 各集片子（177）｜queue=0
 
 | run | stage | 頭 | video_id | privacy | thumb |
 |-----|-------|----|----------|---------|-------|
@@ -166,12 +161,12 @@
 | `2026-11-19_celeb-spiegel-specs-teens` | uploaded | `—` | `-s--C6ID1sI` | — | — |
 | `2026-11-19_celeb-wolfe-swipe-private` | uploaded | `—` | `auij80N5wGs` | — | — |
 | `2026-11-20_celeb-altman-dots-plus` | uploaded | `—` | `2TmnvPgK2KU` | — | — |
-| `2026-11-20_celeb-altman-ipo-anthropic` | uploaded | `—` | `0C_xhWs3J8s` | public | — |
+| `2026-11-20_celeb-altman-ipo-anthropic` | uploaded | `—` | `kqG-PW2kZzQ` | public | — |
 | `2026-11-20_celeb-barra-parma-decouple` | uploaded | `—` | `ouwdEWqruYA` | — | — |
 | `2026-11-20_celeb-bezos-leo-blast` | uploaded | `—` | `the4rz3fY70` | public | — |
 | `2026-11-20_celeb-bezos-superheavy-lineup` | uploaded | `—` | `cPtC7o9ixEY` | — | — |
 | `2026-11-20_celeb-cook-agent-permissions` | uploaded | `—` | `n5VOIp_iglw` | — | — |
-| `2026-11-20_celeb-cook-dma-ads-maps` | uploaded | `—` | `9CIy_pP1Uxg` | public | — |
+| `2026-11-20_celeb-cook-dma-ads-maps` | uploaded | `—` | `oxLg5QUNObA` | public | — |
 | `2026-11-20_celeb-ellison-debt-stargate` | uploaded | `—` | `gBdpS4GnveA` | — | — |
 | `2026-11-20_celeb-huang-return-board` | uploaded | `—` | `k3Emv47BRkM` | public | — |
 | `2026-11-20_celeb-kress-china-four` | uploaded | `—` | `yMMoya7N_rA` | — | — |
@@ -181,7 +176,7 @@
 | `2026-11-20_celeb-nadella-customers-rent` | uploaded | `—` | `y9k4w7IutP4` | — | — |
 | `2026-11-20_celeb-pichai-search-glasses` | uploaded | `—` | `UCf6ka_35lI` | — | — |
 | `2026-11-20_celeb-pichai-suncatcher-orbit` | uploaded | `—` | `OuA5LpLtO_k` | — | — |
-| `2026-11-20_celeb-shotwell-v3-blast` | uploaded | `—` | `8lrbodtbN00` | public | — |
+| `2026-11-20_celeb-shotwell-v3-blast` | uploaded | `—` | `vbYv_uCG1vY` | public | — |
 | `2026-11-20_celeb-son-asia-plunge` | uploaded | `—` | `Z4W6i2mx1Cc` | — | — |
 | `2026-11-20_celeb-son-ohio-modules` | uploaded | `—` | `Kb6ZuiAYITQ` | — | — |
 | `2026-11-20_celeb-su-sia-saudi-gw` | uploaded | `—` | `JlH9epfTzKs` | — | — |
@@ -250,7 +245,7 @@
 | `2026-11-24_celeb-botin-friendly-mna` | uploaded | `—` | `J85tUMcA1NU` | — | — |
 | `2026-11-24_celeb-cook-india-tariff` | uploaded | `—` | `JfqdWt7SSHE` | — | — |
 | `2026-11-24_celeb-ellison-rank-slide` | uploaded | `—` | `8qbsybus-D0` | public | — |
-| `2026-11-24_celeb-huang-ceo-reinstate` | uploaded | `—` | `2zpdA9JYbto` | public | — |
+| `2026-11-24_celeb-huang-ceo-reinstate` | uploaded | `—` | `_nyri3iatpA` | public | — |
 | `2026-11-24_celeb-musk-grok-states-suit` | uploaded | `—` | `GbM022j3wjM` | public | — |
 | `2026-11-24_celeb-musk-ukraine-d2c` | uploaded | `—` | `kUWE_BSvkPk` | — | — |
 | `2026-11-24_celeb-nadella-buyout-workforce` | uploaded | `—` | `Tyom64KaM9c` | public | — |
@@ -324,24 +319,29 @@
 | `2026-11-30_celeb-slot-host-ac3a46` | uploaded | `—` | `vv0JLLxGgYk` | public | — |
 | `2026-12-01_celeb-slot-host-4f63c2` | draft | `jensen-huang` | `—` | — | — |
 | `2026-12-01_celeb-slot-host-e1dc8a` | uploaded | `jensen-huang` | `1OhyuGGjOXI` | public | deferred |
-| `2026-12-02_celeb-slot-host-f27b4d` | uploaded | `elon-musk` | `PdD1DGPYe7g` | private | human_pass |
-| `2026-12-05_celeb-slot-host-22adae` | failed | `bernard-arnault` | `—` | — | — |
+| `2026-12-02_celeb-slot-host-f27b4d` | uploaded | `elon-musk` | `PdD1DGPYe7g` | public | human_pass |
+| `2026-12-05_celeb-slot-host-22adae` | uploaded | `bernard-arnault` | `VfD57DSwfT8` | public | deferred |
+| `2026-12-05_celeb-slot-host-31b1f6` | uploaded | `mohammed-bin-salman` | `VVzp4mp__oQ` | public | — |
+| `2026-12-06_celeb-slot-host-4f18db` | uploaded | `mark-zuckerberg` | `jStH7_584dc` | public | deferred |
+| `2026-12-08_celeb-slot-host-7000a2` | draft | `paris-jackson` | `—` | — | — |
 
 ### 按 stage
 
-- **draft** ×1
-- **failed** ×1
-- **uploaded** ×172
+- **draft** ×2
+- **uploaded** ×175
 ---
 
-## 匯報（174）｜正本 `ops/template/WEEK/WEEK_CATALOG.json`｜≠ flash queue
+## 匯報（177）｜正本 `ops/template/WEEK/WEEK_CATALOG.json`｜≠ flash queue
 
-> 更新：`2026-12-04T19:50:18Z` ｜ 線上工人：`ops/week_online_refresh.py` ｜ 看庫＝**報表／更新**（口令「匯報庫」已撤）
+> 更新：`2026-12-08T15:47:24Z` ｜ 線上工人：`ops/week_online_refresh.py` ｜ 看庫＝**報表／更新**（口令「匯報庫」已撤）
 
 | 跨 chat | run | 狀態 | 試聽秒 | video_id | privacy | views | 下一步 |
 |---|---|---|---|---|---|---|---|
-| **—** | `2026-12-05_celeb-slot-host-22adae` | — | — | `—` | — | — | — |
-| **—** | `2026-12-02_celeb-slot-host-f27b4d` | — | — | `PdD1DGPYe7g` | private | — | — |
+| **—** | `2026-12-08_celeb-slot-host-7000a2` | — | — | `—` | — | — | — |
+| **—** | `2026-12-06_celeb-slot-host-4f18db` | — | — | `jStH7_584dc` | public | — | — |
+| **—** | `2026-12-05_celeb-slot-host-31b1f6` | — | — | `VVzp4mp__oQ` | public | — | — |
+| **—** | `2026-12-05_celeb-slot-host-22adae` | — | — | `VfD57DSwfT8` | public | — | — |
+| **—** | `2026-12-02_celeb-slot-host-f27b4d` | — | — | `PdD1DGPYe7g` | public | — | — |
 | **—** | `2026-12-01_celeb-slot-host-e1dc8a` | — | — | `1OhyuGGjOXI` | public | — | — |
 | **—** | `2026-12-01_celeb-slot-host-4f63c2` | — | — | `—` | — | — | — |
 | **—** | `2026-11-30_celeb-slot-host-ac3a46` | — | — | `vv0JLLxGgYk` | public | — | — |
@@ -415,7 +415,7 @@
 | **—** | `2026-11-24_celeb-nadella-buyout-workforce` | — | — | `Tyom64KaM9c` | public | — | — |
 | **—** | `2026-11-24_celeb-musk-ukraine-d2c` | — | — | `kUWE_BSvkPk` | — | — | — |
 | **—** | `2026-11-24_celeb-musk-grok-states-suit` | — | — | `GbM022j3wjM` | public | — | — |
-| **—** | `2026-11-24_celeb-huang-ceo-reinstate` | — | — | `2zpdA9JYbto` | public | — | — |
+| **—** | `2026-11-24_celeb-huang-ceo-reinstate` | — | — | `_nyri3iatpA` | public | — | — |
 | **—** | `2026-11-24_celeb-ellison-rank-slide` | — | — | `8qbsybus-D0` | public | — | — |
 | **—** | `2026-11-24_celeb-cook-india-tariff` | — | — | `JfqdWt7SSHE` | — | — | — |
 | **—** | `2026-11-24_celeb-botin-friendly-mna` | — | — | `J85tUMcA1NU` | — | — | — |
@@ -484,7 +484,7 @@
 | **—** | `2026-11-20_celeb-su-sia-saudi-gw` | — | — | `JlH9epfTzKs` | — | — | — |
 | **—** | `2026-11-20_celeb-son-ohio-modules` | — | — | `Kb6ZuiAYITQ` | — | — | — |
 | **—** | `2026-11-20_celeb-son-asia-plunge` | — | — | `Z4W6i2mx1Cc` | — | — | — |
-| **—** | `2026-11-20_celeb-shotwell-v3-blast` | — | — | `8lrbodtbN00` | public | — | — |
+| **—** | `2026-11-20_celeb-shotwell-v3-blast` | — | — | `vbYv_uCG1vY` | public | — | — |
 | **—** | `2026-11-20_celeb-pichai-suncatcher-orbit` | — | — | `OuA5LpLtO_k` | — | — | — |
 | **—** | `2026-11-20_celeb-pichai-search-glasses` | — | — | `UCf6ka_35lI` | — | — | — |
 | **—** | `2026-11-20_celeb-nadella-customers-rent` | — | — | `y9k4w7IutP4` | — | — | — |
@@ -494,12 +494,12 @@
 | **—** | `2026-11-20_celeb-kress-china-four` | — | — | `yMMoya7N_rA` | — | — | — |
 | **—** | `2026-11-20_celeb-huang-return-board` | — | — | `k3Emv47BRkM` | public | — | — |
 | **—** | `2026-11-20_celeb-ellison-debt-stargate` | — | — | `gBdpS4GnveA` | — | — | — |
-| **—** | `2026-11-20_celeb-cook-dma-ads-maps` | — | — | `9CIy_pP1Uxg` | public | — | — |
+| **—** | `2026-11-20_celeb-cook-dma-ads-maps` | — | — | `oxLg5QUNObA` | public | — | — |
 | **—** | `2026-11-20_celeb-cook-agent-permissions` | — | — | `n5VOIp_iglw` | — | — | — |
 | **—** | `2026-11-20_celeb-bezos-superheavy-lineup` | — | — | `cPtC7o9ixEY` | — | — | — |
 | **—** | `2026-11-20_celeb-bezos-leo-blast` | — | — | `the4rz3fY70` | public | — | — |
 | **—** | `2026-11-20_celeb-barra-parma-decouple` | — | — | `ouwdEWqruYA` | — | — | — |
-| **—** | `2026-11-20_celeb-altman-ipo-anthropic` | — | — | `0C_xhWs3J8s` | public | — | — |
+| **—** | `2026-11-20_celeb-altman-ipo-anthropic` | — | — | `kqG-PW2kZzQ` | public | — | — |
 | **—** | `2026-11-20_celeb-altman-dots-plus` | — | — | `2TmnvPgK2KU` | — | — | — |
 | **—** | `2026-11-19_celeb-wolfe-swipe-private` | — | — | `auij80N5wGs` | — | — | — |
 | **—** | `2026-11-19_celeb-spiegel-specs-teens` | — | — | `-s--C6ID1sI` | — | — | — |

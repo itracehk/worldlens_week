@@ -1,0 +1,40 @@
+{
+  "schema": "worldlens.write_ai.config/v1",
+  "provider": "cursor_sdk",
+  "stages": {
+    "topic": "cursor_sdk",
+    "narration": "cursor_sdk",
+    "storyboard": "cursor_sdk",
+    "plates": "openart"
+  },
+  "providers": {
+    "cursor_sdk": {
+      "id": "cursor_sdk",
+      "label": "Cursor SDK",
+      "enabled": true,
+      "meter": "Cursor 週池 tokens"
+    },
+    "vertex": {
+      "id": "vertex",
+      "label": "Vertex AI",
+      "enabled": true,
+      "meter": "GCP Vertex（不進 Cursor 週池）",
+      "secrets_rel": "ops/secrets/vertex"
+    },
+    "openart": {
+      "id": "openart",
+      "label": "OpenArt",
+      "enabled": true,
+      "meter": "OpenArt credits"
+    },
+    "other": {
+      "id": "other",
+      "label": "其他 AI",
+      "enabled": false,
+      "meter": "未接｜預留"
+    }
+  },
+  "comment": "寫作＝provider／stages.topic|narration|storyboard｜製圖＝stages.plates（openart｜vertex｜null→vertex）",
+  "updated_at": "2026-12-09T00:43:02Z",
+  "last_note": "maker_switch_plates"
+}

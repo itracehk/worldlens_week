@@ -35,7 +35,15 @@
 
 | 工人 | 只做 |
 |------|------|
-| `flash_shot_pieces.py --assemble` | `deliver/shot_pieces/` → 整檔 memo+compose |
+| `cron/flash_vertex_storyboard.py` | **P05**｜Vertex｜**只**寫整檔 memo＋compose（A2） |
+| `cron/flash_auto_storyboard_once.sh` | **P05**｜Cursor SDK 靜默｜整檔 memo＋compose（`FLASH_STAGE=storyboard`） |
+| `cron/flash_plates_run.py` | **L38** 分派｜`stages.plates`＝openart／vertex（write_ai.config） |
+| `cron/flash_vertex_plates.py` | **L38**｜Vertex 產 `plate_layout.v1.json` → Pillow 渲 `plate.png`（`--shot N` 逐鏡） |
+| `flash_storyboard_openart.py --doc` | **L38**｜OpenArt 一檔一鏡 plate（plates→openart 時由 flash_plates_run 呼叫） |
+| `week_plate_layout.py` | layout JSON → `plate.png`（可 `--demo`｜Maker「只重渲」｜僅 Vertex layout 路） |
+| `flash_write_ai_run.py --stage storyboard` | **P05** 分派寫整檔（cursor_sdk／vertex）；加 `--export` 才連做 L36 |
+| `flash_shot_pieces.py --export` | **L36 拆鏡**｜整檔 → `shot_pieces/shot_NN/{memo,compose,…}` |
+| `flash_shot_pieces.py --assemble` | **L37 組整檔**｜`shot_pieces/` → 整檔 memo+compose |
 | `flash_shot_pieces.py --check` | 對照講稿 chunk，不寫檔 |
 | `flash_manual_ai_bundle.py` | 產外 AI 貼文 bundle，不寫 goods |
 

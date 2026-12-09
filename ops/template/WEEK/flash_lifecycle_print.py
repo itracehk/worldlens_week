@@ -2,8 +2,9 @@
 """week Maker（O25｜每格＝部件實態；K00＝完整產品樹可發佈）｜口令別名：week maker／影片列表。
 
 正本 HTML：ops/template/WEEK/reports/LIFECYCLE.html（week OUT／MBP：9038 week/LIFECYCLE.html；deploy：9238）
-側車 JSON：同目錄 LIFECYCLE.data.json｜舊 reports/FLASH_LIFECYCLE.html＝redirect stub
-產線區已拆回 reports/PIPELINE_STATUS.html（禁再嵌入本頁）
+側車 JSON：同目錄 LIFECYCLE.data.json（表體／kits 動態 fetch｜禁靜態嵌 3MB）
+製片 workshop：獨立 WORKSHOP.html?slug= → LIFECYCLE?workshop=｜fragment＝reports/workshop/<slug>.html
+舊 reports/FLASH_LIFECYCLE.html＝redirect stub｜產線區＝reports/PIPELINE_STATUS.html
 O25 瀏覽：`--open`＝file:// 碟上正本 + o25-exec（8766）｜選配 `--http`／`--http --lan`＝8765；側車 JSON 禁 timer 輪詢（會打斷播放器）
 數據：WEEK_CATALOG ＋ run 薄章 ＋ event_log（禁掃 goods/*）
 工序【過】或 K01 `topic_candidates` 若經 report_emit → 自動重寫 HTML＋JSON（可 WORLDLENS_SKIP_O25_REFRESH=1 關）
@@ -77,6 +78,11 @@ from flash_product_id import (  # noqa: E402
     cli_k03,
     cli_k04_pass,
     cli_k05_public,
+    cli_l36_split,
+    cli_l37_assemble,
+    cli_l38_plates,
+    cli_plate_render,
+    cli_p05_storyboard,
     cli_resources_sync_goods,
     cli_k06_custom,
     cli_k07_publish_pass,
@@ -175,6 +181,11 @@ from flash_reports_layout import (  # noqa: E402
     LIFECYCLE_HTML as FLASH_LIFECYCLE,
     LIFECYCLE_HTTP,
     LIFECYCLE_REL as FLASH_LIFECYCLE_REL,
+    WORKSHOP_DIR,
+    WORKSHOP_DIR_SIBLING,
+    WORKSHOP_HTML,
+    WORKSHOP_HTML_SIBLING,
+    WORKSHOP_REL,
 )
 
 EVENTS = OUT / "runs" / "event_log" / "events.jsonl"
@@ -573,6 +584,11 @@ def _build_narration_kit(
         "chat_write": chat_cmd("影片寫文稿", slug),
         "chat_memo_script": chat_cmd("影片造劇本", slug),
         "cli_manual_ai_p05": cli_manual_ai_bundle(slug, step="P05"),
+        "cli_storyboard_write": cli_p05_storyboard(slug, export=False),
+        "cli_shot_pieces_export": cli_l36_split(slug),
+        "cli_shot_pieces_assemble": cli_l37_assemble(slug),
+        "cli_plates": cli_l38_plates(slug),
+        "cli_plates_render": cli_plate_render(slug),
         "cli_storyboard_bundle": (
             f'OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/week_storyboard_cmd.py '
             f"--slug {slug} --bundle --write"
@@ -858,7 +874,9 @@ def _build_produce_kit(
         "narration_hormone_rel": narr_hormone_rel,
         "pipeline_chain_note": (
             "hormone→memo chunk→shot_N.mp3→shot_N.mp4（鏡內已含口播＋字幕）｜"
-            "YT成片＝串接各鏡 mp4｜ep_auto＝可選試聽整軌｜快訊＝單鏡同鏈"
+            "YT成片＝串接各鏡 mp4｜ep_auto＝可選試聽整軌｜快訊＝單鏡同鏈｜"
+            "Plan B＝手替 topic／講稿／memo／compose／plate／mp3／mp4 後仍可①M01＋③M10；"
+            "亦可 CapCut 手剪蓋回 yt_upload.mp4 再發佈"
         ),
         "chat_memo_script": chat_cmd("影片造劇本", slug),
         "chat_custom": chat_cmd("影片備自製資源", slug),
@@ -907,6 +925,11 @@ def _build_produce_kit(
         "cli_k04": cli_k04_pass(slug),
         "cli_manual_ai_p05": cli_manual_ai_bundle(slug, step="P05"),
         "cli_manual_ai_k06": cli_manual_ai_bundle(slug, step="K06"),
+        "cli_storyboard_write": cli_p05_storyboard(slug, export=False),
+        "cli_shot_pieces_export": cli_l36_split(slug),
+        "cli_shot_pieces_assemble": cli_l37_assemble(slug),
+        "cli_plates": cli_l38_plates(slug),
+        "cli_plates_render": cli_plate_render(slug),
         "cli_storyboard_bundle": (
             f'OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/week_storyboard_cmd.py '
             f"--slug {slug} --bundle --write"
@@ -2641,8 +2664,93 @@ def _pick_shot_frame(
     return sorted(pool, key=_rank)[0]
 
 
+def _memo_plate_preview(slug: str, shot_id: int, *, limit: int = 2800) -> str:
+    """尚無 layout 時：從本鏡 memo 抽標題／對應講稿摘要（禁顯示假 openart 空句）。"""
+    nn = f"{shot_id:02d}"
+    memo_p = (
+        OUT / "goods" / "week" / slug / "deliver" / "shot_pieces" / f"shot_{nn}" / "memo.md"
+    )
+    if not memo_p.is_file():
+        return ""
+    text = memo_p.read_text(encoding="utf-8", errors="replace")
+    title = ""
+    m = re.search(r"^##\s*分鏡\s*\d+\s*｜\s*(.+?)(?:（|\(|$)", text, re.M)
+    if m:
+        title = m.group(1).strip()
+    narr_lines: list[str] = []
+    mode = False
+    for line in text.splitlines():
+        if re.match(r"^\s*-\s*\*\*對應講稿\*\*\s*：", line):
+            mode = True
+            tail = re.sub(r"^\s*-\s*\*\*對應講稿\*\*\s*：\s*", "", line).strip()
+            if tail:
+                narr_lines.append(tail)
+            continue
+        if mode:
+            if re.match(r"^\s*-\s*\*\*", line) or line.startswith("##"):
+                break
+            s = line.strip()
+            if s:
+                narr_lines.append(s)
+            elif narr_lines:
+                break
+    lines = [f"title: {title or f'分鏡 {shot_id}'}"]
+    if narr_lines:
+        lines.append("對應講稿：")
+        for n in narr_lines[:6]:
+            lines.append(f"  - {n}")
+    lines.append("（尚無 plate_layout｜按 L38 製圖）")
+    body = "\n".join(lines).strip()
+    if limit > 0 and len(body) > limit:
+        return body[: limit - 1] + "…"
+    return body
+
+
+def _plate_layout_preview(slug: str, shot_id: int, *, limit: int = 2800) -> str:
+    """本鏡 plate_layout 摘要（優先）；無則 memo 摘要；最後才舊 openart.md。"""
+    nn = f"{shot_id:02d}"
+    layout_p = (
+        OUT
+        / "goods"
+        / "week"
+        / slug
+        / "deliver"
+        / "shot_pieces"
+        / f"shot_{nn}"
+        / "plate_layout.v1.json"
+    )
+    if layout_p.is_file() and layout_p.stat().st_size > 20:
+        try:
+            raw = json.loads(layout_p.read_text(encoding="utf-8", errors="replace"))
+            if isinstance(raw, dict):
+                lines = [f"title: {raw.get('title') or '—'}", "bullets:"]
+                for b in (raw.get("bullets") or [])[:5]:
+                    lines.append(f"  - {b}")
+                chart = raw.get("chart") if isinstance(raw.get("chart"), dict) else {}
+                lines.append(f"chart: {chart.get('kind') or '—'}")
+                for it in (chart.get("items") or [])[:6]:
+                    if isinstance(it, dict):
+                        lines.append(
+                            f"  · {it.get('label') or '—'} "
+                            f"({it.get('value')}) {it.get('note') or ''}".rstrip()
+                        )
+                foot = str(raw.get("footer") or "").strip()
+                if foot:
+                    lines.append(f"footer: {foot}")
+                text = "\n".join(lines).strip()
+                if limit > 0 and len(text) > limit:
+                    return text[: limit - 1] + "…"
+                return text or "（layout 空）"
+        except (OSError, json.JSONDecodeError, TypeError):
+            pass
+    memo_prev = _memo_plate_preview(slug, shot_id, limit=limit)
+    if memo_prev:
+        return memo_prev
+    return _openart_batch_preview(slug, shot_id, limit=limit)
+
+
 def _openart_batch_preview(slug: str, shot_id: int, *, limit: int = 2800) -> str:
-    """本鏡 openart.md／batch 正文（去 # 註解）供 O25 內嵌預覽。"""
+    """相容舊 openart.md／batch 正文預覽。"""
     candidates = (
         f"goods/week/{slug}/deliver/shot_pieces/shot_{shot_id:02d}/openart.md",
         f"goods/week/{slug}/deliver/storyboard_openart_batches/batch_{shot_id:02d}.md",
@@ -2663,27 +2771,17 @@ def _openart_batch_preview(slug: str, shot_id: int, *, limit: int = 2800) -> str
     return text
 
 
-def _openart_cli_for_shot(kit: dict[str, Any], slug: str, shot_id: int) -> tuple[str, str]:
-    """本鏡 OpenArt｜正路 shot_pieces/shot_NN/openart.md。"""
+def _plate_cli_for_shot(slug: str, shot_id: int) -> tuple[str, str, str]:
+    """回傳 (vertex_cli, layout_rel, render_cli)。"""
     nn = f"{shot_id:02d}"
-    want_ids = {f"shot_{nn}", f"batch_{nn}"}
-    for b in kit.get("storyboard_openart_batches") or []:
-        if not isinstance(b, dict):
-            continue
-        if str(b.get("id") or "").strip() in want_ids:
-            return str(b.get("cli") or "").strip(), str(b.get("batch_doc_rel") or "").strip()
-        shots = b.get("shots") or []
-        if str(shot_id) in {str(x) for x in shots} or nn in {str(x) for x in shots}:
-            return str(b.get("cli") or "").strip(), str(b.get("batch_doc_rel") or "").strip()
-    from flash_storyboard_openart import openart_cli_for_doc  # noqa: WPS433
-
-    piece_rel = f"goods/week/{slug}/deliver/shot_pieces/shot_{nn}/openart.md"
-    if (OUT / piece_rel).is_file():
-        return openart_cli_for_doc(piece_rel), piece_rel
-    rel = f"goods/week/{slug}/deliver/storyboard_openart_batches/batch_{nn}.md"
-    if (OUT / rel).is_file():
-        return openart_cli_for_doc(rel), rel
-    return "", ""
+    layout_rel = (
+        f"goods/week/{slug}/deliver/shot_pieces/shot_{nn}/plate_layout.v1.json"
+    )
+    return (
+        cli_l38_plates(slug, shot=shot_id),
+        layout_rel,
+        cli_plate_render(slug, shot_id),
+    )
 
 
 def _enrich_flow_shots(run: Path, slug: str, kit: dict[str, Any]) -> list[dict[str, Any]]:
@@ -2817,12 +2915,17 @@ def _enrich_flow_shots(run: Path, slug: str, kit: dict[str, Any]) -> list[dict[s
                 "cli_audio": cli_week_shot_audio(slug, "--render-shot", str(sid)),
                 "cli_video": cli_week_capcut(slug, "--render-shot", str(sid)),
                 **(
-                    lambda oa: {
-                        "cli_openart": oa[0],
-                        "openart_batch_rel": oa[1],
-                        "openart_batch_preview": _openart_batch_preview(slug, sid),
+                    lambda pl: {
+                        "cli_plates": pl[0],
+                        "cli_plate_render": pl[2],
+                        "plate_layout_rel": pl[1],
+                        "plate_layout_preview": _plate_layout_preview(slug, sid),
+                        # 舊鍵相容（前端／腳本若仍讀 openart）
+                        "cli_openart": pl[0],
+                        "openart_batch_rel": pl[1],
+                        "openart_batch_preview": _plate_layout_preview(slug, sid),
                     }
-                )(_openart_cli_for_shot(kit, slug, sid)),
+                )(_plate_cli_for_shot(slug, sid)),
             }
         )
     return rows
@@ -3182,42 +3285,50 @@ def _produce_shots_flow_html(kit: dict[str, Any], *, wip_locked: bool = False) -
                 _prod_tbtn(
                     "audio-shot",
                     "t-audio",
-                    "①口播",
-                    f"鏡 {nn}｜旁白→audio.mp3",
+                    "①口播｜M01",
+                    f"鏡 {nn}｜代號 M01｜TTS→audio.mp3｜Plan B 可手丟 mp3",
                     disabled=wip_locked,
                     shot_id=sid,
                 ),
             ]
         )
-        batch_name = Path(oa_rel).name if oa_rel else f"openart.md"
+        layout_rel = str(sh.get("plate_layout_rel") or oa_rel or "").strip()
+        if not layout_rel and goods:
+            layout_rel = f"{goods}/deliver/shot_pieces/shot_{nn}/plate_layout.v1.json"
+        batch_name = Path(layout_rel).name if layout_rel else "plate_layout.v1.json"
+        oa_prev = str(
+            sh.get("plate_layout_preview")
+            or sh.get("openart_batch_preview")
+            or oa_prev
+            or ""
+        ).strip()
+        if not oa_prev or oa_prev in ("（尚無 openart 句）", "（尚無）"):
+            oa_prev = _memo_plate_preview(
+                str(kit.get("slug") or ""), sid
+            ) or "（尚無 layout｜按 L38 製圖）"
         oa_outcome = (
             '<p class="lc-exec-hint lc-openart-outcome">'
-            "<strong>會發生：</strong>o25-exec 跑 OpenArt，讀 "
-            f"<code>{html.escape(batch_name)}</code> 內下方 prompt → 寫入 "
+            "<strong>會發生：</strong>L38（write_ai stages.plates）製 plate｜Vertex＝layout→Pillow／OpenArt＝--doc "
             f"<code>deliver/shot_pieces/shot_{nn}/plate.png</code>"
-            "（一鏡一夾｜覆寫前 archive｜燒 credits）</p>"
+            "（分派＝write_ai stages.plates｜覆寫前 archive）</p>"
         )
         art_btns = "".join(
             [
                 _prod_tbtn(
-                    "openart-shot",
+                    "plates-shot",
                     "t-portrait lc-openart-run-btn",
-                    "OpenArt 製圖",
-                    f"鏡 {nn}｜讀 prompt→plate.png｜燒 credits",
+                    "L38 製圖",
+                    f"鏡 {nn}｜代號 L38｜Vertex／OpenArt→plate.png",
                     disabled=wip_locked,
                     shot_id=sid,
-                ),
-                (
-                    f'<button type="button" class="tbtn t-cmd" data-prod-act="openart-copy-cli" '
-                    f'data-shot-id="{sid}" title="複製 OpenArt CLI">複製 CLI</button>'
                 ),
             ]
         )
         movie_btns = _prod_tbtn(
             "capcut-shot",
             "t-cmd",
-            "③錄像",
-            vid_tip,
+            "③錄像｜M10",
+            f"{vid_tip}｜代號 M10｜Plan B 可手丟 shot.mp4／CapCut 蓋 yt_upload",
             disabled=vid_dis,
             shot_id=sid,
         )
@@ -3275,14 +3386,14 @@ def _produce_shots_flow_html(kit: dict[str, Any], *, wip_locked: bool = False) -
         art_col = (
             f'<section class="prod-shot-col prod-shot-art">'
             f'<div class="prod-shot-col-h">製圖 '
-            f"{_prod_src_link(oa_rel, batch_name, title=f'鏡 {nn} openart')}</div>"
+            f"{_prod_src_link(layout_rel, batch_name, title=f'鏡 {nn} layout')}</div>"
             f'<div class="lc-openart-inline">'
             f"{oa_outcome}"
             f'<div class="lc-openart-split">'
             f'<pre class="lc-openart-prompt-preview prod-shot-oa">'
             f"{html.escape(oa_prev)}</pre>"
             f'<div class="lc-openart-actions">'
-            f"<strong>⓪｜製圖</strong>"
+            f"<strong>⓪｜L38 製圖</strong>"
             f"{frame_html}"
             f'<div class="prod-shot-btns">{art_btns}</div>'
             f"</div></div></div></section>"
@@ -3361,9 +3472,16 @@ def _produce_buttons_html(
             _prod_tbtn(
                 "",
                 "t-write",
-                "講稿→分鏡劇本",
-                "產出 deliver/storyboard_memo_v14.md（P05）",
+                "P05 寫整檔分鏡",
+                "P05｜Vertex／write_ai→整檔 memo＋compose（不拆鏡）",
                 narr_act="memo_make",
+            ),
+            _prod_tbtn(
+                "shot-pieces-export",
+                "t-write",
+                "L36 拆鏡",
+                "L36｜flash_shot_pieces --export→shot_NN/memo＋compose",
+                disabled=wip_locked,
             ),
             _prod_tbtn(
                 "",
@@ -3373,62 +3491,29 @@ def _produce_buttons_html(
                 narr_act="memo_view",
             ),
             _prod_tbtn(
-                "portrait-storyboard",
+                "plates-all",
                 "t-portrait",
-                "製分鏡插圖",
-                "OpenArt→deliver/storyboard_frames（L35）",
+                "L38 製全鏡插圖",
+                "flash_plates_run｜stages.plates＝vertex／openart（先 P05／L36）",
                 disabled=wip_locked,
             ),
             _prod_tbtn(
                 "portrait-storyboard-frames",
                 "t-view",
-                "預覽OpenArt",
-                "storyboard_frames/shot_NN 縮圖＋新分頁預覽",
+                "預覽 plates",
+                "shot_pieces/shot_NN/plate.png 縮圖＋新分頁",
             ),
             _prod_tbtn(
                 "manual_ai_p05",
                 "t-manual-ai",
-                "外AI分鏡包",
-                "匯出 P05_bundle.md 給 Gemini 等",
-            ),
-            _prod_grp("②頭像・疊圖"),
-            _prod_tbtn(
-                "portrait-public",
-                "t-view",
-                "庫資源入本集",
-                "K05｜肖像庫＋分鏡 RES→assets/storyboard_refs",
-                disabled=wip_locked,
-            ),
-            _prod_tbtn(
-                "portrait-storyboard-refs",
-                "t-view",
-                "預覽疊圖",
-                "各 RES 縮圖＋新分頁預覽／編輯（storyboard_refs）",
-            ),
-            _prod_tbtn(
-                "portrait-make",
-                "t-portrait",
-                "製主角頭像",
-                "K06｜OpenArt→assets/portrait.jpg",
-                disabled=wip_locked,
-            ),
-            _prod_tbtn(
-                "manual_ai_k06",
-                "t-manual-ai",
-                "外AI頭像包",
-                "匯出 K06_bundle.md",
-            ),
-            _prod_tbtn(
-                "portrait-view",
-                "t-view",
-                "看主角頭像",
-                "預覽 assets/portrait.jpg",
+                "L35 外AI分鏡包",
+                "L35｜匯出 P05_bundle.md 給 Gemini 等",
             ),
         ]
         if use_shot_lane:
             bits.extend(
                 [
-                    _prod_grp("③逐鏡｜hormone→鏡旁白→mp3→mp4"),
+                    _prod_grp("②逐鏡｜hormone→鏡旁白→mp3→mp4"),
                     (
                         '<span class="prod-chain-hint" title="'
                         + html.escape(
@@ -3436,35 +3521,37 @@ def _produce_buttons_html(
                             or "快訊未來＝單鏡同鏈",
                             quote=True,
                         )
-                        + '">正鏈：mp3→mp4（鏡內含音）</span>'
+                        + '">正鏈：mp3→mp4（鏡內含音）｜Plan B＝手替檔＋①M01／③M10</span>'
                     ),
                     (
                         '<span class="prod-chain-hint prod-chain-sub" title="'
                         + html.escape(
                             "列鏡＝shot_pieces 優先（非整檔 compose 鎖死）；"
                             "錄像只吃本鏡 shot_NN.mp3；併片只吃各鏡 shot_NN.mp4（concat），"
-                            "不重掛 ep_auto、不重燒全軌字幕",
+                            "不重掛 ep_auto、不重燒全軌字幕｜"
+                            "Plan B：手丟 plate／mp3／mp4 或 CapCut 蓋 yt_upload 後再發佈｜"
+                            "不依賴寫作 AI（H00）",
                             quote=True,
                         )
-                        + '">YT＝串接 shot mp4｜列鏡＝件包優先｜ep_auto＝可選試聽</span>'
+                        + '">YT＝串接 shot mp4｜手替／手丟自由｜CapCut 可蓋 yt_upload</span>'
                     ),
                     _produce_shots_flow_html(kit, wip_locked=wip_locked),
-                    _prod_grp("④批次捷徑"),
+                    _prod_grp("③批次捷徑｜TTS／ffmpeg（Plan B 可用）"),
                     _prod_tbtn(
                         "audio-all",
                         "t-audio",
                         "錄·全鏡口播",
-                        "M01 --render-shots｜等同逐鏡①mp3 一次跑齊",
+                        "①M01 --render-shots｜TTS｜手丟 mp3 可跳過",
                         disabled=wip_locked,
                     ),
                     _prod_tbtn(
                         "capcut-all",
                         "t-audio",
                         "渲·全鏡影片",
-                        "P05 --render-shots｜各鏡 mp4 已含本鏡音＋字",
+                        "③M10 --render-shots｜ffmpeg｜手丟 shot.mp4 可跳過",
                         disabled=wip_locked,
                     ),
-                    _prod_grp("⑤併軌・審片"),
+                    _prod_grp("④併軌・審片・手剪"),
                     _prod_tbtn(
                         "audio-merge",
                         "t-cmd",
@@ -3476,7 +3563,7 @@ def _produce_buttons_html(
                         "capcut-merge",
                         "t-cmd",
                         "併成YT成片",
-                        "各鏡 shot mp4 concat copy→yt_upload",
+                        "各鏡 shot mp4 concat→yt_upload｜之後可 CapCut 手剪蓋回",
                         disabled=wip_locked,
                     ),
                     _prod_tbtn(
@@ -3502,7 +3589,7 @@ def _produce_buttons_html(
         else:
             bits.extend(
                 [
-                    _prod_grp("③無分鏡舊鏈"),
+                    _prod_grp("②無分鏡舊鏈"),
                     _prod_tbtn(
                         "audio-make",
                         "t-audio",
@@ -3514,7 +3601,7 @@ def _produce_buttons_html(
                         "produce-chain",
                         "t-audio",
                         "整集一鍵出片",
-                        "M00｜頭像→口播→影片一次",
+                        "M00｜口播→影片一次（匯報｜無頭像鏈）",
                         disabled=wip_locked,
                     ),
                     _prod_tbtn(
@@ -3738,43 +3825,44 @@ def _produce_workshop_meta_html(kit: dict[str, Any]) -> str:
     )
 
 
-def _produce_workshop_row_html(
+def _produce_workshop_inner_html(
     slug_attr: str,
     btns_html: str,
     step_key: str,
     *,
     kit: dict[str, Any],
     wip_locked: bool,
-    ncol: int,
 ) -> str:
+    """製片 workshop 內層（獨立頁／fragment｜禁再嵌進 LIFECYCLE 表列）。"""
     wip_attr = ' data-wip-locked="1"' if wip_locked else ""
     meta_html = _produce_workshop_meta_html(kit)
     video_title = str(
         kit.get("yt_studio_title") or kit.get("display_title") or kit.get("title") or ""
     ).strip() or "—"
     return (
-        f'<tr class="lc-prod-workshop-row hidden" data-workshop-slug="{slug_attr}">'
-        f'<td colspan="{ncol}">'
-        f'<div class="lc-prod-workshop">'
+        f'<div class="lc-prod-workshop" data-workshop-slug="{slug_attr}">'
         f'<div class="lc-prod-workshop-head">'
         f'<div class="lc-prod-workshop-titles">'
         f'<strong class="lc-prod-workshop-title">製片workshop</strong>'
         f'<p class="lc-ws-video-title">{html.escape(video_title)}</p></div>'
-        f'<button type="button" class="tbtn t-cmd t-prod-workshop-back" '
-        f'data-prod-workshop-back '
-        f'title="回 week Maker 原位置">← week Maker</button>'
+        f'<a class="tbtn t-cmd t-prod-workshop-back" href="{html.escape(FLASH_LIFECYCLE.name, quote=True)}" '
+        f'title="回 week Maker">← week Maker</a>'
         f"</div>"
         f"{meta_html}"
         f'<div class="prod-ctl" data-slug="{slug_attr}" '
         f'data-step-key="{html.escape(step_key)}"{wip_attr}>'
         f'<div class="prod-btns prod-stack prod-flow">{btns_html}</div>'
-        f"</div></div></td></tr>"
+        f"</div></div>"
     )
 
 
-def _row_tr(row: dict[str, Any], *, step_headers: int) -> str:
+def _row_tr(
+    row: dict[str, Any],
+    *,
+    step_headers: int,
+    workshops_out: dict[str, str] | None = None,
+) -> str:
     ncol = 3 + len(row.get("steps") or STEPS)
-    workshop_suffix = ""
     trk = row.get("track") or "wip"
     tr_cls = {
         "recent": "recent",
@@ -3917,17 +4005,17 @@ def _row_tr(row: dict[str, Any], *, step_headers: int) -> str:
                 f'<span class="prod-dot" title="{tip}">{dot}</span>'
                 f'<button type="button" class="tbtn t-cmd t-prod-workshop-open" '
                 f'data-prod-workshop-open data-workshop-slug="{slug_attr}" '
-                f'title="開製片workshop 頁｜slug">製片workshop</button>'
+                f'title="開獨立頁 WORKSHOP.html｜slug">製片workshop</button>'
                 f"</div>"
             )
-            workshop_suffix = _produce_workshop_row_html(
-                slug_attr,
-                btns,
-                cell.key,
-                kit=produce_kit,
-                wip_locked=wip_locked,
-                ncol=ncol,
-            )
+            if workshops_out is not None and slug_attr:
+                workshops_out[slug_attr] = _produce_workshop_inner_html(
+                    slug_attr,
+                    btns,
+                    cell.key,
+                    kit=produce_kit,
+                    wip_locked=wip_locked,
+                )
         elif has_prod_btns:
             dot = html.escape(_cell_display(cell, lit=bool(lit)))
             btns = _produce_buttons_html(cell, produce_kit, wip_locked=wip_locked)
@@ -3955,8 +4043,6 @@ def _row_tr(row: dict[str, Any], *, step_headers: int) -> str:
             f"{body}</td>"
         )
     parts.append("</tr>")
-    if workshop_suffix:
-        parts.append(workshop_suffix)
     return "".join(parts)
 
 
@@ -4056,16 +4142,22 @@ _TOPIC_UI_JS = r"""
 <script type="application/json" id="lc-produce-kits">__PRODUCE_KITS__</script>
 <script type="application/json" id="lc-k01-prompt-txt">__K01_PROMPT_TXT_JSON__</script>
 <script type="application/json" id="lc-o25-exec">__O25_EXEC_JSON__</script>
+<script type="application/json" id="lc-write-ai">__WRITE_AI_JSON__</script>
 <script>
 (function(){
   let kits = {};
   let narrKits = {};
   let prodKits = {};
   let k01PromptTxt = '';
+  let writeAiState = { provider: 'cursor_sdk', providers: [], stages: {} };
   try {
     const el = document.getElementById('lc-topic-kits');
     if (el && el.textContent) kits = JSON.parse(el.textContent);
   } catch (e) { kits = {}; }
+  try {
+    const wa = document.getElementById('lc-write-ai');
+    if (wa && wa.textContent) writeAiState = JSON.parse(wa.textContent);
+  } catch (e) {}
   try {
     const el2 = document.getElementById('lc-narration-kits');
     if (el2 && el2.textContent) narrKits = JSON.parse(el2.textContent);
@@ -4305,6 +4397,8 @@ _TOPIC_UI_JS = r"""
       parts.push('<div class="lc-io-line">· ' + linkifyIoText(sub(spec.chat_compose)) + '</div>');
     }
     sec('【運行時另讀｜不併入 SDK 首則】', spec.runtime_reads);
+    sec('【何時用】', spec.when);
+    sec('【如何用｜CLI】', spec.how);
     sec('【用語｜別跟已廢鎖題搞混】', spec.glossary);
     if (spec.sdk_shell) {
       parts.push('<div class="lc-io-sec">【無頭 SDK 任務殼】</div>');
@@ -4312,7 +4406,10 @@ _TOPIC_UI_JS = r"""
     }
     const cli = sub(spec.cli);
     if (cli) {
-      parts.push('<div class="lc-io-sec">【CLI】</div>');
+      const code = (typeof cliCmdName === 'function' ? cliCmdName(cli) : '')
+        || (spec.cmd || '');
+      parts.push('<div class="lc-io-sec">【CLI｜複製】'
+        + (code ? ('｜代號 ' + esc(code)) : '') + '</div>');
       parts.push('<div class="lc-io-line lc-io-cli"><code>' + esc(cli) + '</code></div>');
     }
     const alt = sub(spec.alt).trim();
@@ -4934,6 +5031,59 @@ _TOPIC_UI_JS = r"""
     block.appendChild(row);
     bodyEl.appendChild(block);
   }
+  function cliCmdName(cli) {
+    /* 代號＝英數口令碼（K01／M10／L38…｜非中文口令、非工人腳本） */
+    const s = String(cli || '');
+    if (/flash_plates_run|flash_vertex_plates|flash_storyboard_openart/.test(s)) return 'L38';
+    if (/week_plate_layout/.test(s)) return 'L38';
+    if (/week_capcut_worker/.test(s)) return 'M10';
+    if (/week_shot_audio_worker/.test(s)) return 'M01';
+    if (/flash_write_ai_run/.test(s)) {
+      if (/--stage\s+topic\b/.test(s)) return 'K01';
+      if (/--stage\s+narration\b/.test(s)) return 'K03';
+      if (/--stage\s+storyboard\b/.test(s)) return 'P05';
+    }
+    if (/flash_vertex_topic|flash_auto_topic/.test(s)) return 'K01';
+    if (/flash_vertex_narration|flash_auto_narration/.test(s)) return 'K03';
+    if (/flash_vertex_storyboard|flash_auto_storyboard/.test(s)) return 'P05';
+    if (/flash_shot_pieces/.test(s) && /--export\b/.test(s)) return 'L36';
+    if (/flash_shot_pieces/.test(s) && /--assemble\b/.test(s)) return 'L37';
+    if (/flash_manual_ai_bundle/.test(s)) {
+      /* L35＝外AI包；禁標成 P05（P05＝本機寫整檔） */
+      if (/--step\s+P05\b/.test(s)) return 'L35';
+      if (/--step\s+K03\b/.test(s)) return 'K03';
+      if (/--step\s+K01\b/.test(s)) return 'K01';
+      if (/--step\s+K06\b/.test(s)) return 'K06';
+      if (/--step\s+FULL\b/.test(s)) return 'K00';
+      return 'L35';
+    }
+    if (/flash_prepare_public|resources_sync_goods/.test(s)) return 'K05';
+    if (/flash_prepare_custom|portrait_intake/.test(s)) return 'K06';
+    if (/flash_open_product/.test(s)) return 'K00';
+    if (/flash_youtube_upload/.test(s) || /--upload-only\b/.test(s)) return 'M02';
+    if (/--thumb-only\b/.test(s)) return 'M03';
+    if (/run_episode\.sh/.test(s) && /--audio-only\b/.test(s)) return 'M01';
+    if (/run_episode\.sh/.test(s) && /--video-only\b/.test(s)) return 'M10';
+    if (/run_episode\.sh/.test(s)) return 'M00';
+    if (/flash_g01_goods_text|flash_g01_docs/.test(s)) return 'G01';
+    if (/flash_g02_workspace/.test(s)) return 'G02';
+    if (/week_deploy_sync/.test(s)) return 'O26';
+    return '';
+  }
+
+  function labelWithCliCode(label, cli) {
+    const code = cliCmdName(cli);
+    let lab = String(label || '');
+    if (!code || lab.indexOf(code) >= 0) return lab;
+    if (lab.startsWith('CLI｜')) return 'CLI｜' + code + '｜' + lab.slice(4);
+    if (lab.startsWith('方式 B｜CLI｜')) {
+      return '方式 B｜CLI｜' + code + '｜' + lab.slice('方式 B｜CLI｜'.length);
+    }
+    if (lab.startsWith('方式 A｜') || lab.startsWith('方式 C｜') || lab.startsWith('本機')) {
+      return lab + '｜' + code;
+    }
+    return lab + '｜' + code;
+  }
   function mkCopy(label, text) {
     const row = document.createElement('div');
     row.className = 'lc-copy-row';
@@ -4945,7 +5095,9 @@ _TOPIC_UI_JS = r"""
     const pre = document.createElement('code');
     pre.textContent = text;
     const lab = document.createElement('strong');
-    lab.textContent = label;
+    lab.textContent = labelWithCliCode(label, text);
+    const cmd = cliCmdName(text);
+    if (cmd) lab.title = '代號＝' + cmd;
     row.appendChild(lab);
     row.appendChild(pre);
     row.appendChild(b);
@@ -4979,8 +5131,39 @@ _TOPIC_UI_JS = r"""
     openPanel();
   }
   window.__lcPatchShot = function(slug, shotId, kind) {
+    const k = String(kind || '');
+    if (k === 'video_all' || k === 'audio_all' || k === 'plate_all') {
+      patchWorkshopAllShotPieces(slug, k.replace(/_all$/, ''));
+      return;
+    }
     patchWorkshopShotPiece(slug, shotId, kind);
   };
+  function patchWorkshopAllShotPieces(slug, kind) {
+    const kit = prodKits[slug];
+    const shots = (kit && Array.isArray(kit.flow_shots)) ? kit.flow_shots : [];
+    if (shots.length) {
+      shots.forEach(fs => {
+        const sid = Number(fs && fs.id) || 0;
+        if (sid > 0) patchWorkshopShotPiece(slug, sid, kind);
+      });
+      return;
+    }
+    // 無 flow_shots：掃頁上卡片
+    const roots = [];
+    const mount = document.getElementById('lc-workshop-page-mount');
+    if (mount) roots.push(mount);
+    document.querySelectorAll('tr.lc-prod-workshop-row[data-workshop-slug="' + slug + '"]').forEach(r => roots.push(r));
+    const seen = new Set();
+    roots.forEach(root => {
+      root.querySelectorAll('.prod-shot-card[data-shot-id]').forEach(card => {
+        const sid = Number(card.getAttribute('data-shot-id') || '0') || 0;
+        if (sid > 0 && !seen.has(sid)) {
+          seen.add(sid);
+          patchWorkshopShotPiece(slug, sid, kind);
+        }
+      });
+    });
+  }
   function patchWorkshopShotPiece(slug, shotId, kind) {
     const sid = Number(shotId) || 0;
     if (!slug || sid < 1) return;
@@ -5090,10 +5273,25 @@ _TOPIC_UI_JS = r"""
         } else if (data.cli && slug) {
           const mShot = data.cli.match(/--render-shot\s+(\d+)/);
           const shotN = mShot ? parseInt(mShot[1], 10) : 0;
-          if (shotN > 0 && data.cli.indexOf('week_capcut_worker') >= 0) {
+          if (data.cli.indexOf('week_capcut_worker') >= 0 && data.cli.indexOf('--render-shots') >= 0 && shotN < 1) {
+            patchWorkshopAllShotPieces(slug, 'video');
+          } else if (data.cli.indexOf('week_shot_audio_worker') >= 0 && data.cli.indexOf('--render-shots') >= 0 && shotN < 1) {
+            patchWorkshopAllShotPieces(slug, 'audio');
+          } else if (shotN > 0 && data.cli.indexOf('week_capcut_worker') >= 0) {
             patchWorkshopShotPiece(slug, shotN, 'video');
           } else if (shotN > 0 && data.cli.indexOf('week_shot_audio_worker') >= 0) {
             patchWorkshopShotPiece(slug, shotN, 'audio');
+          } else if (
+            (data.cli.indexOf('flash_plates_run') >= 0 || data.cli.indexOf('flash_vertex_plates') >= 0)
+            && data.cli.indexOf('--shot') < 0
+          ) {
+            patchWorkshopAllShotPieces(slug, 'plate');
+          } else if (
+            data.cli.indexOf('flash_plates_run') >= 0 && data.cli.indexOf('--shot') >= 0
+          ) {
+            const mShot = data.cli.match(/--shot(?:\s+|=)(\d+)/);
+            const sn = mShot ? parseInt(mShot[1], 10) : shotN;
+            if (sn > 0) patchWorkshopShotPiece(slug, sn, 'plate');
           } else if (data.cli.indexOf('flash_storyboard_openart') >= 0) {
             const mDoc = data.cli.match(/shot_pieces\/shot_(\d+)\//)
               || data.cli.match(/batch_(\d+)\.md/);
@@ -5106,6 +5304,9 @@ _TOPIC_UI_JS = r"""
           const shotN2 = mShot2 ? parseInt(mShot2[1], 10) : 0;
           if (shotN2 > 0) {
             tail += '\n成片已寫 shot_pieces/shot_' + String(shotN2).padStart(2, '0') + '/movie.mp4';
+            livePre.textContent = (outText || 'OK') + tail;
+          } else if (data.cli.indexOf('--render-shots') >= 0) {
+            tail += '\n全鏡 movie.mp4 已寫入 shot_pieces/shot_NN/（頁面應已就地更新播放器）';
             livePre.textContent = (outText || 'OK') + tail;
           }
         }
@@ -5547,17 +5748,293 @@ _TOPIC_UI_JS = r"""
     o25ExecInFlight = false;
     setExecButtonsDisabled(false);
   }
+  function confirmShotNFromCli(cli) {
+    const m = String(cli || '').match(/--render-shot(?:\s+|=)(\d+)/);
+    return m ? parseInt(m[1], 10) : 0;
+  }
+  function confirmIoLines(code, slug, cli, kit) {
+    /* 確認窗必列完整輸入／輸出｜方便 Plan B 手備（M01／M10＝$0）
+       併片／併音＝只列真正吃的檔（禁套用渲一鏡的 compose／plate／narr） */
+    const out = [];
+    const sCli = String(cli || '');
+    const shotN = confirmShotNFromCli(cli);
+    const nn = shotN > 0 ? String(shotN).padStart(2, '0') : '';
+    const piece = 'goods/week/' + slug + '/deliver/shot_pieces/shot_' + nn;
+    const fs = (shotN > 0 && kit) ? (flowShot(kit, shotN) || {}) : {};
+    const freeHint = (code === 'M01' || code === 'M10')
+      ? '｜$0｜可手備輸入後再跑／或手丟輸出檔跳過'
+      : '';
+
+    /* 併成YT成片＝ffmpeg concat 各鏡 movie.mp4 → yt_upload.mp4 */
+    if (/week_capcut_worker/.test(sCli) && /--merge-shots\b/.test(sCli)) {
+      out.push('【輸入｜只吃各鏡 movie.mp4｜$0 concat】');
+      const shots = shotListForKit(kit, 'video') || [];
+      let nOk = 0;
+      if (!shots.length) {
+        out.push('· goods/week/' + slug + '/deliver/shot_pieces/shot_NN/movie.mp4');
+      } else {
+        shots.forEach(function (sh) {
+          const sid = Number(sh.id) || 0;
+          if (sid < 1) return;
+          const sn = String(sid).padStart(2, '0');
+          const rel = sh.video_relpath
+            || ('goods/week/' + slug + '/deliver/shot_pieces/shot_' + sn + '/movie.mp4');
+          const st = sh.has_mp4 ? '有' : '缺';
+          if (sh.has_mp4) nOk += 1;
+          out.push('· [' + st + '] ' + rel);
+        });
+      }
+      out.push('【輸出｜跑完應有】');
+      out.push('· goods/week/' + slug + '/deliver/yt_upload.mp4');
+      out.push('作法：ffmpeg concat copy｜不重掛 ep_auto｜不重燒 ASS｜覆寫前 archive');
+      if (shots.length) {
+        out.push('現況：有片 ' + nOk + '/' + shots.length
+          + (nOk < shots.length ? '｜缺鏡先③錄像或手丟 movie.mp4' : '｜可併'));
+      }
+      return out;
+    }
+    /* 合併分鏡口播＝各鏡 audio.mp3 → ep_auto（試聽；YT 不靠此） */
+    if (/week_shot_audio_worker/.test(sCli) && /--merge-shots\b/.test(sCli)) {
+      out.push('【輸入｜只吃各鏡 audio.mp3｜$0 concat】');
+      const shots = shotListForKit(kit, 'audio') || [];
+      let nOk = 0;
+      if (!shots.length) {
+        out.push('· goods/week/' + slug + '/deliver/shot_pieces/shot_NN/audio.mp3');
+      } else {
+        shots.forEach(function (sh) {
+          const sid = Number(sh.id) || 0;
+          if (sid < 1) return;
+          const sn = String(sid).padStart(2, '0');
+          const rel = sh.audio_relpath
+            || ('goods/week/' + slug + '/deliver/shot_pieces/shot_' + sn + '/audio.mp3');
+          if (sh.has_mp3) nOk += 1;
+          out.push('· [' + (sh.has_mp3 ? '有' : '缺') + '] ' + rel);
+        });
+      }
+      out.push('【輸出｜跑完應有】');
+      out.push('· goods/week/' + slug + '/audio/ep_auto_1p2x.mp3（試聽整軌｜YT 不吃）');
+      out.push('作法：串接各鏡 mp3｜不重跑 TTS｜不讀講稿／memo');
+      if (shots.length) {
+        out.push('現況：有音 ' + nOk + '/' + shots.length
+          + (nOk < shots.length ? '｜缺鏡先①口播或手丟 audio.mp3' : '｜可併'));
+      }
+      return out;
+    }
+    /* 渲染全部鏡＝每鏡 plate＋mp3→movie；列各鏡現況｜禁套併片／舊整集 M10 */
+    if (/week_capcut_worker/.test(sCli) && /--render-shots\b/.test(sCli) && shotN < 1) {
+      out.push('【輸入｜每鏡須有｜$0 ffmpeg×N】');
+      const shots = shotListForKit(kit, 'video') || [];
+      let nReady = 0;
+      if (!shots.length) {
+        out.push('· shot_NN/audio.mp3＋plate.png＋compose／memo');
+      } else {
+        shots.forEach(function (sh) {
+          const sid = Number(sh.id) || 0;
+          if (sid < 1) return;
+          const sn = String(sid).padStart(2, '0');
+          const base = 'goods/week/' + slug + '/deliver/shot_pieces/shot_' + sn;
+          const hasA = !!sh.has_mp3;
+          const hasP = !!sh.has_frame;
+          const hasOut = !!sh.has_mp4;
+          if (hasA && hasP) nReady += 1;
+          out.push(
+            '· 鏡' + sn
+            + '｜mp3=' + (hasA ? '有' : '缺')
+            + '｜plate=' + (hasP ? '有' : '缺')
+            + '｜movie=' + (hasOut ? '有(將覆寫)' : '無')
+            + '｜' + base + '/'
+          );
+        });
+      }
+      out.push('【輸出｜跑完應有】');
+      out.push('· deliver/shot_pieces/shot_NN/movie.mp4（各鏡｜含音＋字）');
+      out.push('不做：不寫 yt_upload（下一步【併成YT成片】）');
+      if (shots.length) {
+        out.push('現況：可渲(mp3+plate) ' + nReady + '/' + shots.length);
+      }
+      return out;
+    }
+    /* 錄製全部分鏡口播＝每鏡 TTS→audio.mp3｜禁套合併／舊整集 M01 */
+    if (/week_shot_audio_worker/.test(sCli) && /--render-shots\b/.test(sCli) && shotN < 1) {
+      out.push('【輸入｜每鏡須有｜$0 TTS×N】');
+      const shots = shotListForKit(kit, 'audio') || [];
+      let nHas = 0;
+      if (!shots.length) {
+        out.push('· shot_NN/narration.txt 或 memo／hormone 切段');
+      } else {
+        shots.forEach(function (sh) {
+          const sid = Number(sh.id) || 0;
+          if (sid < 1) return;
+          const sn = String(sid).padStart(2, '0');
+          const narr = sh.narration_piece_rel
+            || ('goods/week/' + slug + '/deliver/shot_pieces/shot_' + sn + '/narration.txt');
+          const outMp3 = sh.audio_relpath
+            || ('goods/week/' + slug + '/deliver/shot_pieces/shot_' + sn + '/audio.mp3');
+          if (sh.has_mp3) nHas += 1;
+          out.push(
+            '· 鏡' + sn
+            + '｜in ' + narr
+            + '｜out ' + outMp3
+            + '｜現=' + (sh.has_mp3 ? '有mp3(將覆寫)' : '無mp3')
+          );
+        });
+      }
+      out.push('【輸出｜跑完應有】');
+      out.push('· deliver/shot_pieces/shot_NN/audio.mp3（各鏡）');
+      out.push('不做：不併 ep_auto（那是【合併分鏡口播】）');
+      if (shots.length) {
+        out.push('現況：已有 mp3 ' + nHas + '/' + shots.length);
+      }
+      return out;
+    }
+
+    /* L35 外AI包＝只產 bundle｜≠ P05 本機寫整檔 */
+    if (code === 'L35' || (/flash_manual_ai_bundle/.test(sCli) && /--step\s+P05\b/.test(sCli))) {
+      out.push('【輸入｜打包進 bundle｜$0】');
+      out.push('· goods/week/' + slug + '/topic/CURRENT.md（現況）');
+      out.push('· goods/week/' + slug + '/audio/narration_*.txt（現況）');
+      out.push('· ops/template/WEEK/prompts／P05 相關分檔');
+      out.push('【輸出｜跑完應有】');
+      out.push('· ops/template/WEEK/export/manual_ai/' + slug + '/P05_bundle.md');
+      out.push('不做：不寫 deliver/memo／compose（那是 P05 本機寫整檔）');
+      return out;
+    }
+    /* L36 拆鏡＝整檔→shot_pieces｜$0｜禁套 P05 寫作 AI */
+    if (code === 'L36' || (/flash_shot_pieces/.test(sCli) && /--export\b/.test(sCli))) {
+      const base = 'goods/week/' + slug + '/deliver/';
+      out.push('【輸入｜整檔｜$0 只拆檔】');
+      out.push('· ' + base + 'storyboard_memo_v14.md');
+      out.push('· ' + base + 'storyboard_compose.v1.json');
+      out.push('【輸出｜跑完應有】');
+      out.push('· ' + base + 'shot_pieces/shot_NN/{memo.md,compose.json,narration.txt,…}');
+      out.push('不做：不製 plate、不跑 TTS／ffmpeg、不代 split openart');
+      return out;
+    }
+    /* P05 本機寫整檔＝topic＋講稿→memo＋compose｜不拆鏡 */
+    if (code === 'P05' && /flash_write_ai_run|flash_vertex_storyboard|flash_auto_storyboard/.test(sCli)) {
+      out.push('【輸入｜跑前須有｜寫作 AI】');
+      out.push('· goods/week/' + slug + '/topic/CURRENT.md');
+      out.push('· goods/week/' + slug + '/audio/narration_v2_hormone.txt');
+      out.push('分派＝' + ((typeof writeAiProviderLabel === 'function')
+        ? writeAiProviderLabel() : 'write_ai.config') + '／stages.storyboard');
+      out.push('【輸出｜跑完應有】');
+      out.push('· goods/week/' + slug + '/deliver/storyboard_memo_v14.md');
+      out.push('· goods/week/' + slug + '/deliver/storyboard_compose.v1.json');
+      out.push('不做：不拆 shot_pieces（下一步 L36）｜不產 plate（L38）');
+      return out;
+    }
+    /* L38 全鏡／單鏡製圖 */
+    if (code === 'L38' || /flash_plates_run|flash_vertex_plates|flash_storyboard_openart/.test(sCli)) {
+      const mShot = sCli.match(/--shot(?:\s+|=)(\d+)/);
+      const one = mShot ? parseInt(mShot[1], 10) : 0;
+      out.push('【輸入｜製 plate｜stages.plates】');
+      if (one > 0) {
+        const sn = String(one).padStart(2, '0');
+        const b = 'goods/week/' + slug + '/deliver/shot_pieces/shot_' + sn;
+        out.push('· ' + b + '/memo.md（或 compose）｜vertex');
+        out.push('· ' + b + '/openart.md（僅 openart 路｜缺＝MISS）');
+        out.push('【輸出】');
+        out.push('· ' + b + '/plate_layout.v1.json（vertex）＋ plate.png');
+      } else {
+        out.push('· 先有 L36 shot_pieces（vertex：memo／compose；openart：另須 openart.md）');
+        const shots = shotListForKit(kit, 'video') || [];
+        let nPlate = 0;
+        shots.forEach(function (sh) {
+          const sid = Number(sh.id) || 0;
+          if (sid < 1) return;
+          const sn = String(sid).padStart(2, '0');
+          if (sh.has_frame) nPlate += 1;
+          out.push(
+            '· 鏡' + sn + '｜plate=' + (sh.has_frame ? '有(將覆寫)' : '無')
+            + '｜goods/week/' + slug + '/deliver/shot_pieces/shot_' + sn + '/plate.png'
+          );
+        });
+        if (shots.length) out.push('現況：有 plate ' + nPlate + '/' + shots.length);
+        out.push('【輸出】各鏡 plate.png（＋vertex 另寫 plate_layout.v1.json）');
+      }
+      out.push('不做：不寫 memo／不拆鏡／不 TTS');
+      return out;
+    }
+
+    if (code === 'M01' && shotN > 0) {
+      out.push('【輸入｜跑前須有' + freeHint + '】');
+      out.push('· ' + (fs.narration_piece_rel || (piece + '/narration.txt'))
+        + '（正路｜無則 memo 切段／hormone）');
+      if (fs.memo_piece_rel) out.push('· ' + fs.memo_piece_rel);
+      const horm = fs.narration_hormone_rel
+        || ('goods/week/' + slug + '/audio/narration_v2_hormone.txt');
+      out.push('· ' + horm + '（整集講稿｜切段來源）');
+      out.push('【輸出｜跑完應有】');
+      out.push('· ' + (fs.audio_relpath || (piece + '/audio.mp3')));
+      out.push('【現況】' + (fs.has_mp3 ? '已有 audio.mp3（再跑＝覆寫前 archive）' : '尚無 mp3｜手丟或跑 TTS'));
+      out.push('下一步：聽完 → ③錄像｜M10（同鏡）');
+      return out;
+    }
+    if (code === 'M10' && shotN > 0) {
+      out.push('【輸入｜跑前須有' + freeHint + '】');
+      const vin = (fs.video_inputs && fs.video_inputs.required) || {};
+      const reqPaths = [];
+      Object.keys(vin).forEach(function (k) {
+        const v = vin[k];
+        if (typeof v === 'string' && v) reqPaths.push(v);
+        else if (v && v.path) reqPaths.push(v.path);
+      });
+      if (reqPaths.length) {
+        reqPaths.forEach(function (p) { out.push('· ' + p); });
+      } else {
+        out.push('· ' + (fs.compose_piece_rel || (piece + '/compose.json')));
+        out.push('· ' + (fs.frame_relpath || (piece + '/plate.png')));
+        out.push('· ' + (fs.audio_relpath || (piece + '/audio.mp3')));
+        if (fs.narration_piece_rel) out.push('· ' + fs.narration_piece_rel);
+      }
+      out.push('【輸出｜跑完應有】');
+      out.push('· ' + (fs.video_relpath || (piece + '/movie.mp4')));
+      out.push('【現況】' + (fs.has_mp4 ? '已有 movie.mp4（再跑＝覆寫前 archive）'
+        : ((fs.has_mp3 ? '有 mp3｜可渲' : '缺 mp3｜先①口播或手丟'))));
+      out.push('全鏡審過 →【併成YT成片】｜或 CapCut 手剪蓋 deliver/yt_upload.mp4');
+      return out;
+    }
+
+    const ioAll = getStepIo();
+    const spec = (code && ioAll[code]) || null;
+    if (!spec) return out;
+    out.push('【輸入｜跑前須有' + freeHint + '】');
+    const inputs = spec.inputs || [];
+    if (!inputs.length) out.push('· （見工人／CLI）');
+    inputs.forEach(function (x) {
+      out.push('· ' + String(x).replace(/<slug>/g, slug));
+    });
+    out.push('【輸出｜跑完應有】');
+    const outputs = spec.outputs || [];
+    if (!outputs.length) out.push('· （見工人／CLI）');
+    outputs.forEach(function (x) {
+      out.push('· ' + String(x).replace(/<slug>/g, slug));
+    });
+    if (code === 'M01' || code === 'M10') {
+      out.push('Plan B：可手替／手丟上列路徑後再按確定｜或跳過本 CLI 直接備好輸出檔');
+    }
+    return out;
+  }
   function briefConfirmLines(opts) {
     const slug = opts.slug;
     const kit = opts.kit || {};
+    const cli = String(opts.cli || '').trim();
+    const code = cliCmdName(cli);
     const out = [
       '產品ID：' + slug,
-      '標題：' + truncLine(kitDisplayTitle(kit, opts.slug) || '（無）', 52),
+      '標題：' + (kitDisplayTitle(kit, slug) || '（無）'),
     ];
+    if (code) {
+      out.push(
+        '代號：' + code
+        + ((code === 'M01' || code === 'M10') ? '｜$0（TTS／ffmpeg）' : '')
+      );
+    }
     (opts.lines || []).forEach((line) => {
       if (!line) return;
       if (line.startsWith('命令：')) return;
       if (line.startsWith('產品ID：') || line.startsWith('標題：')) return;
+      if (line.startsWith('代號：')) return;
       if (
         line.startsWith('Studio handle') ||
         line.startsWith('YouTube UC：') ||
@@ -5568,20 +6045,35 @@ _TOPIC_UI_JS = r"""
         return;
       }
       if (line.startsWith('參數 ')) {
-        out.push(truncLine('頻道 ' + line.replace(/^參數\s+/, ''), 56));
+        out.push('頻道 ' + line.replace(/^參數\s+/, ''));
         return;
       }
-      out.push(truncLine(line, 64));
+      /* I/O／路徑禁截斷｜手備輸入要看全路徑 */
+      out.push(String(line));
     });
-    out.push('完整命令與 log → 執行彈層');
-    return out.slice(0, 6);
+    const ioLines = confirmIoLines(code, slug, cli, kit);
+    if (ioLines.length) {
+      out.push('');
+      ioLines.forEach(function (ln) { out.push(ln); });
+    }
+    if (cli) {
+      out.push('');
+      out.push('命令：');
+      out.push(cli);
+    } else {
+      out.push('（無 CLI｜執行後見 log）');
+    }
+    return out;
   }
   function offerO25ExecConfirm(opts) {
     const slug = opts.slug;
     const kit = opts.kit || { title: opts.title || slug };
     const cli = opts.cli;
+    const code = cliCmdName(cli);
+    let title = opts.title || '確認本機執行';
+    if (code && String(title).indexOf(code) < 0) title = title + '｜' + code;
     openConfirm({
-      title: opts.title || '確認本機執行',
+      title: title,
       okLabel: opts.okLabel || '確定執行',
       lines: briefConfirmLines(opts),
       onOk: () => runO25CliConfirmed(cli, slug, kit),
@@ -5641,12 +6133,6 @@ _TOPIC_UI_JS = r"""
       ed.textContent = batchName;
       actCol.appendChild(ed);
     }
-    const copyB = document.createElement('button');
-    copyB.type = 'button';
-    copyB.className = 'lc-copy-btn';
-    copyB.textContent = '複製 CLI';
-    copyB.addEventListener('click', function () { copyText(cliOa); });
-    actCol.appendChild(copyB);
     split.appendChild(actCol);
     block.appendChild(split);
     cmdsEl.appendChild(block);
@@ -5655,11 +6141,16 @@ _TOPIC_UI_JS = r"""
     const row = document.createElement('div');
     row.className = 'lc-exec-row';
     const lab = document.createElement('strong');
-    lab.textContent = label || '方式 C｜本機執行';
+    const code = cliCmdName(opts && opts.cli);
+    let labText = label || '方式 C｜本機執行';
+    if (code && labText.indexOf(code) < 0) labText = labText + '｜' + code;
+    lab.textContent = labText;
+    if (code) lab.title = '代號＝' + code;
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'lc-exec-btn';
     b.textContent = btnLabel || '執行（須確認）';
+    if (code) b.title = code;
     b.addEventListener('click', () => {
       if (o25ExecInFlight) return;
       offerO25ExecConfirm(opts);
@@ -5894,7 +6385,8 @@ _TOPIC_UI_JS = r"""
       if (media.relpath) html += '<p class="lc-watch-path">' + esc(media.relpath) + '</p>';
       html += mediaBlock('audio', media.href, media.relpath);
     } else {
-      html += '<p class="lc-exec-hint">（尚無 shot_' + esc(media.nn) + '.mp3｜①口播）</p>';
+      html += '<p class="lc-exec-hint">（尚無 shot_' + esc(media.nn)
+        + '.mp3｜①口播｜M01）</p>';
     }
     html += '</div></div>';
     return html;
@@ -5914,7 +6406,8 @@ _TOPIC_UI_JS = r"""
         html += '<p class="lc-exec-hint">片長 ' + Number(dur).toFixed(1) + 's（含本鏡口播＋字幕）</p>';
       }
     } else {
-      html += '<p class="lc-exec-hint">（尚無 shot_' + esc(media.nn) + '.mp4｜③錄像）</p>';
+      html += '<p class="lc-exec-hint">（尚無 shot_' + esc(media.nn)
+        + '.mp4｜③錄像｜M10）</p>';
     }
     html += '</div></div>';
     return html;
@@ -6073,12 +6566,11 @@ _TOPIC_UI_JS = r"""
   }
   function renderStoryboardFramesPanel(kit, slug) {
     const rows = (kit && kit.storyboard_frames) || [];
-    const dirRel = (kit && kit.storyboard_frames_dir)
-      || ('goods/week/' + slug + '/deliver/storyboard_frames/');
+    const dirRel = 'goods/week/' + slug + '/deliver/shot_pieces';
     if (!rows.length) {
       return (
-        '<p class="lc-exec-hint">尚無 OpenArt 成品；先【製分鏡插圖】跑 batch --doc，'
-        + '輸出到 ' + esc(dirRel) + '</p>'
+        '<p class="lc-exec-hint">尚無 plate.png；先【L38 製全鏡插圖】'
+        + '（正路 ' + esc(dirRel) + '/shot_NN/plate.png）</p>'
       );
     }
     let html = '<div class="lc-ref-grid">';
@@ -6086,8 +6578,10 @@ _TOPIC_UI_JS = r"""
       const canon = String(row.canon_rel || '').trim();
       const href = row.href || outRelMediaHref(canon);
       const label = row.label || row.name || row.id || '?';
+      const isPiece = /shot_pieces/.test(canon);
       html += '<article class="lc-ref-card">';
-      html += '<p class="lc-ref-title"><strong>' + esc(label) + '</strong> · OpenArt plate</p>';
+      html += '<p class="lc-ref-title"><strong>' + esc(label) + '</strong> · '
+        + (isPiece ? 'plate.png' : '舊 frames') + '</p>';
       if (href) {
         html += mediaBlock('img', href, canon);
       } else {
@@ -6486,7 +6980,7 @@ _TOPIC_UI_JS = r"""
         || act === 'shot-desk' || act === 'view-shot-narr' || act === 'view-shot-frame';
       const wipProdLock = new Set([
         'portrait-public', 'audio-make', 'audio-all', 'audio-pick', 'audio-merge',
-        'audio-shot', 'openart-shot',
+        'audio-shot', 'openart-shot', 'plates-shot', 'plates-all',
         'produce-chain', 'video-make',
         'capcut-all', 'capcut-pick', 'capcut-merge', 'capcut-shot', 'manual-publish',
       ]);
@@ -6500,28 +6994,36 @@ _TOPIC_UI_JS = r"""
       ev.stopPropagation();
       const slug = wrap && wrap.dataset.slug;
       const kit = (slug && prodKits[slug]) || { slug: slug || '', title: slug || '' };
-      if (act === 'openart-copy-cli') {
-        if (!shotId) return;
-        const fs = flowShot(kit, shotId) || {};
-        const cliOa = String(fs.cli_openart || '').trim();
-        if (cliOa) copyText(cliOa);
-        return;
-      }
-      if (act === 'openart-shot') {
+      if (act === 'openart-shot' || act === 'plates-shot') {
         if (!shotId) return;
         const nn = String(shotId).padStart(2, '0');
         const fs = flowShot(kit, shotId) || {};
-        const cliOa = String(fs.cli_openart || '').trim();
+        const cliOa = String(fs.cli_plates || fs.cli_openart || '').trim();
         if (!cliOa) return;
-        // 不開大彈層：prompt／說明已在 workshop 製圖區｜只留短確認
         offerO25ExecConfirm(o25ExecOpts(
           slug,
           kit,
           cliOa,
-          '確認 鏡 ' + nn + ' OpenArt 製圖',
+          '確認 鏡 ' + nn + '｜L38 製圖',
           [
-            'prompt 已顯示於本鏡製圖區；確定後經 o25-exec 本機執行。',
-            '產出 deliver/shot_pieces/shot_' + nn + '/plate.png（覆寫前 archive｜燒 credits）。',
+            '分派＝write_ai.config stages.plates（vertex｜openart）。',
+            '產出 deliver/shot_pieces/shot_' + nn + '/（覆寫前 archive）。',
+          ]
+        ));
+        return;
+      }
+      if (act === 'plates-all') {
+        const cliAll = String(kit.cli_plates || '').trim()
+          || ('OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/cron/flash_plates_run.py --slug ' + slug);
+        if (!cliAll) return;
+        offerO25ExecConfirm(o25ExecOpts(
+          slug,
+          kit,
+          cliAll,
+          '確認 L38 製全鏡插圖｜plates×N',
+          [
+            '分派＝write_ai stages.plates（vertex｜openart）｜見下方各鏡 plate 現況',
+            '先決：P05＋L36；openart 另須 openart.md｜不做拆鏡／TTS',
           ]
         ));
         return;
@@ -6533,25 +7035,24 @@ _TOPIC_UI_JS = r"""
           ? cliForShotVideo(kit, shotId)
           : cliForShotAudio(kit, shotId);
         if (!cli) return;
-        const worker = act === 'capcut-shot' ? 'week_capcut_worker' : 'week_shot_audio_worker';
+        const worker = act === 'capcut-shot' ? 'M10' : 'M01';
           const fs = flowShot(kit, shotId);
           const extra = act === 'capcut-shot'
             ? [
               (fs && fs.has_mp3)
-                ? '輸入連結：compose.json · plate · audio.mp3 · narration｜出 movie.mp4。'
-                : '尚無本鏡 mp3｜請先①口播。',
+                ? '提示：下方【輸入／輸出】列全路徑｜可手備後再跑｜$0'
+                : '尚無本鏡 mp3｜先①口播或手丟 audio.mp3｜見下方【輸入】',
             ]
             : [
-              '本鏡 narration.txt → audio.mp3｜再聽→③錄像。',
+              '提示：下方【輸入／輸出】列全路徑｜可手備 narration／memo 後再 TTS｜$0',
             ];
           offerO25ExecConfirm(o25ExecOpts(
           slug,
           kit,
           cli,
-          '確認 鏡 ' + nn + (act === 'capcut-shot' ? '｜錄像' : '｜口播'),
+          '確認 鏡 ' + nn + (act === 'capcut-shot' ? '｜錄像｜M10' : '｜口播｜M01'),
           extra.concat([
-            '正路：' + worker + ' --render-shot ' + shotId,
-            '覆寫前 archive｜全鏡審過再【併成YT成片】串接。',
+            '覆寫前 archive｜全鏡審過再【併成YT成片】（或 CapCut 蓋 yt_upload）。',
           ])
         ));
         return;
@@ -6644,11 +7145,16 @@ _TOPIC_UI_JS = r"""
         }
         const narrActs = mkSrcActions();
         if (!wipLock && cliA) {
-          narrActs.appendChild(mkO25ExecRow('①｜口播', '①口播', o25ExecOpts(
-            slug, kit, cliA, '確認 鏡 ' + nn + ' 口播', [
-              '本鏡 narration.txt → audio.mp3｜執行後看列上 🎤@時間。',
-            ]
-          )));
+          narrActs.appendChild(mkO25ExecRow(
+            '①｜M01',
+            '①口播',
+            o25ExecOpts(
+              slug, kit, cliA, '確認 鏡 ' + nn + '｜口播', [
+                '代號：M01',
+                '本鏡 narration.txt → audio.mp3｜執行後看列上 🎤@時間。',
+              ]
+            )
+          ));
         }
         narrActs.appendChild(mkPreviewBtn('②聽', function () {
           bodyEl.style.whiteSpace = 'normal';
@@ -6699,16 +7205,21 @@ _TOPIC_UI_JS = r"""
         if (vLinks.childNodes.length) vidBody.appendChild(vLinks);
         const vidActs = mkSrcActions();
         if (!wipLock && cliV && desk.sh && desk.sh.has_mp3) {
-          vidActs.appendChild(mkO25ExecRow('③｜錄像', '③錄像', o25ExecOpts(
-            slug, kit, cliV, '確認 鏡 ' + nn + ' 錄像', [
-              '輸出 movie.mp4（內嵌本鏡口播＋字幕）。',
-              '畫面不對＝先改 compose／RES。',
-            ]
-          )));
+          vidActs.appendChild(mkO25ExecRow(
+            '③｜M10',
+            '③錄像',
+            o25ExecOpts(
+              slug, kit, cliV, '確認 鏡 ' + nn + '｜錄像', [
+                '代號：M10',
+                '輸出 movie.mp4（內嵌本鏡口播＋字幕）。',
+                '畫面不對＝先改 compose／RES。',
+              ]
+            )
+          ));
         } else if (!wipLock && cliV && desk.sh && !desk.sh.has_mp3) {
           const miss = document.createElement('p');
           miss.className = 'lc-exec-hint';
-          miss.textContent = '③錄像鎖：尚無 audio.mp3｜請先在旁白列執行①口播。';
+          miss.textContent = '③錄像鎖：尚無 audio.mp3｜請先①口播｜M01。';
           vidBody.appendChild(miss);
         }
         vidActs.appendChild(mkPreviewBtn('④看', function () {
@@ -6766,20 +7277,23 @@ _TOPIC_UI_JS = r"""
       bodyEl.textContent = '';
       bodyEl.style.whiteSpace = '';
       if (act === 'portrait-public') {
-        titleEl.textContent = kitDisplayTitle(kit, slug) + '｜K05｜本集畫面資源';
+        titleEl.textContent = kitDisplayTitle(kit, slug) + '｜K05｜分鏡疊圖入本集';
         setPanelStepIo('K05', slug, [
-          '③畫面元素＝**本工作** goods/week/' + slug + '/assets/…',
-          '頭像：portrait_library_slug + portrait.jpg',
-          '分鏡疊圖：storyboard_refs/RES-xx（compose local_ref；可选手動改集內檔）',
-          '庫：' + (kit.library_slug || '（未掛）'),
+          '匯報｜只抄分鏡 RES→assets/storyboard_refs（compose local_ref）',
+          '禁快訊頭像鏈：portrait.jpg／肖像庫掛點＝flash only',
           '分鏡資源數：' + (kit.storyboard_refs_count || 0),
         ].join('\n'));
         cmdsEl.classList.remove('hidden');
-        cmdsEl.appendChild(mkCopy('本 chat｜備公開', kit.chat_public));
-        cmdsEl.appendChild(mkCopy('CLI｜K05 掛肖像庫', kit.cli_public));
         if (kit.cli_resources_sync) {
-          cmdsEl.appendChild(mkCopy('CLI｜抄入本集（頭像+分鏡 RES）', kit.cli_resources_sync));
+          cmdsEl.appendChild(mkCopy('CLI｜K05 分鏡 RES→本集', kit.cli_resources_sync));
           cmdsEl.appendChild(mkCopy('CLI｜重抄（庫已手改）', kit.cli_resources_sync_refresh));
+          if (kit.cli_resources_sync) {
+            cmdsEl.appendChild(mkO25ExecRow('本機', 'K05 疊圖入本集', o25ExecOpts(
+              slug, kit, kit.cli_resources_sync, '確認抄分鏡 RES 入本集', [
+                '寫 assets/storyboard_refs/（非整頭像鏈）。',
+              ]
+            )));
+          }
         }
       } else if (act === 'portrait-storyboard-refs') {
         titleEl.textContent = kitDisplayTitle(kit, slug) + '｜分鏡疊圖預覽';
@@ -6804,23 +7318,28 @@ _TOPIC_UI_JS = r"""
         openPanel();
         return;
       } else if (act === 'portrait-storyboard-frames') {
-        titleEl.textContent = kitDisplayTitle(kit, slug) + '｜OpenArt frames 預覽';
-        const framesDir = kit.storyboard_frames_dir
-          || ('goods/week/' + slug + '/deliver/storyboard_frames/');
-        setPanelStepIo('P05', slug, [
-          '成品目錄：' + framesDir,
-          '縮圖＝OpenArt 主視覺（SHOT-NN-PLATE）；不對＝【製分鏡插圖】重跑該 batch --doc',
-          '新分頁＝瀏覽器開圖｜Finder＝本機標出檔案',
-          '數量：' + (kit.storyboard_frames_count || ((kit.storyboard_frames || []).length) || 0),
+        titleEl.textContent = kitDisplayTitle(kit, slug) + '｜預覽 plates';
+        const piecesDir = 'goods/week/' + slug + '/deliver/shot_pieces';
+        const n = kit.storyboard_frames_count || ((kit.storyboard_frames || []).length) || 0;
+        /* 只預覽｜禁套 P05 寫作 I/O｜正路＝shot_NN/plate.png */
+        setPanelPlainText([
+          '【預覽 plates｜只看圖｜$0】',
+          '正路：' + piecesDir + '/shot_NN/plate.png',
+          '相容舊：deliver/storyboard_frames/',
+          '數量：' + n,
+          '不做：不製圖（製圖＝L38）；不寫 memo（那是 P05／開分鏡劇本）',
+          '新分頁＝開圖｜Finder＝標出檔案',
         ].join('\n'));
         bodyEl.style.whiteSpace = 'normal';
-        bodyEl.innerHTML = renderStoryboardFramesPanel(kit, slug);
+        const grid = document.createElement('div');
+        grid.innerHTML = renderStoryboardFramesPanel(kit, slug);
+        bodyEl.appendChild(grid);
         cmdsEl.classList.remove('hidden');
         const dirLink = document.createElement('p');
         dirLink.className = 'lc-exec-hint';
         dirLink.innerHTML = '<a class="lc-io-link" href="#" data-rel="'
-          + esc(String(framesDir).replace(/\/+$/, ''))
-          + '">開 frames 目錄（Finder）</a>';
+          + esc(piecesDir)
+          + '">開 shot_pieces（Finder）</a>';
         cmdsEl.appendChild(dirLink);
         openPanel();
         return;
@@ -6845,14 +7364,22 @@ _TOPIC_UI_JS = r"""
         openPanel();
         return;
       } else if (act === 'manual_ai_p05') {
-        titleEl.textContent = kitDisplayTitle(kit, slug) + '｜外AI｜P05 分鏡';
-        setPanelStepIo('P05', slug, manualAiHowTo(slug, 'P05'));
+        titleEl.textContent = kitDisplayTitle(kit, slug) + '｜L35 外AI分鏡包';
+        /* L35≠P05：只產 bundle，不寫整檔 memo／compose */
+        setPanelPlainText([
+          '【L35 外AI分鏡包｜$0】',
+          '只做一件事：打包 prompts＋本集現況 → P05_bundle.md 給外 AI',
+          '輸入：topic／講稿現況＋prompts（P05 告示／再製／memo 規範…）',
+          '輸出：ops/template/WEEK/export/manual_ai/' + slug + '/P05_bundle.md',
+          '不做：不寫 deliver/storyboard_memo／compose（本機寫整檔＝上面【P05】）',
+          '工人：flash_manual_ai_bundle --step P05 --write',
+        ].join('\n'));
         cmdsEl.classList.remove('hidden');
         const cliP05 = kit.cli_manual_ai_p05 || manualAiCli(slug, 'P05');
         cmdsEl.appendChild(mkCopy('複製 CLI（產生 bundle.md）', cliP05));
-        cmdsEl.appendChild(mkO25ExecRow('本機', '執行產生 bundle', o25ExecOpts(
-          slug, kit, cliP05, '確認產生 P05 輸入包', [
-            '寫入 export/manual_ai/…/P05_bundle.md（≈ prompts 整合；非 goods 部件）。',
+        cmdsEl.appendChild(mkO25ExecRow('本機', 'L35 產生 bundle', o25ExecOpts(
+          slug, kit, cliP05, '確認 L35 外AI分鏡包', [
+            '只寫 export/manual_ai/…/P05_bundle.md｜非 goods 部件｜$0',
           ]
         )));
         cmdsEl.appendChild(mkManualAiLocateRow(slug, 'P05'));
@@ -6866,19 +7393,17 @@ _TOPIC_UI_JS = r"""
         cmdsEl.appendChild(p05Link);
         openPanel();
         return;
-      } else if (act === 'portrait-storyboard') {
+      } else if (act === 'portrait-storyboard' || act === 'plates-all-panel') {
         const sbRel = kit.storyboard_rel || kit.storyboard_template_rel || '';
         const sbName = kit.storyboard_display_name || 'storyboard_memo_v14.md';
-        titleEl.textContent = kitDisplayTitle(kit, slug) + '｜本機製AI分鏡';
+        titleEl.textContent = kitDisplayTitle(kit, slug) + '｜L38 製圖（write_ai plates）';
         const tailSb = [
-          '總分鏡：點連結打開確認',
-          '① 製圖輸入＝deliver/shot_pieces/shot_NN/openart.md（split 產；禁吃透明殼）',
-          '② 每鏡一條 openart --doc CLI（下方列表｜改 md 後點「刷新列表」）',
-          '③ memo 改完：先 export（A2）或確認件齊 → flash_storyboard_split',
-          '④ batches／batch.sh＝旁路非必須',
+          '正路：write_ai.config stages.plates＝vertex｜openart',
+          '① P05 整檔 memo＋compose → ② L36 拆鏡 → ③ L38 flash_plates_run',
+          'vertex＝layout→Pillow；openart＝openart.md --doc',
           'WORKER_JOBS：ops/template/WEEK/WORKER_JOBS.md',
         ].join('\n');
-        setPanelStepIo('P05', slug, tailSb);
+        setPanelStepIo('L38', slug, tailSb);
         bodyEl.style.whiteSpace = 'pre-wrap';
         cmdsEl.classList.remove('hidden');
         if (sbRel) {
@@ -6896,116 +7421,21 @@ _TOPIC_UI_JS = r"""
           pMemo.appendChild(aMemo);
           cmdsEl.appendChild(pMemo);
         }
-        if (kit.cli_storyboard_bundle) {
-          cmdsEl.appendChild(mkCopy('CLI｜L35 生成分鏡工人包', kit.cli_storyboard_bundle));
-        }
-        const cliSplit = kit.cli_storyboard_split || kit.cli_storyboard_parse || '';
         if (kit.cli_shot_pieces_export) {
-          cmdsEl.appendChild(mkCopy('CLI｜整檔→shot_pieces（A2 export）', kit.cli_shot_pieces_export));
+          cmdsEl.appendChild(mkCopy('CLI｜L36 拆鏡', kit.cli_shot_pieces_export));
         }
-        if (cliSplit) {
-          cmdsEl.appendChild(mkCopy('CLI｜memo→各鏡 openart.md（split）', cliSplit));
-          cmdsEl.appendChild(mkO25ExecRow('本機', '執行 split', o25ExecOpts(
-            slug, kit, cliSplit, '確認跑 flash_storyboard_split', [
-              '寫 deliver/shot_pieces/shot_NN/openart.md；memo 改後必跑。',
-              '預設 archive 下游產物；要保留舊片加 --no-archive-downstream。',
-            ]
-          )));
-        }
-        const statusP = document.createElement('p');
-        statusP.className = 'lc-exec-hint';
-        statusP.textContent = '分鏡描述列表：讀取中…';
-        cmdsEl.appendChild(statusP);
-        const refreshRow = document.createElement('div');
-        refreshRow.style.margin = '6px 0';
-        const refreshBtn = document.createElement('button');
-        refreshBtn.type = 'button';
-        refreshBtn.className = 'lc-btn';
-        refreshBtn.textContent = '刷新列表（即時掃 batches/）';
-        refreshRow.appendChild(refreshBtn);
-        cmdsEl.appendChild(refreshRow);
-        const liveBox = document.createElement('div');
-        liveBox.className = 'lc-sb-batches-live';
-        cmdsEl.appendChild(liveBox);
-        function renderSbBatches(batches, live) {
-          liveBox.innerHTML = '';
-          statusP.textContent = live
-            ? ('即時｜' + (batches.length || 0) + ' 檔（改 md／加檔後可再點刷新）')
-            : ('快照備援｜' + (batches.length || 0) + ' 檔（開 o25-exec 後可即時掃目錄）');
-          if (!batches.length) {
-            const empty = document.createElement('p');
-            empty.className = 'lc-exec-hint';
-            empty.textContent = 'batches/ 尚無 .md｜手贴描述檔後點刷新；split／batch.sh 非必須';
-            liveBox.appendChild(empty);
-            return;
-          }
-          batches.forEach((b, idx) => {
-            const row = document.createElement('div');
-            row.className = 'lc-exec-hint';
-            row.style.marginTop = '8px';
-            const head = document.createElement('div');
-            head.textContent = b.label || ('檔' + (idx + 1));
-            row.appendChild(head);
-            const rel = b.batch_doc_rel || b.template_doc_rel || '';
-            if (rel) {
-              const a = document.createElement('a');
-              a.className = 'lc-io-link';
-              a.href = '#';
-              a.dataset.rel = rel;
-              a.textContent = '打開分鏡描述｜' + (rel.split('/').pop() || rel);
-              a.addEventListener('click', (e) => {
-                e.preventDefault();
-                openWorkfileEditor(rel);
-              });
-              row.appendChild(a);
-            }
-            liveBox.appendChild(row);
-            const cli =
-              b.cli ||
-              (rel
-                ? ('OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/flash_storyboard_openart.py --doc ' + rel)
-                : '');
-            if (cli) {
-              liveBox.appendChild(mkCopy(
-                'CLI｜openart 製圖｜' + (rel ? rel.split('/').pop() : (b.id || idx)),
-                cli
-              ));
-              liveBox.appendChild(mkO25ExecRow(
-                '本機',
-                '手動製圖｜' + (rel ? rel.split('/').pop() : (b.id || idx)),
-                o25ExecOpts(slug, kit, cli, '確認 OpenArt 製這一鏡', [
-                  '主路：只跑 flash_storyboard_openart --doc 該檔；credits≈' + (b.credit_est || '?'),
-                ])
-              ));
-            }
-          });
-        }
-        async function loadSbBatchesLive() {
-          statusP.textContent = '分鏡描述列表：讀取中…';
-          let batches = kit.storyboard_openart_batches || [];
-          let live = false;
-          try {
-            const cfg = getO25Exec();
-            const r = await fetch(
-              cfg.base + '/v1/storyboard_batches?slug=' + encodeURIComponent(slug)
-            );
-            const data = await r.json();
-            if (data && data.ok && Array.isArray(data.batches)) {
-              batches = data.batches;
-              live = true;
-            }
-          } catch (e) {
-            live = false;
-          }
-          renderSbBatches(batches, live);
-        }
-        refreshBtn.addEventListener('click', function () {
-          loadSbBatchesLive();
-        });
-        loadSbBatchesLive();
-        const cliBatchSh =
-          'OUT_ROOT="$(pwd -L)" /bin/bash ops/template/WEEK/batch.sh goods/week/' + slug;
-        cmdsEl.appendChild(mkCopy('CLI｜batch.sh 旁路（一次列出全部 openart 行｜非必須）', cliBatchSh));
+        const cliPlates = kit.cli_plates || (
+          'OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/cron/flash_plates_run.py --slug ' + slug
+        );
+        cmdsEl.appendChild(mkCopy('CLI｜L38 全鏡製圖', cliPlates));
+        cmdsEl.appendChild(mkO25ExecRow('本機', 'L38 製全鏡插圖', o25ExecOpts(
+          slug, kit, cliPlates, '確認 L38 製全鏡', [
+            '分派＝write_ai stages.plates（vertex｜openart）。',
+            '建議先 P05＋L36；openart 須已有 openart.md。',
+          ]
+        )));
+        openPanel();
+        return;
       } else if (act === 'portrait-make') {
         titleEl.textContent = kitDisplayTitle(kit, slug) + '｜本機製AI頭像';
         setPanelStepIo('K06', slug, [
@@ -7018,14 +7448,39 @@ _TOPIC_UI_JS = r"""
         cmdsEl.appendChild(mkCopy('本 chat｜備自製', kit.chat_custom));
         cmdsEl.appendChild(mkCopy('CLI｜K06', kit.cli_custom));
         cmdsEl.appendChild(mkCopy('OpenArt｜intake', kit.cli_intake));
+      } else if (act === 'shot-pieces-export') {
+        titleEl.textContent = kitDisplayTitle(kit, slug) + '｜L36 拆鏡';
+        /* 禁套 P05 寫作 AI I/O｜只拆檔 $0 */
+        setPanelPlainText([
+          '【L36 拆鏡｜$0】',
+          '只做一件事：整檔 memo＋compose → deliver/shot_pieces/shot_NN/',
+          '輸入：deliver/storyboard_memo_v14.md＋storyboard_compose.v1.json（先 P05）',
+          '輸出：shot_NN/{memo.md,compose.json,narration.txt,…}',
+          '不做：不製 plate（L38）、不 TTS、不代跑 OpenArt split',
+          '工人：flash_shot_pieces.py --export',
+        ].join('\n'));
+        cmdsEl.classList.remove('hidden');
+        const cliExp = kit.cli_shot_pieces_export || (
+          'OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/flash_shot_pieces.py '
+          + '--slug ' + slug + ' --export'
+        );
+        cmdsEl.appendChild(mkCopy('CLI｜L36 拆鏡', cliExp));
+        cmdsEl.appendChild(mkO25ExecRow('本機', 'L36 拆鏡執行', o25ExecOpts(
+          slug, kit, cliExp, '確認 L36 拆鏡｜只拆檔', [
+            '整檔→shot_pieces｜$0｜覆寫前 archive｜不燒寫作 AI',
+          ]
+        )));
+        openPanel();
+        return;
       } else if (act === 'shot-pieces-assemble') {
-        titleEl.textContent = kitDisplayTitle(kit, slug) + '｜補整檔 compose（assemble）';
+        titleEl.textContent = kitDisplayTitle(kit, slug) + '｜L37 組整檔';
         const pieceN = (kit.piece_shot_ids || []).length;
         const composeN = (kit.compose_shot_ids || []).length;
         const hint = kit.compose_piece_hint
           || ('shot_pieces＝' + pieceN + '｜整檔 compose＝' + composeN);
         setPanelStepIo('P05', slug, [
-          '【為何出現】整檔 storyboard_compose.v1.json 與 shot_pieces 不同步',
+          '代號：L37',
+          '【為何】整檔 storyboard_compose.v1.json 與 shot_pieces 不同步',
           hint,
           '【繞過｜不停工】逐鏡 UI 已按 shot_pieces 列鏡；可直接口播／製圖／錄像',
           '【對齊整檔】flash_shot_pieces --assemble → 重組 compose＋memo（覆寫前 archive）',
@@ -7036,9 +7491,9 @@ _TOPIC_UI_JS = r"""
           'OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/flash_shot_pieces.py '
           + '--slug ' + slug + ' --assemble'
         );
-        cmdsEl.appendChild(mkCopy('CLI｜件包→整檔 assemble', cliAsm));
-        cmdsEl.appendChild(mkO25ExecRow('本機', '執行 assemble', o25ExecOpts(
-          slug, kit, cliAsm, '確認用 shot_pieces 重組整檔 compose', [
+        cmdsEl.appendChild(mkCopy('CLI｜L37 組整檔', cliAsm));
+        cmdsEl.appendChild(mkO25ExecRow('本機', 'L37 組整檔執行', o25ExecOpts(
+          slug, kit, cliAsm, '確認 L37 用 shot_pieces 重組整檔 compose', [
             '寫 deliver/storyboard_compose.v1.json＋memo（覆寫前 archive）。',
             '完成後刷新 Week Maker；逐鏡仍以件包為準。',
           ]
@@ -7049,34 +7504,40 @@ _TOPIC_UI_JS = r"""
         const compose = !!kit.has_storyboard_compose;
         const shotList = shotListForKit(kit, 'audio');
         if (act === 'audio-all') {
-          titleEl.textContent = kitDisplayTitle(kit, slug) + '｜錄全部口播（M01）';
-          setPanelStepIo('M01', slug, [
-            '正本：memo 對應講稿 ↔ 講稿 chunk',
-            '輸出：deliver/shot_pieces/shot_NN/audio.mp3',
-            '審聽後可選【併成口播軌】→ ep_auto_1p2x.mp3（試聽整軌；錄像／YT 不靠此）',
+          titleEl.textContent = kitDisplayTitle(kit, slug) + '｜錄製全部分鏡口播（TTS×N）';
+          /* 全鏡錄≠單步 M01 舊鏈：禁套 portrait／ep_auto 整集敘述 */
+          setPanelPlainText([
+            '【錄製全部分鏡口播｜$0 TTS｜一次出齊】',
+            '等同逐鏡按①口播｜M01；本鈕＝--render-shots 跑完全部鏡',
+            '每鏡輸入：shot_NN/narration.txt（或 memo 切段／hormone）',
+            '每鏡輸出：deliver/shot_pieces/shot_NN/audio.mp3',
+            '不做：不併 ep_auto（那是【合併分鏡口播】）；不渲 movie.mp4',
             '工人：week_shot_audio_worker --render-shots',
-            '同等：③逐鏡【①mp3】逐鏡跑；此為一次出齊。',
           ].join('\n'));
           cmdsEl.classList.remove('hidden');
           cmdsEl.appendChild(mkCopy('CLI｜--render-shots', kit.cli_shot_audio_render_shots));
           cmdsEl.appendChild(mkO25ExecRow('本機', '錄製全部分鏡口播', o25ExecOpts(
-            slug, kit, kit.cli_shot_audio_render_shots, '確認逐鏡口播錄製', [
-              '各鏡 narration.txt → shot_pieces/…/audio.mp3。',
-              '鏡號與「渲一鏡影片」相同。',
+            slug, kit, kit.cli_shot_audio_render_shots, '確認錄製全部分鏡口播｜TTS×N', [
+              '每鏡 narration／memo → audio.mp3｜$0｜覆寫前 archive',
             ]
           )));
         } else if (act === 'audio-merge') {
-          titleEl.textContent = kitDisplayTitle(kit, slug) + '｜合併口播軌（M01｜可選）';
-          setPanelStepIo('M01', slug, [
-            '前提：各鏡 shot_NN.mp3 已審聽',
-            '輸出：audio/ep_auto_1p2x.mp3（整軌試聽用）',
-            '禁誤解：併 YT 成片只吃各鏡 shot_NN.mp4，不吃 ep_auto',
+          titleEl.textContent = kitDisplayTitle(kit, slug) + '｜合併分鏡口播（concat｜可選）';
+          /* 併音≠錄一鏡：禁套 M01 全套 I/O；只認各鏡 audio.mp3 */
+          setPanelPlainText([
+            '【合併分鏡口播｜$0｜可選試聽】',
+            '只做一件事：把各鏡 audio.mp3 串成 audio/ep_auto_1p2x.mp3',
+            '輸入：deliver/shot_pieces/shot_NN/audio.mp3（已審聽）',
+            '輸出：audio/ep_auto_1p2x.mp3（整軌試聽）',
+            '禁誤解：YT 成片【併成YT成片】只吃各鏡 movie.mp4，不吃 ep_auto',
+            '禁：不重跑 TTS、不讀 narration／memo（那些是①口播）',
             '工人：week_shot_audio_worker --merge-shots',
           ].join('\n'));
           cmdsEl.classList.remove('hidden');
           cmdsEl.appendChild(mkCopy('CLI｜--merge-shots', kit.cli_shot_audio_merge_shots));
           cmdsEl.appendChild(mkO25ExecRow('本機', '合併分鏡口播', o25ExecOpts(
-            slug, kit, kit.cli_shot_audio_merge_shots, '確認合併口播', [
+            slug, kit, kit.cli_shot_audio_merge_shots, '確認合併分鏡口播｜只 concat mp3', [
+              '只串接各鏡 audio.mp3 → ep_auto_1p2x.mp3｜$0｜試聽用',
               '覆寫前自動 archive 舊 ep_auto_1p2x.mp3。',
             ]
           )));
@@ -7104,12 +7565,17 @@ _TOPIC_UI_JS = r"""
             );
             const label = '鏡 ' + String(sid).padStart(2, '0') + (sh.name ? '｜' + sh.name : '');
             if (cli) {
-              cmdsEl.appendChild(mkO25ExecRow('鏡' + sid, '①口播', o25ExecOpts(
-                slug, kit, cli, '確認錄製 ' + label, [
-                  '本鏡 narration.txt → audio.mp3｜可多次覆蓋。',
-                ]
-              )));
-              cmdsEl.appendChild(mkCopy('CLI｜' + label, cli));
+              cmdsEl.appendChild(mkO25ExecRow(
+                '鏡' + sid + '｜M01',
+                '①口播',
+                o25ExecOpts(
+                  slug, kit, cli, '確認錄製 ' + label + '｜口播', [
+                    '代號：M01',
+                    '本鏡 narration.txt → audio.mp3｜可多次覆蓋。',
+                  ]
+                )
+              ));
+              cmdsEl.appendChild(mkCopy('CLI｜口播｜' + label, cli));
             }
           });
         }
@@ -7119,34 +7585,41 @@ _TOPIC_UI_JS = r"""
         const compose = !!kit.has_storyboard_compose;
         const shotList = shotListForKit(kit, 'video');
         if (act === 'capcut-all') {
-          titleEl.textContent = kitDisplayTitle(kit, slug) + '｜渲全部鏡（P05）';
-          setPanelStepIo('M10', slug, [
-            '列鏡＝shot_pieces 優先（非整檔 compose 鎖死）',
-            '正本可對齊：assemble → storyboard_compose.v1.json + memo',
-            '輸出：deliver/shot_pieces/shot_NN/movie.mp4（鏡內已含口播＋字幕）',
-            '審核後點【併成YT成片】串接 → yt_upload.mp4',
+          titleEl.textContent = kitDisplayTitle(kit, slug) + '｜渲染全部鏡（ffmpeg×N）';
+          /* 全鏡渲≠併片／≠舊 M10 整集：禁套 yt_upload／ep_auto 當輸入 */
+          setPanelPlainText([
+            '【渲染全部鏡｜$0 ffmpeg｜一次出齊】',
+            '等同逐鏡按③錄像｜M10；本鈕＝--render-shots 跑完全部鏡',
+            '每鏡輸入：audio.mp3＋plate.png＋compose／memo（鏡內含音＋字）',
+            '每鏡輸出：deliver/shot_pieces/shot_NN/movie.mp4',
+            '不做：不自動併 yt_upload（那是【併成YT成片】只 concat）',
             '工人：week_capcut_worker --render-shots',
           ].join('\n'));
           cmdsEl.classList.remove('hidden');
           cmdsEl.appendChild(mkCopy('CLI｜--render-shots', kit.cli_capcut_render_shots));
           cmdsEl.appendChild(mkO25ExecRow('本機', '渲染全部鏡', o25ExecOpts(
-            slug, kit, kit.cli_capcut_render_shots, '確認渲染全部分鏡鏡', [
-              '每鏡獨立渲染；不自動併 yt_upload。',
+            slug, kit, kit.cli_capcut_render_shots, '確認渲染全部鏡｜ffmpeg×N', [
+              '每鏡獨立渲 movie.mp4｜不併 yt_upload｜$0｜覆寫前 archive',
               '完成後【試看】逐鏡，再【併成YT成片】。',
             ]
           )));
         } else if (act === 'capcut-merge') {
-          titleEl.textContent = kitDisplayTitle(kit, slug) + '｜併 YT 成片（P05）';
-          setPanelStepIo('M10', slug, [
-            '前提：各鏡 shot_NN.mp4 已審過（鏡內已有音軌）',
-            '作法：ffmpeg concat copy 串接｜禁重掛 ep_auto／禁重燒全軌 ASS',
+          titleEl.textContent = kitDisplayTitle(kit, slug) + '｜併成YT成片（concat）';
+          /* 併片≠渲鏡：禁套 M10 全套 I/O；只認各鏡 movie.mp4 */
+          setPanelPlainText([
+            '【併成YT成片｜$0】',
+            '只做一件事：把各鏡 movie.mp4 ffmpeg concat → deliver/yt_upload.mp4',
+            '輸入：deliver/shot_pieces/shot_NN/movie.mp4（已審）',
             '輸出：deliver/yt_upload.mp4',
+            '禁：不重掛 ep_auto、不重燒全軌 ASS、不重讀 compose／plate／講稿',
             '工人：week_capcut_worker --merge-shots',
+            'Plan B：亦可 CapCut 手剪後直接蓋 yt_upload.mp4',
           ].join('\n'));
           cmdsEl.classList.remove('hidden');
           cmdsEl.appendChild(mkCopy('CLI｜--merge-shots', kit.cli_capcut_merge_shots));
           cmdsEl.appendChild(mkO25ExecRow('本機', '併成YT成片', o25ExecOpts(
-            slug, kit, kit.cli_capcut_merge_shots, '確認串接分鏡為 yt_upload', [
+            slug, kit, kit.cli_capcut_merge_shots, '確認併成YT成片｜只 concat', [
+              '只串接各鏡 movie.mp4 → yt_upload.mp4｜$0',
               '覆寫前自動 archive 舊 yt_upload.mp4。',
             ]
           )));
@@ -7177,10 +7650,17 @@ _TOPIC_UI_JS = r"""
             );
             const label = '鏡 ' + String(sid).padStart(2, '0') + (sh.name ? '｜' + sh.name : '');
             if (cli) {
-              cmdsEl.appendChild(mkO25ExecRow('鏡' + sid, '渲染', o25ExecOpts(
-                slug, kit, cli, '確認渲染 ' + label, ['單鏡審片 mp4；可多次覆蓋該鏡。']
-              )));
-              cmdsEl.appendChild(mkCopy('CLI｜' + label, cli));
+              cmdsEl.appendChild(mkO25ExecRow(
+                '鏡' + sid + '｜M10',
+                '③錄像',
+                o25ExecOpts(
+                  slug, kit, cli, '確認 鏡｜錄像｜' + label, [
+                    '代號：M10',
+                    '單鏡審片 mp4；可多次覆蓋該鏡。',
+                  ]
+                )
+              ));
+              cmdsEl.appendChild(mkCopy('CLI｜錄像｜' + label, cli));
             }
           });
         }
@@ -7211,8 +7691,8 @@ _TOPIC_UI_JS = r"""
         const img = resolveMediaHref(kit, 'portrait_relpath', 'portrait_href');
         const src = kit.portrait_source === 'library' ? '肖像庫' : (kit.portrait_source === 'run' ? '本集 run' : '無');
         const hint = !img
-          ? '尚無本集 assets/portrait.jpg，且肖像庫無檔；請先【製AI】／K06。'
-          : (src === '肖像庫' ? '（預覽＝肖像庫；K06 後才寫入本集 assets/）\n\n' : '');
+          ? '匯報不要求肖像（長片＞180s｜主角不限 top10）；無頭可繼續分鏡／成片。'
+          : (src === '肖像庫' ? '（選配預覽＝肖像庫；非必 K06）\n\n' : '');
         bodyEl.innerHTML = hint + (kit.portrait_relpath ? kit.portrait_relpath + '\n' : '') +
           (img ? mediaBlock('img', img, kit.portrait_relpath) : '');
       } else if (act === 'audio-make') {
@@ -7399,7 +7879,8 @@ _TOPIC_UI_JS = r"""
         if (kit.cli_write) {
           cmdsEl.appendChild(mkO25ExecRow('本機', '②【寫】K03 執行', o25ExecOpts(
             slug, kit, kit.cli_write, '確認影片寫文稿（K03）', [
-              '會燒 AI token；mbp_auto_narration_once。',
+              '分派＝' + writeAiProviderLabel() + '（write_ai.config）。',
+              writeAiMeterLine(),
               '執行中彈層顯示命令＋即時輸出（同 K01）。',
             ]
           )));
@@ -7422,26 +7903,31 @@ _TOPIC_UI_JS = r"""
         openWorkfileEditor(narrRel);
         return;
       } else if (act === 'memo_make') {
-        titleEl.textContent = kitDisplayTitle(kit, slug) + '｜造 memo 劇本（P05）';
-        const tail = [
-          '輸入：本集講稿（' + (kit.narration_path || 'audio/narration_v2_hormone.txt') + '）＋topic',
-          '輸出：goods/week/' + slug + '/deliver/storyboard_memo_v14.md',
-          kit.has_narration ? '講稿：已有' : '講稿：尚無（先【寫】或外AI K03）',
-        ].join('\n');
-        setPanelStepIo('P05', slug, manualAiHowTo(slug, 'P05') + '\n\n' + tail);
+        titleEl.textContent = kitDisplayTitle(kit, slug) + '｜P05 寫整檔分鏡';
+        setPanelPlainText([
+          '【P05 寫整檔分鏡｜寫作 AI】',
+          '只寫一整份 memo＋一整份 compose（不拆鏡）',
+          '輸入：topic/CURRENT.md＋'
+            + (kit.narration_path || 'audio/narration_v2_hormone.txt'),
+          '輸出：deliver/storyboard_memo_v14.md＋storyboard_compose.v1.json',
+          '分派＝' + writeAiProviderLabel() + '｜' + writeAiMeterLine(),
+          '講稿：' + (kit.has_narration ? '已有' : '尚無（先寫稿／外AI K03）'),
+          '下一步：L36 拆鏡 → L38 製圖',
+          '外AI 打包請另按【L35 外AI分鏡包】（只產 bundle）',
+        ].join('\n'));
         cmdsEl.classList.remove('hidden');
         cmdsEl.appendChild(mkCopy('本 chat｜造劇本', kit.chat_memo_script || ('影片造劇本｜產品ID ' + slug)));
-        const cliP05 = kit.cli_manual_ai_p05 || manualAiCli(slug, 'P05');
-        cmdsEl.appendChild(mkCopy('CLI｜P05 bundle（貼外 AI）', cliP05));
-        cmdsEl.appendChild(mkO25ExecRow('本機', '執行產生 P05 bundle', o25ExecOpts(
-          slug, kit, cliP05, '確認產生 P05 輸入包', [
-            'bundle 含講稿＋分鏡 prompt；外 AI 寫回 storyboard_memo_v14.md。',
-          ]
-        )));
-        if (kit.cli_storyboard_bundle) {
-          cmdsEl.appendChild(mkCopy('CLI｜L35 bundle', kit.cli_storyboard_bundle));
+        const cliSb = kit.cli_storyboard_write || '';
+        if (cliSb) {
+          cmdsEl.appendChild(mkCopy('方式 B｜CLI｜P05（write_ai｜--no-export）', cliSb));
+          cmdsEl.appendChild(mkO25ExecRow('本機', 'P05 寫整檔', o25ExecOpts(
+            slug, kit, cliSb, '確認 P05 寫整檔 memo＋compose', [
+              '分派＝' + writeAiProviderLabel() + '（write_ai.config）。',
+              writeAiMeterLine(),
+              '只寫整檔｜不拆鏡（L36 另按）',
+            ]
+          )));
         }
-        cmdsEl.appendChild(mkManualAiLocateRow(slug, 'P05'));
         const p05Link = document.createElement('p');
         p05Link.className = 'lc-exec-hint';
         p05Link.innerHTML =
@@ -7451,21 +7937,28 @@ _TOPIC_UI_JS = r"""
         openPanel();
         return;
       } else if (act === 'memo_view') {
-        titleEl.textContent = kitDisplayTitle(kit, slug) + '｜memo 劇本';
-        const head = kit.memo_script_path ? kit.memo_script_path + '\n\n' : '';
-        setPanelPlainText(head + (kit.memo_script_body || '（尚無 storyboard_memo_v14.md）'));
+        titleEl.textContent = kitDisplayTitle(kit, slug) + '｜開分鏡劇本';
+        const memoRel = kit.memo_script_path
+          || ('goods/week/' + slug + '/deliver/storyboard_memo_v14.md');
+        setPanelPlainText([
+          '【開分鏡劇本｜只讀／手改｜$0】',
+          '路徑：' + memoRel,
+          '不做：不跑寫作 AI、不拆鏡、不製圖',
+          '',
+          kit.memo_script_body || '（尚無 storyboard_memo_v14.md｜先 P05 或手貼）',
+        ].join('\n'));
         cmdsEl.classList.remove('hidden');
-        if (kit.memo_script_path) {
+        if (memoRel) {
           const p = document.createElement('p');
           p.className = 'lc-exec-hint';
           const a = document.createElement('a');
           a.className = 'lc-io-link';
           a.href = '#';
-          a.dataset.rel = kit.memo_script_path;
-          a.textContent = '開啟編輯｜' + kit.memo_script_path.split('/').pop();
+          a.dataset.rel = memoRel;
+          a.textContent = '開啟編輯｜' + memoRel.split('/').pop();
           a.addEventListener('click', (e) => {
             e.preventDefault();
-            openWorkfileEditor(kit.memo_script_path);
+            openWorkfileEditor(memoRel);
           });
           p.appendChild(a);
           cmdsEl.appendChild(p);
@@ -7525,7 +8018,11 @@ _TOPIC_UI_JS = r"""
       cmdsEl.appendChild(mkCopy('方式 B｜CLI', kit.cli_k01 || ''));
       if (kit.cli_k01) {
         cmdsEl.appendChild(mkO25ExecRow('本機', 'K01 選題', o25ExecOpts(
-          slug, kit, kit.cli_k01, '確認影片選題（K01）', ['無頭選題（燒 token）。', '跑完請重載頁。']
+          slug, kit, kit.cli_k01, '確認影片選題（K01）', [
+            '分派＝' + writeAiProviderLabel() + '（write_ai.config）。',
+            writeAiMeterLine(),
+            '跑完請重載頁。',
+          ]
         )));
       }
       if (kit.cli_manual_ai_k01) {
@@ -7893,6 +8390,223 @@ _TOPIC_UI_JS = r"""
     }
     openPanel();
   });
+
+  function writeAiProviderLabel() {
+    const id = (writeAiState && writeAiState.provider) || 'cursor_sdk';
+    const list = (writeAiState && writeAiState.providers) || [];
+    const hit = list.find((p) => p && p.id === id);
+    return (hit && hit.label) || id;
+  }
+  function writeAiMeterLine() {
+    const id = (writeAiState && writeAiState.provider) || 'cursor_sdk';
+    const list = (writeAiState && writeAiState.providers) || [];
+    const hit = list.find((p) => p && p.id === id);
+    return (hit && hit.meter) || '';
+  }
+  function writeAiStageId(stage) {
+    const st = (writeAiState && writeAiState.stages) || {};
+    if (stage === 'plates') return st.plates || 'vertex';
+    return st[stage] || (writeAiState && writeAiState.provider) || 'cursor_sdk';
+  }
+  function writeAiPlatesLabel() {
+    return writeAiStageId('plates');
+  }
+  function writeAiStagesSummary() {
+    return '選題=' + writeAiStageId('topic')
+      + '｜寫稿=' + writeAiStageId('narration')
+      + '｜分鏡=' + writeAiStageId('storyboard')
+      + '｜製圖=' + writeAiStageId('plates');
+  }
+  function renderWriteAiSwitch() {
+    const host = document.getElementById('lc-write-ai-btns');
+    if (!host) return;
+    const list = (writeAiState && writeAiState.providers) || [];
+    const cur = (writeAiState && writeAiState.provider) || 'cursor_sdk';
+    host.innerHTML = '';
+    list.forEach((p) => {
+      if (!p || !p.id) return;
+      if (p.id === 'openart') return; /* 製圖段另鈕 */
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.dataset.writeAi = p.id;
+      b.textContent = p.label || p.id;
+      b.title = (p.meter || p.id)
+        + '｜一次改選題＋寫稿＋分鏡'
+        + (p.id === 'vertex' ? '＋製圖→vertex' : '')
+        + '｜' + writeAiStagesSummary();
+      if (p.enabled === false) {
+        b.disabled = true;
+        b.title = (p.label || p.id) + '｜未接／停用';
+      }
+      if (p.id === cur) b.classList.add('on');
+      b.addEventListener('click', () => setWriteAiProvider(p.id));
+      host.appendChild(b);
+    });
+    const platesHost = document.getElementById('lc-write-ai-plates-btns');
+    if (platesHost) {
+      platesHost.innerHTML = '';
+      ['vertex', 'openart'].forEach((pid) => {
+        const meta = list.find((p) => p && p.id === pid) || { id: pid, label: pid };
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.dataset.writeAiPlates = pid;
+        b.textContent = meta.label || pid;
+        b.title = (meta.meter || pid) + '｜只改 stages.plates（L38）';
+        if (meta.enabled === false) {
+          b.disabled = true;
+        }
+        if (pid === writeAiPlatesLabel()) b.classList.add('on');
+        b.addEventListener('click', () => setWriteAiProvider(pid, 'plates'));
+        platesHost.appendChild(b);
+      });
+    }
+    const hint = document.getElementById('lc-write-ai-plates-hint');
+    if (hint) {
+      hint.textContent = writeAiStagesSummary();
+      hint.title = '點＝開 write_ai.config.json｜總開關改寫作三段；製圖鈕改 plates';
+      hint.style.cursor = 'pointer';
+      hint.onclick = function () { openWriteAiConfigFile(); };
+    }
+  }
+  const WRITE_AI_CONFIG_REL = 'ops/template/WEEK/write_ai.config.json';
+  function openWriteAiConfigFile() {
+    openWorkfileEditor(WRITE_AI_CONFIG_REL);
+  }
+  function openWriteAiCliHelp() {
+    const cfgRel = WRITE_AI_CONFIG_REL;
+    titleEl.textContent = '寫作／製圖 AI｜CLI 何時用';
+    ioEditBackup = null;
+    ioEditRel = '';
+    bodyEl.style.whiteSpace = 'normal';
+    let snap = '';
+    try {
+      snap = JSON.stringify(writeAiState || {}, null, 2);
+    } catch (_e) {
+      snap = String(writeAiState || '');
+    }
+    const helpLines = [
+      '現況｜寫作總開關＝' + writeAiProviderLabel() + '｜' + writeAiStagesSummary(),
+      '總開關（Cursor／Vertex）＝一次改 topic＋narration＋storyboard；Vertex 並把 plates→vertex',
+      '製圖鈕＝只改 stages.plates（openart｜vertex）',
+      '',
+      '【Plan B｜H00 純手工｜必留】K00 開產品後可手替全部 topic／講稿／memo／compose／plate／mp3／mp4',
+      '①口播｜M01＝TTS；③錄像｜M10＝ffmpeg｜皆不依賴寫作 AI',
+      '亦可 CapCut 手剪 deliver/yt_upload.mp4 蓋回後再發佈（上次用法）',
+      '詳＝prompts/00_手動工序索引.md｜O25 彈層 H00',
+      '',
+      '【何時｜K01 選題】已有產品目錄要自動選題',
+      '【如何】flash_write_ai_run --stage topic --slug <ID> --emit',
+      '',
+      '【何時｜K03 寫稿】題已定要寫講稿',
+      '【如何】flash_write_ai_run --stage narration --slug <ID> --emit',
+      '',
+      '【何時｜P05 分鏡】講稿齊→整檔 memo＋compose（不拆鏡）',
+      '【如何】flash_write_ai_run --stage storyboard --slug <ID> --no-export',
+      '',
+      '【何時｜L36 拆鏡】P05 後、製圖前（$0）',
+      '【如何】flash_shot_pieces --slug <ID> --export',
+      '',
+      '【何時｜L38 製圖】要 plate.png｜分派＝stages.plates',
+      '【如何】flash_plates_run --slug <ID> [--shot N]',
+      '',
+      '【何時｜只重渲】已有 plate_layout（$0）',
+      '【如何】week_plate_layout --slug <ID> --render-shots',
+      '',
+      '各格彈層＝flash_step_io【何時用】【如何用｜CLI】｜頁底應用說明同表',
+    ].join('\n');
+    bodyEl.innerHTML =
+      '<p class="lc-exec-hint">正本＝'
+      + '<a class="lc-io-link" href="#" data-rel="' + esc(cfgRel) + '" title="點開編輯／檢視">'
+      + esc(cfgRel) + '</a>'
+      + '（手改即可；不必跑 py）｜'
+      + '<button type="button" class="tbtn t-cmd" id="lc-write-ai-open-cfg-panel">開設定檔</button>'
+      + '</p>'
+      + '<pre class="lc-write-ai-snap" style="max-height:14rem;overflow:auto;font-size:12px;'
+      + 'background:#f8fafc;border:1px solid #e2e8f0;padding:8px;border-radius:6px">'
+      + esc(snap) + '</pre>'
+      + '<pre style="white-space:pre-wrap;margin:0">' + esc(helpLines) + '</pre>';
+    const openBtn = document.getElementById('lc-write-ai-open-cfg-panel');
+    if (openBtn) openBtn.addEventListener('click', openWriteAiConfigFile);
+    cmdsEl.classList.remove('hidden');
+    cmdsEl.innerHTML = '';
+    const openRow = document.createElement('div');
+    openRow.className = 'lc-exec-row';
+    const openLab = document.createElement('strong');
+    openLab.textContent = 'CONFIG｜檢視／手改';
+    const openB = document.createElement('button');
+    openB.type = 'button';
+    openB.className = 'tbtn t-cmd';
+    openB.textContent = '開 write_ai.config.json';
+    openB.title = cfgRel;
+    openB.addEventListener('click', openWriteAiConfigFile);
+    openRow.appendChild(openLab);
+    openRow.appendChild(openB);
+    cmdsEl.appendChild(openRow);
+    const slugHint = '<產品ID>';
+    cmdsEl.appendChild(mkCopy(
+      'CLI｜K01 選題',
+      'OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/cron/flash_write_ai_run.py --stage topic --slug ' + slugHint + ' --emit'
+    ));
+    cmdsEl.appendChild(mkCopy(
+      'CLI｜K03 寫稿',
+      'OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/cron/flash_write_ai_run.py --stage narration --slug ' + slugHint + ' --emit'
+    ));
+    cmdsEl.appendChild(mkCopy(
+      'CLI｜P05 分鏡',
+      'OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/cron/flash_write_ai_run.py --stage storyboard --slug ' + slugHint + ' --no-export'
+    ));
+    cmdsEl.appendChild(mkCopy(
+      'CLI｜L36 拆鏡',
+      'OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/flash_shot_pieces.py --slug ' + slugHint + ' --export'
+    ));
+    cmdsEl.appendChild(mkCopy(
+      'CLI｜L38 製圖',
+      'OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/cron/flash_plates_run.py --slug ' + slugHint
+    ));
+    cmdsEl.appendChild(mkCopy('CONFIG｜正本路徑', cfgRel));
+    openPanel();
+  }
+  async function setWriteAiProvider(providerId, stage) {
+    const stg = (stage || '').trim();
+    if (!providerId) return;
+    if (!stg && writeAiState && writeAiState.provider === providerId) return;
+    if (stg === 'plates' && writeAiPlatesLabel() === providerId) return;
+    let base;
+    try { base = getO25Exec().base; } catch (e) {
+      alert('需 o25-exec 才能切換寫作／製圖 AI');
+      return;
+    }
+    try {
+      const body = {
+        confirm: true,
+        provider: providerId,
+        note: stg ? ('maker_switch_' + stg) : 'maker_switch_all',
+      };
+      if (stg) body.stage = stg;
+      const res = await fetch(base + '/v1/write_ai_config', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        alert('切換失敗：' + (data.error || res.status));
+        return;
+      }
+      writeAiState = data;
+      try {
+        const el = document.getElementById('lc-write-ai');
+        if (el) el.textContent = JSON.stringify(data);
+      } catch (e2) {}
+      renderWriteAiSwitch();
+    } catch (err) {
+      alert('切換失敗：' + String(err));
+    }
+  }
+  renderWriteAiSwitch();
+  document.getElementById('lc-write-ai-open-cfg-btn')?.addEventListener('click', openWriteAiConfigFile);
+  document.getElementById('lc-write-ai-help-btn')?.addEventListener('click', openWriteAiCliHelp);
+
   window.__lcSetKits = function(t, n, p) {
     kits = t && typeof t === 'object' ? t : {};
     narrKits = n && typeof n === 'object' ? n : {};
@@ -7933,6 +8647,10 @@ _LIFECYCLE_LIVE_JS = r"""
     /* 播放中禁重灌 tbody（會拆掉 audio/video 節點） */
     if (snap.tbody_html && typeof window.__lcReloadBody === 'function' && !mediaBusy()) {
       window.__lcReloadBody(snap.tbody_html);
+    }
+    if (snap.meta_html) {
+      const meta = document.querySelector('.meta');
+      if (meta) meta.innerHTML = snap.meta_html;
     }
     if (typeof window.__lcSetKits === 'function') {
       window.__lcSetKits(
@@ -7987,8 +8705,9 @@ _LIFECYCLE_LIVE_JS = r"""
       if (stamp) lastStamp = stamp;
     }
     const p = data.ui_patch;
-    if (p && p.slug && p.shot_id && p.kind && typeof window.__lcPatchShot === 'function') {
-      window.__lcPatchShot(p.slug, p.shot_id, p.kind);
+    if (p && p.slug && p.kind && typeof window.__lcPatchShot === 'function') {
+      // shot_id=0＝全鏡 video_all／audio_all／plate_all
+      window.__lcPatchShot(p.slug, p.shot_id || 0, p.kind);
     }
   };
   window.__lcPullSnapshot = function (force) {
@@ -8010,8 +8729,8 @@ _LIFECYCLE_JS = """
   let sortKey = 'day';
   let sortDir = -1;
   let groupMode = 'none';
-  const DAY_WINDOW = __DAY_WINDOW__;
-  let dayFilter = (DAY_WINDOW && DAY_WINDOW.length) ? DAY_WINDOW[0] : '';
+  const PAGE_SIZE = __PAGE_SIZE__;
+  let pageIndex = 0;
   const thead = document.querySelector('#lc-table thead');
   let allRows = [...body.querySelectorAll('tr.lc-row')];
   let workshopBySlug = new Map();
@@ -8042,7 +8761,7 @@ _LIFECYCLE_JS = """
     const sc = document.getElementById('lc-table-scroll');
     try {
       sessionStorage.setItem(MAKER_PLACE, JSON.stringify({
-        dayFilter: dayFilter || '',
+        pageIndex: pageIndex || 0,
         groupMode: groupMode || 'none',
         sortKey: sortKey || 'day',
         sortDir: sortDir,
@@ -8057,14 +8776,9 @@ _LIFECYCLE_JS = """
     if (st.groupMode === 'track' || st.groupMode === 'none' || st.groupMode === 'day') {
       groupMode = st.groupMode;
     }
-    if (st.dayFilter) dayFilter = st.dayFilter;
+    if (typeof st.pageIndex === 'number' && st.pageIndex >= 0) pageIndex = st.pageIndex;
     if (st.sortKey) sortKey = st.sortKey;
     if (typeof st.sortDir === 'number') sortDir = st.sortDir;
-    const daySel = document.getElementById('lc-day-select');
-    if (daySel && st.dayFilter) {
-      const has = [...daySel.options].some(o => o.value === st.dayFilter);
-      if (has) daySel.value = st.dayFilter;
-    }
     document.querySelectorAll('[data-group]').forEach(b => {
       b.classList.toggle('on', b.dataset.group === groupMode);
     });
@@ -8081,18 +8795,49 @@ _LIFECYCLE_JS = """
     });
   }
   function showWorkshopPage(slug) {
-    const wr = workshopBySlug.get(slug);
-    if (!wsPage || !wsMount || !wr) return false;
-    const inner = wr.querySelector('.lc-prod-workshop');
-    if (!inner) return false;
-    wsMount.innerHTML = '';
-    wsMount.appendChild(inner.cloneNode(true));
+    if (!wsPage || !wsMount) return false;
     if (wsSlugEl) wsSlugEl.textContent = slug;
     wsPage.hidden = false;
     wsPage.classList.remove('hidden');
     document.body.classList.add('lc-workshop-page-mode');
     document.title = '製片workshop｜' + slug;
     window.scrollTo(0, 0);
+    const fill = (html) => {
+      wsMount.innerHTML = html || '<p class="hint">（無 workshop fragment）</p>';
+    };
+    // 優先：獨立 fragment（reports/workshop/<slug>.html｜動態 fetch）
+    if (location.protocol !== 'file:') {
+      const fragUrl = new URL(
+        'workshop/' + encodeURIComponent(slug) + '.html',
+        location.href
+      ).href;
+      wsMount.innerHTML = '<p class="hint">載入製片workshop…</p>';
+      fetch(fragUrl + '?_=' + Date.now(), { cache: 'no-store' })
+        .then((r) => {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.text();
+        })
+        .then((html) => fill(html))
+        .catch((err) => {
+          const wr = workshopBySlug.get(slug);
+          const inner = wr && wr.querySelector('.lc-prod-workshop');
+          if (inner) fill(inner.outerHTML);
+          else {
+            fill(
+              '<p class="hint">載入失敗：' + String(err)
+              + '｜請重刷 LIFECYCLE（寫出 workshop fragment）</p>'
+            );
+          }
+        });
+      return true;
+    }
+    const wr = workshopBySlug.get(slug);
+    const inner = wr && wr.querySelector('.lc-prod-workshop');
+    if (!inner) {
+      fill('<p class="hint">file:// 無法 fetch｜請用 reports-http 開 week/LIFECYCLE.html</p>');
+      return true;
+    }
+    fill(inner.outerHTML);
     return true;
   }
   function hideWorkshopPage() {
@@ -8111,16 +8856,25 @@ _LIFECYCLE_JS = """
     const s = (slug || '').trim();
     if (!s) return;
     saveMakerPlace();
-    const u = new URL(location.href);
-    u.searchParams.set('workshop', s);
-    // 真導向＝網址列可見 ?workshop=<slug>（不用 pushState 靜默換）
-    location.assign(u.href);
+    // 獨立頁 WORKSHOP.html（再落地 LIFECYCLE?workshop= 以共用執行 JS）
+    try {
+      const u = new URL('WORKSHOP.html', location.href);
+      u.searchParams.set('slug', s);
+      location.assign(u.href);
+    } catch (_e) {
+      const u2 = new URL(location.href);
+      u2.searchParams.set('workshop', s);
+      location.assign(u2.href);
+    }
   };
   window.__lcCloseWorkshopPage = function() {
-    const u = new URL(location.href);
-    u.searchParams.delete('workshop');
-    // 回 week Maker｜sessionStorage 還原日曆／捲動
-    location.assign(u.href);
+    try {
+      location.assign(new URL('LIFECYCLE.html', location.href).href);
+    } catch (_e) {
+      const u = new URL(location.href);
+      u.searchParams.delete('workshop');
+      location.assign(u.href);
+    }
   };
   function syncWorkshopFromUrl() {
     const slug = workshopSlugFromUrl();
@@ -8179,10 +8933,21 @@ _LIFECYCLE_JS = """
       const t = r.dataset.track || '';
       return t === 'wip' || t === 'recent';
     }
-    const d = (r.dataset.slugDay || '').slice(0, 10);
-    if (!dayFilter || d.length < 10) return false;
-    if (DAY_WINDOW.length && !DAY_WINDOW.includes(d)) return false;
-    return d === dayFilter;
+    return true;
+  }
+  function paintPager(total, page, pages) {
+    const meta = document.getElementById('lc-pager-meta');
+    const prev = document.getElementById('lc-pager-prev');
+    const next = document.getElementById('lc-pager-next');
+    if (meta) {
+      const from = total ? (page * PAGE_SIZE + 1) : 0;
+      const to = Math.min(total, (page + 1) * PAGE_SIZE);
+      meta.textContent = total
+        ? ('第 ' + (page + 1) + '/' + pages + ' 頁｜' + from + '–' + to + '／共 ' + total + ' 筆（每頁 ' + PAGE_SIZE + '）')
+        : '共 0 筆';
+    }
+    if (prev) prev.disabled = page <= 0;
+    if (next) next.disabled = page >= pages - 1 || total === 0;
   }
   function sortField(k) {
     if (/^step\\d+$/.test(k)) return 'sortStep' + k.slice(4);
@@ -8219,7 +8984,13 @@ _LIFECYCLE_JS = """
   }
   function applyView() {
     clearGroups();
-    const list = allRows.filter(rowVisible).sort(cmp);
+    const filtered = allRows.filter(rowVisible).sort(cmp);
+    const total = filtered.length;
+    const pages = Math.max(1, Math.ceil(total / PAGE_SIZE) || 1);
+    if (pageIndex >= pages) pageIndex = pages - 1;
+    if (pageIndex < 0) pageIndex = 0;
+    const start = pageIndex * PAGE_SIZE;
+    const list = filtered.slice(start, start + PAGE_SIZE);
     detachTableRows();
     if (groupMode === 'none') {
       list.forEach(r => appendMainRow(r));
@@ -8250,12 +9021,18 @@ _LIFECYCLE_JS = """
       });
     }
     paintSortHead();
+    paintPager(total, pageIndex, pages);
   }
-  const daySel = document.getElementById('lc-day-select');
-  if (daySel) {
-    dayFilter = daySel.value || dayFilter;
-    daySel.addEventListener('change', () => {
-      dayFilter = daySel.value || '';
+  const pagerPrev = document.getElementById('lc-pager-prev');
+  const pagerNext = document.getElementById('lc-pager-next');
+  if (pagerPrev) {
+    pagerPrev.addEventListener('click', () => {
+      if (pageIndex > 0) { pageIndex -= 1; applyView(); }
+    });
+  }
+  if (pagerNext) {
+    pagerNext.addEventListener('click', () => {
+      pageIndex += 1;
       applyView();
     });
   }
@@ -8268,12 +9045,14 @@ _LIFECYCLE_JS = """
         sortKey = k;
         sortDir = (k === 'day') ? -1 : 1;
       }
+      pageIndex = 0;
       applyView();
     });
   });
   document.querySelectorAll('[data-group]').forEach(btn => {
     btn.addEventListener('click', () => {
       groupMode = btn.dataset.group || 'none';
+      pageIndex = 0;
       document.querySelectorAll('[data-group]').forEach(b => {
         b.classList.toggle('on', b.dataset.group === groupMode);
       });
@@ -8296,43 +9075,19 @@ _LIFECYCLE_JS = """
 """
 
 
-_WEEKDAY_ZH = "一二三四五六日"
-DAY_CHIP_COUNT = 7
+PAGE_SIZE = 10
 
 
-def _tpe_today_ymd() -> str:
-    now = datetime.now(_TPE or timezone.utc)
-    if now.tzinfo is None:
-        now = now.replace(tzinfo=_TPE or timezone.utc)
-    local = now.astimezone(_TPE) if _TPE else now
-    return local.date().isoformat()
-
-
-def _lifecycle_day_chips(anchor_ymd: str, n: int = DAY_CHIP_COUNT) -> tuple[str, list[str]]:
-    """近 n 日（含錨定日）下拉：29日-日…；回傳 (HTML, ymd 列表新→舊)。"""
-    anchor = datetime.strptime(anchor_ymd, "%Y-%m-%d").date()
-    ymds: list[str] = []
-    opts: list[str] = []
-    for i in range(n):
-        d = anchor - timedelta(days=i)
-        ymd = d.isoformat()
-        ymds.append(ymd)
-        wd = _WEEKDAY_ZH[d.weekday()]
-        label = f"{d.day}日-{wd}（{ymd}）"
-        sel = " selected" if i == 0 else ""
-        opts.append(
-            f'<option value="{html.escape(ymd, quote=True)}"{sel}>'
-            f"{html.escape(label)}</option>"
-        )
-    html_row = (
-        '<div class="toolbar toolbar-days">'
-        '<label for="lc-day-select">日曆</label>'
-        '<select id="lc-day-select" class="lc-day-select" aria-label="日曆日">'
-        + "".join(opts)
-        + "</select>"
-        + '<span class="hint">日曆＝該日 slug／在製亦依識別日</span></div>'
+def _lifecycle_pager_html() -> str:
+    """產品列表分頁列（每頁 PAGE_SIZE｜禁日曆篩）。"""
+    return (
+        '<div class="toolbar toolbar-pager" role="navigation" aria-label="產品列表分頁">'
+        '<button type="button" id="lc-pager-prev" class="lc-pager-btn" title="上一頁">上一頁</button>'
+        '<span id="lc-pager-meta" class="lc-pager-meta">分頁</span>'
+        '<button type="button" id="lc-pager-next" class="lc-pager-btn" title="下一頁">下一頁</button>'
+        f'<span class="hint">每頁 {PAGE_SIZE} 筆｜點表頭排序</span>'
+        "</div>"
     )
-    return html_row, ymds
 
 
 def _lifecycle_meta_inner(data: dict[str, Any], rec_hint: str) -> str:
@@ -8350,10 +9105,9 @@ def _lifecycle_meta_inner(data: dict[str, Any], rec_hint: str) -> str:
     )
 
 
-def render_html(data: dict[str, Any]) -> tuple[str, dict[str, Any]]:
+def render_html(data: dict[str, Any]) -> tuple[str, dict[str, Any], dict[str, str]]:
     rows = _default_order(data.get("rows") or [])
-    week_anchor = _tpe_today_ymd()
-    day_chips_html, day_window = _lifecycle_day_chips(week_anchor)
+    pager_html = _lifecycle_pager_html()
     rec = next((r for r in rows if r.get("topic_recommend")), None)
     rec_hint = ""
     if rec:
@@ -8381,7 +9135,15 @@ def render_html(data: dict[str, Any]) -> tuple[str, dict[str, Any]]:
     generated_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     step_headers = [(s[1], s[2]) for s in STEPS]
     ncol = 3 + len(STEPS)  # 日期、產品ID｜標題、導入 + 工序格
-    tbody_html = "".join(_row_tr(row, step_headers=len(step_headers)) for row in rows)
+    workshops_out: dict[str, str] = {}
+    tbody_html = "".join(
+        _row_tr(
+            row,
+            step_headers=len(step_headers),
+            workshops_out=workshops_out,
+        )
+        for row in rows
+    )
     kits = {str(r["slug"]): r["topic_kit"] for r in rows if r.get("topic_kit")}
     narr_kits = {
         str(r["slug"]): r["narration_kit"] for r in rows if r.get("narration_kit")
@@ -8425,6 +9187,9 @@ def render_html(data: dict[str, Any]) -> tuple[str, dict[str, Any]]:
         "k01_prompt_txt": k01_prompt_txt,
         "k01_start": k01_start,
         "open_product_start": open_product_start,
+        "workshop_dir": WORKSHOP_DIR_SIBLING,
+        "workshop_page": WORKSHOP_HTML_SIBLING,
+        "workshop_slugs": sorted(workshops_out.keys()),
     }
     parts = [
         "<!DOCTYPE html>",
@@ -8863,9 +9628,13 @@ def render_html(data: dict[str, Any]) -> tuple[str, dict[str, Any]]:
         "th.lc-grid .lc-prompt-head:hover{background:#eef5f1}",
         ".lc-confirm{position:fixed;inset:0;z-index:1001;display:flex;align-items:center;justify-content:center}",
         ".lc-confirm.hidden{display:none}",
-        ".lc-confirm-card{position:relative;max-width:min(480px,92vw);background:#fff;"
+        ".lc-confirm-card{position:relative;max-width:min(860px,96vw);max-height:min(92vh,960px);"
+        "overflow:auto;background:#fff;"
         "border-radius:12px;padding:18px 20px;box-shadow:0 10px 40px rgba(0,0,0,.25)}",
-        ".lc-confirm-body{white-space:pre-wrap;font-size:var(--lc-fs-page);line-height:1.5;margin:12px 0}",
+        ".lc-confirm-body{white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;"
+        "font-size:var(--lc-fs-page);line-height:1.45;margin:12px 0;max-height:min(70vh,720px);"
+        "overflow:auto;"
+        "font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}",
         ".lc-confirm-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:8px}",
         ".lc-confirm-cancel,.lc-confirm-ok{padding:8px 14px;border-radius:8px;font-size:var(--lc-fs-page);cursor:pointer}",
         ".lc-confirm-cancel{border:1px solid #ccc;background:#f8f8f8}",
@@ -8922,12 +9691,22 @@ def render_html(data: dict[str, Any]) -> tuple[str, dict[str, Any]]:
         ".toolbar button.on{border-color:#1f4b3a;background:#eef5f1;font-weight:600}",
         ".toolbar button.lc-open-product{border-color:#0e7490;background:#ecfeff;font-weight:700;color:#0c4a6e}",
         ".toolbar button.lc-open-product-ai{border-color:#b45309;background:#fff7ed;font-weight:700;color:#9a3412}",
+        ".toolbar .lc-write-ai-wrap{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px;"
+        "margin:0 2px;padding:2px 4px;border:1px dashed #c4b5fd;border-radius:8px;background:#faf5ff}",
+        ".toolbar .lc-write-ai-wrap>span{font-size:12px;color:#475569;font-weight:700}",
+        ".toolbar .lc-write-ai-wrap button{font-size:12px;padding:3px 8px}",
+        ".toolbar .lc-write-ai-wrap button.on{border-color:#7c3aed;background:#f3e8ff;color:#5b21b6}",
+        ".toolbar .lc-write-ai-wrap button:disabled{opacity:.45;cursor:not-allowed}",
+        ".toolbar .lc-sync-pair{display:inline-flex;flex-wrap:nowrap;align-items:center;gap:8px;"
+        "white-space:nowrap;flex:0 0 auto}",
         ".toolbar button.lc-sync-yt-goods{border-color:#047857;background:#ecfdf5;font-weight:700;color:#065f46}",
         ".toolbar label.lc-sync-yt-limit{font-size:.82rem;margin:0 .35rem 0 .15rem;color:#374151}",
         ".toolbar input.lc-sync-yt-max{width:3.5rem;padding:.22rem .35rem;border:1px solid #a7f3d0;border-radius:6px}",
         ".toolbar input.lc-sync-yt-day{padding:.22rem .35rem;border:1px solid #a7f3d0;border-radius:6px}",
-        ".toolbar button.lc-sync-goods-db{border-color:#1d4ed8;background:#eff6ff;font-weight:700;color:#1e3a8a}"
+        ".toolbar button.lc-sync-goods-db{border-color:#1d4ed8;background:#eff6ff;font-weight:700;color:#1e3a8a}",
         ".toolbar button.lc-sync-deploy{border-color:#7c2d12;background:#fff7ed;font-weight:700;color:#9a3412}",
+        ".toolbar.lc-toolbar-bottom{margin:18px 0 8px;padding-top:10px;"
+        "border-top:1px solid #e5e7eb}",
         ".toolbar button.lc-g01-push-top,.toolbar button.lc-g01-pull-top"
         "{border-color:#1d4ed8;background:#eff6ff;font-weight:700;color:#1e3a8a}",
         ".toolbar button.lc-g02-push-top,.toolbar button.lc-g02-status-top"
@@ -8935,10 +9714,11 @@ def render_html(data: dict[str, Any]) -> tuple[str, dict[str, Any]]:
         ".toolbar a.lc-menu-link{font:inherit;font-size:13px;padding:4px 10px;border:1px solid #1f4b3a;"
         "border-radius:6px;background:#eef5f1;color:#1f4b3a;font-weight:600;text-decoration:none}",
         ".toolbar a.lc-menu-link:hover{background:#dfece6}",
-        ".toolbar-days{margin-bottom:4px;align-items:center}"
-        ".toolbar-days label{font-weight:600;color:#555;margin-right:2px}"
-        ".lc-day-select{font:inherit;font-size:13px;padding:5px 10px;border:1px solid #ccc;"
-        "border-radius:8px;background:#fff;max-width:min(100%,22rem);cursor:pointer}",
+        ".toolbar-pager{margin-bottom:4px;align-items:center;gap:8px}"
+        ".lc-pager-btn{font:inherit;font-size:13px;padding:5px 12px;border:1px solid #ccc;"
+        "border-radius:6px;background:#fff;cursor:pointer}"
+        ".lc-pager-btn:disabled{opacity:0.45;cursor:not-allowed}"
+        ".lc-pager-meta{font-size:13px;color:#444;min-width:12rem}",
         "th.sortable{cursor:pointer;text-decoration:underline dotted;user-select:none}",
         "th.sortable.sort-asc::after{content:' ↑';font-size:11px;color:#1f4b3a}",
         "th.sortable.sort-desc::after{content:' ↓';font-size:11px;color:#1f4b3a}",
@@ -8957,8 +9737,9 @@ def render_html(data: dict[str, Any]) -> tuple[str, dict[str, Any]]:
         ".meta{font-size:var(--lc-fs-meta);margin-bottom:14px}"
         ".toolbar{gap:10px;margin-bottom:12px;font-size:var(--lc-fs-meta)}"
         ".toolbar button,.toolbar a.lc-menu-link{padding:6px 12px;font-size:var(--lc-fs-meta);border-radius:7px}"
-        ".lc-day-select{font-size:var(--lc-fs-meta);padding:6px 12px}"
-        ".toolbar-days{margin-bottom:8px}"
+        ".toolbar-pager{margin-bottom:8px}"
+        ".lc-pager-btn{font-size:var(--lc-fs-meta);padding:6px 12px}"
+        ".lc-pager-meta{font-size:var(--lc-fs-meta)}"
         ".lc-table-scroll{margin-bottom:16px;border-radius:10px;"
         "box-shadow:0 1px 4px rgba(0,0,0,.07);max-height:calc(100vh - 10.5rem);overflow:auto}"
         "#lc-table thead th{position:sticky;top:0;z-index:5;background:#eef5f1;"
@@ -9002,10 +9783,9 @@ def render_html(data: dict[str, Any]) -> tuple[str, dict[str, Any]]:
         ".toolbar{gap:8px;margin-bottom:10px;font-size:var(--lc-fs-meta)}"
         ".toolbar button,#lc-open-product-btn{min-height:2.4rem;padding:0.45rem 0.7rem;"
         "font-size:var(--lc-fs-meta);-webkit-tap-highlight-color:transparent}"
-        ".lc-day-select{min-height:2.4rem;font-size:var(--lc-fs-meta);padding:0.4rem 0.65rem;"
-        "flex:1 1 auto;min-width:9rem;max-width:100%}"
+        ".toolbar-pager{margin-bottom:8px;flex-wrap:wrap}"
+        ".lc-pager-btn{min-height:2.4rem;padding:0.4rem 0.7rem}"
         ".toolbar .hint{display:none}"
-        ".toolbar-days{margin-bottom:8px}"
         ".lc-table-scroll{border-radius:6px}"
         "#lc-table{width:max-content;min-width:100%;max-width:none;table-layout:auto}"
         "#lc-table thead,#lc-table tbody{display:block}"
@@ -9082,7 +9862,7 @@ def render_html(data: dict[str, Any]) -> tuple[str, dict[str, Any]]:
         "border-radius:14px 14px 0 0;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0))}"
         ".lc-panel-body{font-size:var(--lc-fs-page)}"
         ".lc-panel-x{top:8px;right:12px;padding:8px;min-width:44px;min-height:44px;font-size:26px}"
-        ".lc-confirm-card{max-width:min(480px,96vw);padding:16px}"
+        ".lc-confirm-card{max-width:min(94vw,720px);padding:16px}"
         ".lc-confirm-body{font-size:var(--lc-fs-page)}"
         ".lc-confirm-actions{flex-direction:column-reverse;align-items:stretch}"
         ".lc-confirm-cancel,.lc-confirm-ok{min-height:2.4rem;width:100%;font-size:var(--lc-fs-page)}"
@@ -9123,38 +9903,45 @@ def render_html(data: dict[str, Any]) -> tuple[str, dict[str, Any]]:
         '<label class="lc-sync-yt-limit" title="每輪最多處理幾筆庫／goods 已知 video_id（0＝全）">批次'
         '<input type="number" id="lc-sync-yt-max-videos" class="lc-sync-yt-max" '
         f'min="0" max="500" value="0" aria-label="同步批次上限"></label>'
+        '<span class="lc-sync-pair" title="YT→goods｜goods→DB 同列">'
         '<button type="button" id="lc-sync-yt-goods-btn" class="lc-sync-yt-goods" '
         'title="人手 only｜預設全部已知長片紀錄→goods/week｜YT＞goods＞DB｜禁掃 Shorts｜不下片檔">'
         '同步YT長片紀錄&gt;goods/week</button>'
+        '<button type="button" id="lc-sync-goods-db-btn" class="lc-sync-goods-db" '
+        'title="單向 goods/week/* → 庫｜廢棄標記＋部件＋upload/ 營運收據">同步 goods→DB</button>'
+        '</span>'
         '<button type="button" id="lc-open-product-btn" class="lc-open-product" '
         'title="K00｜完整產品樹（可發佈；覆寫自動備份）">開產品</button>'
         '<button type="button" id="lc-open-product-ai-btn" class="lc-open-product-ai" '
         'title="K00｜外AI：打包 WEEK 全規範→Google AI 全流程">開產品·外AI</button>'
-        '<button type="button" id="lc-sync-goods-db-btn" class="lc-sync-goods-db" '
-        'title="單向 goods/week/* → 庫｜廢棄標記＋部件＋upload/ 營運收據">同步 goods→DB</button>'
-        '<button type="button" id="lc-sync-deploy-btn" class="lc-sync-deploy" '
-        'title="O26｜封存中間檔＋主庫→../worldlens_week_DEPLOY（禁 goods／產品 DB）">O26 同步DEPLOY</button>'
+        '<span class="lc-write-ai-wrap" id="lc-write-ai-wrap" '
+        'title="寫作＋製圖 AI｜正本 write_ai.config.json｜總開關＝選題＋寫稿＋分鏡">'
+        '<span>寫作AI</span>'
+        '<span id="lc-write-ai-btns"></span>'
+        '<span>製圖</span>'
+        '<span id="lc-write-ai-plates-btns"></span>'
+        '<span class="hint" id="lc-write-ai-plates-hint" title="stages 現況"></span>'
+        '<button type="button" id="lc-write-ai-open-cfg-btn" class="tbtn t-cmd" '
+        'title="開 write_ai.config.json｜檢視／手改現況">開config</button>'
+        '<button type="button" id="lc-write-ai-help-btn" class="tbtn t-cmd" '
+        'title="寫作／製圖 CLI｜何時用／如何用">AI·CLI說明</button>'
+        '</span>'
         '<button type="button" id="lc-g01-push-btn" class="lc-g01-push-top" '
         'title="G01a｜privacy=public 文稿→GitHub worldlens-docs（week/｜旁路｜非閘門）">'
         "G01 上載文稿</button>"
         '<button type="button" id="lc-g01-pull-btn" class="lc-g01-pull-top" '
         'title="G01b｜GitHub→goods/week 文稿（--force｜旁路｜非閘門）">'
         "G01 下傳文稿</button>"
-        '<button type="button" id="lc-g02-push-btn" class="lc-g02-push-top" '
-        'title="G02a｜工作區程式／規則→GitHub worldlens_week（≠文稿）">'
-        "G02 推工作區</button>"
-        '<button type="button" id="lc-g02-status-btn" class="lc-g02-status-top" '
-        'title="G02b｜工作區版控狀態／禁區檢查">'
-        "G02 查版控</button>"
         '<span class="hint">'
-        "點格＝工序 I/O｜營運收據＝goods/…/upload/｜O26＝DEPLOY｜G01＝文稿｜G02＝版控｜"
+        "點格＝工序 I/O｜營運收據＝goods/…/upload/｜G01＝文稿｜"
+        '<a href="#lc-toolbar-bottom">G02／O26→頁底</a>｜'
         '<a href="#lc-app-guide">應用說明</a>｜發佈＝部件非空</span></div>',
-        day_chips_html,
+        pager_html,
         '<div class="toolbar">',
         '<span>分組：</span>',
-        '<button type="button" data-group="track" title="列出全部在製＋近線（忽略日曆日）">在製／近線</button>',
+        '<button type="button" data-group="track" title="只列在製＋近線（仍分頁）">在製／近線</button>',
         '<button type="button" data-group="none" class="on">不分組</button>',
-        '<span class="hint">在製／近線＝wip+recent｜點表頭排序</span>',
+        '<span class="hint">在製／近線＝wip+recent｜點表頭排序｜每頁 10 筆</span>',
         "</div>",
         '<div class="lc-table-scroll" id="lc-table-scroll" aria-label="產品列表表格（可左右滑）">',
         '<table id="lc-table"><thead><tr>',
@@ -9182,7 +9969,7 @@ def render_html(data: dict[str, Any]) -> tuple[str, dict[str, Any]]:
                 f'title="編輯工序 prompt｜儲存前自動備份">📝</button>'
             )
         step_tip = (
-            f"{pick} {label}｜展開列內【製片workshop】操作"
+            f"{pick} {label}｜開獨立頁【製片workshop】"
             if key == "produce"
             else f"{pick} {label}"
         )
@@ -9191,7 +9978,12 @@ def render_html(data: dict[str, Any]) -> tuple[str, dict[str, Any]]:
             f'{head_btn}<span class="n">{n}</span><span class="h">{html.escape(hint)}</span></th>'
         )
     parts.append("</tr></thead><tbody id=\"lc-body\">")
-    parts.append(tbody_html)
+    # 表體改動態 fetch LIFECYCLE.data.json（禁再靜態嵌 3MB workshop）
+    parts.append(
+        '<tr class="lc-row"><td colspan="'
+        + str(ncol)
+        + '" class="hint">載入產品表…（fetch LIFECYCLE.data.json）</td></tr>'
+    )
     parts.append('</tbody></table></div>')
     try:
         from command_menu_print import (  # noqa: WPS433
@@ -9206,6 +9998,22 @@ def render_html(data: dict[str, Any]) -> tuple[str, dict[str, Any]]:
         parts.append(render_o25_app_guide_html())
     except Exception:  # noqa: BLE001
         pass
+    # 版控／DEPLOY＝頁底（離日常產線鈕；同 id＝既有 listener）
+    parts.append(
+        '<div class="toolbar lc-toolbar-bottom" id="lc-toolbar-bottom" '
+        'role="navigation" aria-label="版控與 DEPLOY">'
+        '<span class="hint">版控／DEPLOY</span>'
+        '<button type="button" id="lc-g02-push-btn" class="lc-g02-push-top" '
+        'title="G02a｜工作區程式／規則→GitHub worldlens_week（≠文稿）">'
+        "G02 推工作區</button>"
+        '<button type="button" id="lc-g02-status-btn" class="lc-g02-status-top" '
+        'title="G02b｜工作區版控狀態／禁區檢查">'
+        "G02 查版控</button>"
+        '<button type="button" id="lc-sync-deploy-btn" class="lc-sync-deploy" '
+        'title="O26｜封存中間檔＋主庫→../worldlens_week_DEPLOY（禁 goods／產品 DB）">'
+        "O26 同步DEPLOY</button>"
+        "</div>"
+    )
     parts.append(_TOPIC_MODAL_HTML)
     try:
         from flash_prompt_o25 import prompt_index_json  # noqa: WPS433
@@ -9229,7 +10037,7 @@ def render_html(data: dict[str, Any]) -> tuple[str, dict[str, Any]]:
     )
     parts.append(
         _LIFECYCLE_JS.replace("__COLS__", str(ncol)).replace(
-            "__DAY_WINDOW__", json.dumps(day_window, ensure_ascii=False)
+            "__PAGE_SIZE__", str(PAGE_SIZE)
         )
     )
     k01_json = json.dumps(k01_start, ensure_ascii=False, separators=(",", ":"))
@@ -9244,9 +10052,11 @@ def render_html(data: dict[str, Any]) -> tuple[str, dict[str, Any]]:
         + open_product_json
         + "</script>"
     )
-    ui_js = _TOPIC_UI_JS.replace("__TOPIC_KITS__", json.dumps(kits, ensure_ascii=False))
-    ui_js = ui_js.replace("__NARRATION_KITS__", json.dumps(narr_kits, ensure_ascii=False))
-    ui_js = ui_js.replace("__PRODUCE_KITS__", json.dumps(prod_kits, ensure_ascii=False))
+    # kits／表體改由 data.json 動態灌入（HTML 只留空殼）
+    _empty_kits = "{}"
+    ui_js = _TOPIC_UI_JS.replace("__TOPIC_KITS__", _empty_kits)
+    ui_js = ui_js.replace("__NARRATION_KITS__", _empty_kits)
+    ui_js = ui_js.replace("__PRODUCE_KITS__", _empty_kits)
     k01_prom_json = json.dumps(k01_prompt_txt, ensure_ascii=False)
     ui_js = ui_js.replace("__K01_PROMPT_TXT_JSON__", k01_prom_json)
     ui_js = ui_js.replace("__K01_START_JSON__", k01_json)
@@ -9264,6 +10074,19 @@ def render_html(data: dict[str, Any]) -> tuple[str, dict[str, Any]]:
         separators=(",", ":"),
     )
     ui_js = ui_js.replace("__O25_EXEC_JSON__", o25_json)
+    try:
+        from write_ai_config import public_write_ai_state  # noqa: WPS433
+
+        _write_ai_json = json.dumps(
+            public_write_ai_state(), ensure_ascii=False, separators=(",", ":")
+        )
+    except Exception:  # noqa: BLE001
+        _write_ai_json = json.dumps(
+            {"provider": "cursor_sdk", "providers": [], "stages": {}},
+            ensure_ascii=False,
+            separators=(",", ":"),
+        )
+    ui_js = ui_js.replace("__WRITE_AI_JSON__", _write_ai_json)
     ui_js = ui_js.replace("__STEP_IO_JSON__", _step_io_raw)
     ui_js = ui_js.replace(
         "__CLI_G01_PUSH_JSON__",
@@ -9282,18 +10105,73 @@ def render_html(data: dict[str, Any]) -> tuple[str, dict[str, Any]]:
         json.dumps(cli_g02_status(), ensure_ascii=False),
     )
     parts.append(ui_js)
-    parts.append(
-        '<script type="application/json" id="lc-live-snapshot">'
-        + json.dumps(snapshot, ensure_ascii=False, separators=(",", ":"))
-        + "</script>"
-    )
+    parts.append('<script type="application/json" id="lc-live-snapshot">{}</script>')
     parts.append(
         _LIFECYCLE_LIVE_JS.replace(
             "__LC_DATA_JSON__", html.escape(LIFECYCLE_DATA_SIBLING, quote=True)
         )
     )
+    # 首屏：動態拉 data.json（禁靜態嵌 kits／tbody／snapshot）
+    parts.append(
+        """
+<script>
+(function(){
+  if (location.protocol === 'file:') {
+    var b = document.getElementById('lc-body');
+    if (b) b.innerHTML = '<tr class="lc-row"><td colspan="12" class="hint">'
+      + 'file:// 無法 fetch｜請用 reports-http：python3 ops/system/reports_local_http.py'
+      + ' → week/LIFECYCLE.html</td></tr>';
+    return;
+  }
+  if (typeof window.__lcPullSnapshot === 'function') {
+    window.__lcPullSnapshot(true);
+  }
+})();
+</script>
+"""
+    )
     parts.append("</body></html>")
-    return "\n".join(parts), snapshot
+    return "\n".join(parts), snapshot, workshops_out
+
+
+def _write_workshop_frags(workshops: dict[str, str]) -> None:
+    """每集獨立 fragment｜WORKSHOP.html fetch；禁嵌 LIFECYCLE 表。"""
+    WORKSHOP_DIR.mkdir(parents=True, exist_ok=True)
+    keep = set(workshops.keys())
+    for slug, frag in workshops.items():
+        safe = slug.replace("/", "_").replace("..", "_")
+        path = WORKSHOP_DIR / f"{safe}.html"
+        path.write_text(frag, encoding="utf-8")
+    # 清幽靈（本輪未產出）
+    for old in WORKSHOP_DIR.glob("*.html"):
+        if old.stem not in keep:
+            try:
+                old.unlink()
+            except OSError:
+                pass
+
+
+def _write_workshop_page_shell() -> None:
+    """獨立入口 WORKSHOP.html?slug= → 轉 LIFECYCLE.html?workshop=（共用執行 JS｜fragment 動態 fetch）。"""
+    html = """<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>製片workshop</title>
+</head><body>
+<p>轉往製片workshop…</p>
+<script>
+(function () {
+  var qs = new URLSearchParams(location.search);
+  var slug = (qs.get('slug') || '').trim();
+  var dest = new URL('LIFECYCLE.html', location.href);
+  if (slug) dest.searchParams.set('workshop', slug);
+  location.replace(dest.href);
+})();
+</script>
+</body></html>
+"""
+    WORKSHOP_HTML.write_text(html, encoding="utf-8")
 
 
 def _write_legacy_lifecycle_redirect() -> None:
@@ -9316,22 +10194,28 @@ def _write_legacy_lifecycle_redirect() -> None:
 
 
 def write_lifecycle_artifacts(data: dict[str, Any], *, quiet: bool = False) -> None:
-    text, snapshot = render_html(data)
+    text, snapshot, workshops = render_html(data)
     FLASH_LIFECYCLE.parent.mkdir(parents=True, exist_ok=True)
     FLASH_LIFECYCLE.write_text(text, encoding="utf-8")
     FLASH_LIFECYCLE_DATA.write_text(
         json.dumps(snapshot, ensure_ascii=False, separators=(",", ":")),
         encoding="utf-8",
     )
+    _write_workshop_frags(workshops)
+    _write_workshop_page_shell()
     _write_legacy_lifecycle_redirect()
     if quiet:
         print(
             f"[o25] refreshed {snapshot.get('generated_at', '')} "
-            f"→ {FLASH_LIFECYCLE_REL} + {FLASH_LIFECYCLE_DATA_REL}",
+            f"→ {FLASH_LIFECYCLE_REL} + {FLASH_LIFECYCLE_DATA_REL} "
+            f"+ workshop×{len(workshops)} + {WORKSHOP_REL}",
             flush=True,
         )
     else:
-        print(f"wrote {FLASH_LIFECYCLE_REL} + {FLASH_LIFECYCLE_DATA_REL}")
+        print(
+            f"wrote {FLASH_LIFECYCLE_REL} + {FLASH_LIFECYCLE_DATA_REL} "
+            f"+ workshop×{len(workshops)} + {WORKSHOP_REL}"
+        )
 
 
 def main() -> int:

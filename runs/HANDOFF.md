@@ -9,12 +9,57 @@
 ## 下一 chat｜複製開場
 
 ```
-讀 runs/HANDOFF.md｜本收口（清缺片｜2026-12-09_0153）。
-chatlogs/2026-12-09_0153_清缺片.md｜thinkings/2026-12-09_0153_清缺片.md
-goods/week 已清：只留 6 集有 yt_upload.mp4
-未完：checkout -b cursor/tts-lyrics-keep-markup → 只 commit 已 staged 21 檔 → 勿 push／勿再 add
-仍在 cursor/g02-workspace-versioning｜字級＝plate_layout.config
+讀 runs/HANDOFF.md｜本收口（O26推Mini｜2026-12-09_0942）。
+chatlogs/2026-12-09_0942_O26推Mini.md｜thinkings/2026-12-09_0942_O26推Mini.md
+O26 已推 MINI_2014:~/worldlens_week_DEPLOY｜zip …_20261209_093955.zip
+DEPLOY／Mini Maker＝9238／9237｜排除 goods／產品 DB
+Mini 驗：cd ~/worldlens_week_DEPLOY && ./weekMaker.sh --lan
+前：Maker 工具列強刷｜Plan B｜git 只 commit staged｜勿 push
 ```
+
+## 本 chat｜收口（O26推Mini｜2026-12-09 09:42）
+
+| 項 | 內容 |
+|---|---|
+| **問答** | `chatlogs/2026-12-09_0942_O26推Mini.md` |
+| **策略** | `thinkings/2026-12-09_0942_O26推Mini.md` |
+| **落地** | O26 本機 DEPLOY＋zip＋rsync Mini；埠 923x；排除 goods／產品 DB |
+| **口徑** | 推 Mini＝另 rsync；遠端成品目錄不刪 |
+
+**下一動：** Mini `--lan` 人眼驗；其餘前收口（工具列／Plan B／git staged）另議。
+
+## 本 chat｜收口（Maker工具列｜2026-12-09 09:05）
+
+| 項 | 內容 |
+|---|---|
+| **問答** | `chatlogs/2026-12-09_0905_Maker工具列.md` |
+| **策略** | `thinkings/2026-12-09_0905_Maker工具列.md` |
+| **落地** | 六鈕 I/O 核對；G02／O26→頁底；YT＋goods→DB 同列 `lc-sync-pair`；已重產 LIFECYCLE |
+| **口徑** | 頂欄＝日常｜頁底＝版控／DEPLOY｜強刷才見 |
+
+**下一動：** 強刷驗排版＋六鈕彈層；續 Plan B／寫作開關／git staged 另議。
+
+## 本 chat｜收口（MakerPlanB｜2026-12-09 08:41）
+
+| 項 | 內容 |
+|---|---|
+| **問答** | `chatlogs/2026-12-09_0841_MakerPlanB.md` |
+| **策略** | `thinkings/2026-12-09_0841_MakerPlanB.md` |
+| **落地** | LIFECYCLE 動態 fetch＋workshop 獨立；write_ai 全段開關；H00 Plan B；M01／M10 確認 I/O |
+| **口徑** | AI 可關＝手替＋TTS／ffmpeg；Vertex 本窗現金貴於 Cursor 池 |
+
+**下一動：** 強刷驗確認窗 I/O／總開關；Plan B 手替一集試 M01→M10 或 CapCut。
+
+## 本 chat｜收口（O26推Mini｜2026-12-09 07:08）
+
+| 項 | 內容 |
+|---|---|
+| **問答** | `chatlogs/2026-12-09_0708_O26推Mini.md` |
+| **策略** | `thinkings/2026-12-09_0708_O26推Mini.md` |
+| **落地** | O26 本機 DEPLOY＋zip＋rsync Mini；埠 923x；排除 goods／產品 DB |
+| **口徑** | 推 Mini＝另 rsync；遠端成品目錄不刪 |
+
+**下一動：** Mini `--lan` 人眼驗；若續 git＝只 commit staged 分支。
 
 ## 本 chat｜收口（清缺片｜2026-12-09 01:53）
 

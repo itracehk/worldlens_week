@@ -791,6 +791,10 @@ def render_shot_with_compose(
             plate_rid = rid
             plate_lay = lay
             continue
+        # 2026-12-09：禁 RES／URI 疊圖（OpenArt 合不了）；舊稿殘層略過、不擋成片
+        if rid.upper().startswith("RES-"):
+            print(f"SKIP RES overlay {rid}（plate-only）", file=sys.stderr)
+            continue
         overlays.append(lay)
 
     plate = _plate_path(run, plate_rid, resources) if plate_rid else None

@@ -22,7 +22,7 @@ goods
 *.m4a
 *.aac
 
-# 文稿 GitHub 鏡像（走 G01／worldlens-docs，不進本庫）
+# goods 文字＝worldlens_flash_goods_text（G01；禁進本庫）
 
 # log／本機殘檔
 cronlogs/

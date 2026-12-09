@@ -131,7 +131,7 @@ def _merge_launch_from_config(args: argparse.Namespace, cfg: dict[str, Any]) -> 
 
 def write_lifecycle_data(data: dict[str, Any], *, quiet: bool = False) -> dict[str, Any]:
     """只寫側車 LIFECYCLE.data.json。"""
-    _, snapshot = render_html(data)
+    _, snapshot, _ = render_html(data)
     FLASH_LIFECYCLE_DATA.parent.mkdir(parents=True, exist_ok=True)
     FLASH_LIFECYCLE_DATA.write_text(
         json.dumps(snapshot, ensure_ascii=False, separators=(",", ":")),

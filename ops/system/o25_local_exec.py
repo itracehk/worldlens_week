@@ -69,6 +69,10 @@ _ALLOWED_FLASH_PY = frozenset(
         "flash_manual_ai_bundle.py",
         "flash_storyboard_openart.py",
         "flash_storyboard_split.py",
+        "flash_shot_pieces.py",
+        "week_plate_layout.py",
+        "cron/flash_plates_run.py",
+        "cron/flash_vertex_plates.py",
         "flash_thumb_human_pass.py",
         "portrait_intake.py",
         "week_storyboard_cmd.py",
@@ -114,6 +118,10 @@ _NARR_SHELL = "ops/cron/mbp_auto_narration_once.sh"
 _NARR_SHELL_WEEK = "ops/template/WEEK/cron/flash_auto_narration_once.sh"
 _FULL_SHELL_WEEK = "ops/template/WEEK/cron/flash_auto_full_once.sh"
 _WEEK_NARR_SHELL = "ops/cron/mbp_auto_week_narration_once.sh"
+_WRITE_AI_RUN = "ops/template/WEEK/cron/flash_write_ai_run.py"
+_O25_EXEC_VERSION = "0.22"
+_VERTEX_PLATES = "ops/template/WEEK/cron/flash_vertex_plates.py"
+_PLATES_RUN = "ops/template/WEEK/cron/flash_plates_run.py"
 _K01_SLUG_SENTINEL = "_k01_"
 _K00_OPEN_PRODUCT_SENTINEL = "_open_product_"
 _L01_SLUG_SENTINEL = "_l01_"
@@ -128,23 +136,35 @@ _WEEK_REFRESH_SCRIPT = _WEEK_PKG / "flash_lifecycle_refresh.py"
 
 
 def _k01_cli_variants() -> tuple[frozenset[str], frozenset[str]]:
-    """口令表 K01／O25 方式 B、B2（正本 flash_product_id）＋舊 mbp stub 相容。"""
+    """口令表 K01／O25 方式 B、B2（正本 flash_product_id）＋舊 mbp stub 相容。
+
+    含 write_ai 分派形（Cursor／Vertex 切換後 CLI 字串會變｜白名單兩路都收）。
+    """
     sys.path.insert(0, str(_WEEK_PKG))
     from flash_product_id import (  # noqa: WPS433
         cli_k01_auto,
         cli_k01_auto_with_slug,
     )
 
+    write_ai_topic = (
+        f"{_OUT_ROOT_PREFIX} python3 {_WRITE_AI_RUN} --stage topic --emit"
+    )
+    write_ai_topic_slug = (
+        f"{_OUT_ROOT_PREFIX} WEEK_RUN_SLUG=$(python3 ops/template/WEEK/flash_run_slug_allocate.py) "
+        f"python3 {_WRITE_AI_RUN} --stage topic --slug \"$WEEK_RUN_SLUG\" --emit"
+    )
     single = frozenset(
         {
             " ".join(cli_k01_auto().strip().split()),
             " ".join(_K01_CLI_LEGACY.strip().split()),
+            " ".join(write_ai_topic.strip().split()),
         }
     )
     multi = frozenset(
         {
             " ".join(cli_k01_auto_with_slug().strip().split()),
             " ".join(_K01_MULTI_CLI_LEGACY.strip().split()),
+            " ".join(write_ai_topic_slug.strip().split()),
         }
     )
     return single, multi
@@ -195,6 +215,13 @@ def _lifecycle_refresh_scripts(cli: str) -> list[Path]:
         "flash_open_product.py" in n,
         "mbp_auto_topic.sh" in n,
         "flash_auto_topic.sh" in n,
+        "flash_write_ai_run.py" in n,
+        "flash_vertex_topic.py" in n,
+        "flash_vertex_narration.py" in n,
+        "flash_vertex_storyboard.py" in n,
+        "flash_vertex_plates.py" in n,
+        "flash_plates_run.py" in n,
+        "week_plate_layout.py" in n,
         "template/WEEK/" in n,
     )
     if any(week_markers) and not any(flash_markers):
@@ -276,6 +303,11 @@ def _ui_patch_from_cli(cli: str, slug: str) -> dict[str, Any] | None:
     if m:
         shot = int(m.group(1))
     kind = ""
+    # 全鏡 --render-shots（無單鏡 id）→ *_all｜Maker 逐鏡補 video／audio
+    if "week_capcut_worker" in cli and "--render-shots" in cli and shot < 1:
+        return {"slug": slug, "shot_id": 0, "kind": "video_all"}
+    if "week_shot_audio_worker" in cli and "--render-shots" in cli and shot < 1:
+        return {"slug": slug, "shot_id": 0, "kind": "audio_all"}
     if "week_capcut_worker" in cli and shot > 0:
         kind = "video"
     elif "week_shot_audio_worker" in cli and shot > 0:
@@ -287,6 +319,22 @@ def _ui_patch_from_cli(cli: str, slug: str) -> dict[str, Any] | None:
         if m2:
             shot = int(m2.group(1))
             kind = "plate"
+    elif (
+        "flash_plates_run" in cli
+        or "flash_vertex_plates" in cli
+        or "week_plate_layout" in cli
+    ):
+        m2 = (
+            re.search(r"--render-shot\s+(\d+)", cli)
+            or re.search(r"--shot\s+(\d+)", cli)
+            or re.search(r"shot_pieces/shot_(\d+)/", cli)
+        )
+        if m2:
+            shot = int(m2.group(1))
+        kind = "plate"
+        # 全鏡 --render-shots／無 shot id → plate_all
+        if shot < 1 or "--render-shots" in cli:
+            return {"slug": slug, "shot_id": 0, "kind": "plate_all"}
     if not kind or shot < 1:
         return None
     return {"slug": slug, "shot_id": shot, "kind": kind}
@@ -459,6 +507,70 @@ def _is_narr_write_cli(cli: str, slug: str) -> bool:
     return n in {_norm_cli(w) for w in wants}
 
 
+def _is_write_ai_run_cli(cli: str, slug: str) -> bool:
+    """write_ai 分派｜選題／寫稿（Cursor／Vertex）。"""
+    if not _SLUG_RE.match(slug.strip()):
+        return False
+    n = _norm_cli(cli)
+    sid = slug.strip()
+    if _WRITE_AI_RUN not in n:
+        return False
+    if f"--slug {sid}" not in n and f"--slug={sid}" not in n:
+        return False
+    if (
+        "--stage topic" not in n
+        and "--stage narration" not in n
+        and "--stage storyboard" not in n
+    ):
+        return False
+    if not (
+        n.startswith(_OUT_ROOT_PREFIX + " ")
+        or n.startswith("python3 " + _WRITE_AI_RUN)
+        or n.startswith(f"{_OUT_ROOT_PREFIX} python3 {_WRITE_AI_RUN}")
+    ):
+        if "python3 " + _WRITE_AI_RUN not in n and f"python3 {_WRITE_AI_RUN}" not in n:
+            return False
+    if _SHELL_FORBIDDEN.search(n.replace(_OUT_ROOT_PREFIX, "")):
+        return False
+    return True
+
+
+def _is_vertex_plates_cli(cli: str, slug: str) -> bool:
+    """L38｜flash_plates_run（config 分派）或直呼 flash_vertex_plates。"""
+    if not _SLUG_RE.match(slug.strip()):
+        return False
+    n = _norm_cli(cli)
+    sid = slug.strip()
+    hit = (
+        _PLATES_RUN in n
+        or "flash_plates_run.py" in n
+        or _VERTEX_PLATES in n
+        or "flash_vertex_plates.py" in n
+    )
+    if not hit:
+        return False
+    if f"--slug {sid}" not in n and f"--slug={sid}" not in n:
+        return False
+    if _SHELL_FORBIDDEN.search(n.replace(_OUT_ROOT_PREFIX, "")):
+        return False
+    return True
+
+
+def _is_plate_render_cli(cli: str, slug: str) -> bool:
+    """已有 layout → week_plate_layout 重渲。"""
+    if not _SLUG_RE.match(slug.strip()):
+        return False
+    n = _norm_cli(cli)
+    sid = slug.strip()
+    if "week_plate_layout.py" not in n:
+        return False
+    if f"goods/week/{sid}/" not in n:
+        return False
+    if _SHELL_FORBIDDEN.search(n.replace(_OUT_ROOT_PREFIX, "")):
+        return False
+    return True
+
+
 def _is_full_once_cli(cli: str, slug: str) -> bool:
     if not _SLUG_RE.match(slug.strip()):
         return False
@@ -607,6 +719,12 @@ def _cli_allowed(cli: str, slug: str) -> bool:
     if _is_l01_cli(cli) or _is_l01_multi_cli(cli):
         return True
     if _SLUG_RE.match(slug) and _is_k01_for_slug_cli(cli, slug):
+        return True
+    if _SLUG_RE.match(slug) and _is_write_ai_run_cli(cli, slug):
+        return True
+    if _SLUG_RE.match(slug) and _is_vertex_plates_cli(cli, slug):
+        return True
+    if _SLUG_RE.match(slug) and _is_plate_render_cli(cli, slug):
         return True
     if _is_manual_ai_bundle_cli(cli, slug):
         return True
@@ -1099,6 +1217,12 @@ def _run_cli_line(cli: str) -> tuple[int, str, str]:
             or _is_l01_multi_cli(cli)
             or _NARR_SHELL in cli
             or _WEEK_NARR_SHELL in cli
+            or _WRITE_AI_RUN in cli
+            or "flash_vertex_topic.py" in cli
+            or "flash_vertex_narration.py" in cli
+            or "flash_vertex_storyboard.py" in cli
+            or "flash_vertex_plates.py" in cli
+            or "flash_plates_run.py" in cli
         )
         else 180
     )
@@ -1360,6 +1484,18 @@ class _ExecHandler(BaseHTTPRequestHandler):
                 return
             self._json(200, _storyboard_batches_live(slug))
             return
+        if self.path.rstrip("/") == "/v1/write_ai_config":
+            sys.path.insert(0, str(_WEEK_PKG))
+            try:
+                from write_ai_config import public_write_ai_state  # noqa: WPS433
+
+                self._json(200, {"ok": True, **public_write_ai_state()})
+            except Exception as exc:  # noqa: BLE001
+                self._json(
+                    500,
+                    {"ok": False, "error": f"write_ai_get:{type(exc).__name__}:{exc}"},
+                )
+            return
         if self.path.rstrip("/") == "/v1/health":
             self._json(
                 200,
@@ -1378,8 +1514,9 @@ class _ExecHandler(BaseHTTPRequestHandler):
                         "workfile_save",
                         "workfile_reveal",
                         "storyboard_batches",
+                        "write_ai_config",
                     ],
-                    "version": "0.16",
+                    "version": _O25_EXEC_VERSION,
                     "features": {
                         "o25_http_stop": True,
                         "run_episode_upload_only": True,
@@ -1397,11 +1534,13 @@ class _ExecHandler(BaseHTTPRequestHandler):
                         "sync_yt_to_goods": True,
                         "sync_deploy": True,
                         "storyboard_batches_live": True,
+                        "write_ai_config": True,
                     },
                     "scripts": sorted(_ALLOWED_FLASH_PY),
                     "bash": [
                         "ops/cron/mbp_auto_topic.sh",
                         _NARR_SHELL,
+                        _WRITE_AI_RUN,
                         "ops/template/WEEK/run_episode.sh",
                         _DEPLOY_SYNC_SHELL,
                     ],
@@ -1435,6 +1574,28 @@ class _ExecHandler(BaseHTTPRequestHandler):
                 200,
                 {"ok": True, "reports_http": rep_ok, "o25_exec": "stopping"},
             )
+            return
+        if path == "/v1/write_ai_config":
+            data = self._read_json() or {}
+            if data.get("confirm") is not True:
+                self._json(400, {"ok": False, "error": "confirm_required"})
+                return
+            provider = str(data.get("provider") or "").strip()
+            stage = str(data.get("stage") or "").strip() or None
+            note = str(data.get("note") or "maker_switch")[:200]
+            sys.path.insert(0, str(_WEEK_PKG))
+            try:
+                from write_ai_config import save_write_ai_provider  # noqa: WPS433
+
+                state = save_write_ai_provider(provider, stage=stage, note=note)
+                self._json(200, {"ok": True, **state})
+            except ValueError as exc:
+                self._json(400, {"ok": False, "error": str(exc)})
+            except Exception as exc:  # noqa: BLE001
+                self._json(
+                    500,
+                    {"ok": False, "error": f"write_ai_set:{type(exc).__name__}:{exc}"},
+                )
             return
         job_cancel_m = re.match(r"^/v1/job/([a-zA-Z0-9_\-]+)/cancel$", path)
         if job_cancel_m:

@@ -12,17 +12,8 @@
       "reuse_key": "openart-{{PRODUCT_ID}}-shot-01",
       "kind": "openart_plate",
       "uri": "deliver/shot_pieces/shot_01/plate.png",
-      "title": "鏡1 OpenArt 透明主視覺",
+      "title": "鏡1 OpenArt 滿幅資訊圖",
       "local_ref": "deliver/shot_pieces/shot_01/plate.png"
-    },
-    "RES-01": {
-      "reuse_key": "{{LIBRARY_SLUG}}-royal-society-crop",
-      "kind": "commons",
-      "uri": "https://upload.wikimedia.org/wikipedia/commons/3/34/Elon_Musk_Royal_Society_%28crop2%29.jpg",
-      "title": "肖像",
-      "license_note": "Commons｜署名見 META",
-      "lib_id": "f339d0c185b0650880b5fb215c205e14",
-      "local_ref": "assets/storyboard_refs/RES-01.jpg"
     }
   },
   "shots": [
@@ -35,31 +26,12 @@
         {
           "rid": "SHOT-01-PLATE",
           "z": 10,
-          "x": 40,
-          "y": 40,
-          "w": 1024,
-          "h": 1024,
+          "x": 0,
+          "y": 0,
+          "w": 1920,
+          "h": 1080,
           "in": {
             "at": "00:00.000",
-            "effect": "fade",
-            "dur_sec": 0.4
-          },
-          "out": {
-            "at": "00:34.000",
-            "effect": "cut",
-            "dur_sec": 0
-          }
-        },
-        {
-          "rid": "RES-01",
-          "z": 20,
-          "x": 1620,
-          "y": 56,
-          "w": 220,
-          "h": 220,
-          "crop": "circle",
-          "in": {
-            "at": "00:03.000",
             "effect": "fade",
             "dur_sec": 0.4
           },

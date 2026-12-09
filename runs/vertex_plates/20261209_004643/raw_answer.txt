@@ -1,0 +1,25 @@
+{
+  "schema": "worldlens.plate_layout_bundle/v1",
+  "slug": "2026-12-08_celeb-slot-host-7000a2",
+  "shots": [
+    {
+      "id": 1,
+      "name": "開場",
+      "title": "巴黎·傑克森｜百萬訴訟案",
+      "bullets": [
+        "① 法院裁決：遺產委員會須支付104萬美元訴訟費",
+        "② 巴黎·傑克森保護信託基金，取得階段性勝利",
+        "③ 揭開邁克爾·傑克森遺產的豪門宮鬥"
+      ],
+      "chart": {
+        "kind": "bars",
+        "items": [
+          {"label": "訴訟律師費", "value": 0.1, "note": "104萬美元"},
+          {"label": "信託基金案", "value": 0.6, "note": "6億美元"},
+          {"label": "遺產總估值", "value": 1.0, "note": "20億美元"}
+        ]
+      },
+      "footer": "階段進度：開場｜百萬訴訟與六億信託案"
+    }
+  ]
+}

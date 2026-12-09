@@ -1,6 +1,6 @@
 {
   "schema": "worldlens.flash_catalog/v1",
-  "updated_at": "2026-12-07T14:04:02Z",
+  "updated_at": "2026-12-08T15:47:24Z",
   "product_sheet": "docs/PRODUCT_SHEET.md",
   "human_panorama": "reports/PROJECT_RESOURCES.md",
   "produce_queue": [],
@@ -18568,6 +18568,97 @@
       "publish_channel_id": "dahang_kuaixun",
       "publish_youtube_channel_id": "UCk5HsRpgBAfxgthEmhzJM3g",
       "publish_secrets_slot": "B"
+    },
+    "2026-12-08_celeb-slot-host-7000a2": {
+      "run": "2026-12-08_celeb-slot-host-7000a2",
+      "stage": "draft",
+      "updated_at": "2026-12-08T15:47:24Z",
+      "narration_uri": "/Users/dev1012/Projects/goods-week/week/2026-12-08_celeb-slot-host-7000a2/audio/narration_v2_hormone.txt",
+      "portrait": {
+        "library_slug": "paris-jackson",
+        "file_uri": null,
+        "source_uri": null,
+        "attribution_uri": null,
+        "meta_uri": null,
+        "prompt_uri": null,
+        "openart_history_id": null,
+        "openart_resource_id": null
+      },
+      "deliver": {
+        "vertical_uri": null,
+        "thumb_uri": null,
+        "title_desc_uri": null,
+        "cover_preview_uri": null
+      },
+      "youtube": {
+        "video_id": null,
+        "watch_uri": null,
+        "studio_uri": null,
+        "privacy": null,
+        "upload_status": null,
+        "thumb_status": null,
+        "title": "巴黎·傑克森｜百萬訴訟與六億信託案｜2026年12月8日",
+        "studio_synced_at": null
+      },
+      "channel_key": null,
+      "channel_keys": [],
+      "channel_id": null,
+      "youtube_by_channel": {},
+      "upload_history": [],
+      "narration_archive": [
+        {
+          "uri": "/Users/dev1012/Projects/goods-week/week/2026-12-08_celeb-slot-host-7000a2/audio/archive/narration_v2_hormone_REV_20261208T154724Z.txt",
+          "saved_at": "2026-12-08T15:47:24Z",
+          "note": "vertex_narration｜文稿寫完",
+          "kind": "redo_snapshot",
+          "source_uri": "/Users/dev1012/Projects/goods-week/week/2026-12-08_celeb-slot-host-7000a2/audio/narration_v2_hormone.txt",
+          "part": "narration"
+        },
+        {
+          "uri": "/Users/dev1012/Projects/goods-week/week/2026-12-08_celeb-slot-host-7000a2/audio/archive/narration_v2_hormone_REV_20261208T154724Z.txt",
+          "saved_at": "2026-12-08T15:47:24Z",
+          "note": "vertex_narration｜文稿寫完",
+          "kind": "write_snapshot",
+          "source_uri": "/Users/dev1012/Projects/goods-week/week/2026-12-08_celeb-slot-host-7000a2/audio/narration_v2_hormone.txt"
+        }
+      ],
+      "topic_archive": [
+        {
+          "uri": "/Users/dev1012/Projects/goods-week/week/2026-12-08_celeb-slot-host-7000a2/topic/archive/CURRENT_REV_20261208T154515Z.md",
+          "saved_at": "2026-12-08T15:45:15Z",
+          "note": "redo K01",
+          "kind": "redo_snapshot",
+          "source_uri": "/Users/dev1012/Projects/goods-week/week/2026-12-08_celeb-slot-host-7000a2/topic/CURRENT.md",
+          "part": "topic"
+        }
+      ],
+      "audio_archive": [],
+      "video_archive": [],
+      "portrait_run_archive": [],
+      "last_error": null,
+      "lifecycle": {
+        "cur_no": 2,
+        "cur_key": "narration",
+        "topic_payload": {
+          "studio_title": "巴黎·傑克森｜百萬訴訟與六億信託案｜2026年12月8日",
+          "gate_check": "門檻自檢｜①過｜②過｜③過｜④過｜⑥過（洛杉磯法院裁定遺產執行人須支付巴黎·傑克森百萬美元律師費，階段性確認其對抗執行人、保護遺產信託的法律勝利）",
+          "vs_public": "近窗無同人同軸，傑克森家族信託案為首次選題｜可過",
+          "hooks": [
+            "20億美元帝國的『攝政王』與真公主對撞，體面底下是私人飛機與未授權獎金的算計",
+            "17年未足額撥付的信託基金，是執行人的合理避稅還是對繼承人的權力鉗制？"
+          ],
+          "risks": "涉及未最終完結的遺產信託撥付訴訟，需強調此判決僅為律師費與部分資產追回的階段性裁定。",
+          "k01_at": "2026-12-08T15:45:14Z",
+          "k02_at": null,
+          "slot_reserved_at": "2026-12-08T23:42:03.765152+08:00",
+          "slot_note": "flash_open_product",
+          "knife_summary": "洛杉磯法院於2026年11月30日（12月4日公開）裁定，邁克爾·傑克森遺產委員會必須在30天內向其女兒巴黎·傑克森支付104萬美元律師費，正式確認她為保護信託基金免受執行人濫用而進行的抗爭取得階段性勝利。",
+          "topic_brief": "邁克爾·傑克森逝世17年後，其高達20億美元的遺產信託仍未足額撥付，導致三名子女（巴黎、普林斯、比吉）與遺產執行人約翰·布蘭卡爆發激烈內鬥。\n巴黎·傑克森指控執行人布蘭卡利用遺產資金過著奢華生活（如用私人飛機進行個人旅行），並支付律師巨額未授權獎金，涉嫌財務管理不善與濫用職權。\n本次裁決中，法官認定巴黎的訴訟成功為遺產受益人收回並保護了至少175萬美元資產，因此判令遺產委員會全額報銷其百萬美元訴訟費，為這場涉及6億美元信託撥付的豪門宮鬥落槌了關鍵的階段性成果。"
+        }
+      },
+      "product_code": "快訊",
+      "topic_note": "vertex_topic",
+      "title": "新集｜國際視野匯報｜2026年12月8日"
     }
   },
   "portraits": {

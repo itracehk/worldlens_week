@@ -12,8 +12,8 @@
 
 1. **一稿正本**：memo 寫完即給產線；**禁** Agent／工人為 OpenArt「拆句改檔」。
 2. **叙述與機械軸並行**：人讀 **memo**；工人疊層 **`storyboard_compose.v1.json`**（時間／effect **只認 JSON**）。
-3. **圖層三分（硬）**：**背景板（ffmpeg 圖層 1）**＝滿幅 `#F6F3EC`；**OpenArt 產物**＝`SHOT-NN-PLATE`（標題①②③＋主圖表，**滿幅實底 `#F6F3EC`**，與圖層 1 同色）；**圖層 2**＝盤進出＋`RES-xx` 等透明疊加（`effect`＋`x y w h`）。
-4. **同一畫面可寫兩遍**：圖層 2 敘述與 **AI Prompt** 可重複；OpenArt 送 API 前由 `flash_storyboard_openart` **自動剝** wikimedia／「嵌入參考圖」句。
+3. **圖層（硬｜2026-12-09）**：**背景板**＝`#F6F3EC`；**OpenArt**＝`SHOT-NN-PLATE`（標題①②③＋圖表／肖像／logo **一律入畫**）；**圖層 2 只寫盤進出**（禁 `RES-xx` URI 疊層｜OpenArt 合不了）。
+4. **同一畫面可寫兩遍**：圖層 2 與 **AI Prompt** 可重複；要畫的元素寫進 Prompt，**勿**另開 RES 軸。
 
 ---
 
@@ -31,20 +31,13 @@
 ## 3. 檔首必備（全片一次）
 
 ```markdown
-## 動畫後製與公開資源直連 URI 總規範
-- **背景板（ffmpeg）**：成片 **1920×1080（16:9）**，底 **`#F6F3EC`**（compose `canvas.bg`；**非** OpenArt 內容、不寫進生圖）
-- **OpenArt**：每鏡一張 **滿幅實底** 主視覺 → `shot_pieces/…/plate.png`（或 `storyboard_frames/shot_NN.png`）→ compose 登 **`SHOT-NN-PLATE`**
-- **圖層 2 運鏡**：標題淡入、要點滑入、盤整體入場／換鏡＝**寫在圖層 2 時間軸**（**本鏡 `00:00` 起**），對齊 JSON `layers[].in.at`
-- **雙時鐘**：表頭 `（MM:SS – MM:SS）`＝全片錨點；圖層 2 ＝本鏡相對（例表頭 `03:12–03:55`，層內 `00:14`＝全片 `03:26`）
-- **公開資源直連 URI（後製獨立圖層疊加）**：
-  - `RES-01`（…）：`https://…`
-  - `RES-02`（…）：`https://…`
-  …（本集用到的全部 RES，HTTPS 直連，禁短鏈）
+## 動畫後製總規範（plate-only｜2026-12-09）
+- **背景板（ffmpeg）**：成片 **1920×1080（16:9）**，底 **`#F6F3EC`**
+- **OpenArt**：每鏡一張 **滿幅實底** → `shot_pieces/…/plate.png` → **`SHOT-NN-PLATE`**
+- **圖層 2**：只寫 **`SHOT-NN-PLATE`** 進出（本鏡 `00:00` 起）；**禁** RES／URI 疊層
+- **雙時鐘**：表頭 `（MM:SS – MM:SS）`＝全片錨點；圖層 2 ＝本鏡相對
+- **肖像／logo／圖表**：寫進各鏡 OpenArt Prompt **入畫**；匯報可不掛 portrait／庫 slug（**不擋**產線）
 ```
-
-`RES-xx` 編號全集連號；鏡內只**引用**編號，不重定義新 URL（除非本鏡獨有資源，先入檔首表）。
-
-**與工作區庫（硬）：** 檔首 **`RES-01`＝本集短號**；跨集正本＝`resources/RES-NNNNNN/`（六位）。寫 memo **勿**把六位庫號當鏡內 rid；`storyboard_compose.v1.json` 用 `lib_id` 橋接（見 `分鏡prompt.md` §資源編號）。
 
 ---
 
@@ -58,11 +51,10 @@
   - **背景板**：`#F6F3EC` 全幅（compose；memo 一句即可）
   - **OpenArt 主視覺（資源）**：`SHOT-NN-PLATE`｜標題＋①②③＋主圖表（**滿幅實底 `#F6F3EC`**；Prompt 見下）
   - **圖層 2（動態合成｜進出背景板｜本鏡 0:00）**：
-    - `00:00`（或本鏡內 `00:xx`）＋ **`SHOT-NN-PLATE`** ＋ `effect`（fade／cut／ken_burns）
-    - `00:xx` ＋ **`RES-xx`** ＋ `effect` ＋ **`x y w h`（px｜1920×1080 左上為 0）**（例 `x=56 y=620 w=211 h=211`）；**禁**只寫「右上／左下」不給數字
-  - **動畫節奏建議**：與圖層 2 逐條對齊（供人眼；**工人只認 JSON**）
+    - `00:00` ＋ **`SHOT-NN-PLATE`** ＋ `effect` ＋ **`x=0 y=0 w=1920 h=1080`**
+  - **動畫節奏建議**：與圖層 2 對齊（供人眼；**工人只認 JSON**）
   - **成片底欄**：階段進度 …｜…
-- **AI 視覺生成 Prompt**：…（一整段；可含「右上角嵌入參考圖」+ HTTPS）
+- **AI 視覺生成 Prompt**：…（一整段；肖像／logo／圖表入畫；禁 RES 軸）
 ```
 
 ### 畫面內容（每鏡）
@@ -79,7 +71,7 @@
 
 固定殼正文見 **`分鏡prompt.md` §「AI 視覺生成 Prompt｜固定殼」**。
 
-- **可**同段寫嵌入 URI（OpenArt 工人預設剝離；頭像／logo 由圖層 2）
+- 頭像／logo／數字 **畫進 Prompt**；**禁**另層 RES
 - **禁** `transparent PNG`／`x∈…`／解析度字串寫進會入畫的 Prompt 句
 
 ---
@@ -89,11 +81,11 @@
 | 產物 | 誰寫 | 說明 |
 |------|------|------|
 | `storyboard_memo_v14.md` | 人／外 AI | 本規範 |
-| `storyboard_compose.v1.json` | 人 bootstrap 或 `flash_storyboard_compose_intake --bootstrap-from-memo` | `layers[].in.at` 對齊 memo 圖層 2（含 `SHOT-*` 與 `RES-*`） |
-| `storyboard_openart_batches/batch_NN.md` | split 或手貼 | 正文＝各鏡 AI Prompt（可與 memo 同句） |
-| `storyboard_frames/shot_NN.jpg` | OpenArt 工人 | 入庫後登 `SHOT-NN-PLATE` |
+| `storyboard_compose.v1.json` | 人／Vertex／intake | 每鏡 **僅** `SHOT-*-PLATE` layer（plate-only） |
+| `storyboard_openart_batches/batch_NN.md` | split 或手貼 | 正文＝各鏡 AI Prompt |
+| `shot_pieces/…/plate.png` | OpenArt 工人 | 登 `SHOT-NN-PLATE` |
 
-**MISS 條件：** 有 Prompt 無圖層 2（含盤進出）；有圖層 2 無 OpenArt Prompt／無 `SHOT-NN-PLATE`；無 compose JSON 卻要疊任何動態層。
+**MISS 條件：** 無 compose／無 plate layer／無 OpenArt Prompt。**不**因缺 RES／portrait／庫 slug 擋線。
 
 ---
 
@@ -102,19 +94,17 @@
 | 階段 | 行為 |
 |------|------|
 | OpenArt | `--doc` batch／memo 鏡段；剥 URI 後生 **`shot_NN.png`→`SHOT-NN-PLATE`** |
-| compose intake / validate | RES 對檔首；鏡 `layers` 對 **圖層 2**（盤＋RES 每條一層） |
-| 預覽 | `--compose-overlays --preview-sec N` 單鏡試剪；全鏡 `--render-shots` → 審核 → `--merge-shots` |
-
-除錯送全句進 OpenArt：`WEEK_OPENART_KEEP_COMPOSE_REFS=1`（非產線預設）。
+| compose intake / validate | 自動剝 RES；只驗 `SHOT-*-PLATE`；slug 自動對齊 |
+| 預覽 | `--compose-overlays --preview-sec N`；全鏡 `--render-shots` → `--merge-shots` |
 
 ---
 
 ## 8. 禁（寫 memo）
 
 - 用週記式「每天一鏡」取代階段章
-- 只口頭「右下放个 logo」、檔首無 `RES-xx` HTTPS
-- 臆造 Commons 連結；缺資源寫 **`待 K05`**
-- 改 memo 方便工人（剝句、拆檔＝工人責任）
+- compose／圖層 2 寫 `RES-*`／URI 疊層
+- 因缺肖像庫／庫 slug 自造卡门擋拆鏡／成片
+- 改 memo 方便工人（拆檔＝工人責任）
 
 ---
 

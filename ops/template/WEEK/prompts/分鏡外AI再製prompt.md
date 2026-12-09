@@ -40,10 +40,10 @@
 
 | 必帶 | 內容 |
 |------|------|
-| **定題** | `topic/CURRENT.md` 或標題＋主角〔名〕 |
+| **定題** | `topic/CURRENT.md` 或標題＋主角〔名〕（不限 top10｜長片＞180s） |
 | **講稿** | `audio/narration_*.txt` 全文（保留 `|毫秒` 若有） |
 | **產品 ID** | `goods/week/<slug>` 的 slug 字串 |
-| **肖像掛庫** | `library_slug`（例 `elon-musk`），用於檔首 metadata |
+| **肖像／庫 slug** | **選配**（匯報可不掛；禁因缺頭擋件） |
 
 | 選帶 | 用途 |
 |------|------|
@@ -71,16 +71,16 @@ shot_pieces/
 ### 3.1 `_memo_header.md`（一次）
 
 ```markdown
-# P05 分鏡備忘卡（v14｜橫板 16:9 滿幅實底 #F6F3EC）｜〔主角名〕｜〔本集短題〕
+# P05 分鏡備忘卡（v14｜橫板 16:9 滿幅實底 #F6F3EC｜長片＞180s）｜〔主角名〕｜〔本集短題〕
 - **產品ID**：`<slug>`
-- **肖像掛庫**：`<library_slug>`
+- **肖像／庫 slug**：選配（可空｜不限 top10）
 
-## 動畫後製與公開資源直連 URI 總規範
-- **背景板（ffmpeg 圖層 1）**：1920×1080，`#F6F3EC`（與 OpenArt 實底同色）
-- **OpenArt**：每鏡 → `SHOT-NN-PLATE`（**滿幅實底 `#F6F3EC`** 資訊圖）
-- **製作單位（硬）**：**一鏡＝一個獨立合成單元**（審核通過才與他鏡合併）
-- **圖層 2 時鐘（硬）**：**本鏡內從 `00:00` 起**；表頭 `（MM:SS – MM:SS）`＝全片編輯錨點（僅供人對講稿，**勿**寫進圖層 2 的 `00:xx`）
-- **RES-xx**：（編號）說明：`https://…`（全部 HTTPS，禁短鏈）
+## 動畫後製總規範（plate-only｜2026-12-09）
+- **背景板（ffmpeg 圖層 1）**：1920×1080，`#F6F3EC`
+- **OpenArt**：每鏡 → `SHOT-NN-PLATE`（滿幅實底；肖像／logo／圖表**入畫**）
+- **製作單位（硬）**：**一鏡＝一個獨立合成單元**
+- **圖層 2**：只寫 `SHOT-NN-PLATE` 進出（本鏡 `00:00` 起）；**禁 RES／URI 疊層**
+- **不擋產線**：缺肖像庫／庫 slug／舊 RES → WARN，禁自造卡门
 ```
 
 ### 3.2 每鏡 `memo.md`（結構固定｜一檔一鏡）
@@ -93,12 +93,11 @@ shot_pieces/
   - **背景板**：`#F6F3EC`（ffmpeg｜非生圖）
   - **OpenArt 資源**：`SHOT-NN-PLATE`｜標題＋①②③＋主圖表（滿幅實底 `#F6F3EC`）
   - **圖層 2（進出背景板｜本鏡 0:00）**：
-    - `00:00` ＋ `SHOT-NN-PLATE` ＋ `effect` ＋ **落點 `x y w h`（px｜必寫）**
-    - `00:xx` ＋ `RES-xx` ＋ `effect` ＋ **落點 `x y w h`（px）**
+    - `00:00` ＋ `SHOT-NN-PLATE` ＋ `effect` ＋ **`x=0 y=0 w=1920 h=1080`**
   - **動畫節奏建議**：…（**只用本鏡 `00:xx`**）
   - **成片底欄**：…
 - **AI 視覺生成 Prompt**：
-  > （見 §4 固定殼；填入本鏡文案）
+  > （見 §4 固定殼；要畫元素入畫；禁 RES 軸）
 ```
 
 講稿「另篇／下階」→ **獨立一鏡四件**。結尾鏡標題含「結尾｜帶走這兩件」。
@@ -110,7 +109,7 @@ shot_pieces/
   "schema": "worldlens.storyboard_compose/v1",
   "slug": "<slug>",
   "canvas": { "w": 1920, "h": 1080, "bg": "#F6F3EC", "fps": 25 },
-  "resources": { "RES-xx": { }, "SHOT-NN-PLATE": { } },
+  "resources": { "SHOT-NN-PLATE": { "kind": "openart_plate" } },
   "shots": [ { "id": N, "name": "…", "t0": "00:00.000", "t1": "00:xx.000", "layers": [ ] } ],
   "piece": { "shot_id": N, "kind": "shot_piece" }
 }
@@ -129,7 +128,7 @@ shot_pieces/
 ### 3.4 每鏡 `narration.txt`／`res.md`
 
 - **narration.txt**：本鏡口播全文（與 memo「對應講稿」對齊；可含 `|毫秒`）
-- **res.md**：本鏡用到的 `RES-xx`／`SHOT-NN-PLATE` 列表（編號＋HTTPS／local_ref）
+- **res.md**：本鏡 `SHOT-NN-PLATE`（可註「plate-only｜無 RES」）
 
 ### 3.5 相容（非正路）
 
@@ -139,7 +138,7 @@ shot_pieces/
 
 ## 4. AI 視覺生成 Prompt｜固定殼（每鏡必套、只替換〔〕內容）
 
-> 扁平商業資訊圖元素（非抽象藝術、非無字 logo），16:9 橫板滿幅資訊圖，實底畫布色 #F6F3EC 奶油米（禁透明底、禁棋盤格、禁純白底）。主視覺偏上與中部、底部留白給字幕；勿縮成小方塊置中。字級硬規（必守）：標題超大粗體置頂；標題下三條要點字級加大（約標題六至七成）、禁細小字；圖表錨點與數字粗體大標；手機可讀。**上方居中超大標題「〔標題〕」（必畫字）。標題下三條大字要點「①…」「②…」「③…」（必畫字）。**中部：（〔圖表敘述＋每節點繁中大字標籤／數字〕，必畫字）。可選同段寫「右上角嵌入參考圖」＋ HTTPS（與檔首 RES 一致）。低飽和海軍藍／霧金／鼠尾草。無描邊外框。繁中大字清晰可讀、資訊完整。Flat infographic on solid cream canvas #F6F3EC. Do NOT paint resolution, coordinates, or file-format text into the image.
+> 扁平商業資訊圖元素（非抽象藝術、非無字 logo），16:9 橫板滿幅資訊圖，實底畫布色 #F6F3EC 奶油米（禁透明底、禁棋盤格、禁純白底）。主視覺偏上與中部、底部留白給字幕；勿縮成小方塊置中。字級硬規（必守）：標題超大粗體置頂；標題下三條要點字級加大（約標題六至七成）、禁細小字；圖表錨點與數字粗體大標；手機可讀。**上方居中超大標題「〔標題〕」（必畫字）。標題下三條大字要點「①…」「②…」「③…」（必畫字）。**中部：（〔圖表敘述＋每節點繁中大字標籤／數字〕，必畫字）。肖像／logo 若需要 → **直接畫進本圖**（禁另層 RES）。低飽和海軍藍／霧金／鼠尾草。無描邊外框。繁中大字清晰可讀、資訊完整。Flat infographic on solid cream canvas #F6F3EC. Do NOT paint resolution, coordinates, or file-format text into the image.
 
 **禁：** 透明／RGBA 鏤空／棋盤格／純白底；禁「無文字」「勿寫字」；**禁**把 `x∈…`、`1920×1080 PNG`、解析度等規格字寫進 Prompt 當會入畫的句子（模型會畫成正文）。compose 落點 px 只寫 JSON／圖層 2。
 
@@ -159,11 +158,10 @@ shot_pieces/
 
 ---
 
-## 6. 資源編號（摘要）
+## 6. 資源（摘要｜plate-only）
 
-- 檔首 **`RES-01`…**（兩位）＋ HTTPS；鏡內只引用編號。
-- 每鏡 OpenArt 盤：**`SHOT-NN-PLATE`**（必在圖層 2 有進場）。
-- 缺圖：**`待 K05`**，禁假 Commons 連結。
+- 每鏡 OpenArt 盤：**`SHOT-NN-PLATE`**（圖層 2 唯一准許）。
+- **禁** compose `RES-*`；缺肖像庫／slug **不擋**交件。
 
 ---
 
@@ -171,14 +169,11 @@ shot_pieces/
 
 - [ ] 鏡數 6～8，階段章非週記
 - [ ] **每鏡四件齊**：`narration.txt`／`memo.md`／`compose.json`／`res.md`
-- [ ] `_memo_header.md` 有產品ID＋RES 總表
-- [ ] 每鏡 compose **只含本鏡** `shots`＋本鏡 `resources`
-- [ ] 檔首／res 表齊；每鏡有 `SHOT-NN-PLATE`＋圖層 2≥1 條
+- [ ] 每鏡 compose **只含本鏡**＋**僅** `SHOT-*-PLATE`
 - [ ] 圖層 2 時間皆 **≤ 本鏡長度**、自 `00:00` 起
-- [ ] 每鏡 AI Prompt 套 **實底 `#F6F3EC` 固定殼**＋繁中入畫（禁透明底／禁座標公式入畫）
-- [ ] 每鏡 compose `in.at` 與 memo 圖層 2 一致、**無** `global_*`／`duration_sec`
-- [ ] 每條 **`SHOT-NN-PLATE` 與 `RES-*` layer** **含整數 `x` `y`**
-- [ ] 己知產線＝**件包匯入 → 組整檔 → 分鏡獨立出片 → 審核 → 合併**
+- [ ] 每鏡 AI Prompt 套 **實底 `#F6F3EC` 固定殼**＋繁中入畫
+- [ ] 每鏡 compose `in.at` 與 memo 一致、**無** `global_*`／`RES-*`
+- [ ] `SHOT-NN-PLATE` **含整數 `x y w h`**（預設滿幅）
 - [ ] 結尾鏡 01／02 雙欄；標題圈禁「一週」系列名
 
 ---

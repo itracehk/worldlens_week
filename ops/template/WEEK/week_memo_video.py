@@ -20,8 +20,9 @@ SHOT_TIME_RE = re.compile(
     r"^##\s*分鏡\s*(\d+)\s*｜.+?[（(](\d{1,2}):(\d{2})\s*[–\-—]\s*(\d{1,2}):(\d{2})",
     re.M,
 )
-MEMO_NARRATION_RE = re.compile(
-    r"^##\s*分鏡\s*(\d+)\s*｜.+$[\s\S]*?^- \*\*對應講稿\*\*：(.+)$",
+MEMO_SHOT_HEAD_RE = re.compile(r"^##\s*分鏡\s*(\d+)\s*｜", re.M)
+MEMO_NARRATION_INLINE_RE = re.compile(
+    r"^##\s*分鏡\s*(\d+)\s*｜.+$[\s\S]*?^- \*\*對應講稿\*\*：\s*(.+)$",
     re.M,
 )
 
@@ -30,17 +31,53 @@ def _mmss(mm: str, ss: str) -> float:
     return int(mm) * 60 + int(ss)
 
 
+def _extract_narration_block(section: str) -> str:
+    """從單鏡 memo 段抽出「對應講稿」（支援多行 [DA]/[CO]…）。"""
+    lines = (section or "").splitlines()
+    out: list[str] = []
+    mode = False
+    for line in lines:
+        if re.match(r"^\s*-\s*\*\*對應講稿\*\*\s*：", line):
+            mode = True
+            tail = re.sub(r"^\s*-\s*\*\*對應講稿\*\*\s*：\s*", "", line).strip()
+            if tail:
+                out.append(tail)
+            continue
+        if mode:
+            if re.match(r"^\s*-\s*\*\*", line) or re.match(r"^##\s", line):
+                break
+            s = line.strip()
+            if not s:
+                if out:
+                    break
+                continue
+            # 縮排續行／標籤句
+            out.append(s)
+    return "\n".join(out).strip()
+
+
 def parse_memo_narration_blocks(memo: Path) -> list[tuple[int, str]]:
-    """分鏡備忘「對應講稿」全文（鏡號升序）。"""
+    """分鏡備忘「對應講稿」全文（鏡號升序｜多行可）。"""
     if not memo.is_file():
         return []
     text = memo.read_text(encoding="utf-8", errors="replace")
+    heads = list(MEMO_SHOT_HEAD_RE.finditer(text))
     rows: list[tuple[int, str]] = []
-    for m in MEMO_NARRATION_RE.finditer(text):
-        num = int(m.group(1))
-        body = m.group(2).strip()
-        if body:
-            rows.append((num, body))
+    if heads:
+        for i, m in enumerate(heads):
+            num = int(m.group(1))
+            start = m.start()
+            end = heads[i + 1].start() if i + 1 < len(heads) else len(text)
+            body = _extract_narration_block(text[start:end])
+            if body:
+                rows.append((num, body))
+    if not rows:
+        # 舊單行相容
+        for m in MEMO_NARRATION_INLINE_RE.finditer(text):
+            num = int(m.group(1))
+            body = m.group(2).strip()
+            if body:
+                rows.append((num, body))
     rows.sort(key=lambda x: x[0])
     return rows
 
@@ -418,11 +455,7 @@ def write_ass_week(
     time_offset: float = 0.0,
 ) -> None:
     """P04 底欄：單行大字、底中；禁 FLASH「本集熱點」帶。"""
-    from flash_video_spec import (  # noqa: WPS433
-        WEEK_MEMO_ACCENT_GOLD,
-        WEEK_MEMO_TEXT_NAVY,
-        ass_bgr,
-    )
+    from flash_video_spec import WEEK_MEMO_TEXT_NAVY, ass_bgr  # noqa: WPS433
     from make_yt_video import ass_escape, ass_time, layout_clause_pages  # noqa: WPS433
     from week_lyric_display import display_lyric
 
@@ -431,8 +464,19 @@ def write_ass_week(
     baseline_y = height - margin_v
     pos_x = width // 2
     lyrics_align = 2
+    # 字型／粗細／描邊＝lyrics.config.json → ass.*（禁 hardcode）
     primary = ass_bgr(WEEK_MEMO_TEXT_NAVY)
-    outline = ass_bgr(WEEK_MEMO_ACCENT_GOLD)
+    bold = 0
+    outline_w = 0
+    try:
+        from make_yt_video import load_lyrics_config  # noqa: WPS433
+
+        ass_cfg = load_lyrics_config().get("ass") or {}
+        bold = 1 if int(ass_cfg.get("bold") or 0) else 0
+        outline_w = max(0, min(4, int(ass_cfg.get("outline") or 0)))
+    except Exception:  # noqa: BLE001
+        pass
+    outline = primary
     # libass 單行有時無視 Style 左右邊距；clip + pos 鎖在底欄安全區
     tag_prefix = rf"{{\clip({x1},{y1},{x2},{y2})\an2\pos({pos_x},{baseline_y})}}"
     header = f"""[Script Info]
@@ -443,7 +487,7 @@ WrapStyle: 2
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Lyrics,{font},{fs},{primary},{primary},{outline},&H00000000,-1,0,0,0,100,100,0,0,1,1,0,{lyrics_align},{margin_lr},{margin_lr},{margin_v},1
+Style: Lyrics,{font},{fs},{primary},{primary},{outline},&H00000000,{bold},0,0,0,100,100,0,0,1,{outline_w},0,{lyrics_align},{margin_lr},{margin_lr},{margin_v},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text

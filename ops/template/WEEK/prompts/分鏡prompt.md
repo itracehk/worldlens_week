@@ -30,7 +30,7 @@
 - 每鏡對應講稿（關鍵數字／日期勿省）。
 - **資訊圖優先：** 可掃讀圖＋字；不是裝飾抽象畫。
 - **成片另疊：** ASS 歌詞可後製；靜幀以資訊清楚為先（標題／要點／標籤**須入畫**）。
-- **動畫友善（硬｜2026-12-04）：** ffmpeg **圖層 1**＝滿幅 `#F6F3EC`；OpenArt 主視覺改 **同色滿幅實底**（透明 PNG 常失敗／破邊）。圖層 2＝`RES-xx` 等仍可透明疊加；滑入／生長由 compose `effect` 處理。
+- **動畫友善（硬｜2026-12-09）：** ffmpeg **圖層 1**＝滿幅 `#F6F3EC`；OpenArt 主視覺 **同色滿幅實底**。**圖層 2 只准 `SHOT-NN-PLATE`**（禁 RES／URI 疊圖｜OpenArt 合不了外部資源）。
 
 ## 靜幀畫布（硬｜2026-12-04）
 
@@ -38,10 +38,8 @@
 - **生圖＝畫布實底（硬）：** OpenArt 輸出 **滿幅實底 `#F6F3EC`／RGB(246,243,236)**（與 ffmpeg 圖層 1 同色）；**禁**透明／RGBA 鏤空／棋盤格／純白底。
 - **構圖（硬｜寫進 Prompt 用白話，禁座標公式）：** 主視覺偏上與中部、底部留白給 ASS 歌詞；勿縮成小方塊置中。**禁**把 `x∈…`、`1920×1080 PNG`、解析度／檔名等**規格字畫進畫面**（模型會當正文繪出）。compose 落點 px 只寫在 **圖層 2／JSON**（見 `分鏡合成機械軸.md`），**不寫進** AI 視覺 Prompt。
 - **雙時鐘（硬）：** 鏡標題 `（MM:SS – MM:SS）`＝**全片**錨點；**圖層 2** 與 compose JSON `layers[].in.at`＝**本鏡 `00:00` 起**（全片 `03:26`、本鏡自 `03:12`→圖層 2 寫 `00:14`）。「動畫節奏」可括註全片時間供編輯。
-- **入庫／成片（硬）：** OpenArt → **`shot_pieces/…/plate.png`** 登 **`SHOT-NN-PLATE`**；ffmpeg **圖層 1**＝`#F6F3EC`；**圖層 2**＝盤與 `RES-xx` 的 `in`/`out`＋**`x y w h` px 落點**（見 `分鏡合成機械軸.md`）。
-- **疊圖落點（硬）：** 圖層 2／JSON **必寫整數 `x` `y`**（`SHOT-NN-PLATE` 與 `RES-*` 同）；建議 `w` `h`。**禁**工人默認居中／`0:0`；**禁**只寫「右上角嵌入」不給座標。
-- **lib_id（硬）：** compose `resources.*.lib_id`＝**主檔 MD5（32 hex）**；memo **rid 仍 `RES-01`…**；禁把庫目錄 `RES-000005` 當 lib_id（`resources_sync_goods` 不符＝FAIL）。
-- **橫向 logo xywh：** SpaceX 類字標 **`h≥80`**、`w` 按約 8∶1（例 `400×80`）；角標 **`w=h` 160–220** 另寫一行，與字標勿重疊。
+- **入庫／成片（硬）：** OpenArt → **`shot_pieces/…/plate.png`** 登 **`SHOT-NN-PLATE`**；ffmpeg **圖層 1**＝`#F6F3EC`；**圖層 2**＝**僅**盤 `in`/`out`＋**`x y w h`**（見 `分鏡合成機械軸.md`）。肖像／logo／圖表 → **畫進 Prompt／plate**。
+- **盤落點（硬）：** JSON **必寫** `SHOT-NN-PLATE` 整數 `x y w h`；新稿預設 **`0 0 1920 1080`**。**禁** RES 層；**禁**缺 plate 因 portrait／slug 卡门。
 - **字級（硬｜手機可讀）：** 標題**超大粗體**置頂；①②③ 要點約標題**六至七成**、**禁細小字**；圖表錨點／數字**粗體大標**。
 - **禁外框**（金／描邊／相框／卡框／螢幕框）。
 - **必須中文 Prompt**（可末句英補：solid cream canvas `#F6F3EC`；**禁**寫 `transparent PNG`／座標公式進 Prompt）。
@@ -61,7 +59,7 @@
 
 ## AI 視覺生成 Prompt｜固定殼（每鏡必套）
 
-> 扁平商業資訊圖元素（非抽象藝術、非無字 logo），16:9 橫板滿幅資訊圖，實底畫布色 #F6F3EC 奶油米（禁透明底、禁棋盤格、禁純白底）。主視覺偏上與中部、底部留白給字幕；勿縮成小方塊置中。字級硬規（必守）：標題超大粗體置頂；標題下三條要點字級加大（約標題六至七成）、禁細小字；圖表錨點與數字粗體大標；手機可讀。**上方居中超大標題「……」（必畫字）。標題下三條大字要點「①…」「②…」「③…」（必畫字）。**中部：（具體圖表＋每節點繁中大字標籤／數字，必畫字）。可選同段寫「右上角嵌入參考圖」＋ HTTPS（memo 一稿）；OpenArt 工人送前自動剝離，頭像／logo 由 **圖層 2**＋compose 疊。低飽和海軍藍／霧金／鼠尾草。無描邊外框。繁中大字清晰可讀、資訊完整。Flat infographic on solid cream canvas #F6F3EC. Do NOT paint resolution, coordinates, or file-format text into the image.
+> 扁平商業資訊圖元素（非抽象藝術、非無字 logo），16:9 橫板滿幅資訊圖，實底畫布色 #F6F3EC 奶油米（禁透明底、禁棋盤格、禁純白底）。主視覺偏上與中部、底部留白給字幕；勿縮成小方塊置中。字級硬規（必守）：標題超大粗體置頂；標題下三條要點字級加大（約標題六至七成）、禁細小字；圖表錨點與數字粗體大標；手機可讀。**上方居中超大標題「……」（必畫字）。標題下三條大字要點「①…」「②…」「③…」（必畫字）。**中部：（具體圖表＋每節點繁中大字標籤／數字，必畫字）。肖像／logo／角標若需要 → **直接畫進本圖**（禁另層 RES／URI 疊加）。低飽和海軍藍／霧金／鼠尾草。無描邊外框。繁中大字清晰可讀、資訊完整。Flat infographic on solid cream canvas #F6F3EC. Do NOT paint resolution, coordinates, or file-format text into the image.
 
 ## 每鏡欄位
 
@@ -71,35 +69,29 @@
 - **UI 版面配置與動畫拆層**：
   - **背景板**：`#F6F3EC`（ffmpeg｜非生圖）
   - **OpenArt 資源**：`SHOT-NN-PLATE`｜標題＋①②③＋主圖表（滿幅實底 `#F6F3EC`）
-  - **圖層 2（進出背景板｜本鏡 0:00）**：`00:00` 起 ＋ `SHOT-NN-PLATE` 或 `RES-xx` ＋ `effect` ＋ **`x y w h` px**
-  - **動畫節奏建議**：與圖層 2 逐條對齊…
+  - **圖層 2（進出背景板｜本鏡 0:00）**：`00:00` 起 ＋ **`SHOT-NN-PLATE`** ＋ `effect` ＋ **`x y w h`**（預設 `0 0 1920 1080`）
+  - **動畫節奏建議**：與圖層 2 對齊…
   - **成片底欄**：…
-- **AI 視覺生成 Prompt**：（套固定殼；16:9 滿幅實底 `#F6F3EC`；可含嵌入 URI 全句；**須入畫**；**禁**透明底；**禁**把座標／解析度規格字畫進圖）
+- **AI 視覺生成 Prompt**：（套固定殼；16:9 滿幅實底 `#F6F3EC`；要畫的元素入畫；**禁**透明底；**禁** RES 疊層軸）
 ```
 
 ## 結尾鏡
 
 - 「結尾｜帶走這兩件」；左右雙欄「01／02」；欄內寫入兩條帶走要旨（可讀短句｜大字）。
 
-## 資源編號（硬｜2026-12-03｜雙層）
+## compose 資源（硬｜2026-12-09｜plate-only）
 
 | 層級 | 格式 | 用途 |
 |------|------|------|
-| **工作區庫** | `RES-NNNNNN`（**六位**） | 目錄 `resources/RES-000005/`＋`source.*`＋`META.md` |
-| **本集 compose** | `RES-01`…`RES-99`（兩位連號） | memo 檔首表、JSON `resources` 鍵、`shots[].layers[].rid` |
-| **肖像掛庫** | `library_slug`（例 `elon-musk`） | 對應庫目錄 `kind=portrait`；**不等於**集內 `RES-01` |
+| **本集 compose** | `SHOT-NN-PLATE` | JSON `resources`／`layers[].rid` **唯一准許** |
+| **肖像／logo** | 畫進 OpenArt Prompt | **禁** `RES-*`、禁 `storyboard_refs` 當合成輸入 |
+| **掛庫（選）** | `library_slug` | 匯報長片＞180s｜**可不掛**｜主角不限 top10｜缺肖像 **不擋** |
 
-- compose 每一條 `RES-xx` **必附** `lib_id`＝工作區六位號；`local_ref`＝**僅**集內 `assets/…`（**禁**指 `resources/`）。
-- memo 檔首只寫 **集內** `RES-01`＋HTTPS；庫號由 K05／`resources_sync_goods` 對表，勿在 memo 混寫六位號。
-- **禁資源 DB（硬）：** 真相＝碟上目錄＋META；手測改庫後跑 sync（可 `--refresh-from-library`）；合成只吃集內 `local_ref`。
-- OpenArt 盤：`SHOT-NN-PLATE` → `deliver/storyboard_frames/shot_NN.png`。
-
-## 機械軸（硬｜2026-12-03｜合成工人）
+## 機械軸（硬｜plate-only）
 
 - **必交付：** `deliver/storyboard_compose.v1.json`（schema 見 `分鏡合成機械軸.md`）。
-- memo 內 **叙述** 可保留；**入出點／effect** 只認 JSON `shots[].layers[].in|out`。
-- 每個 `RES-xx`（＋`lib_id`）、每鏡 `SHOT-NN-PLATE` 先入庫／抄入本集 `assets`，再被 layers 引用。
-- 工人：`flash_storyboard_compose_intake.py --validate` → `resources_sync_goods.py`。
+- **入出點／effect** 只認 JSON；每鏡 **一筆** `SHOT-NN-PLATE`。
+- 工人：`flash_storyboard_compose_intake.py --validate`（自動剝 RES、對齊 slug）。
 
 ## 外 AI 再製｜貼什麼、收什麼
 

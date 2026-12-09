@@ -1,0 +1,859 @@
+{
+  "generated_at": "2026-12-08T17:50:26.697317+00:00",
+  "threshold_sec": 180.0,
+  "shorts": [
+    {
+      "slug": "2026-11-19_celeb-cook-succession-chair-r2",
+      "video_id": "oiMrZ2S2G9A",
+      "duration_sec": 79.0,
+      "title": "庫克 Cook｜接班與董事長｜2026年11月19日"
+    },
+    {
+      "slug": "2026-11-19_celeb-shotwell-five-hundred-moon",
+      "video_id": "-tA9l3EJVsA",
+      "duration_sec": 99.0,
+      "title": "肖特威爾 Shotwell｜五百次與登月帳｜2026年11月19日"
+    },
+    {
+      "slug": "2026-11-20_celeb-altman-ipo-anthropic",
+      "video_id": "kqG-PW2kZzQ",
+      "duration_sec": 103.0,
+      "title": "奧特曼 Altman｜上市與對照｜2026年11月20日"
+    },
+    {
+      "slug": "2026-11-20_celeb-bezos-leo-blast",
+      "video_id": "the4rz3fY70",
+      "duration_sec": 71.0,
+      "title": "貝佐斯 Bezos｜星網與炸星｜2026年11月20日"
+    },
+    {
+      "slug": "2026-11-20_celeb-cook-dma-ads-maps",
+      "video_id": "oxLg5QUNObA",
+      "duration_sec": 95.0,
+      "title": "庫克 Cook｜地圖與廣告門｜2026年11月20日"
+    },
+    {
+      "slug": "2026-11-20_celeb-huang-return-board",
+      "video_id": "k3Emv47BRkM",
+      "duration_sec": 74.0,
+      "title": "黃仁勳 Huang｜復出與拒收｜2026年11月20日"
+    },
+    {
+      "slug": "2026-11-20_celeb-musk-merge-networth",
+      "video_id": "pQKOMmjyrtU",
+      "duration_sec": 79.0,
+      "title": "馬斯克 Musk｜合併與身價｜2026年11月20日"
+    },
+    {
+      "slug": "2026-11-20_celeb-zuck-protect-sell",
+      "video_id": "GJTiW9jHxiI",
+      "duration_sec": 79.0,
+      "title": "祖克柏 Zuckerberg｜護盤與釋股｜2026年11月20日"
+    },
+    {
+      "slug": "2026-11-21_celeb-musk-saudi-grok",
+      "video_id": "-Xe5nAEYn5Q",
+      "duration_sec": 86.0,
+      "title": "馬斯克 Musk｜沙特與算力｜2026年11月21日"
+    },
+    {
+      "slug": "2026-11-22_celeb-altman-memo-gemini",
+      "video_id": "skuCifTNukk",
+      "duration_sec": 97.0,
+      "title": "奧特曼 Altman｜逆風與備忘｜2026年11月22日"
+    },
+    {
+      "slug": "2026-11-22_celeb-cook-china-qwen",
+      "video_id": "LN6D4nKCIm4",
+      "duration_sec": 73.0,
+      "title": "庫克 Cook｜批文與通義｜2026年11月22日"
+    },
+    {
+      "slug": "2026-11-22_celeb-ellison-bonds-turin",
+      "video_id": "1rEkp3ghaQk",
+      "duration_sec": 75.0,
+      "title": "埃里森 Ellison｜債市與主權｜2026年11月22日"
+    },
+    {
+      "slug": "2026-11-22_celeb-musk-france-fsd",
+      "video_id": "f_v3TnnSSTs",
+      "duration_sec": 87.0,
+      "title": "馬斯克 Musk｜調查與上路｜2026年11月22日"
+    },
+    {
+      "slug": "2026-11-22_celeb-pichai-double-bubble",
+      "video_id": "z-gYOITphVk",
+      "duration_sec": 90.0,
+      "title": "皮查 Pichai｜翻倍與泡沫｜2026年11月22日"
+    },
+    {
+      "slug": "2026-11-22_celeb-shotwell-micro-macro",
+      "video_id": "viLph_4_jSU",
+      "duration_sec": 66.0,
+      "title": "肖特威爾 Shotwell｜微站與宏站｜2026年11月22日"
+    },
+    {
+      "slug": "2026-11-23_celeb-altman-chatgpt-reality",
+      "video_id": "8BT_6FOZv-A",
+      "duration_sec": 71.0,
+      "title": "奧特曼 Altman｜對話與晃神｜2026年11月23日"
+    },
+    {
+      "slug": "2026-11-23_celeb-altman-codex-marathon",
+      "video_id": "6NcLmdK1WFo",
+      "duration_sec": 87.0,
+      "title": "奧特曼 Altman｜代碼與長跑｜2026年11月23日"
+    },
+    {
+      "slug": "2026-11-23_celeb-cook-gurman-stay",
+      "video_id": "JpTxUKsyuwc",
+      "duration_sec": 88.0,
+      "title": "庫克 Cook｜闢謠與留任｜2026年11月23日"
+    },
+    {
+      "slug": "2026-11-23_celeb-huang-bessent-export",
+      "video_id": "QqiTOoQvcbs",
+      "duration_sec": 79.0,
+      "title": "黃仁勳 Huang｜財長與出口｜2026年11月23日"
+    },
+    {
+      "slug": "2026-11-23_celeb-huang-bubble-earnings",
+      "video_id": "cgtEovb_gmk",
+      "duration_sec": 79.0,
+      "title": "黃仁勳 Huang｜泡沫與財報｜2026年11月23日"
+    },
+    {
+      "slug": "2026-11-23_celeb-nadella-agent-metering",
+      "video_id": "if5b4m3H4Z0",
+      "duration_sec": 82.0,
+      "title": "納德拉 Nadella｜計價與代理｜2026年11月23日"
+    },
+    {
+      "slug": "2026-11-23_celeb-nadella-patch-outage",
+      "video_id": "4kdFONHnliU",
+      "duration_sec": 93.0,
+      "title": "納德拉 Nadella｜補丁與當機｜2026年11月23日"
+    },
+    {
+      "slug": "2026-11-23_celeb-shotwell-falcon-150",
+      "video_id": "YXrRNSmqEqY",
+      "duration_sec": 89.0,
+      "title": "肖特威爾 Shotwell｜獵鷹與一百五十發｜2026年11月23日"
+    },
+    {
+      "slug": "2026-11-23_celeb-zuck-mercury-files",
+      "video_id": "Z0etPUwSfpE",
+      "duration_sec": 75.0,
+      "title": "祖克柏 Zuckerberg｜水星與檔案｜2026年11月23日"
+    },
+    {
+      "slug": "2026-11-24_celeb-altman-ive-device",
+      "video_id": "APs6aPGGjWs",
+      "duration_sec": 80.0,
+      "title": "奧特曼 Altman｜無屏與湖畔｜2026年11月24日"
+    },
+    {
+      "slug": "2026-11-24_celeb-bezos-italy-customs",
+      "video_id": "tUfYzz4riuE",
+      "duration_sec": 78.0,
+      "title": "貝佐斯 Bezos｜關稅與搜查｜2026年11月24日"
+    },
+    {
+      "slug": "2026-11-24_celeb-ellison-rank-slide",
+      "video_id": "8qbsybus-D0",
+      "duration_sec": 89.0,
+      "title": "埃里森 Ellison｜排位與跌勢｜2026年11月24日"
+    },
+    {
+      "slug": "2026-11-24_celeb-musk-grok-states-suit",
+      "video_id": "GbM022j3wjM",
+      "duration_sec": 88.0,
+      "title": "馬斯克 Musk｜深偽與州訴｜2026年11月24日"
+    },
+    {
+      "slug": "2026-11-24_celeb-nadella-buyout-workforce",
+      "video_id": "Tyom64KaM9c",
+      "duration_sec": 83.0,
+      "title": "納德拉 Nadella｜買斷與編制｜2026年11月24日"
+    },
+    {
+      "slug": "2026-11-24_celeb-pichai-adtech-breakup",
+      "video_id": "xuWn4xeYsmU",
+      "duration_sec": 90.0,
+      "title": "皮查 Pichai｜廣告與分拆｜2026年11月24日"
+    },
+    {
+      "slug": "2026-11-24_celeb-zuck-scam-ads-probe",
+      "video_id": "7uk1YsXRCGg",
+      "duration_sec": 93.0,
+      "title": "祖克柏 Zuckerberg｜詐廣與追繳｜2026年11月24日"
+    },
+    {
+      "slug": "2026-11-25_celeb-altman-ipo-exposure-wsj",
+      "video_id": "sB63sv4rdEQ",
+      "duration_sec": 118.0,
+      "title": "奧特曼 Altman｜延表與敞口｜2026年11月25日"
+    },
+    {
+      "slug": "2026-11-25_celeb-bezos-leo-enterprise-beta",
+      "video_id": "MKAtgV8ae2M",
+      "duration_sec": 87.0,
+      "title": "貝佐斯 Bezos｜低軌與預演｜2026年11月25日"
+    },
+    {
+      "slug": "2026-11-25_celeb-cook-sales-channel",
+      "video_id": "-3IZ9cGdrCI",
+      "duration_sec": 98.0,
+      "title": "庫克 Cook｜裁員與渠道｜2026年11月25日"
+    },
+    {
+      "slug": "2026-11-25_celeb-cook-succession-ternus",
+      "video_id": "4VPr7ROcb9I",
+      "duration_sec": 102.0,
+      "title": "庫克 Cook｜接班與座席｜2026年11月25日"
+    },
+    {
+      "slug": "2026-11-25_celeb-ellison-rebound-third",
+      "video_id": "dJWn6h7OnOg",
+      "duration_sec": 87.0,
+      "title": "埃里森 Ellison｜反彈與三甲｜2026年11月25日"
+    },
+    {
+      "slug": "2026-11-25_celeb-huang-burry-memo-enron",
+      "video_id": "NHlziL0Hdp0",
+      "duration_sec": 105.0,
+      "title": "黃仁勳 Huang｜駁斥與空方｜2026年11月25日"
+    },
+    {
+      "slug": "2026-11-25_celeb-huang-h200-china-desk",
+      "video_id": "6sxmg2ixdDU",
+      "duration_sec": 113.0,
+      "title": "黃仁勳 Huang｜案頭與准入｜2026年11月25日"
+    },
+    {
+      "slug": "2026-11-25_celeb-musk-perrone-patent-suit",
+      "video_id": "vtyyGSTs5P8",
+      "duration_sec": 113.0,
+      "title": "馬斯克 Musk｜專利與訴狀｜2026年11月25日"
+    },
+    {
+      "slug": "2026-11-25_celeb-nadella-memo-commercial",
+      "video_id": "1K8CVO0Z_nA",
+      "duration_sec": 101.0,
+      "title": "納德拉 Nadella｜備忘與商業長｜2026年11月25日"
+    },
+    {
+      "slug": "2026-11-25_celeb-pichai-gemini-api-ground",
+      "video_id": "HrXfaB17JFE",
+      "duration_sec": 81.0,
+      "title": "皮查 Pichai｜接口與外租｜2026年11月25日"
+    },
+    {
+      "slug": "2026-11-25_celeb-shotwell-kyivstar-d2c",
+      "video_id": "4JK_3KF5wQ0",
+      "duration_sec": 85.0,
+      "title": "肖特威爾 Shotwell｜直撥與戰場｜2026年11月25日"
+    },
+    {
+      "slug": "2026-11-25_celeb-shotwell-starship-booster-slip",
+      "video_id": "Oj2gnhGsgLo",
+      "duration_sec": 97.0,
+      "title": "肖特威爾 Shotwell｜爆燃與時程｜2026年11月25日"
+    },
+    {
+      "slug": "2026-11-25_celeb-zuck-google-tpu-deal",
+      "video_id": "d-J7M6JpPmM",
+      "duration_sec": 94.0,
+      "title": "祖克柏 Zuckerberg｜算力與分流｜2026年11月25日"
+    },
+    {
+      "slug": "2026-11-26_celeb-altman-voice-paid-subscriber",
+      "video_id": "x9bbWB9xKFg",
+      "duration_sec": 103.0,
+      "title": "奧特曼 Altman｜語音與付費席｜2026年11月26日"
+    },
+    {
+      "slug": "2026-11-26_celeb-bezos-drone-faa-waco",
+      "video_id": "J8ONPYyj0Kw",
+      "duration_sec": 101.0,
+      "title": "貝佐斯 Bezos｜纜線與空投｜2026年11月26日"
+    },
+    {
+      "slug": "2026-11-26_celeb-bezos-perb-labor-injunction",
+      "video_id": "dGz_JVsKhxk",
+      "duration_sec": 100.0,
+      "title": "貝佐斯 Bezos｜禁制與工會法｜2026年11月26日"
+    },
+    {
+      "slug": "2026-11-26_celeb-cook-broadcom-amp-asic",
+      "video_id": "ypkGCEajNyw",
+      "duration_sec": 106.0,
+      "title": "庫克 Cook｜博通與本土約｜2026年11月26日"
+    },
+    {
+      "slug": "2026-11-26_celeb-cook-india-global-penalty",
+      "video_id": "bUQWZSPLgR4",
+      "duration_sec": 116.0,
+      "title": "庫克 Cook｜罰則與全球營收｜2026年11月26日"
+    },
+    {
+      "slug": "2026-11-26_celeb-ellison-analyst-openai-pawn",
+      "video_id": "sLesiSyrfR0",
+      "duration_sec": 116.0,
+      "title": "埃里森 Ellison｜降評與對手｜2026年11月26日"
+    },
+    {
+      "slug": "2026-11-26_celeb-huang-asic-customer-seat",
+      "video_id": "1-mR2PRwqac",
+      "duration_sec": 103.0,
+      "title": "黃仁勳 Huang｜代差與客戶晃｜2026年11月26日"
+    },
+    {
+      "slug": "2026-11-26_celeb-huang-insane-ai-mandate",
+      "video_id": "md4ku0djxfw",
+      "duration_sec": 82.0,
+      "title": "黃仁勳 Huang｜內訓與自動化｜2026年11月26日"
+    },
+    {
+      "slug": "2026-11-26_celeb-musk-doge-depo-block",
+      "video_id": "E_cqDmwL0Pk",
+      "duration_sec": 102.0,
+      "title": "馬斯克 Musk｜證詞與開銷｜2026年11月26日"
+    },
+    {
+      "slug": "2026-11-26_celeb-musk-spacex-trump-account-share",
+      "video_id": "US55zRVfXTU",
+      "duration_sec": 101.0,
+      "title": "馬斯克 Musk｜贈股與帳戶｜2026年11月26日"
+    },
+    {
+      "slug": "2026-11-26_celeb-nadella-anthropic-azure-pact",
+      "video_id": "wIXFBc8wRQM",
+      "duration_sec": 111.0,
+      "title": "納德拉 Nadella｜入股與雲約｜2026年11月26日"
+    },
+    {
+      "slug": "2026-11-26_celeb-nadella-eu-dma-cloud",
+      "video_id": "9eAXWBxMjvY",
+      "duration_sec": 106.0,
+      "title": "納德拉 Nadella｜監管與雲門｜2026年11月26日"
+    },
+    {
+      "slug": "2026-11-26_celeb-pichai-gemini-neon-api-record",
+      "video_id": "Ib0VI-NQuhc",
+      "duration_sec": 96.0,
+      "title": "皮查 Pichai｜令牌與計費席｜2026年11月26日"
+    },
+    {
+      "slug": "2026-11-26_celeb-pichai-trillion-rest-podcast",
+      "video_id": "3BXaQ3kJlsk",
+      "duration_sec": 93.0,
+      "title": "皮查 Pichai｜休整與股價｜2026年11月26日"
+    },
+    {
+      "slug": "2026-11-26_celeb-shotwell-transporter-scrub-rideshare",
+      "video_id": "0ZHg-c2vz_0",
+      "duration_sec": 102.0,
+      "title": "肖特威爾 Shotwell｜改期與共乘席｜2026年11月26日"
+    },
+    {
+      "slug": "2026-11-26_celeb-zuck-class-action-scam-ads",
+      "video_id": "XhUifYxxP_Y",
+      "duration_sec": 103.0,
+      "title": "祖克柏 Zuckerberg｜集體與假廣｜2026年11月26日"
+    },
+    {
+      "slug": "2026-11-26_celeb-zuck-italy-whatsapp-ai-terms",
+      "video_id": "hoc6rSe_90I",
+      "duration_sec": 102.0,
+      "title": "祖克柏 Zuckerberg｜條款與對話席｜2026年11月26日"
+    },
+    {
+      "slug": "2026-11-27_celeb-altman-nato-unclass-network",
+      "video_id": "p77WePiVJJ0",
+      "duration_sec": 73.0,
+      "title": "奧特曼 Altman｜盟約與剔密網｜2026年11月27日"
+    },
+    {
+      "slug": "2026-11-27_celeb-bezos-layoff-vulcan-warehouse",
+      "video_id": "kHo7DC5ORNU",
+      "duration_sec": 86.0,
+      "title": "貝佐斯 Bezos｜裁員與機械臂｜2026年11月27日"
+    },
+    {
+      "slug": "2026-11-27_celeb-bezos-prometheus-coceo-manufacturing",
+      "video_id": "zmu2dNaVRSk",
+      "duration_sec": 68.0,
+      "title": "貝佐斯 Bezos｜復出與製造席｜2026年11月27日"
+    },
+    {
+      "slug": "2026-11-27_celeb-cook-dma-ads-maps-gatekeeper",
+      "video_id": "BJJDTFjKjgY",
+      "duration_sec": 104.0,
+      "title": "庫克 Cook｜地圖與廣告門｜2026年11月27日"
+    },
+    {
+      "slug": "2026-11-27_celeb-cook-poland-att-ad-probe",
+      "video_id": "NJ4MboD7s6Q",
+      "duration_sec": 66.0,
+      "title": "庫克 Cook｜追蹤與波蘭門｜2026年11月27日"
+    },
+    {
+      "slug": "2026-11-27_celeb-huang-offshore-china-nvidia-training",
+      "video_id": "VK_PXAH-oXg",
+      "duration_sec": 91.0,
+      "title": "黃仁勳 Huang｜出境與訓練｜2026年11月27日"
+    },
+    {
+      "slug": "2026-11-27_celeb-musk-austin-robotaxi-pledge",
+      "video_id": "920tDRsfJws",
+      "duration_sec": 89.0,
+      "title": "馬斯克 Musk｜承諾與車隊｜2026年11月27日"
+    },
+    {
+      "slug": "2026-11-27_celeb-musk-proxy-denholm-chair-vote",
+      "video_id": "L_IVFFkkspg",
+      "duration_sec": 64.0,
+      "title": "馬斯克 Musk｜副評與董事長｜2026年11月27日"
+    },
+    {
+      "slug": "2026-11-27_celeb-nadella-power-warm-shells",
+      "video_id": "dOshjrvgXnU",
+      "duration_sec": 78.0,
+      "title": "納德拉 Nadella｜電力與機殼｜2026年11月27日"
+    },
+    {
+      "slug": "2026-11-27_celeb-pichai-rest-orbit-tpu",
+      "video_id": "V4dBHg2ZTNI",
+      "duration_sec": 78.0,
+      "title": "皮查 Pichai｜休眠與軌道席｜2026年11月27日"
+    },
+    {
+      "slug": "2026-11-27_celeb-shotwell-youth-savings-spacex-gift",
+      "video_id": "ijsOWkDxlVM",
+      "duration_sec": 69.0,
+      "title": "肖特威爾 Shotwell｜贈股與幼童席｜2026年11月27日"
+    },
+    {
+      "slug": "2026-11-27_celeb-zuckerberg-meta-google-tpu-diversify",
+      "video_id": "3FFCAmjbqEk",
+      "duration_sec": 96.0,
+      "title": "祖克柏 Zuckerberg｜租晶與換線｜2026年11月27日"
+    },
+    {
+      "slug": "2026-11-28_celeb-altman-mixpanel-api-breach",
+      "video_id": "xPQobWqS9AY",
+      "duration_sec": 70.0,
+      "title": "奧特曼 Altman｜廠商與外洩｜2026年11月28日"
+    },
+    {
+      "slug": "2026-11-28_celeb-bezos-wawayanda-pilot-veto-taxbreak",
+      "video_id": "ZzH97svx-pc",
+      "duration_sec": 85.0,
+      "title": "貝佐斯 Bezos｜否決與稅補｜2026年11月28日"
+    },
+    {
+      "slug": "2026-11-28_celeb-cook-ft-succession-gurman-deny",
+      "video_id": "pivuSN0xpkA",
+      "duration_sec": 60.0,
+      "title": "庫克 Cook｜交棒與否認｜2026年11月28日"
+    },
+    {
+      "slug": "2026-11-28_celeb-huang-probe-congress-dec",
+      "video_id": "hiWgBeYMJqA",
+      "duration_sec": 79.0,
+      "title": "黃仁勳 Huang｜調查與聽證｜2026年11月28日"
+    },
+    {
+      "slug": "2026-11-28_celeb-musk-europe-plunge-ai5-cadence",
+      "video_id": "uadac6tEy78",
+      "duration_sec": 70.0,
+      "title": "馬斯克 Musk｜歐洲門與晶片節拍｜2026年11月28日"
+    },
+    {
+      "slug": "2026-11-28_celeb-nadella-handelsblatt-cashflow-ai-bubble",
+      "video_id": "L2fYFUl-0ek",
+      "duration_sec": 71.0,
+      "title": "納德拉 Nadella｜泡沫與現金流｜2026年11月28日"
+    },
+    {
+      "slug": "2026-11-28_celeb-zuckerberg-sweden-scam-ads-police",
+      "video_id": "4jtYtgzxiog",
+      "duration_sec": 73.0,
+      "title": "祖克柏 Zuckerberg｜訴狀與媒體門｜2026年11月28日"
+    },
+    {
+      "slug": "2026-11-29_celeb-slot-host-3a5bb1",
+      "video_id": "HsKRi99uRT0",
+      "duration_sec": 50.0,
+      "title": "祖克柏 Zuckerberg｜出庭與實驗門｜2026年11月29日"
+    },
+    {
+      "slug": "2026-11-29_celeb-slot-host-548acf",
+      "video_id": "1z_kjmSet08",
+      "duration_sec": 71.0,
+      "title": "黃仁勳 Huang｜訓令與AI門｜2026年11月29日"
+    },
+    {
+      "slug": "2026-11-29_celeb-slot-host-f44141",
+      "video_id": "3zA4XAWP8Sk",
+      "duration_sec": 62.0,
+      "title": "奧特曼 Altman｜訴訟與書庫門｜2026年11月29日"
+    },
+    {
+      "slug": "2026-11-30_celeb-slot-host-63be3d",
+      "video_id": "90fvH5-qjKs",
+      "duration_sec": 69.0,
+      "title": "黃仁勳 Huang｜谷歌與晶片門｜2026年11月30日"
+    },
+    {
+      "slug": "2026-11-30_celeb-slot-host-ac3a46",
+      "video_id": "vv0JLLxGgYk",
+      "duration_sec": 61.0,
+      "title": "黃仁勳 Huang｜聽證與出口門｜2026年11月30日"
+    }
+  ],
+  "longs_count": 0,
+  "missing": [
+    {
+      "slug": "2026-11-19_celeb-botin-dynasty-clients",
+      "video_id": "1JgmBoEf_Vw"
+    },
+    {
+      "slug": "2026-11-19_celeb-chesky-agent-housing",
+      "video_id": "rR752hUutEM"
+    },
+    {
+      "slug": "2026-11-19_celeb-collison-tax-rails",
+      "video_id": "-KshNHowEpM"
+    },
+    {
+      "slug": "2026-11-19_celeb-cook-succession-chair",
+      "video_id": "maBaO8zcCsM"
+    },
+    {
+      "slug": "2026-11-19_celeb-dimon-credit-cockroaches",
+      "video_id": "pSYnnhCYmYk"
+    },
+    {
+      "slug": "2026-11-19_celeb-dimon-credit-cockroaches-r2",
+      "video_id": "DhIZObJrPxU"
+    },
+    {
+      "slug": "2026-11-19_celeb-fraser-patch-downtime",
+      "video_id": "5QybbKmWnqk"
+    },
+    {
+      "slug": "2026-11-19_celeb-ketchum-utility-merger",
+      "video_id": "9niqCXRPbIY"
+    },
+    {
+      "slug": "2026-11-19_celeb-son-anthropic-regret",
+      "video_id": "2r3jCTVUitw"
+    },
+    {
+      "slug": "2026-11-19_celeb-spiegel-specs-teens",
+      "video_id": "-s--C6ID1sI"
+    },
+    {
+      "slug": "2026-11-19_celeb-wolfe-swipe-private",
+      "video_id": "auij80N5wGs"
+    },
+    {
+      "slug": "2026-11-20_celeb-altman-dots-plus",
+      "video_id": "2TmnvPgK2KU"
+    },
+    {
+      "slug": "2026-11-20_celeb-barra-parma-decouple",
+      "video_id": "ouwdEWqruYA"
+    },
+    {
+      "slug": "2026-11-20_celeb-bezos-superheavy-lineup",
+      "video_id": "cPtC7o9ixEY"
+    },
+    {
+      "slug": "2026-11-20_celeb-cook-agent-permissions",
+      "video_id": "n5VOIp_iglw"
+    },
+    {
+      "slug": "2026-11-20_celeb-ellison-debt-stargate",
+      "video_id": "gBdpS4GnveA"
+    },
+    {
+      "slug": "2026-11-20_celeb-kress-china-four",
+      "video_id": "yMMoya7N_rA"
+    },
+    {
+      "slug": "2026-11-20_celeb-musk-rooftop-cell",
+      "video_id": "KkVfEWYTByw"
+    },
+    {
+      "slug": "2026-11-20_celeb-nadella-buyout-agents",
+      "video_id": "P2bAnLO2ytU"
+    },
+    {
+      "slug": "2026-11-20_celeb-nadella-customers-rent",
+      "video_id": "y9k4w7IutP4"
+    },
+    {
+      "slug": "2026-11-20_celeb-pichai-search-glasses",
+      "video_id": "UCf6ka_35lI"
+    },
+    {
+      "slug": "2026-11-20_celeb-pichai-suncatcher-orbit",
+      "video_id": "OuA5LpLtO_k"
+    },
+    {
+      "slug": "2026-11-20_celeb-shotwell-v3-blast",
+      "video_id": "vbYv_uCG1vY"
+    },
+    {
+      "slug": "2026-11-20_celeb-son-asia-plunge",
+      "video_id": "Z4W6i2mx1Cc"
+    },
+    {
+      "slug": "2026-11-20_celeb-son-ohio-modules",
+      "video_id": "Kb6ZuiAYITQ"
+    },
+    {
+      "slug": "2026-11-20_celeb-su-sia-saudi-gw",
+      "video_id": "JlH9epfTzKs"
+    },
+    {
+      "slug": "2026-11-20_celeb-zuck-crawl-pause",
+      "video_id": "_ZR21voLDk0"
+    },
+    {
+      "slug": "2026-11-21_celeb-barra-dinner-fmvss",
+      "video_id": "4mEUUQIwgYM"
+    },
+    {
+      "slug": "2026-11-21_celeb-botin-poland-banks",
+      "video_id": "g9MrKNOmJBE"
+    },
+    {
+      "slug": "2026-11-21_celeb-chesky-council-str",
+      "video_id": "r3PYw2bU50o"
+    },
+    {
+      "slug": "2026-11-21_celeb-collison-stablecoin-treasury",
+      "video_id": "qYayygDx0S8"
+    },
+    {
+      "slug": "2026-11-21_celeb-dimon-argentina-shelve",
+      "video_id": "Af4D5xFK4C0"
+    },
+    {
+      "slug": "2026-11-21_celeb-ellison-wealth-slide",
+      "video_id": "0R0oDciVdmc"
+    },
+    {
+      "slug": "2026-11-21_celeb-fraser-cfo-cards",
+      "video_id": "WFgW9bGcFHE"
+    },
+    {
+      "slug": "2026-11-21_celeb-fraser-rwa-model",
+      "video_id": "aqJdpG14xhU"
+    },
+    {
+      "slug": "2026-11-21_celeb-huang-bubble-employee",
+      "video_id": "zkKelhxTjiQ"
+    },
+    {
+      "slug": "2026-11-21_celeb-ketchum-google-nuclear",
+      "video_id": "-N8ED3_Nj8I"
+    },
+    {
+      "slug": "2026-11-21_celeb-mcmillon-nasdaq-outlook",
+      "video_id": "iiNGXEACgNY"
+    },
+    {
+      "slug": "2026-11-21_celeb-su-worldlabs-scientist",
+      "video_id": "7w8Jz05jJUk"
+    },
+    {
+      "slug": "2026-11-22_celeb-aponte-msc-handoff",
+      "video_id": "7nxeYGJ7jEQ"
+    },
+    {
+      "slug": "2026-11-22_celeb-bettencourt-lan-stake",
+      "video_id": "OxnJIk8ni8Q"
+    },
+    {
+      "slug": "2026-11-22_celeb-botin-tax-regulation",
+      "video_id": "_quk1Zp2-Nw"
+    },
+    {
+      "slug": "2026-11-22_celeb-clerc-lingang-warehouse",
+      "video_id": "pLfKoQqvHZE"
+    },
+    {
+      "slug": "2026-11-22_celeb-dimon-ai-payback",
+      "video_id": "IWbzcFTn61s"
+    },
+    {
+      "slug": "2026-11-22_celeb-koch-campus-rent",
+      "video_id": "tdbBvBo9ulY"
+    },
+    {
+      "slug": "2026-11-22_celeb-kress-h200-export",
+      "video_id": "2zYtlq2Bwp8"
+    },
+    {
+      "slug": "2026-11-22_celeb-mars-kellanova-shelf",
+      "video_id": "_EjxtTULxMc"
+    },
+    {
+      "slug": "2026-11-22_celeb-son-hynix-rumor",
+      "video_id": "nLh5hMpUZoY"
+    },
+    {
+      "slug": "2026-11-22_celeb-spiegel-australia-age-bank",
+      "video_id": "xA_3snG4NuI"
+    },
+    {
+      "slug": "2026-11-22_celeb-walton-health-campus",
+      "video_id": "d8DwHqrXCgE"
+    },
+    {
+      "slug": "2026-11-22_celeb-xu-platform-spend",
+      "video_id": "bK0ISn96a0g"
+    },
+    {
+      "slug": "2026-11-22_celeb-zuck-power-trading",
+      "video_id": "imC6QbptI80"
+    },
+    {
+      "slug": "2026-11-23_celeb-barra-ai-reorg",
+      "video_id": "PhCtDnkVdKU"
+    },
+    {
+      "slug": "2026-11-23_celeb-barra-cop30-belem",
+      "video_id": "aY8ffi78KGM"
+    },
+    {
+      "slug": "2026-11-23_celeb-bezos-inventor-return",
+      "video_id": "RN1ZhlZZZyw"
+    },
+    {
+      "slug": "2026-11-23_celeb-bezos-ip-ai",
+      "video_id": "IFCKL3ZWyBw"
+    },
+    {
+      "slug": "2026-11-23_celeb-botin-coliving-spain",
+      "video_id": "8Ey7TrRiyyg"
+    },
+    {
+      "slug": "2026-11-23_celeb-buffett-waterline-handoff",
+      "video_id": "Wxjr731ksn8"
+    },
+    {
+      "slug": "2026-11-23_celeb-clerc-pss-europe",
+      "video_id": "iySpGNCPeVM"
+    },
+    {
+      "slug": "2026-11-23_celeb-clerc-suez-return",
+      "video_id": "WOxggmzu3OI"
+    },
+    {
+      "slug": "2026-11-23_celeb-cook-boe-display",
+      "video_id": "Zyqfz3A3jlA"
+    },
+    {
+      "slug": "2026-11-23_celeb-ellison-board-health",
+      "video_id": "0AMC1L2ZZRk"
+    },
+    {
+      "slug": "2026-11-23_celeb-musk-ai5-tapeout",
+      "video_id": "5dM_WT1gUgw"
+    },
+    {
+      "slug": "2026-11-23_celeb-musk-grok-feedback",
+      "video_id": "zm2EsiLhqFE"
+    },
+    {
+      "slug": "2026-11-23_celeb-pichai-cloud-backlog",
+      "video_id": "er-2y6ZSOm0"
+    },
+    {
+      "slug": "2026-11-23_celeb-son-retail-bond-plunge",
+      "video_id": "9q96Iq8rchY"
+    },
+    {
+      "slug": "2026-11-23_celeb-son-stargate-antitrust",
+      "video_id": "s-Jz8xpZy2o"
+    },
+    {
+      "slug": "2026-11-23_celeb-walmsley-dei-ranking",
+      "video_id": "A1EToHh_edY"
+    },
+    {
+      "slug": "2026-11-24_celeb-barra-nexperia-line",
+      "video_id": "HSFJU93bqaI"
+    },
+    {
+      "slug": "2026-11-24_celeb-botin-friendly-mna",
+      "video_id": "J85tUMcA1NU"
+    },
+    {
+      "slug": "2026-11-24_celeb-cook-india-tariff",
+      "video_id": "JfqdWt7SSHE"
+    },
+    {
+      "slug": "2026-11-24_celeb-huang-ceo-reinstate",
+      "video_id": "_nyri3iatpA"
+    },
+    {
+      "slug": "2026-11-24_celeb-musk-ukraine-d2c",
+      "video_id": "kUWE_BSvkPk"
+    },
+    {
+      "slug": "2026-11-24_celeb-shotwell-sentinel-500",
+      "video_id": "Jmj4ywr2p5k"
+    },
+    {
+      "slug": "2026-11-24_celeb-son-ampere-close",
+      "video_id": "rD9RPDlOkbM"
+    },
+    {
+      "slug": "2026-11-25_celeb-musk-fsd-license-cold",
+      "video_id": "6r3ZApLUKts"
+    },
+    {
+      "slug": "2026-11-25_celeb-son-gemini-selloff",
+      "video_id": "sYBWtUAtgwY"
+    },
+    {
+      "slug": "2026-11-26_celeb-son-lordstown-stargate-factory",
+      "video_id": "oKtjAL9BlgE"
+    },
+    {
+      "slug": "2026-11-27_celeb-botin-argentina-credit-halt",
+      "video_id": "akk66J3Wvo4"
+    },
+    {
+      "slug": "2026-11-27_celeb-botin-tsb-cma-uk-gate",
+      "video_id": "PCXdzruTMJE"
+    },
+    {
+      "slug": "2026-11-27_celeb-clerc-suez-sca-denial",
+      "video_id": "yr-vAcCZAW4"
+    },
+    {
+      "slug": "2026-11-27_celeb-son-retail-bond-ai-funding",
+      "video_id": "Hl0V8Oi2iTU"
+    },
+    {
+      "slug": "2026-11-28_celeb-collison-wsj-tender-200b",
+      "video_id": "5nPQJt3WoeQ"
+    },
+    {
+      "slug": "2026-11-29_celeb-slot-host-bdb126",
+      "video_id": "xbCPxU9__vg"
+    },
+    {
+      "slug": "2026-11-29_celeb-slot-host-bdba16",
+      "video_id": "d15a9vTUWuE"
+    }
+  ]
+}

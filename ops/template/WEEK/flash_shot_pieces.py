@@ -171,6 +171,8 @@ def build_shot_title_and_desc(
     title = "｜".join(title_parts)
     body = re.sub(r"[〔〕]", "", (narration or "").strip())
     body = re.sub(r"\|\d+\s*$", "", body, flags=re.M)
+    if _is_placeholder_narration(body):
+        body = ""
     tags = ["#國際視野", "#匯報"]
     if person:
         tags.insert(0, f"#{person}")
@@ -781,27 +783,87 @@ def _res_md_for_shot(
     return "\n".join(lines)
 
 
+_PLACEHOLDER_NARR = "尚無對齊旁白"
+
+
+def _is_placeholder_narration(text: str) -> bool:
+    t = (text or "").strip()
+    return (not t) or (_PLACEHOLDER_NARR in t)
+
+
+def _enrich_memo_narr_with_pauses(
+    memo_body: str, chunks: list[tuple[str, int, list[str]]]
+) -> str:
+    """memo 對應講稿行 → 盡量接上 hormone 的 `|毫秒`（對不上就原句）。"""
+    from week_memo_video import _norm_chunk_match  # noqa: WPS433
+
+    lines_out: list[str] = []
+    used: set[int] = set()
+    for raw in (memo_body or "").splitlines():
+        line = raw.strip()
+        if not line:
+            continue
+        # 已有 pause 標記則保留
+        if re.search(r"\|\d+\s*$", line):
+            lines_out.append(line)
+            continue
+        nb = _norm_chunk_match(line)
+        hit = ""
+        for ci, (body, pause, _tags) in enumerate(chunks):
+            if ci in used:
+                continue
+            cb = _norm_chunk_match(body)
+            if not cb or not nb:
+                continue
+            if cb in nb or nb in cb or nb[:16] in cb or cb[:16] in nb:
+                hit = body if re.search(r"\|\d+\s*$", body) else f"{body.rstrip()} |{int(pause)}"
+                used.add(ci)
+                break
+        lines_out.append(hit or line)
+    text = "\n".join(lines_out).strip()
+    return text + "\n" if text else ""
+
+
 def _narration_by_shot(run: Path, shot_ids: list[int]) -> dict[int, str]:
+    """優先 hormone↔memo 切段；失敗則直接用 memo「對應講稿」（多行）填 narration.txt。"""
     from make_yt_video import find_narration, parse_chunks  # noqa: WPS433
-    from week_memo_video import shot_chunk_spans_from_memo  # noqa: WPS433
+    from week_memo_video import (  # noqa: WPS433
+        parse_memo_narration_blocks,
+        shot_chunk_spans_from_memo,
+    )
 
     memo = run / "deliver" / "storyboard_memo_v14.md"
-    narr = find_narration(run)
     out: dict[int, str] = {}
-    if not narr or not memo.is_file() or not shot_ids:
+    if not memo.is_file() or not shot_ids:
         return out
-    chunks = parse_chunks(narr)
-    if not chunks:
-        return out
-    spans = shot_chunk_spans_from_memo(memo, chunks, len(shot_ids))
-    if not spans or len(spans) != len(shot_ids):
-        return out
-    for i, sid in enumerate(shot_ids):
-        c0, c1 = spans[i]
-        lines = [chunks[j][0] for j in range(c0, min(c1, len(chunks)))]
-        text = "\n".join(lines).strip()
-        if text:
-            out[sid] = text + "\n"
+    blocks = {sid: body for sid, body in parse_memo_narration_blocks(memo)}
+    narr = find_narration(run)
+    chunks = parse_chunks(narr) if narr else []
+    spans = None
+    if chunks:
+        spans = shot_chunk_spans_from_memo(memo, chunks, len(shot_ids))
+    if spans and len(spans) == len(shot_ids):
+        for i, sid in enumerate(shot_ids):
+            c0, c1 = spans[i]
+            lines = [
+                f"{chunks[j][0].rstrip()} |{int(chunks[j][1])}"
+                for j in range(c0, min(c1, len(chunks)))
+            ]
+            text = "\n".join(lines).strip()
+            if text:
+                out[sid] = text + "\n"
+    # 補洞／全失敗：memo 對應講稿（可帶 pause）
+    for sid in shot_ids:
+        if sid in out and not _is_placeholder_narration(out[sid]):
+            continue
+        body = blocks.get(sid) or ""
+        if not body.strip():
+            continue
+        out[sid] = (
+            _enrich_memo_narr_with_pauses(body, chunks)
+            if chunks
+            else (body.strip() + "\n")
+        )
     return out
 
 
