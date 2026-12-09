@@ -90,8 +90,8 @@ _FALLBACK = {
             "inner_w_trim": 16,
         },
         "bars": {
-            "row_h_min": 64,
-            "row_h_max": 96,
+            "row_h_min": 72,
+            "row_h_max": 128,
             "bar_h": 36,
             "gap": 16,
             "note_col_w": 240,
@@ -109,10 +109,12 @@ _FALLBACK = {
             "bar_radius": 10,
             "row_pad_y": 12,
             "row_inner_pad": 8,
-            "label_line_h": 46,
-            "note_line_h": 40,
+            "label_line_h": 52,
+            "note_line_h": 52,
             "label_lines_max": 2,
             "note_lines_max": 2,
+            "row_gap_lines": 2,
+            "row_gap": 0,
         },
         "two_col": {"label_line_h": 52, "note_line_h": 46},
         "steps": {"label_line_h": 52, "note_line_h": 46},
@@ -167,6 +169,17 @@ def load_plate_config() -> dict[str, Any]:
             if isinstance(lay.get(sub), dict):
                 out["layout"].setdefault(sub, {}).update(lay[sub])
     return out
+
+
+def bars_row_gap(bars_cfg: dict[str, Any] | None = None) -> int:
+    """列與列之間空白（預設 2 行高）。"""
+    bars_cfg = bars_cfg if bars_cfg is not None else (_cfg_layout().get("bars") or {})
+    fixed = int(bars_cfg.get("row_gap") or 0)
+    if fixed > 0:
+        return fixed
+    lines = float(bars_cfg.get("row_gap_lines") or 2)
+    lh = int(bars_cfg.get("label_line_h") or 46)
+    return max(8, int(lines * lh))
 
 
 def bar_column_widths(
@@ -310,6 +323,28 @@ def _wrap(draw: ImageDraw.ImageDraw, text: str, font: ImageFont.ImageFont, max_w
     if buf:
         lines.append(buf)
     return lines
+
+
+def _font_line_stride(
+    draw: ImageDraw.ImageDraw,
+    font: ImageFont.ImageFont,
+    configured: int,
+) -> int:
+    """單行步進：至少涵蓋字型 bbox，避免 note 字級 > note_line_h 時裁切第二行。"""
+    _x0, y0, _x1, y1 = draw.textbbox((0, 0), "國gy", font=font)
+    return max(int(configured), y1 - y0 + 8)
+
+
+def _lines_block_h(
+    draw: ImageDraw.ImageDraw,
+    lines: list[str],
+    font: ImageFont.ImageFont,
+    configured_line_h: int,
+) -> int:
+    if not lines:
+        return 0
+    stride = _font_line_stride(draw, font, configured_line_h)
+    return len(lines) * stride
 
 
 def normalize_layout(raw: dict[str, Any]) -> dict[str, Any]:
@@ -503,11 +538,14 @@ def render_plate(layout: dict[str, Any]) -> Image.Image:
                         fill=colors["accent"],
                     )
         else:
-            row_h_min = int(bars_cfg.get("row_h_min") or 64)
-            row_h_max = int(bars_cfg.get("row_h_max") or 96)
-            row_h = max(row_h_min, min(row_h_max, (chart_h - 40) // max(len(items), 1)))
+            row_h_min = int(bars_cfg.get("row_h_min") or 72)
             bar_h = int(bars_cfg.get("bar_h") or 36)
             bar_radius = int(bars_cfg.get("bar_radius") or 10)
+            row_inner = int(bars_cfg.get("row_inner_pad") or 8)
+            lab_line_h = int(bars_cfg.get("label_line_h") or 52)
+            note_line_h = int(bars_cfg.get("note_line_h") or 52)
+            label_lines_max = int(bars_cfg.get("label_lines_max") or 2)
+            note_lines_max = int(bars_cfg.get("note_lines_max") or 2)
             cols = bar_column_widths(inner_w, bars_cfg, plate_static=True)
             gap = cols["gap"]
             label_col_w = cols["label_col_w"]
@@ -515,11 +553,28 @@ def render_plate(layout: dict[str, Any]) -> Image.Image:
             note_col_w = cols["note_col_w"]
             bx0 = inner_left + label_col_w + gap
             note_x = bx0 + bar_max_w + gap
-            for i, it in enumerate(items):
-                y0 = chart_top + chart_top_pad + i * row_h
-                lab = _fit_text(draw, it["label"], font_label, label_col_w - 8)
-                draw.text((inner_left, y0), lab, font=font_label, fill=colors["ink"])
-                by = y0 + 8
+            row_gap = bars_row_gap(bars_cfg)
+            y_cursor = chart_top + chart_top_pad
+            for it in items:
+                label_lines = _wrap(draw, it["label"], font_label, label_col_w - 8)[
+                    :label_lines_max
+                ]
+                note_lines = (
+                    _wrap(draw, it["note"], font_note, note_col_w)[:note_lines_max]
+                    if it.get("note")
+                    else []
+                )
+                label_block = _lines_block_h(draw, label_lines, font_label, lab_line_h)
+                note_block = _lines_block_h(draw, note_lines, font_note, note_line_h)
+                text_block = max(label_block, note_block, bar_h)
+                row_h = max(row_h_min, row_inner * 2 + text_block)
+                y0 = y_cursor
+                ly = y0 + row_inner
+                label_stride = _font_line_stride(draw, font_label, lab_line_h)
+                for ln in label_lines:
+                    draw.text((inner_left, ly), ln, font=font_label, fill=colors["ink"])
+                    ly += label_stride
+                by = y0 + row_inner + (text_block - bar_h) // 2
                 bw = max(8, int(bar_max_w * it["value"]))
                 draw.rounded_rectangle(
                     (bx0, by, bx0 + bar_max_w, by + bar_h),
@@ -531,9 +586,13 @@ def render_plate(layout: dict[str, Any]) -> Image.Image:
                     radius=bar_radius,
                     fill=colors["bar"],
                 )
-                if it["note"]:
-                    note = _fit_text(draw, it["note"], font_note, note_col_w)
-                    draw.text((note_x, y0 + 4), note, font=font_note, fill=colors["muted"])
+                if note_lines:
+                    ny = y0 + row_inner
+                    note_stride = _font_line_stride(draw, font_note, note_line_h)
+                    for nl in note_lines:
+                        draw.text((note_x, ny), nl, font=font_note, fill=colors["muted"])
+                        ny += note_stride
+                y_cursor += row_h + row_gap
 
     foot = lay.get("footer") or ""
     draw.rectangle((0, h - safe_bottom, w, h), fill=bg)

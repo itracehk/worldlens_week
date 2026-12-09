@@ -117,7 +117,7 @@ _NARR_SHELL_WEEK = "ops/template/WEEK/cron/flash_auto_narration_once.sh"
 _FULL_SHELL_WEEK = "ops/template/WEEK/cron/flash_auto_full_once.sh"
 _WEEK_NARR_SHELL = "ops/cron/mbp_auto_week_narration_once.sh"
 _WRITE_AI_RUN = "ops/template/WEEK/cron/flash_write_ai_run.py"
-_O25_EXEC_VERSION = "0.22"
+_O25_EXEC_VERSION = "0.23"
 _VERTEX_PLATES = "ops/template/WEEK/cron/flash_vertex_plates.py"
 _PLATES_RUN = "ops/template/WEEK/cron/flash_plates_run.py"
 _K01_SLUG_SENTINEL = "_k01_"
@@ -127,6 +127,37 @@ _JOBS_DIR = OUT / "runs" / "o25_exec_jobs"
 _JOBS_LOCK = threading.Lock()
 _JOBS: dict[str, dict[str, Any]] = {}
 _JOB_LOG_MAX = 120_000
+
+
+def _job_log_skip_line(line: str) -> bool:
+    """略過 ffmpeg 進度列，避免塞滿 O25 job log 並觸發截斷死鎖。"""
+    s = line.lstrip()
+    if not s:
+        return False
+    if s.startswith("frame="):
+        return True
+    if s.startswith("size=") and "time=" in s:
+        return True
+    if s.startswith("fps=") or s.startswith("bitrate="):
+        return True
+    return False
+
+
+def _job_log_force_line(line: str) -> bool:
+    low = line.lower()
+    keys = (
+        "wrote keywords",
+        "ffmpeg fail",
+        "=== m11",
+        "miss ",
+        "[log truncated",
+        "m11 failed",
+        "archive ←",
+        "error",
+        "traceback",
+        "job error",
+    )
+    return any(k in low for k in keys)
 _WEEK_PKG = OUT / "ops" / "template" / "WEEK"
 _FLASH_PKG = _WEEK_PKG  # 相容舊名；實體僅 WEEK 包
 _REFRESH_SCRIPT = _WEEK_PKG / "flash_lifecycle_refresh.py"
@@ -1136,13 +1167,31 @@ def _start_job(cli: str, slug: str) -> str:
                     meta["pid"] = proc.pid
                 assert proc.stdout is not None
                 size = 0
+                truncated = False
                 for line in proc.stdout:
+                    with _JOBS_LOCK:
+                        if meta.get("cancel_requested"):
+                            try:
+                                os.killpg(proc.pid, signal.SIGTERM)
+                            except (ProcessLookupError, PermissionError, OSError):
+                                proc.terminate()
+                            break
+                    if _job_log_skip_line(line):
+                        continue
+                    if truncated:
+                        if _job_log_force_line(line):
+                            logf.write(line)
+                            logf.flush()
+                        continue
                     logf.write(line)
                     logf.flush()
                     size += len(line)
                     if size > _JOB_LOG_MAX:
-                        logf.write("\n[log truncated]\n")
-                        break
+                        logf.write(
+                            "\n[log truncated — ffmpeg 進度略；任務仍執行；重要行仍會寫入]\n"
+                        )
+                        logf.flush()
+                        truncated = True
                 rc = proc.wait(timeout=3600)
         except Exception as exc:
             try:

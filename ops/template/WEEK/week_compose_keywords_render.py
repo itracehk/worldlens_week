@@ -26,6 +26,21 @@ PKG = Path(__file__).resolve().parent
 OUT = PKG.parents[2]
 SHOT_MOVIE_KEYWORDS = "movie_keywords.mp4"
 
+
+def _run_ffmpeg(cmd: list[str], *, shot_id: int) -> None:
+    if cmd and cmd[0] == "ffmpeg":
+        cmd = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-nostats", *cmd[1:]]
+    try:
+        subprocess.run(cmd, check=True, capture_output=True, text=True)
+    except subprocess.CalledProcessError as exc:
+        err = ((exc.stderr or "") + (exc.stdout or "")).strip()
+        if not err:
+            err = f"exit {exc.returncode}"
+        if len(err) > 3000:
+            err = err[-3000:]
+        raise SystemExit(f"ffmpeg FAIL shot {shot_id}: {err}") from exc
+
+
 _KW_SCHEMA_NOTE = (
     "shots[].keywords[]：kind title|bullet|chart_card|bar|footer；"
     "in.at 本鏡相對；effect fade|slide_left|slide_up|scale_in|grow（bar 預設 grow）"
@@ -301,14 +316,16 @@ def _bar_row_pngs(
     bar_max_w = cols["bar_max_w"]
     note_col_w = cols["note_col_w"]
     label_max_w = int(cols["left_budget"] * float(bars_cfg.get("label_budget_frac") or 0.38))
+    from week_plate_layout import _font_line_stride, _lines_block_h  # noqa: WPS433
+
     label_lines = _wrap(probe, label, font_label, label_max_w)[:label_lines_max]
     note_lines = _wrap(probe, note, font_note, note_col_w)[:note_lines_max] if note else []
-    row_h = max(
-        row_h_min,
-        row_pad_y + len(label_lines) * lab_line_h,
-        row_pad_y + len(note_lines) * note_line_h,
-        bar_h + row_pad_y * 2,
-    )
+    label_stride = _font_line_stride(probe, font_label, lab_line_h)
+    note_stride = _font_line_stride(probe, font_note, note_line_h)
+    label_block = _lines_block_h(probe, label_lines, font_label, lab_line_h)
+    note_block = _lines_block_h(probe, note_lines, font_note, note_line_h)
+    text_block = max(label_block, note_block, bar_h)
+    row_h = max(row_h_min, row_inner * 2 + text_block)
     value = max(0.0, min(1.0, float(value)))
     fill_w = max(fill_min, int(bar_max_w * value))
 
@@ -322,9 +339,9 @@ def _bar_row_pngs(
     ly = row_inner
     for ln in label_lines:
         draw.text((0, ly), ln, font=font_label, fill=ink)
-        ly += lab_line_h
+        ly += label_stride
     bx0 = label_col_w + gap
-    by = max(row_pad_y, (row_h - bar_h) // 2)
+    by = row_inner + (text_block - bar_h) // 2
     draw.rounded_rectangle(
         (bx0, by, bx0 + bar_max_w, by + bar_h),
         radius=bar_radius,
@@ -332,10 +349,10 @@ def _bar_row_pngs(
     )
     if note_lines:
         nx = bx0 + bar_max_w + gap
-        ny = max(row_inner, by + (bar_h - len(note_lines) * note_line_h) // 2)
+        ny = row_inner
         for nl in note_lines:
             draw.text((nx, ny), nl, font=font_note, fill=muted)
-            ny += note_line_h
+            ny += note_stride
 
     fill = Image.new("RGBA", (fill_w, bar_h), (0, 0, 0, 0))
     fd = ImageDraw.Draw(fill)
@@ -491,6 +508,10 @@ def _rasterize_layers(
         chart_h = max(m["chart_min_h_no_card"], m["content_bottom"] - chart_top)
 
     inner_w = m["inner_w"]
+    from week_plate_layout import _cfg_layout, bars_row_gap  # noqa: WPS433
+
+    bars_cfg = (_cfg_layout().get("bars") or {})
+    row_gap = bars_row_gap(bars_cfg)
     bar_y = (chart_top or y) + m["bar_stack_top_pad"]
     for i, br in enumerate(bar_rows):
         row, fill, fx, fy, fw = _bar_row_pngs(
@@ -500,7 +521,7 @@ def _rasterize_layers(
             inner_w=inner_w,
         )
         cy = bar_y
-        bar_y += row.height + 6
+        bar_y += row.height + row_gap
         row_p = tmp / f"{br['id']}_row.png"
         row.save(row_p, "PNG")
         layers.append(
@@ -688,7 +709,7 @@ def render_keywords_video(
     if not has_audio:
         cmd += ["-t", f"{duration:.3f}"]
     cmd.append(str(out_mp4))
-    subprocess.run(cmd, check=True)
+    _run_ffmpeg(cmd, shot_id=shot_id)
     if has_audio:
         from week_storyboard_compose_render import _input_has_audio  # noqa: WPS433
 
@@ -880,15 +901,25 @@ def main() -> int:
     if args.all_shots:
         from flash_shot_pieces import list_piece_shot_ids  # noqa: WPS433
 
-        for sid in list_piece_shot_ids(run):
+        shot_ids = list_piece_shot_ids(run)
+        total = len(shot_ids)
+        failed: list[int] = []
+        for idx, sid in enumerate(shot_ids, start=1):
+            print(f"=== M11 shot {sid:02d} ({idx}/{total}) ===", flush=True)
             try:
                 render_compose_shot_keywords(
                     run,
                     sid,
                     with_review_audio=not args.no_audio,
                 )
-            except SystemExit as e:
-                print(str(e), file=sys.stderr)
+            except (SystemExit, subprocess.CalledProcessError) as exc:
+                print(str(exc), file=sys.stderr, flush=True)
+                failed.append(sid)
+            except Exception as exc:
+                print(f"FAIL shot {sid}: {exc}", file=sys.stderr, flush=True)
+                failed.append(sid)
+        if failed:
+            raise SystemExit(f"M11 failed shots: {failed}")
         return 0
     if args.sync_all or args.sync_keywords:
         if not args.all_shots and args.shot <= 0:

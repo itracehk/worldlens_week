@@ -5525,12 +5525,37 @@ _TOPIC_UI_JS = r"""
     openPanel();
     return pre;
   }
+  function wireJobCancel(jobId) {
+    const jid = String(jobId || '').trim();
+    if (!jid || jid === '啟動…') return;
+    let row = document.querySelector('.lc-job-cancel-row');
+    if (!row) {
+      const hint = bodyEl.querySelector('.lc-exec-hint');
+      row = document.createElement('div');
+      row.className = 'lc-job-cancel-row';
+      if (hint && hint.nextSibling) bodyEl.insertBefore(row, hint.nextSibling);
+      else bodyEl.appendChild(row);
+    }
+    row.innerHTML = '';
+    const cancelBtn = document.createElement('button');
+    cancelBtn.type = 'button';
+    cancelBtn.className = 'lc-job-cancel-btn';
+    cancelBtn.id = 'lc-job-cancel-btn';
+    cancelBtn.textContent = '中斷執行';
+    cancelBtn.addEventListener('click', () => cancelO25Job(jid, cancelBtn));
+    row.appendChild(cancelBtn);
+  }
   async function cancelO25Job(jobId, btn) {
+    const jid = String(jobId || '').trim();
+    if (!jid || jid === '啟動…') {
+      if (btn) btn.textContent = '尚無 job｜等啟動…';
+      return;
+    }
     const cfg = getO25Exec();
     if (btn) { btn.disabled = true; btn.textContent = '送信中斷…'; }
     try {
       const r = await fetch(
-        cfg.base + '/v1/job/' + encodeURIComponent(jobId) + '/cancel',
+        cfg.base + '/v1/job/' + encodeURIComponent(jid) + '/cancel',
         {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -5541,8 +5566,11 @@ _TOPIC_UI_JS = r"""
       if (btn) {
         btn.textContent = data.ok ? '已送中斷' : '中斷失敗';
       }
-      if (!data.ok && data.error === 'not_found') {
-        if (btn) btn.textContent = 'job 不存在';
+      if (!data.ok && (data.error === 'not_found' || data.error === 'job_not_found')) {
+        if (btn) {
+          btn.textContent = 'job 已結束或 sidecar 已重啟';
+          btn.title = '關閉本彈層即可；長任務請終端 tail runs/o25_exec_jobs/*.log';
+        }
       }
     } catch (e) {
       if (btn) { btn.disabled = false; btn.textContent = '中斷（重試）'; }
@@ -5563,6 +5591,7 @@ _TOPIC_UI_JS = r"""
     if (o.skipOpen) {
       const pre = document.getElementById('lc-exec-live');
       if (pre) pre.textContent = 'job ' + jobId + ' 啟動中…\n';
+      if (o.cancelable) wireJobCancel(jobId);
     } else {
       openExecLivePanel(kit, slug, cli, jobId, {
         cancelable: !!o.cancelable,
@@ -5578,8 +5607,18 @@ _TOPIC_UI_JS = r"""
         if (!r.ok) {
           const pre = document.getElementById('lc-exec-live');
           if (pre) {
-            pre.textContent += '\n[poll 失敗 HTTP ' + r.status + '｜請重啟 o25_local_exec.py]\n';
+            if (r.status === 404 && data.error === 'job_not_found') {
+              pre.textContent += (
+                '\n[job 不在 sidecar 記憶體｜可能已跑完或重啟過 o25-exec]\n'
+                + '→ runs/o25_exec_jobs/' + jobId + '.log\n'
+                + '→ 或終端手跑同一條 CLI\n'
+              );
+            } else {
+              pre.textContent += '\n[poll 失敗 HTTP ' + r.status + '｜請重啟 o25_local_exec.py]\n';
+            }
           }
+          const stopBtn = document.getElementById('lc-job-cancel-btn');
+          if (stopBtn) stopBtn.disabled = true;
           return data;
         }
         status = data.status || 'running';
@@ -5748,7 +5787,7 @@ _TOPIC_UI_JS = r"""
       showSidecarMissing();
       return;
     }
-    openExecLivePanel(kit, slug, cli, '啟動…', { cancelable: true });
+    openExecLivePanel(kit, slug, cli, '啟動…', { cancelable: false });
     let data;
     try {
       const res = await execO25Cli(cli, slug);

@@ -64,8 +64,8 @@
       "inner_w_trim": 16
     },
     "bars": {
-      "row_h_min": 64,
-      "row_h_max": 96,
+      "row_h_min": 72,
+      "row_h_max": 128,
       "bar_h": 36,
       "gap": 16,
       "note_col_w": 240,
@@ -83,10 +83,12 @@
       "bar_radius": 10,
       "row_pad_y": 12,
       "row_inner_pad": 8,
-      "label_line_h": 46,
-      "note_line_h": 40,
+      "label_line_h": 52,
+      "note_line_h": 52,
       "label_lines_max": 2,
-      "note_lines_max": 2
+      "note_lines_max": 2,
+      "row_gap_lines": 2,
+      "row_gap": 0
     },
     "two_col": { "label_line_h": 52, "note_line_h": 46 },
     "steps": { "label_line_h": 52, "note_line_h": 46 }
