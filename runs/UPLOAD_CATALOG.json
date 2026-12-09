@@ -1,6 +1,6 @@
 {
   "schema": "worldlens.upload_catalog.v3.2",
-  "updated_at": "2026-12-07T14:04:02Z",
+  "updated_at": "2026-12-09T18:27:20Z",
   "purpose": "上載紀錄庫（與產品庫、頻道庫無關）",
   "canon": "鍵＝product_uid/slug｜欄＝host_id,host_nickname,host_mac,channel_id,channel_url,channel_label,video_id,uploaded_at",
   "records": {
@@ -4591,16 +4591,16 @@
           "video_id": "1OhyuGGjOXI",
           "host_id": "ae63b8d1-340c-4d4f-a172-d888525bc89d",
           "host_nickname": "小秘书 MBP",
-          "uploaded_at": "2026-12-07T14:04:02Z",
+          "uploaded_at": "2026-12-09T18:27:20Z",
           "privacy": "public",
           "title": "黃仁勳｜私人風波→辭職空窗與復職定錨｜2026年12月2日",
-          "recorded_at": "2026-12-07T14:04:02Z",
+          "recorded_at": "2026-12-09T18:27:20Z",
           "host_mac": "78:4f:43:4e:9e:57",
           "channel_label": "國際視野",
           "channel_url": "https://www.youtube.com/channel/UCk5HsRpgBAfxgthEmhzJM3g"
         }
       },
-      "updated_at": "2026-12-07T14:04:02Z"
+      "updated_at": "2026-12-09T18:27:20Z"
     },
     "week/2026-12-02_celeb-slot-host-f27b4d": {
       "product_uid": "week",
@@ -4613,16 +4613,16 @@
           "video_id": "PdD1DGPYe7g",
           "host_id": "ae63b8d1-340c-4d4f-a172-d888525bc89d",
           "host_nickname": "小秘书 MBP",
-          "uploaded_at": "2026-12-07T14:04:01Z",
+          "uploaded_at": "2026-12-09T18:27:19Z",
           "privacy": "public",
           "title": "馬斯克｜軌道算力獲批與兒童帳戶配股｜2026年12月2日",
-          "recorded_at": "2026-12-07T14:04:01Z",
+          "recorded_at": "2026-12-09T18:27:20Z",
           "host_mac": "78:4f:43:4e:9e:57",
           "channel_label": "國際視野",
           "channel_url": "https://www.youtube.com/channel/UCk5HsRpgBAfxgthEmhzJM3g"
         }
       },
-      "updated_at": "2026-12-07T14:04:01Z"
+      "updated_at": "2026-12-09T18:27:20Z"
     },
     "week/2026-12-05_celeb-slot-host-22adae": {
       "product_uid": "week",
@@ -4635,16 +4635,16 @@
           "video_id": "VfD57DSwfT8",
           "host_id": "ae63b8d1-340c-4d4f-a172-d888525bc89d",
           "host_nickname": "小秘书 MBP",
-          "uploaded_at": "2026-12-07T14:04:01Z",
+          "uploaded_at": "2026-12-09T18:27:19Z",
           "privacy": "public",
           "title": "阿爾諾 Arnault｜九十五歲與五子席｜2026年12月5日",
-          "recorded_at": "2026-12-07T14:04:01Z",
+          "recorded_at": "2026-12-09T18:27:19Z",
           "host_mac": "78:4f:43:4e:9e:57",
           "channel_label": "國際視野",
           "channel_url": "https://www.youtube.com/channel/UCk5HsRpgBAfxgthEmhzJM3g"
         }
       },
-      "updated_at": "2026-12-07T14:04:01Z"
+      "updated_at": "2026-12-09T18:27:19Z"
     },
     "week/2026-12-05_celeb-slot-host-31b1f6": {
       "product_uid": "week",
@@ -4657,16 +4657,16 @@
           "video_id": "VVzp4mp__oQ",
           "host_id": "ae63b8d1-340c-4d4f-a172-d888525bc89d",
           "host_nickname": "小秘书 MBP",
-          "uploaded_at": "2026-12-07T14:04:01Z",
+          "uploaded_at": "2026-12-09T18:27:18Z",
           "privacy": "public",
           "title": "薩勒曼 Salman｜千億體育與沙漠城｜2026年12月6日",
-          "recorded_at": "2026-12-07T14:04:01Z",
+          "recorded_at": "2026-12-09T18:27:18Z",
           "host_mac": "78:4f:43:4e:9e:57",
           "channel_label": "國際視野",
           "channel_url": "https://www.youtube.com/channel/UCk5HsRpgBAfxgthEmhzJM3g"
         }
       },
-      "updated_at": "2026-12-07T14:04:01Z"
+      "updated_at": "2026-12-09T18:27:18Z"
     },
     "week/2026-12-06_celeb-slot-host-4f18db": {
       "product_uid": "week",
@@ -4679,16 +4679,16 @@
           "video_id": "jStH7_584dc",
           "host_id": "ae63b8d1-340c-4d4f-a172-d888525bc89d",
           "host_nickname": "小秘书 MBP",
-          "uploaded_at": "2026-12-07T14:04:00Z",
+          "uploaded_at": "2026-12-09T18:27:18Z",
           "privacy": "public",
           "title": "祖克柏 Zuckerberg｜拆鏡頭與百款框｜2026年12月6日",
-          "recorded_at": "2026-12-07T14:04:01Z",
+          "recorded_at": "2026-12-09T18:27:18Z",
           "host_mac": "78:4f:43:4e:9e:57",
           "channel_label": "國際視野",
           "channel_url": "https://www.youtube.com/channel/UCk5HsRpgBAfxgthEmhzJM3g"
         }
       },
-      "updated_at": "2026-12-07T14:04:01Z"
+      "updated_at": "2026-12-09T18:27:18Z"
     },
     "week/2026-11-30_celeb-slot-host-ac3a46": {
       "product_uid": "week",
@@ -8429,6 +8429,50 @@
         }
       },
       "updated_at": "2026-12-07T13:55:43Z"
+    },
+    "flash/2026-12-08_celeb-slot-host-7000a2": {
+      "product_uid": "flash",
+      "product_label": "flash",
+      "slug": "2026-12-08_celeb-slot-host-7000a2",
+      "by_channel": {
+        "dahang_kuaixun": {
+          "channel_key": "dahang_kuaixun",
+          "channel_id": "UCk5HsRpgBAfxgthEmhzJM3g",
+          "video_id": "DccvH3U9bbA",
+          "host_id": "ae63b8d1-340c-4d4f-a172-d888525bc89d",
+          "host_nickname": "小秘书 MBP",
+          "uploaded_at": "2026-12-09T18:13:59Z",
+          "privacy": "private",
+          "title": "巴黎·傑克森｜百萬訴訟與六億信託案｜2026年12月8日",
+          "recorded_at": "2026-12-09T18:13:59Z",
+          "host_mac": "78:4f:43:4e:9e:57",
+          "channel_label": "國際視野",
+          "channel_url": "https://www.youtube.com/channel/UCk5HsRpgBAfxgthEmhzJM3g"
+        }
+      },
+      "updated_at": "2026-12-09T18:13:59Z"
+    },
+    "week/2026-12-08_celeb-slot-host-7000a2": {
+      "product_uid": "week",
+      "product_label": "week",
+      "slug": "2026-12-08_celeb-slot-host-7000a2",
+      "by_channel": {
+        "dahang_kuaixun": {
+          "channel_key": "dahang_kuaixun",
+          "channel_id": "UCk5HsRpgBAfxgthEmhzJM3g",
+          "video_id": "DccvH3U9bbA",
+          "host_id": "ae63b8d1-340c-4d4f-a172-d888525bc89d",
+          "host_nickname": "小秘书 MBP",
+          "uploaded_at": "2026-12-09T18:27:18Z",
+          "privacy": "public",
+          "title": "巴黎·傑克森｜百萬訴訟與六億信託案｜2026年12月8日",
+          "recorded_at": "2026-12-09T18:27:18Z",
+          "host_mac": "78:4f:43:4e:9e:57",
+          "channel_label": "國際視野",
+          "channel_url": "https://www.youtube.com/channel/UCk5HsRpgBAfxgthEmhzJM3g"
+        }
+      },
+      "updated_at": "2026-12-09T18:27:18Z"
     }
   }
 }
