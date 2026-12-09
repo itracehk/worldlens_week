@@ -116,6 +116,15 @@ def stop_maker_sidecars() -> int:
     return 0 if ok_http and ok_o25 else 1
 
 
+def _want_open_browser(args: argparse.Namespace, cfg: dict[str, Any]) -> bool:
+    """啟動後外開瀏覽器：預設關；明示 --browser 或 config open_browser=true 才開。"""
+    if _flag_in_argv("--browser"):
+        return bool(str(getattr(args, "browser", "") or "").strip())
+    if "open_browser" in cfg:
+        return bool(cfg.get("open_browser"))
+    return False
+
+
 def _merge_launch_from_config(args: argparse.Namespace, cfg: dict[str, Any]) -> None:
     apply_weekmaker_config_env(cfg)
     args.open = True
@@ -127,6 +136,7 @@ def _merge_launch_from_config(args: argparse.Namespace, cfg: dict[str, Any]) -> 
         args.no_sidecar = bool(cfg.get("no_sidecar", False))
     if not getattr(args, "browser", None):
         args.browser = str(cfg.get("browser") or "Opera")
+    args._weekmaker_cfg = cfg  # noqa: SLF001 — launch 後段讀 open_browser
 
 
 def write_lifecycle_data(data: dict[str, Any], *, quiet: bool = False) -> dict[str, Any]:
@@ -276,8 +286,19 @@ def main() -> int:
         open_target = url or str(FLASH_LIFECYCLE.resolve())
         if not url:
             print(f"O25 file: {FLASH_LIFECYCLE_REL}", flush=True)
-        browser = getattr(args, "browser", None) or "Opera"
-        open_in_browser(browser, open_target)
+        cfg_for_open = getattr(args, "_weekmaker_cfg", None)
+        if not isinstance(cfg_for_open, dict):
+            cfg_for_open = load_weekmaker_config(cfg_path) if cfg_path.is_file() else {}
+        if _want_open_browser(args, cfg_for_open):
+            browser = getattr(args, "browser", None) or str(
+                cfg_for_open.get("browser") or "Opera"
+            )
+            open_in_browser(browser, open_target)
+        else:
+            print(
+                "未外開瀏覽器｜open_browser=false｜要開加 --browser Opera",
+                flush=True,
+            )
     return 0
 
 

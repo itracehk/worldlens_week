@@ -1,6 +1,7 @@
 {
   "schema": "worldlens.week_maker.config/v1",
   "browser": "Opera",
+  "open_browser": false,
   "http": true,
   "lan": false,
   "no_sidecar": false,

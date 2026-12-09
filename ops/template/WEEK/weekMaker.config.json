@@ -1,7 +1,8 @@
 {
   "schema": "worldlens.week_maker.config/v1",
-  "comment": "weekMaker.sh／--launch 讀取；MBP＝903x（reports 9038｜o25 9037）；DEPLOY／Mini＝923x（sync 覆寫）",
+  "comment": "weekMaker.sh／--launch 讀取；MBP＝903x（reports 9038｜o25 9037）",
   "browser": "Opera",
+  "open_browser": false,
   "http": true,
   "lan": false,
   "no_sidecar": false,
