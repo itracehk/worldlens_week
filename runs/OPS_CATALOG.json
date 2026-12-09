@@ -1483,26 +1483,6 @@
         "cost_note": "git push；不打 YT／Cursor",
         "scope": "cross_product",
         "local_cli": "OUT_ROOT=\"$(pwd -L)\" python3 ops/template/WEEK/flash_g02_workspace.py --push"
-      },
-      {
-        "pick": "O26",
-        "cmd": "同步DEPLOY",
-        "aliases": [
-          "O26",
-          "deploy同步",
-          "發佈版同步",
-          "同步發佈版"
-        ],
-        "do": "【O26】①開發中間／私密目錄收入 `_PRIVATE-ARCHIVE-OUTSIDE`（docs／notes／chatlogs／thinkings／cronlogs／migration_pack／flash_system_migration／backup／trash／exports／resources／temp；OUT 留 symlink）。②主庫→本機 `../worldlens_week_DEPLOY`（`week_deploy_sync.sh`；**不帶** goods／產品・事件 DB／上列封存；**預設 `--zip`**→旁路 `../worldlens_week_DEPLOY_<戳>.zip`）。推 Mini＝rsync 同目錄到 `MINI_2014:…/worldlens_week_DEPLOY/`（**排除** goods／產品 DB，保留遠端成品）。可 `--dry-run`。",
-        "do_card": "跨產品｜封存中間檔＋DEPLOY｜可推Mini",
-        "tools": [
-          "ops/system/week_deploy_sync.sh"
-        ],
-        "ext": [],
-        "cost": "免費 $0",
-        "cost_note": "本機封存＋rsync／zip；推 Mini＝SSH rsync；不打 API",
-        "scope": "cross_product",
-        "local_cli": "〔無單段工人｜須 Cursor chat 或下方 SDK 全流程〕"
       }
     ],
     "ban": [
@@ -1528,6 +1508,7 @@
       "「匯報出版」「D01」當正名（2026-11-28 廢；改匯報製片＋匯報發佈）",
       "把 preview hero／結尾備忘幀當匯報封面（須 week_make_thumb）",
       "裸「全自動一次」（須「快訊全自動一次」／「匯報全自動一次」正名）",
+      "O26／同步DEPLOY／week_deploy_sync（已退休｜2026-12-09｜只用 G02+G01 GitHub）",
       "開 cron 快訊寫作／開 cron 快訊出版／停 cron 快訊出版／開 cron 快訊全自動一次 當正名（2026-11-29 廢；改 開／關 Cron製作／Cron發佈）",
       "C01 單槽含發佈（廢；改 Cron製作＋Cron發佈分頻）",
       "口令產品管理／O06 product_list_print／PRODUCT_STATUS.html（已撤｜2026-11-29；見 PRODUCT_STATUS.off）",
@@ -1740,7 +1721,6 @@
           "O20",
           "O18",
           "O02",
-          "O26",
           "O01",
           "O00"
         ]
@@ -1991,13 +1971,6 @@
         "picks": [
           "G02a",
           "G02b"
-        ]
-      },
-      {
-        "id": "xl_deploy",
-        "title": "發佈｜DEPLOY（O26｜同頁）",
-        "picks": [
-          "O26"
         ]
       },
       {

@@ -83,20 +83,17 @@ _ALLOWED_FLASH_PY = frozenset(
         "flash_product_discard.py",
         "flash_yt_records_to_goods.py",
         "flash_goods_to_catalog_sync.py",
-        "flash_g01_docs.py",
+        "flash_g01_goods_text.py",
     }
 )
 _SYNC_YT_SLUG = "_sync_yt_"
 _SYNC_GOODS_SLUG = "_sync_goods_db_"
-_SYNC_DEPLOY_SLUG = "_sync_deploy_"
 _G01_PUSH_SENTINEL = "_g01_push_docs_"
 _G01_PULL_SENTINEL = "_g01_pull_docs_"
-_G01_DOCS_PY = "ops/template/WEEK/flash_g01_docs.py"
+_G01_GOODS_TEXT_PY = "ops/template/WEEK/flash_g01_goods_text.py"
 _G02_PUSH_SENTINEL = "_g02_push_workspace_"
 _G02_STATUS_SENTINEL = "_g02_status_"
 _G02_WORKSPACE_PY = "ops/template/WEEK/flash_g02_workspace.py"
-_DEPLOY_SYNC_SHELL = "ops/system/week_deploy_sync.sh"
-_DEPLOY_SYNC_DEST = "../worldlens_week_DEPLOY"
 _SHELL_FORBIDDEN = re.compile(r"[;\n|&`]")
 _OUT_ROOT_PREFIX = 'OUT_ROOT="$(pwd -L)"'
 _K01_CLI_LEGACY = (
@@ -653,30 +650,17 @@ def _is_week_narr_write_cli(cli: str, slug: str) -> bool:
     return n == want and _SLUG_RE.match(slug.strip())
 
 
-def _is_sync_deploy_cli(cli: str) -> bool:
-    """O26｜主庫→本機 DEPLOY（禁 goods／產品 DB；預設 --zip）。"""
-    n = _norm_cli(cli)
-    base = f"{_OUT_ROOT_PREFIX} /bin/bash {_DEPLOY_SYNC_SHELL} {_DEPLOY_SYNC_DEST}"
-    return n == _norm_cli(base) or n == _norm_cli(f"{base} --zip")
-
-
-def _sync_deploy_cli() -> str:
-    return (
-        f'{_OUT_ROOT_PREFIX} /bin/bash {_DEPLOY_SYNC_SHELL} {_DEPLOY_SYNC_DEST} --zip'
-    )
-
-
 def _is_g01_push_cli(cli: str) -> bool:
-    """G01a｜可公開文稿→GitHub（旁路｜非閘門）。"""
+    """G01a｜goods_text 文稿倉→GitHub（旁路｜非閘門）。"""
     n = _norm_cli(cli)
-    want = f"{_OUT_ROOT_PREFIX} python3 {_G01_DOCS_PY} --push-all"
+    want = f"{_OUT_ROOT_PREFIX} python3 {_G01_GOODS_TEXT_PY} --push"
     return n == _norm_cli(want)
 
 
 def _is_g01_pull_cli(cli: str) -> bool:
-    """G01b｜GitHub→文稿（Maker 手動＝--force）。"""
+    """G01b｜GitHub goods_text→本機 goods。"""
     n = _norm_cli(cli)
-    want = f"{_OUT_ROOT_PREFIX} python3 {_G01_DOCS_PY} --pull-all --force"
+    want = f"{_OUT_ROOT_PREFIX} python3 {_G01_GOODS_TEXT_PY} --pull"
     return n == _norm_cli(want)
 
 
@@ -698,8 +682,6 @@ def _cli_allowed(cli: str, slug: str) -> bool:
     if not cli or not isinstance(cli, str):
         return False
     cli = _norm_cli(cli)
-    if _is_sync_deploy_cli(cli):
-        return True
     if _is_g01_push_cli(cli):
         return True
     if _is_g01_pull_cli(cli):
@@ -1532,7 +1514,6 @@ class _ExecHandler(BaseHTTPRequestHandler):
                         "sync_discard_from_goods": True,
                         "sync_goods_to_db": True,
                         "sync_yt_to_goods": True,
-                        "sync_deploy": True,
                         "storyboard_batches_live": True,
                         "write_ai_config": True,
                     },
@@ -1542,7 +1523,6 @@ class _ExecHandler(BaseHTTPRequestHandler):
                         _NARR_SHELL,
                         _WRITE_AI_RUN,
                         "ops/template/WEEK/run_episode.sh",
-                        _DEPLOY_SYNC_SHELL,
                     ],
                     "out": str(OUT.name),
                 },
@@ -1722,24 +1702,6 @@ class _ExecHandler(BaseHTTPRequestHandler):
                 ),
             )
             return
-        if path == "/v1/sync_deploy":
-            data = self._read_json() or {}
-            if data.get("confirm") is not True:
-                self._json(400, {"ok": False, "error": "confirm_required"})
-                return
-            cli = _sync_deploy_cli()
-            job_id = _start_job(cli, _SYNC_DEPLOY_SLUG)
-            self._json(
-                202,
-                _json_job_start(
-                    job_id,
-                    slug=_SYNC_DEPLOY_SLUG,
-                    cli=cli,
-                    log_head=f"# 已啟動 O26 sync_deploy job {job_id}\n",
-                    extra={"action": "sync_deploy"},
-                ),
-            )
-            return
         if path == "/v1/sync_yt_to_goods":
             data = self._read_json() or {}
             if data.get("confirm") is not True:
@@ -1873,8 +1835,6 @@ class _ExecHandler(BaseHTTPRequestHandler):
                 slug = slug or _K00_OPEN_PRODUCT_SENTINEL
             elif _is_l01_cli(cli) or _is_l01_multi_cli(cli):
                 slug = slug or _L01_SLUG_SENTINEL
-            elif _is_sync_deploy_cli(cli):
-                slug = slug or _SYNC_DEPLOY_SLUG
             elif _is_g01_push_cli(cli):
                 slug = slug or _G01_PUSH_SENTINEL
             elif _is_g01_pull_cli(cli):
@@ -1889,7 +1849,6 @@ class _ExecHandler(BaseHTTPRequestHandler):
                 _K00_OPEN_PRODUCT_SENTINEL,
                 _K01_SLUG_SENTINEL,
                 _L01_SLUG_SENTINEL,
-                _SYNC_DEPLOY_SLUG,
                 _G01_PUSH_SENTINEL,
                 _G01_PULL_SENTINEL,
                 _G02_PUSH_SENTINEL,

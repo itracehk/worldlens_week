@@ -808,12 +808,10 @@ def _cli_cmd_name(cli: str) -> str:
         return "M10"
     if "run_episode.sh" in s:
         return "M00"
-    if "flash_g01_goods_text" in s or "flash_g01_docs" in s:
+    if "flash_g01_goods_text" in s:
         return "G01"
     if "flash_g02_workspace" in s:
         return "G02"
-    if "week_deploy_sync" in s:
-        return "O26"
     return ""
 
 

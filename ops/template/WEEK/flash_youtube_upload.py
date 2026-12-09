@@ -863,13 +863,6 @@ def main() -> None:
         last_vid = vid
 
     print(f"全部頻道發布完成（{total}）最後 id={last_vid}", flush=True)
-    if last_vid:
-        try:
-            from flash_g01_docs import push_after_upload  # noqa: WPS433
-
-            push_after_upload(args.run, video_id=last_vid)
-        except Exception as exc:  # noqa: BLE001 — G01 不得擋上載
-            print(f"[G01] skip｜{type(exc).__name__}: {exc}", flush=True)
     # 通知閘門：不上載工人直接寄角色。uploader／client 由 emit→event_log→notify_dispatch。
     # （uploaded emit 在 run_episode／queue 收尾；此處禁旁路 notify_upload）
     _ = args.privacy  # privacy 隨 catalog emit payload；勿在此直寄

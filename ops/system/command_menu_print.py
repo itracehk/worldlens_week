@@ -80,7 +80,6 @@ DEFAULT_MENU_LAYOUT: list[dict[str, Any]] = [
             "O20",
             "O18",
             "O02",
-            "O26",
             "O01",
             "O00",
         ],
@@ -131,11 +130,6 @@ VIDEO_PLUGIN_MENU_LAYOUT: list[dict[str, Any]] = [
         "id": "xl_g02",
         "title": "工作區版控｜G02（GitHub｜≠文稿）",
         "picks": ["G02a", "G02b"],
-    },
-    {
-        "id": "xl_deploy",
-        "title": "發佈｜DEPLOY（O26｜同頁）",
-        "picks": ["O26"],
     },
     {
         "id": "flash_cron",

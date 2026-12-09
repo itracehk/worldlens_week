@@ -464,17 +464,6 @@ def cli_manual_ai_bundle(slug: str, *, step: str = "K01") -> str:
     )
 
 
-_DEPLOY_SYNC_SHELL = "ops/system/week_deploy_sync.sh"
-_DEPLOY_SYNC_DEST = "../worldlens_week_DEPLOY"
-
-
-def cli_sync_deploy() -> str:
-    """O26｜同步DEPLOY｜主庫→本機發佈目錄＋zip（禁 goods／產品 DB）。"""
-    return (
-        f"{out_root_prefix()} /bin/bash {_DEPLOY_SYNC_SHELL} {_DEPLOY_SYNC_DEST} --zip"
-    )
-
-
 def cli_g01_push() -> str:
     """G01a｜文稿倉推 GitHub（worldlens_flash_goods_text｜goods/week）。"""
     return (

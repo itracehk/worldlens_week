@@ -5065,9 +5065,8 @@ _TOPIC_UI_JS = r"""
     if (/run_episode\.sh/.test(s) && /--audio-only\b/.test(s)) return 'M01';
     if (/run_episode\.sh/.test(s) && /--video-only\b/.test(s)) return 'M10';
     if (/run_episode\.sh/.test(s)) return 'M00';
-    if (/flash_g01_goods_text|flash_g01_docs/.test(s)) return 'G01';
+    if (/flash_g01_goods_text/.test(s)) return 'G01';
     if (/flash_g02_workspace/.test(s)) return 'G02';
-    if (/week_deploy_sync/.test(s)) return 'O26';
     return '';
   }
 
@@ -6780,21 +6779,6 @@ _TOPIC_UI_JS = r"""
       },
     });
   }
-  async function doSyncDeploy(btn) {
-    await runO25JobFromPost({
-      url: '/v1/sync_deploy',
-      body: { confirm: true },
-      title: 'O26 同步DEPLOY',
-      cliHint: 'OUT_ROOT="$(pwd -L)" /bin/bash ops/system/week_deploy_sync.sh ../worldlens_week_DEPLOY --zip',
-      slug: '_sync_deploy_',
-      btn,
-      onBtnText: (j, b, prev) => {
-        if (j && j.status === 'cancelled') b.textContent = '已中斷';
-        else if (j && j.ok) b.textContent = 'DEPLOY 完成';
-        else b.textContent = prev || 'O26 同步DEPLOY';
-      },
-    });
-  }
   const CLI_G01_PUSH = __CLI_G01_PUSH_JSON__;
   const CLI_G01_PULL = __CLI_G01_PULL_JSON__;
   const CLI_G02_PUSH = __CLI_G02_PUSH_JSON__;
@@ -6802,28 +6786,28 @@ _TOPIC_UI_JS = r"""
   function offerG01PushDocs() {
     if (o25ExecInFlight || !CLI_G01_PUSH) return;
     openConfirm({
-      title: '確認 G01 上載文稿→GitHub',
+      title: '確認 G01 推文稿→GitHub',
       lines: [
-        '只推 privacy=public 且有講稿的集 → week/<video_id>/',
-        '遠端 itracehk/worldlens-docs（旁路｜非閘門）',
+        '推 goods/week 文字到 itracehk/worldlens_flash_goods_text（與快訊共用）',
+        'OUT/goods＝symlink｜禁媒體／secrets',
         '失敗只 [G01] skip｜不擋上載／同步。',
-        'GitHub 可手改；改完用「G01 下傳」。',
+        'GitHub 可手改；改完用「G01 拉文稿」。',
         '命令：' + CLI_G01_PUSH,
       ],
       okLabel: '執行 G01a',
       onOk: () => runO25CliConfirmed(
         CLI_G01_PUSH,
         '_g01_push_docs_',
-        { title: 'G01上載文稿', display_title: 'G01a｜文稿→GitHub' }
+        { title: 'G01推文稿', display_title: 'G01a｜文稿→GitHub' }
       ),
     });
   }
   function offerG01PullDocs() {
     if (o25ExecInFlight || !CLI_G01_PULL) return;
     openConfirm({
-      title: '確認 G01 下傳文稿←GitHub',
+      title: '確認 G01 拉文稿←GitHub',
       lines: [
-        '從 worldlens-docs 拉回文稿到 goods/week（--force）',
+        '從 worldlens_flash_goods_text pull 到本機 goods/week',
         '失敗只 [G01] skip｜不擋其他工序。',
         '命令：' + CLI_G01_PULL,
       ],
@@ -6831,7 +6815,7 @@ _TOPIC_UI_JS = r"""
       onOk: () => runO25CliConfirmed(
         CLI_G01_PULL,
         '_g01_pull_docs_',
-        { title: 'G01下傳文稿', display_title: 'G01b｜GitHub→文稿' }
+        { title: 'G01拉文稿', display_title: 'G01b｜GitHub→文稿' }
       ),
     });
   }
@@ -6841,6 +6825,7 @@ _TOPIC_UI_JS = r"""
       title: '確認 G02 推工作區→GitHub',
       lines: [
         '推程式／規則到 itracehk/worldlens_week（≠ G01 文稿庫）。',
+        'Mini：git -C ~/worldlens_week pull（廢 DEPLOY）',
         '硬忽略 secrets／docs／notes／chatlogs／成片／archive。',
         'SSH：github.worldlens-week。失敗只 [G02] skip。',
         '命令：' + CLI_G02_PUSH,
@@ -8277,20 +8262,6 @@ _TOPIC_UI_JS = r"""
       onOk: () => doSyncAllGoodsToDb(btn),
     });
   });
-  document.getElementById('lc-sync-deploy-btn')?.addEventListener('click', (ev) => {
-    const btn = ev.currentTarget;
-    openConfirm({
-      title: '確認 O26 同步DEPLOY',
-      lines: [
-        '① 開發中間／私密目錄收入 _PRIVATE-ARCHIVE-OUTSIDE（OUT 留 symlink）',
-        '② 主庫 → ../worldlens_week_DEPLOY（week_deploy_sync.sh --zip）',
-        '不帶 goods／WEEK_CATALOG 舊集／封存目錄；DEPLOY Maker 埠 923x',
-        '順便打 ../worldlens_week_DEPLOY_<戳>.zip｜推 Mini＝另 rsync',
-      ],
-      okLabel: '執行 O26',
-      onOk: () => doSyncDeploy(btn),
-    });
-  });
   document.getElementById('lc-g01-push-btn')?.addEventListener('click', () => {
     offerG01PushDocs();
   });
@@ -9704,7 +9675,6 @@ def render_html(data: dict[str, Any]) -> tuple[str, dict[str, Any], dict[str, st
         ".toolbar input.lc-sync-yt-max{width:3.5rem;padding:.22rem .35rem;border:1px solid #a7f3d0;border-radius:6px}",
         ".toolbar input.lc-sync-yt-day{padding:.22rem .35rem;border:1px solid #a7f3d0;border-radius:6px}",
         ".toolbar button.lc-sync-goods-db{border-color:#1d4ed8;background:#eff6ff;font-weight:700;color:#1e3a8a}",
-        ".toolbar button.lc-sync-deploy{border-color:#7c2d12;background:#fff7ed;font-weight:700;color:#9a3412}",
         ".toolbar.lc-toolbar-bottom{margin:18px 0 8px;padding-top:10px;"
         "border-top:1px solid #e5e7eb}",
         ".toolbar button.lc-g01-push-top,.toolbar button.lc-g01-pull-top"
@@ -9927,14 +9897,14 @@ def render_html(data: dict[str, Any]) -> tuple[str, dict[str, Any], dict[str, st
         'title="寫作／製圖 CLI｜何時用／如何用">AI·CLI說明</button>'
         '</span>'
         '<button type="button" id="lc-g01-push-btn" class="lc-g01-push-top" '
-        'title="G01a｜privacy=public 文稿→GitHub worldlens-docs（week/｜旁路｜非閘門）">'
-        "G01 上載文稿</button>"
+        'title="G01a｜goods_text 推 goods/week（旁路｜非閘門）">'
+        "G01 推文稿</button>"
         '<button type="button" id="lc-g01-pull-btn" class="lc-g01-pull-top" '
-        'title="G01b｜GitHub→goods/week 文稿（--force｜旁路｜非閘門）">'
-        "G01 下傳文稿</button>"
+        'title="G01b｜goods_text pull→本機 goods/week（旁路｜非閘門）">'
+        "G01 拉文稿</button>"
         '<span class="hint">'
         "點格＝工序 I/O｜營運收據＝goods/…/upload/｜G01＝文稿｜"
-        '<a href="#lc-toolbar-bottom">G02／O26→頁底</a>｜'
+        '<a href="#lc-toolbar-bottom">G02→頁底</a>｜'
         '<a href="#lc-app-guide">應用說明</a>｜發佈＝部件非空</span></div>',
         pager_html,
         '<div class="toolbar">',
@@ -9998,20 +9968,17 @@ def render_html(data: dict[str, Any]) -> tuple[str, dict[str, Any], dict[str, st
         parts.append(render_o25_app_guide_html())
     except Exception:  # noqa: BLE001
         pass
-    # 版控／DEPLOY＝頁底（離日常產線鈕；同 id＝既有 listener）
+    # 版控＝頁底（G02 only；O26 已退休）
     parts.append(
         '<div class="toolbar lc-toolbar-bottom" id="lc-toolbar-bottom" '
-        'role="navigation" aria-label="版控與 DEPLOY">'
-        '<span class="hint">版控／DEPLOY</span>'
+        'role="navigation" aria-label="版控">'
+        '<span class="hint">版控（GitHub G02）</span>'
         '<button type="button" id="lc-g02-push-btn" class="lc-g02-push-top" '
         'title="G02a｜工作區程式／規則→GitHub worldlens_week（≠文稿）">'
         "G02 推工作區</button>"
         '<button type="button" id="lc-g02-status-btn" class="lc-g02-status-top" '
         'title="G02b｜工作區版控狀態／禁區檢查">'
         "G02 查版控</button>"
-        '<button type="button" id="lc-sync-deploy-btn" class="lc-sync-deploy" '
-        'title="O26｜封存中間檔＋主庫→../worldlens_week_DEPLOY（禁 goods／產品 DB）">'
-        "O26 同步DEPLOY</button>"
         "</div>"
     )
     parts.append(_TOPIC_MODAL_HTML)

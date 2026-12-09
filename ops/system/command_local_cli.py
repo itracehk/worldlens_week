@@ -79,19 +79,23 @@ LOCAL_CLI_BY_CMD: dict[str, str] = {
         "<YYYY-MM-DD>..<YYYY-MM-DD>\n"
         "# 單日：<YYYY-MM-DD>；試跑：尾加 --dry-run"
     ),
+    "G01推文稿": (
+        'OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/flash_g01_goods_text.py --push'
+    ),
+    "G01拉文稿": (
+        'OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/flash_g01_goods_text.py --pull'
+    ),
     "G01上載文稿": (
-        'OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/flash_g01_docs.py --push-all'
+        'OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/flash_g01_goods_text.py --push'
     ),
     "G01下傳文稿": (
-        'OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/flash_g01_docs.py '
-        "--pull-all --force"
+        'OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/flash_g01_goods_text.py --pull'
     ),
     "文稿推GitHub": (
-        'OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/flash_g01_docs.py --push-all'
+        'OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/flash_g01_goods_text.py --push'
     ),
     "文稿拉GitHub": (
-        'OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/flash_g01_docs.py '
-        "--pull-all --force"
+        'OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/flash_g01_goods_text.py --pull'
     ),
     "G02推工作區": (
         'OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/flash_g02_workspace.py --push'

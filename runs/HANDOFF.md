@@ -9,12 +9,10 @@
 ## 下一 chat｜複製開場
 
 ```
-讀 runs/HANDOFF.md｜本收口（O26推Mini｜2026-12-09_0942）。
-chatlogs/2026-12-09_0942_O26推Mini.md｜thinkings/2026-12-09_0942_O26推Mini.md
-O26 已推 MINI_2014:~/worldlens_week_DEPLOY｜zip …_20261209_093955.zip
-DEPLOY／Mini Maker＝9238／9237｜排除 goods／產品 DB
-Mini 驗：cd ~/worldlens_week_DEPLOY && ./weekMaker.sh --lan
-前：Maker 工具列強刷｜Plan B｜git 只 commit staged｜勿 push
+讀 runs/HANDOFF.md｜廢 DEPLOY｜僅 GitHub（2026-12-09）。
+Mini：`git -C ~/worldlens_week pull` + `git -C ~/worldlens_flash_goods_text pull`；goods→goods_text symlink
+MBP：G02 push｜G01 goods_text push｜O26／DEPLOY 已退休（禁用）
+Mini 驗：`cd ~/worldlens_week && ./weekMaker.sh --lan`
 ```
 
 ## 本 chat｜收口（O26推Mini｜2026-12-09 09:42）

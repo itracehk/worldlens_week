@@ -541,26 +541,6 @@ def sync_yt_records_to_goods(
                 product_code="匯報",
             )
             _apply_uri_only_deliver(slug, run, vid)
-            audio = run / "audio"
-            has_narr = False
-            if audio.is_dir():
-                for p in audio.glob("narration*.txt"):
-                    try:
-                        if p.stat().st_size > 120:
-                            has_narr = True
-                            break
-                    except OSError:
-                        continue
-            if not has_narr:
-                try:
-                    from flash_g01_docs import pull_docs  # noqa: WPS433
-
-                    pull_docs(run, video_id=vid)
-                except Exception as g01_exc:  # noqa: BLE001 — G01 不得擋同步
-                    print(
-                        f"[G01] skip｜{type(g01_exc).__name__}: {g01_exc}",
-                        flush=True,
-                    )
         except Exception as exc:  # noqa: BLE001
             errors.append({"video_id": vid, "error": f"{type(exc).__name__}: {exc}"[:240]})
 
