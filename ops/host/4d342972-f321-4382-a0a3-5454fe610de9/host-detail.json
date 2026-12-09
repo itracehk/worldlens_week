@@ -1,16 +1,15 @@
 {
   "schema": "worldlens.host_detail.v1",
   "host_id": "4d342972-f321-4382-a0a3-5454fe610de9",
-  "updated_at": "2026-11-29T18:36:43Z",
+  "updated_at": "2026-12-09T18:31:00Z",
   "token_hash": "e26382f7d2992c5a260d8ce78417326a7d5c0bc61ac94b6e283bcaf2291cb08d",
   "nickname": "ITRACE-MM",
   "display_name": "ITRACE-MM",
   "hostname": "ITRACE-MM.local",
   "username": "llm",
-  "ip_primary": "172.16.0.2",
-  "ip_addresses": [
-    "172.16.0.2"
-  ],
+  "ip_primary": "",
+  "ip_addresses": [],
+  "ip_inventory_note": "舊 172.16.0.2 僅盤點用；SSH 已廢（逾時）→ remote.ssh_alias MINI_2014",
   "mac_primary": "78:7b:8a:ab:a6:d3",
   "mac_addresses": [
     "78:7b:8a:ab:a6:d3",
@@ -24,7 +23,9 @@
   "arch": "x86_64",
   "out_root": "/Users/llm/worldlens_prod",
   "remote": {
-    "ssh_user": "llm"
+    "ssh_user": "llm",
+    "ssh_alias": "MINI_2014",
+    "ssh_retired": "llm@172.16.0.2"
   },
   "worldlens_host": "MINI",
   "first_seen_at": "2026-11-25T18:00:07Z",

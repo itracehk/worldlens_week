@@ -60,6 +60,10 @@ def _ssh_argv(rec: dict[str, Any]) -> list[str]:
         return base + [f"{user}@{ip}"]
     if ip:
         return base + [ip]
+    wh = str(rec.get("worldlens_host") or "").upper()
+    hn = str(rec.get("hostname") or "").lower()
+    if wh in ("MINI", "MINI_2014", "B", "PROD") or "mini" in hn:
+        return base + ["MINI_2014"]
     raise SystemExit(
         "遠端主機缺 remote（ops/host/local/<hostname>/host_remote.json→register）或 ip_primary"
     )

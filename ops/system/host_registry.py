@@ -241,6 +241,9 @@ def ssh_target_for_role(role: str = "mini") -> str:
             return f"{user}@{ip}"
         if ip:
             return ip
+        if want == "mini":
+            # 禁回退 llm@172.16.0.2（已廢）；正本＝~/.ssh Host MINI_2014
+            return "MINI_2014"
     return ""
 
 
