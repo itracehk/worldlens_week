@@ -1,6 +1,6 @@
 {
   "schema": "worldlens.flash_tts_config/v1",
-  "note": "講稿＝繁體｜聲線／語速／音高／停頓／念法只認本檔（CLI／FLASH_TTS_* 可覆寫；禁 py hardcode）",
+  "note": "聲線／語速／音高／停頓／音訊／重試只認本檔（CLI／FLASH_TTS_* 可覆寫；禁 py hardcode）。TTS 念講稿原文；歌詞整詞＝ops/assets/lyrics_keep_phrases.txt。",
   "voice": "zh-TW-HsiaoChenNeural",
   "locale": "zh-TW",
   "rate": "+30%",
@@ -14,29 +14,24 @@
   "ban_default_zh_CN": true,
   "banned_voice_prefix": "zh-CN-",
   "allowed_voice_prefix_hint": "zh-TW-",
-  "pronounce_table": "ops/assets/tts_pronounce.txt",
-  "pronounce_regex": [
-    {
-      "note": "銀行行長 háng；lookbehind 避開執行長",
-      "pattern": "(?<!执)(?<!執)行長",
-      "replace": "航掌"
-    },
-    {
-      "note": "大行 háng；排除大行動／大行走…",
-      "pattern": "大行(?![動动走李程人事])",
-      "replace": "大航"
-    }
-  ],
-  "pause_default_ms": 400,
-  "pause_min_ms": 200,
-  "pause_max_ms": 800,
-  "pause_last_max_ms": 280,
-  "synth_attempts": 4,
-  "retry_pitch_after_attempt": 2,
-  "min_mp3_bytes": 800,
-  "retry_sleep_base_sec": 0.5,
-  "retry_sleep_step_sec": 0.3,
-  "sample_rate": 24000,
-  "afade_in_sec": 0.015,
-  "mp3_qscale": 3
+  "pause": {
+    "default_ms": 400,
+    "min_ms": 200,
+    "max_ms": 800,
+    "last_max_ms": 280
+  },
+  "audio": {
+    "sample_rate": 24000,
+    "channels": 1,
+    "fade_in_sec": 0.015,
+    "mp3_qscale": 3,
+    "tiny_bytes": 800,
+    "segs_dirname": "segs_v2"
+  },
+  "retry": {
+    "attempts": 4,
+    "pitch_switch_after": 2,
+    "sleep_base_sec": 0.5,
+    "sleep_step_sec": 0.3
+  }
 }

@@ -28,6 +28,7 @@ _OPS_DIR = OPS
 sys.path.insert(0, str(PKG))
 sys.path.insert(0, str(OPS))
 from keep_markup import strip_keep_markup  # noqa: E402
+from lyrics_keep_phrases import load_keep_phrases  # noqa: E402
 from title_layout import parse_studio_title  # noqa: E402
 from portrait_gate import (  # noqa: E402
     resolve_library_portrait,
@@ -53,7 +54,7 @@ from flash_video_spec import (  # noqa: E402
     WEEK_FRAME_W,
     WEEK_MIN_SEC,
 )
-# 講稿〔名詞〕＝去括／防黏字（keep_markup）；整詞不拆＝只認 lyrics.config.json → keep_phrases
+# 講稿〔名詞〕＝去括／防黏字（keep_markup）；整詞不拆＝只認 ops/assets/lyrics_keep_phrases.txt
 
 # 激素標籤 → 字元備援（庫裡沒 PNG 時 PIL 畫）
 TAG_ICON: dict[str, tuple[str, tuple[int, int, int]]] = {
@@ -815,8 +816,6 @@ _LATIN_WORD_RE = re.compile(
     r"(?:[A-Za-z0-9À-ÖØ-öø-ÿ'.+#_-]|[\uFF10-\uFF19\uFF21-\uFF3A\uFF41-\uFF5A])*"
 )
 
-_KEEP_PHRASES_CACHE: list[str] | None = None
-_KEEP_PHRASES_PATH: Path | None = None
 _LYRICS_CFG_CACHE: dict[str, Any] | None = None
 _LYRICS_REQUIRED_KEYS = ("keep_phrases", "pad_line", "min_phrase_len", "ass_line_join")
 
@@ -865,36 +864,6 @@ def _lyrics_ass_join(cfg: dict[str, Any] | None = None) -> str:
     return str((cfg or load_lyrics_config())["ass_line_join"])
 
 
-def _keep_phrases_path(cfg: dict[str, Any] | None = None) -> Path:
-    cfg = cfg or load_lyrics_config()
-    rel = str(cfg.get("keep_phrases") or "").strip()
-    p = Path(rel)
-    if not p.is_absolute():
-        p = OUT / p
-    return p
-
-
-def _load_keep_phrases() -> list[str]:
-    """長詞優先；唯一權威＝lyrics.config.json → keep_phrases 檔。"""
-    global _KEEP_PHRASES_CACHE, _KEEP_PHRASES_PATH
-    path = _keep_phrases_path()
-    if _KEEP_PHRASES_CACHE is not None and _KEEP_PHRASES_PATH == path:
-        return _KEEP_PHRASES_CACHE
-    if not path.is_file():
-        raise FileNotFoundError(f"缺歌詞整詞表：{path}（見 lyrics.config.json keep_phrases）")
-    phrases: list[str] = []
-    for line in path.read_text(encoding="utf-8").splitlines():
-        s = line.strip()
-        if not s or s.startswith("#"):
-            continue
-        phrases.append(s)
-    # 去重、長詞優先（匹配時先咬長的）
-    uniq = sorted(set(phrases), key=lambda p: (-len(p), p))
-    _KEEP_PHRASES_CACHE = uniq
-    _KEEP_PHRASES_PATH = path
-    return uniq
-
-
 def _halfwidth_latin(s: str) -> str:
     """全形英數 → 半形，方便整詞匹配與畫面顯示。"""
     out: list[str] = []
@@ -912,11 +881,11 @@ def _halfwidth_latin(s: str) -> str:
 
 
 def _keep_phrase_set() -> set[str]:
-    return set(_load_keep_phrases())
+    return set(load_keep_phrases())
 
 
 def _is_atomic_token(tok: str) -> bool:
-    """拉丁整詞或中文整詞（只認 lyrics.config keep_phrases）——換行不從中間切開。"""
+    """拉丁整詞或中文整詞（只認 lyrics_keep_phrases.txt）——換行不從中間切開。"""
     if not tok:
         return False
     if _LATIN_WORD_RE.fullmatch(tok):
@@ -936,7 +905,7 @@ def _join_lyric_page(page: list[str]) -> str:
     lines = [str(ln) for ln in (page or [])]
     if len(lines) <= 1:
         return lines[0] if lines else ""
-    phrases = [p for p in _load_keep_phrases() if len(p) >= min_len]
+    phrases = [p for p in load_keep_phrases() if len(p) >= min_len]
     changed = True
     while changed and len(lines) > 1:
         changed = False
@@ -972,13 +941,13 @@ def _join_lyric_page(page: list[str]) -> str:
 
 
 def _clause_tokens(clause: str) -> list[str]:
-    """切成：中文整詞（只認 lyrics.config keep_phrases）｜拉丁整詞｜單字／標點。
+    """切成：中文整詞（只認 lyrics_keep_phrases.txt）｜拉丁整詞｜單字／標點。
 
-    〔〕只去括／防黏字；不併入 keep（整詞權威唯 config 指向的表）。
+    〔〕只去括／防黏字；不併入 keep（整詞權威唯本表）。
     """
     clause, _marked = strip_keep_markup(clause)
     clause = _halfwidth_latin(clause)
-    keep = _load_keep_phrases()
+    keep = load_keep_phrases()
     tokens: list[str] = []
     i = 0
     n = len(clause)

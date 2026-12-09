@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""意群講稿 → Edge TTS mp3（段間停頓）。參數／念法／聲線只認 tts.config.json。"""
+"""意群講稿 → Edge TTS mp3（段間停頓＝tts.config pause）。念講稿原文；歌詞整詞＝lyrics_keep_phrases.txt。"""
 from __future__ import annotations
 
 import argparse
@@ -26,28 +26,40 @@ LINE_RE = re.compile(r"^(.*)\|(\d+)\s*$")
 _OPS = Path(__file__).resolve().parent
 _OUT = _OPS.parents[2]
 _TTS_CONFIG = _OPS / "tts.config.json"
-_REQUIRED_KEYS = (
+if str(_OPS) not in sys.path:
+    sys.path.insert(0, str(_OPS))
+from keep_markup import strip_keep_markup  # noqa: E402
+
+_REQUIRED_TOP = (
     "voice",
     "rate",
     "pitch",
     "retry_pitch",
-    "pronounce_table",
-    "pause_default_ms",
-    "pause_min_ms",
-    "pause_max_ms",
-    "pause_last_max_ms",
-    "synth_attempts",
-    "retry_pitch_after_attempt",
-    "min_mp3_bytes",
-    "retry_sleep_base_sec",
-    "retry_sleep_step_sec",
-    "sample_rate",
-    "afade_in_sec",
-    "mp3_qscale",
+    "pause",
+    "audio",
+    "retry",
 )
-if str(_OPS) not in sys.path:
-    sys.path.insert(0, str(_OPS))
-from keep_markup import strip_keep_markup  # noqa: E402
+_BANNED_PRONOUNCE_KEYS = (
+    "pronounce_table",
+    "pronounce_regex_table",
+    "pronounce_regex",
+    "keep_phrases_table",
+)
+_REQUIRED_PAUSE = ("default_ms", "min_ms", "max_ms", "last_max_ms")
+_REQUIRED_AUDIO = (
+    "sample_rate",
+    "channels",
+    "fade_in_sec",
+    "mp3_qscale",
+    "tiny_bytes",
+    "segs_dirname",
+)
+_REQUIRED_RETRY = (
+    "attempts",
+    "pitch_switch_after",
+    "sleep_base_sec",
+    "sleep_step_sec",
+)
 
 
 def load_tts_config(path: Path | None = None) -> dict[str, Any]:
@@ -63,26 +75,31 @@ def load_tts_config(path: Path | None = None) -> dict[str, Any]:
         raise RuntimeError(f"TTS 設定檔無法讀取：{cfg_path}｜{exc}") from exc
     if not isinstance(data, dict):
         raise RuntimeError(f"TTS 設定檔格式錯誤（須 object）：{cfg_path}")
-    for key in _REQUIRED_KEYS:
-        if data.get(key) is None or (isinstance(data.get(key), str) and not str(data.get(key)).strip()):
+    for key in _REQUIRED_TOP:
+        if key not in data or data.get(key) in (None, ""):
             raise RuntimeError(f"TTS 設定缺鍵 {key!r}：{cfg_path}")
-    if not isinstance(data.get("pronounce_regex"), list):
-        raise RuntimeError(f"TTS 設定缺鍵 'pronounce_regex'（須 list）：{cfg_path}")
+    pause = data["pause"]
+    audio = data["audio"]
+    retry = data["retry"]
+    if not isinstance(pause, dict) or not isinstance(audio, dict) or not isinstance(retry, dict):
+        raise RuntimeError(f"TTS 設定 pause/audio/retry 須為 object：{cfg_path}")
+    for key in _REQUIRED_PAUSE:
+        if key not in pause:
+            raise RuntimeError(f"TTS 設定缺 pause.{key}：{cfg_path}")
+    for key in _REQUIRED_AUDIO:
+        if key not in audio:
+            raise RuntimeError(f"TTS 設定缺 audio.{key}：{cfg_path}")
+    for key in _REQUIRED_RETRY:
+        if key not in retry:
+            raise RuntimeError(f"TTS 設定缺 retry.{key}：{cfg_path}")
+    for key in _BANNED_PRONOUNCE_KEYS:
+        if key in data:
+            raise RuntimeError(
+                f"TTS 設定禁 {key!r}｜整詞只認 ops/assets/lyrics_keep_phrases.txt"
+                f"（歌詞用；TTS 念原文）"
+                f"：{cfg_path}"
+            )
     return data
-
-
-def _cfg_int(cfg: dict[str, Any], key: str) -> int:
-    try:
-        return int(cfg[key])
-    except (KeyError, TypeError, ValueError) as exc:
-        raise RuntimeError(f"tts.config.json {key!r} 須為整數") from exc
-
-
-def _cfg_float(cfg: dict[str, Any], key: str) -> float:
-    try:
-        return float(cfg[key])
-    except (KeyError, TypeError, ValueError) as exc:
-        raise RuntimeError(f"tts.config.json {key!r} 須為數字") from exc
 
 
 def resolve_tts_settings(
@@ -119,7 +136,7 @@ def resolve_tts_settings(
         and banned_prefix
         and v.startswith(banned_prefix)
     ):
-        hint = str(cfg.get("allowed_voice_prefix_hint") or "").strip() or "改 voice"
+        hint = str(cfg.get("allowed_voice_prefix_hint") or "").strip() or "zh-TW-"
         raise RuntimeError(
             f"tts.config.json voice={v!r} 觸發 ban_default_zh_CN｜改 voice 為 {hint}* "
             f"或設 ban_default_zh_CN=false"
@@ -127,110 +144,41 @@ def resolve_tts_settings(
     return v, r, p, cfg
 
 
-_TTS_PRONOUNCE_CACHE: list[tuple[str, str]] | None = None
-_TTS_PRONOUNCE_PATH: Path | None = None
-_TTS_REGEX_CACHE: list[tuple[re.Pattern[str], str]] | None = None
-_TTS_REGEX_KEY: str | None = None
+def clamp_pause_ms(pause: int, cfg: dict[str, Any]) -> int:
+    pcfg = cfg["pause"]
+    return max(int(pcfg["min_ms"]), min(int(pause), int(pcfg["max_ms"])))
 
 
-def _pronounce_table_path(cfg: dict[str, Any] | None = None) -> Path:
-    rel = str((cfg or {}).get("pronounce_table") or "").strip()
-    if not rel:
-        raise RuntimeError("tts.config.json 缺 pronounce_table")
-    p = Path(rel)
-    if not p.is_absolute():
-        p = _OUT / p
-    return p
-
-
-def _load_tts_pronounce(cfg: dict[str, Any] | None = None) -> list[tuple[str, str]]:
-    """長詞優先；詞對只來自 config 指定的 pronounce_table。"""
-    global _TTS_PRONOUNCE_CACHE, _TTS_PRONOUNCE_PATH
-    path = _pronounce_table_path(cfg)
-    if _TTS_PRONOUNCE_CACHE is not None and _TTS_PRONOUNCE_PATH == path:
-        return _TTS_PRONOUNCE_CACHE
-    pairs: list[tuple[str, str]] = []
-    if not path.is_file():
-        raise FileNotFoundError(f"缺 TTS 念法表：{path}")
-    for line in path.read_text(encoding="utf-8").splitlines():
-        s = line.strip()
-        if not s or s.startswith("#"):
-            continue
-        if "|" not in s:
-            continue
-        src, dst = s.split("|", 1)
-        src, dst = src.strip(), dst.strip()
-        if src and dst:
-            pairs.append((src, dst))
-    by_src: dict[str, str] = {}
-    for src, dst in pairs:
-        by_src[src] = dst
-    uniq = sorted(by_src.items(), key=lambda p: (-len(p[0]), p[0]))
-    _TTS_PRONOUNCE_CACHE = uniq
-    _TTS_PRONOUNCE_PATH = path
-    return uniq
-
-
-def _load_pronounce_regex(cfg: dict[str, Any] | None = None) -> list[tuple[re.Pattern[str], str]]:
-    """結構補漏 regex 只來自 tts.config.json pronounce_regex。"""
-    global _TTS_REGEX_CACHE, _TTS_REGEX_KEY
-    raw = (cfg or {}).get("pronounce_regex")
-    if not isinstance(raw, list):
-        raise RuntimeError("tts.config.json 缺 pronounce_regex（須 list）")
-    key = json.dumps(raw, ensure_ascii=False, sort_keys=True)
-    if _TTS_REGEX_CACHE is not None and _TTS_REGEX_KEY == key:
-        return _TTS_REGEX_CACHE
-    compiled: list[tuple[re.Pattern[str], str]] = []
-    for i, item in enumerate(raw):
-        if not isinstance(item, dict):
-            raise RuntimeError(f"tts.config.json pronounce_regex[{i}] 須為 object")
-        pat = str(item.get("pattern") or "").strip()
-        rep = str(item.get("replace") or "").strip()
-        if not pat or not rep:
-            raise RuntimeError(f"tts.config.json pronounce_regex[{i}] 缺 pattern／replace")
-        compiled.append((re.compile(pat), rep))
-    _TTS_REGEX_CACHE = compiled
-    _TTS_REGEX_KEY = key
-    return compiled
+def apply_last_pause_ms(pause: int, cfg: dict[str, Any]) -> int:
+    return min(int(pause), int(cfg["pause"]["last_max_ms"]))
 
 
 def pronounce_for_tts(text: str, cfg: dict[str, Any] | None = None) -> str:
-    """講稿顯示字 → TTS 念法（同音替換，不改語義語感）。"""
-    if cfg is None:
-        cfg = load_tts_config()
-    out = text
-    for src, dst in _load_tts_pronounce(cfg):
-        if src in out:
-            out = out.replace(src, dst)
-    for rx, rep in _load_pronounce_regex(cfg):
-        out = rx.sub(rep, out)
-    return out
+    """講稿 → TTS：念原文（禁詞對表；歌詞整詞＝lyrics_keep_phrases.txt）。"""
+    _ = cfg
+    return text
 
 
 def parse_chunks(path: Path, cfg: dict[str, Any] | None = None) -> list[tuple[str, int]]:
     if cfg is None:
         cfg = load_tts_config()
-    pause_default = _cfg_int(cfg, "pause_default_ms")
-    pause_min = _cfg_int(cfg, "pause_min_ms")
-    pause_max = _cfg_int(cfg, "pause_max_ms")
-    pause_last_max = _cfg_int(cfg, "pause_last_max_ms")
+    default_ms = int(cfg["pause"]["default_ms"])
     chunks: list[tuple[str, int]] = []
     for line in path.read_text(encoding="utf-8").splitlines():
         raw = line.strip()
         if not raw or raw.startswith("#"):
             continue
         m = LINE_RE.match(raw)
-        body, pause = (m.group(1).strip(), int(m.group(2))) if m else (raw, pause_default)
+        body = m.group(1).strip() if m else raw
         body = TAG_RE.sub("", body).strip()
         body, _ = strip_keep_markup(body)
         body = re.sub(r"\*+", "", body)
         if not body:
             continue
-        pause = max(pause_min, min(pause, pause_max))
-        chunks.append((body, pause))
+        chunks.append((body, clamp_pause_ms(default_ms, cfg)))
     if chunks:
-        t, _ = chunks[-1]
-        chunks[-1] = (t, min(chunks[-1][1], pause_last_max))
+        t, p = chunks[-1]
+        chunks[-1] = (t, apply_last_pause_ms(p, cfg))
     return chunks
 
 
@@ -242,22 +190,22 @@ async def synth_one(
     pitch: str,
     *,
     retry_pitch: str,
-    cfg: dict[str, Any] | None = None,
+    cfg: dict[str, Any],
 ) -> None:
-    if cfg is None:
-        cfg = load_tts_config()
     speak = pronounce_for_tts(text, cfg)
-    attempts = _cfg_int(cfg, "synth_attempts")
-    switch_after = _cfg_int(cfg, "retry_pitch_after_attempt")
-    min_bytes = _cfg_int(cfg, "min_mp3_bytes")
-    sleep_base = _cfg_float(cfg, "retry_sleep_base_sec")
-    sleep_step = _cfg_float(cfg, "retry_sleep_step_sec")
+    rcfg = cfg["retry"]
+    acfg = cfg["audio"]
+    attempts = int(rcfg["attempts"])
+    switch_after = int(rcfg["pitch_switch_after"])
+    sleep_base = float(rcfg["sleep_base_sec"])
+    sleep_step = float(rcfg["sleep_step_sec"])
+    tiny = int(acfg["tiny_bytes"])
     last: Exception | None = None
     for attempt in range(attempts):
         try:
             p = pitch if attempt < switch_after else retry_pitch
             await edge_tts.Communicate(speak, voice, rate=rate, pitch=p).save(str(mp3))
-            if mp3.stat().st_size < min_bytes:
+            if mp3.stat().st_size < tiny:
                 raise RuntimeError("tiny audio")
             return
         except Exception as e:  # noqa: BLE001
@@ -282,17 +230,22 @@ async def build(
     pitch: str,
     *,
     retry_pitch: str,
-    cfg: dict[str, Any] | None = None,
+    cfg: dict[str, Any],
 ) -> None:
-    if cfg is None:
-        cfg = load_tts_config()
     chunks = parse_chunks(input_path, cfg)
     if not chunks:
         raise SystemExit(f"無有效段落: {input_path}")
 
-    sample_rate = _cfg_int(cfg, "sample_rate")
-    afade = _cfg_float(cfg, "afade_in_sec")
-    qscale = _cfg_int(cfg, "mp3_qscale")
+    acfg = cfg["audio"]
+    sample_rate = int(acfg["sample_rate"])
+    channels = int(acfg["channels"])
+    fade_in = float(acfg["fade_in_sec"])
+    qscale = int(acfg["mp3_qscale"])
+    segs_name = str(acfg["segs_dirname"]).strip()
+    if not segs_name:
+        raise RuntimeError("tts.config.json audio.segs_dirname 空白")
+    ch_label = "mono" if channels == 1 else f"{channels}c"
+    fade_af = f"afade=t=in:st=0:d={fade_in}"
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="wl_tts_") as td:
@@ -316,9 +269,9 @@ async def build(
                 "-ar",
                 str(sample_rate),
                 "-ac",
-                "1",
+                str(channels),
                 "-af",
-                f"afade=t=in:st=0:d={afade}",
+                fade_af,
                 str(wav),
             )
             wavs.append(wav)
@@ -327,7 +280,7 @@ async def build(
                 "-f",
                 "lavfi",
                 "-i",
-                f"anullsrc=r={sample_rate}:cl=mono",
+                f"anullsrc=r={sample_rate}:cl={ch_label}",
                 "-t",
                 f"{pause_ms / 1000:.3f}",
                 str(sil),
@@ -353,8 +306,7 @@ async def build(
             str(qscale),
             str(output_path),
         )
-        # 保留分段 wav，供出片字幕對齊真實時長（勿均估）
-        segs = output_path.parent / "segs_v2"
+        segs = output_path.parent / segs_name
         if segs.exists():
             shutil.rmtree(segs)
         segs.mkdir(parents=True, exist_ok=True)
@@ -376,7 +328,6 @@ def main() -> None:
         default=None,
         help="TTS 設定（預設 ops/template/WEEK/tts.config.json）",
     )
-    # None＝未在 CLI 指定 → 走 config／env；空字串勿當覆寫
     ap.add_argument("--voice", default=None)
     ap.add_argument("--rate", default=None)
     ap.add_argument("--pitch", default=None)
@@ -388,6 +339,8 @@ def main() -> None:
         config_path=args.config,
     )
     retry_pitch = str(cfg.get("retry_pitch") or "").strip()
+    if not retry_pitch:
+        raise RuntimeError("tts.config.json retry_pitch 空白")
     cfg_path = args.config or _TTS_CONFIG
     try:
         cfg_rel = str(cfg_path.resolve().relative_to(_OUT))

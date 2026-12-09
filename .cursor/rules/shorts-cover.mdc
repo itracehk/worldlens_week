@@ -17,7 +17,7 @@ alwaysApply: false
 
 
 - **歌詞拉丁整詞（硬）：** `AI`／`Meta`／全形 `ＡＩ`／重音專名（`Botín`）等**禁止拆行**（`make_yt_video` 全形→半形＋拉丁含 À-ÿ＋整詞 wrap）；禁「Ａ＼Ｉ」「Botí＼n」
-- **TTS 多音（硬｜只改念、不改字幕）：** `ops/template/WEEK/tts_chunks.py` — **執行長**行＝xíng（→`执行掌`）；**銀行／大行／投行／行長**行＝háng（→`银航`／`大航`／`投航`／`航掌`）；**聯姻**→`联姻`；寫稿人名／行名仍用〔Botín〕〔桑坦德銀行〕
+- **TTS（硬）：** `tts_chunks.py` **念講稿原文**（禁詞對表／禁 `顯示|念法`／禁 regex 替換）；多音靠稿面正字與斷句；停頓＝`tts.config.json`
 - **圓框 icon 取材：** **人**＝wiki／AI 大頭照（禁 identicon／錯人）；**事物**＝公開符號
 - **自有肖像庫（硬｜2026-11-17）：** 凡下載（Commons／Wiki）或製作（OpenArt／自備）的大頭＝資產。入庫 `ops/assets/portraits/<slug>/`＋`INDEX.md`（META 註 **下載｜製作**＋授權）；同人再出片**只重用庫**（`portrait_library_slug.txt`），**禁止**重複下載／重跑 OpenArt
 - **YouTube 對外縮圖：** 本機 `goods/week/<slug>/deliver/thumb.jpg`（圓框＋大字）可直接上；**臉熟熱人**跟黃仁勳閃辭流程＝**不做多餘 Studio AI**（流量 vs 封面未測清）。抽象／事為主才 **優先 Studio AI 白送**。若用 AI：備份 `runs/download_from_youtube_studio/<slug>/`（管理庫）→ 該集 `deliver/thumb.jpg`＋`THUMB_NOTE.txt`

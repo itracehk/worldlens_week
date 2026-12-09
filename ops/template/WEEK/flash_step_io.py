@@ -78,7 +78,7 @@ _DEPS_WRITE_AI = [
 
 _DEPS_M01 = [
     "Edge TTS（run_episode / tts_chunks.py）",
-    "ops/template/WEEK/prompts/讀音分割prompt.md｜多音字替換規則",
+    "ops/template/WEEK/prompts/讀音分割prompt.md｜切段／停頓",
     "ops/template/WEEK/tts_chunks.py",
     ".cursor/rules/shorts-cover.mdc｜歌詞字級／禁拆拉丁（製片規範）",
 ]
@@ -549,7 +549,7 @@ STEP_IO: dict[str, dict[str, Any]] = {
         ],
         "deps": [
             "Edge TTS（run_episode / tts_chunks.py）",
-            "ops/template/WEEK/prompts/讀音分割prompt.md｜多音字替換規則",
+            "ops/template/WEEK/prompts/讀音分割prompt.md｜切段／停頓",
             "ops/template/WEEK/tts_chunks.py",
             ".cursor/rules/shorts-cover.mdc｜歌詞字級／禁拆拉丁（製片規範）",
             "week_shot_audio_worker.py（分鏡口播）",

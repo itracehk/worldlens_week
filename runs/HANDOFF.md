@@ -9,11 +9,35 @@
 ## 下一 chat｜複製開場
 
 ```
-讀 runs/HANDOFF.md｜廢 DEPLOY｜僅 GitHub（2026-12-09）。
-Mini：`git -C ~/worldlens_week pull` + `git -C ~/worldlens_flash_goods_text pull`；goods→goods_text symlink
-MBP：G02 push｜G01 goods_text push｜O26／DEPLOY 已退休（禁用）
-Mini 驗：`cd ~/worldlens_week && ./weekMaker.sh --lan`
+讀 runs/HANDOFF.md｜本收口 歌詞整詞（2026-12-09_1724）。
+chatlogs/2026-12-09_1724_歌詞整詞.md｜thinkings/2026-12-09_1724_歌詞整詞.md
+整詞／TTS 口徑：lyrics_keep_phrases.txt 只 keep｜TTS 念原文｜禁 |念法／regex 表
+工人：ops/template/WEEK/lyrics_keep_phrases.py｜tts.config.json（pause/audio/retry）
+分支 cursor/tts-lyrics-keep-markup｜未 commit：make_yt_video／tts_chunks／keep／assets／prompts
+下一動：點名 slug 重錄 TTS 或 --vertical 驗聽感；要 sync flash 整詞 → cp ops/assets/lyrics_keep_phrases.txt
 ```
+
+## 本 chat｜收口（歌詞整詞｜2026-12-09 17:24）
+
+| 項 | 內容 |
+|---|---|
+| **問答** | `chatlogs/2026-12-09_1724_歌詞整詞.md` |
+| **策略** | `thinkings/2026-12-09_1724_歌詞整詞.md` |
+| **落地** | 單檔整詞 loader；flash 型 tts.config；廢 TTS 表／regex；規則與讀音 prompt 對齊 |
+| **口徑** | 禁 py hardcode keep；禁 pronounce_table；多音靠稿面正字 |
+
+**下一動：** 指定集重跑 TTS／出片聽測；必要時 cp flash 整詞正本。
+
+## 本 chat｜收口（GitHub同步｜2026-12-09 17:06）
+
+| 項 | 內容 |
+|---|---|
+| **問答** | `chatlogs/2026-12-09_1706_GitHub同步.md` |
+| **策略** | `thinkings/2026-12-09_1706_GitHub同步.md` |
+| **落地** | G01 goods_text；廢 docs 鏡像／O26／DEPLOY；Mini SSH key＋pull；weekMaker 不開 Opera；Mini `--lan` OK |
+| **口徑** | 推 Mini＝G02+G1 git only；禁 worldlens_week_DEPLOY |
+
+**下一動：** 人眼驗 Mini LIFECYCLE；若要合 main／PR 另開口令。
 
 ## 本 chat｜收口（O26推Mini｜2026-12-09 09:42）
 

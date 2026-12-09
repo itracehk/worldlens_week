@@ -151,7 +151,7 @@ def pad_cjk_latin_boundaries(text: str, cfg: dict[str, Any] | None = None) -> st
 def strip_keep_markup(text: str, cfg: dict[str, Any] | None = None) -> tuple[str, list[str]]:
     """〔名詞〕→ 顯示／口播去括號；回傳 (plain, 括內詞列表)。
 
-    括內詞列表僅供除錯／相容；歌詞整詞權威＝lyrics.config.json → keep_phrases
+    括內詞列表僅供除錯／相容；歌詞整詞權威＝ops/assets/lyrics_keep_phrases.txt
    （make_yt_video 不把本列表當 keep）。規則只認 keep_markup.config.json。
     """
     c = _compiled(cfg)

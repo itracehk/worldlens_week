@@ -135,7 +135,7 @@ def main() -> None:
     pronunciation = (
         "**TTS 切段（硬）**\n\n"
         + pronunciation
-        + "\n\n- **工人：** `tts_chunks.py`（意群 `|毫秒`、多音替換、`#` 註解行略過）\n"
+        + "\n\n- **工人：** `tts_chunks.py`（意群、停頓＝`tts.config.json`；`#` 註解略過）\n"
         + "- **錄音口令：** 快訊錄音（M01）→ 見 `錄音prompt.md`"
     )
 
