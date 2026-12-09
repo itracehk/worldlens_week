@@ -78,6 +78,7 @@ _ALLOWED_FLASH_PY = frozenset(
         "week_storyboard_cmd.py",
         "week_shot_audio_worker.py",
         "week_capcut_worker.py",
+        "week_compose_keywords_render.py",
         "flash_part_archive.py",
         "flash_external_ai_import.py",
         "flash_product_discard.py",
@@ -301,11 +302,20 @@ def _ui_patch_from_cli(cli: str, slug: str) -> dict[str, Any] | None:
         shot = int(m.group(1))
     kind = ""
     # 全鏡 --render-shots（無單鏡 id）→ *_all｜Maker 逐鏡補 video／audio
+    if "week_compose_keywords_render" in cli and "--all-shots" in cli:
+        return {"slug": slug, "shot_id": 0, "kind": "keywords_all"}
     if "week_capcut_worker" in cli and "--render-shots" in cli and shot < 1:
         return {"slug": slug, "shot_id": 0, "kind": "video_all"}
     if "week_shot_audio_worker" in cli and "--render-shots" in cli and shot < 1:
         return {"slug": slug, "shot_id": 0, "kind": "audio_all"}
-    if "week_capcut_worker" in cli and shot > 0:
+    if "week_compose_keywords_render" in cli:
+        m_kw = re.search(r"--shot\s+(\d+)", cli)
+        if m_kw:
+            shot = int(m_kw.group(1))
+            kind = "keywords"
+    if not kind and "week_capcut_worker" in cli and "--render-shots-keywords" in cli:
+        return {"slug": slug, "shot_id": 0, "kind": "keywords_all"}
+    if not kind and "week_capcut_worker" in cli and shot > 0:
         kind = "video"
     elif "week_shot_audio_worker" in cli and shot > 0:
         kind = "audio"

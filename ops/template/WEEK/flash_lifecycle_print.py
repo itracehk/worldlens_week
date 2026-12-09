@@ -95,6 +95,7 @@ from flash_product_id import (  # noqa: E402
     publish_channel_preview,
     cli_m10_video,
     cli_week_capcut,
+    cli_week_keywords_render,
     cli_week_shot_audio,
     cli_portrait_intake,
     cli_produce_pass,
@@ -843,6 +844,7 @@ def _build_produce_kit(
         "cli_shot_audio_render_shots": cli_week_shot_audio(slug, "--render-shots"),
         "cli_shot_audio_merge_shots": cli_week_shot_audio(slug, "--merge-shots"),
         "cli_capcut_render_shots": cli_week_capcut(slug, "--render-shots"),
+        "cli_keywords_render_shots": cli_week_keywords_render(slug, "--all-shots"),
         "cli_capcut_merge_shots": cli_week_capcut(slug, "--merge-shots"),
         "cli_capcut_preview_3s": cli_week_capcut(
             slug, "--preview-sec", "3", "--compose-overlays"
@@ -2787,6 +2789,7 @@ def _plate_cli_for_shot(slug: str, shot_id: int) -> tuple[str, str, str]:
 def _enrich_flow_shots(run: Path, slug: str, kit: dict[str, Any]) -> list[dict[str, Any]]:
     from flash_shot_pieces import (  # noqa: WPS433
         piece_compose_preview,
+        piece_dir,
         piece_plate_path,
         piece_shot_pictures,
         piece_video_inputs,
@@ -2851,6 +2854,16 @@ def _enrich_flow_shots(run: Path, slug: str, kit: dict[str, Any]) -> list[dict[s
             span = nm.get("chunk_span")
         nn = f"{sid:02d}"
         expect_plate = f"{goods_rel}/deliver/shot_pieces/shot_{nn}/plate.png"
+        layout_ok = (
+            (piece_dir(run, sid) / "plate_layout.v1.json").is_file()
+            if run.is_dir()
+            else False
+        )
+        kw_mp4 = piece_dir(run, sid) / "movie_keywords.mp4" if run.is_dir() else None
+        has_kw_mp4 = bool(
+            kw_mp4 and kw_mp4.is_file() and kw_mp4.stat().st_size > 500
+        )
+        kw_rel = _out_rel(kw_mp4) if has_kw_mp4 and kw_mp4 else ""
         rows.append(
             {
                 **base,
@@ -2914,6 +2927,10 @@ def _enrich_flow_shots(run: Path, slug: str, kit: dict[str, Any]) -> list[dict[s
                 ).strip(),
                 "cli_audio": cli_week_shot_audio(slug, "--render-shot", str(sid)),
                 "cli_video": cli_week_capcut(slug, "--render-shot", str(sid)),
+                "cli_keywords": cli_week_keywords_render(slug, "--shot", str(sid)),
+                "has_plate_layout": layout_ok,
+                "has_keywords_mp4": has_kw_mp4,
+                "keywords_video_relpath": kw_rel,
                 **(
                     lambda pl: {
                         "cli_plates": pl[0],
@@ -3182,7 +3199,14 @@ def _produce_shots_flow_html(kit: dict[str, Any], *, wip_locked: bool = False) -
         audio_rel = str(sh.get("audio_relpath") or "").strip()
         video_rel = str(sh.get("video_relpath") or "").strip()
         audio_href = _canon_media_href(audio_rel) if sh.get("has_mp3") else ""
-        video_href = _canon_media_href(video_rel) if sh.get("has_mp4") else ""
+        kw_rel = str(sh.get("keywords_video_relpath") or "").strip()
+        if not kw_rel and goods:
+            kw_rel = f"{goods}/deliver/shot_pieces/shot_{nn}/movie_keywords.mp4"
+        if sh.get("has_keywords_mp4") and kw_rel and (OUT / kw_rel).is_file():
+            video_href = _canon_media_href(kw_rel)
+            video_rel = kw_rel
+        else:
+            video_href = _canon_media_href(video_rel) if sh.get("has_mp4") else ""
         title_bit = str(sh.get("shot_yt_title") or "").strip()
         desc_bit = str(sh.get("shot_yt_desc") or "").strip()
         title_rel = str(sh.get("yt_title_rel") or "").strip()
@@ -3279,7 +3303,9 @@ def _produce_shots_flow_html(kit: dict[str, Any], *, wip_locked: bool = False) -
                 f'src="{html.escape(video_href, quote=True)}"></video>'
             )
         else:
-            video_html = '<div class="prod-shot-media-miss">尚無 movie.mp4</div>'
+            video_html = (
+                '<div class="prod-shot-media-miss">尚無 movie_keywords.mp4／movie.mp4</div>'
+            )
         narr_btns = "".join(
             [
                 _prod_tbtn(
@@ -3324,11 +3350,30 @@ def _produce_shots_flow_html(kit: dict[str, Any], *, wip_locked: bool = False) -
                 ),
             ]
         )
-        movie_btns = _prod_tbtn(
+        need_layout_for_kw = not bool(sh.get("has_plate_layout"))
+        kw_dis = wip_locked or need_mp3_for_video or need_layout_for_kw
+        kw_tip = (
+            f"鏡 {nn}｜先有 plate_layout.v1.json"
+            if need_layout_for_kw
+            else (
+                f"鏡 {nn}｜先有 audio.mp3"
+                if need_mp3_for_video
+                else f"鏡 {nn}｜layout→movie_keywords（不需 plate.png）"
+            )
+        )
+        keywords_btns = _prod_tbtn(
+            "keywords-shot",
+            "t-cmd",
+            "③關鍵字｜M11",
+            f"{kw_tip}｜代號 M11｜$0 ffmpeg",
+            disabled=kw_dis,
+            shot_id=sid,
+        )
+        movie_btns = keywords_btns + _prod_tbtn(
             "capcut-shot",
             "t-cmd",
             "③錄像｜M10",
-            f"{vid_tip}｜代號 M10｜Plan B 可手丟 shot.mp4／CapCut 蓋 yt_upload",
+            f"{vid_tip}｜代號 M10｜要 plate.png｜Plan B 可手丟 shot.mp4",
             disabled=vid_dis,
             shot_id=sid,
         )
@@ -3545,10 +3590,17 @@ def _produce_buttons_html(
                         disabled=wip_locked,
                     ),
                     _prod_tbtn(
+                        "keywords-all",
+                        "t-cmd",
+                        "渲·全鏡關鍵字",
+                        "M11 --all-shots｜layout→movie_keywords（不需 plate.png）",
+                        disabled=wip_locked,
+                    ),
+                    _prod_tbtn(
                         "capcut-all",
                         "t-audio",
                         "渲·全鏡影片",
-                        "③M10 --render-shots｜ffmpeg｜手丟 shot.mp4 可跳過",
+                        "③M10 --render-shots｜要 plate｜手丟 shot.mp4 可跳過",
                         disabled=wip_locked,
                     ),
                     _prod_grp("④併軌・審片・手剪"),
@@ -5036,6 +5088,10 @@ _TOPIC_UI_JS = r"""
     const s = String(cli || '');
     if (/flash_plates_run|flash_vertex_plates|flash_storyboard_openart/.test(s)) return 'L38';
     if (/week_plate_layout/.test(s)) return 'L38';
+    if (/week_compose_keywords_render/.test(s)) return 'M11';
+    if (/week_capcut_worker/.test(s) && /--render-shot-keywords|--render-shots-keywords/.test(s)) {
+      return 'M11';
+    }
     if (/week_capcut_worker/.test(s)) return 'M10';
     if (/week_shot_audio_worker/.test(s)) return 'M01';
     if (/flash_write_ai_run/.test(s)) {
@@ -5131,8 +5187,9 @@ _TOPIC_UI_JS = r"""
   }
   window.__lcPatchShot = function(slug, shotId, kind) {
     const k = String(kind || '');
-    if (k === 'video_all' || k === 'audio_all' || k === 'plate_all') {
-      patchWorkshopAllShotPieces(slug, k.replace(/_all$/, ''));
+    if (k === 'video_all' || k === 'audio_all' || k === 'plate_all' || k === 'keywords_all') {
+      const baseKind = k === 'keywords_all' ? 'keywords' : k.replace(/_all$/, '');
+      patchWorkshopAllShotPieces(slug, baseKind);
       return;
     }
     patchWorkshopShotPiece(slug, shotId, kind);
@@ -5168,7 +5225,8 @@ _TOPIC_UI_JS = r"""
     if (!slug || sid < 1) return;
     const nn = String(sid).padStart(2, '0');
     const base = 'goods/week/' + slug + '/deliver/shot_pieces/shot_' + nn + '/';
-    const file = kind === 'video' ? 'movie.mp4' : (kind === 'audio' ? 'audio.mp3' : 'plate.png');
+    const file = kind === 'keywords' ? 'movie_keywords.mp4'
+      : (kind === 'video' ? 'movie.mp4' : (kind === 'audio' ? 'audio.mp3' : 'plate.png'));
     const rel = base + file;
     const href = '/' + rel;
     const kit = prodKits[slug];
@@ -5176,6 +5234,10 @@ _TOPIC_UI_JS = r"""
       const fs = kit.flow_shots.find(s => Number(s.id) === sid);
       if (fs) {
         if (kind === 'video') { fs.has_mp4 = true; fs.video_relpath = rel; }
+        if (kind === 'keywords') {
+          fs.has_keywords_mp4 = true;
+          fs.keywords_video_relpath = rel;
+        }
         if (kind === 'audio') { fs.has_mp3 = true; fs.audio_relpath = rel; }
         if (kind === 'plate') {
           fs.has_frame = true; fs.frame_relpath = rel; fs.frame_href = href;
@@ -5189,7 +5251,7 @@ _TOPIC_UI_JS = r"""
     roots.forEach(root => {
       const card = root.querySelector('.prod-shot-card[data-shot-id="' + sid + '"]');
       if (!card) return;
-      if (kind === 'video') {
+      if (kind === 'video' || kind === 'keywords') {
         const cols = card.querySelectorAll('.prod-shot-col');
         const vcol = cols.length ? cols[cols.length - 1] : null;
         if (!vcol) return;
@@ -5760,7 +5822,7 @@ _TOPIC_UI_JS = r"""
     const nn = shotN > 0 ? String(shotN).padStart(2, '0') : '';
     const piece = 'goods/week/' + slug + '/deliver/shot_pieces/shot_' + nn;
     const fs = (shotN > 0 && kit) ? (flowShot(kit, shotN) || {}) : {};
-    const freeHint = (code === 'M01' || code === 'M10')
+    const freeHint = (code === 'M01' || code === 'M10' || code === 'M11')
       ? '｜$0｜可手備輸入後再跑／或手丟輸出檔跳過'
       : '';
 
@@ -6009,7 +6071,7 @@ _TOPIC_UI_JS = r"""
     outputs.forEach(function (x) {
       out.push('· ' + String(x).replace(/<slug>/g, slug));
     });
-    if (code === 'M01' || code === 'M10') {
+    if (code === 'M01' || code === 'M10' || code === 'M11') {
       out.push('Plan B：可手替／手丟上列路徑後再按確定｜或跳過本 CLI 直接備好輸出檔');
     }
     return out;
@@ -6448,6 +6510,14 @@ _TOPIC_UI_JS = r"""
     let cli = (sh && sh.cli_render) || '';
     if (!cli && kit && kit.cli_capcut_render_shots) {
       cli = kit.cli_capcut_render_shots.replace('--render-shots', '--render-shot ' + shotId);
+    }
+    return cli || '';
+  }
+  function cliForShotKeywords(kit, shotId) {
+    const fs = flowShot(kit, shotId);
+    let cli = (fs && fs.cli_keywords) || '';
+    if (!cli && kit && kit.cli_keywords_render_shots) {
+      cli = kit.cli_keywords_render_shots.replace('--all-shots', '--shot ' + shotId);
     }
     return cli || '';
   }
@@ -6967,7 +7037,8 @@ _TOPIC_UI_JS = r"""
         'portrait-public', 'audio-make', 'audio-all', 'audio-pick', 'audio-merge',
         'audio-shot', 'openart-shot', 'plates-shot', 'plates-all',
         'produce-chain', 'video-make',
-        'capcut-all', 'capcut-pick', 'capcut-merge', 'capcut-shot', 'manual-publish',
+        'capcut-all', 'capcut-pick', 'capcut-merge', 'capcut-shot',
+        'keywords-all', 'keywords-shot', 'manual-publish',
       ]);
       if (
         pbtn.disabled
@@ -7013,31 +7084,43 @@ _TOPIC_UI_JS = r"""
         ));
         return;
       }
-      if (act === 'audio-shot' || act === 'capcut-shot') {
+      if (act === 'audio-shot' || act === 'capcut-shot' || act === 'keywords-shot') {
         if (!shotId) return;
         const nn = String(shotId).padStart(2, '0');
         const cli = act === 'capcut-shot'
           ? cliForShotVideo(kit, shotId)
-          : cliForShotAudio(kit, shotId);
+          : (act === 'keywords-shot'
+            ? cliForShotKeywords(kit, shotId)
+            : cliForShotAudio(kit, shotId));
         if (!cli) return;
-        const worker = act === 'capcut-shot' ? 'M10' : 'M01';
-          const fs = flowShot(kit, shotId);
-          const extra = act === 'capcut-shot'
+        const fs = flowShot(kit, shotId);
+        const extra = act === 'keywords-shot'
+          ? [
+            (fs && fs.has_plate_layout)
+              ? '輸入：plate_layout.v1.json＋audio.mp3｜免 plate.png｜$0'
+              : '尚無 plate_layout.v1.json｜先 L38／手放 layout',
+            (fs && fs.has_mp3) ? '' : '尚無 mp3｜先①口播或手丟 audio.mp3',
+          ].filter(Boolean)
+          : (act === 'capcut-shot'
             ? [
               (fs && fs.has_mp3)
-                ? '提示：下方【輸入／輸出】列全路徑｜可手備後再跑｜$0'
-                : '尚無本鏡 mp3｜先①口播或手丟 audio.mp3｜見下方【輸入】',
+                ? '提示：要 plate.png｜見下方【輸入】｜$0'
+                : '尚無本鏡 mp3｜先①口播或手丟 audio.mp3',
             ]
             : [
               '提示：下方【輸入／輸出】列全路徑｜可手備 narration／memo 後再 TTS｜$0',
-            ];
-          offerO25ExecConfirm(o25ExecOpts(
+            ]);
+        const actLab = act === 'keywords-shot' ? '關鍵字｜M11'
+          : (act === 'capcut-shot' ? '錄像｜M10' : '口播｜M01');
+        offerO25ExecConfirm(o25ExecOpts(
           slug,
           kit,
           cli,
-          '確認 鏡 ' + nn + (act === 'capcut-shot' ? '｜錄像｜M10' : '｜口播｜M01'),
+          '確認 鏡 ' + nn + '｜' + actLab,
           extra.concat([
-            '覆寫前 archive｜全鏡審過再【併成YT成片】（或 CapCut 蓋 yt_upload）。',
+            act === 'keywords-shot'
+              ? '輸出 movie_keywords.mp4（與 M10 movie.mp4 並存）｜覆寫前 archive。'
+              : '覆寫前 archive｜全鏡審過再【併成YT成片】（或 CapCut 蓋 yt_upload）。',
           ])
         ));
         return;
@@ -7189,6 +7272,24 @@ _TOPIC_UI_JS = r"""
         }
         if (vLinks.childNodes.length) vidBody.appendChild(vLinks);
         const vidActs = mkSrcActions();
+        const cliKw = (desk.sh && desk.sh.cli_keywords) || cliForShotKeywords(kit, shotId);
+        if (!wipLock && cliKw && fs.has_plate_layout && fs.has_mp3) {
+          vidActs.appendChild(mkO25ExecRow(
+            '③｜M11',
+            '③關鍵字',
+            o25ExecOpts(
+              slug, kit, cliKw, '確認 鏡 ' + nn + '｜關鍵字', [
+                '代號：M11',
+                '輸出 movie_keywords.mp4（layout 動畫｜免 plate.png）。',
+              ]
+            )
+          ));
+        } else if (!wipLock && cliKw && (!fs.has_plate_layout || !fs.has_mp3)) {
+          const missKw = document.createElement('p');
+          missKw.className = 'lc-exec-hint';
+          missKw.textContent = 'M11 鎖：要 plate_layout.v1.json＋audio.mp3。';
+          vidBody.appendChild(missKw);
+        }
         if (!wipLock && cliV && desk.sh && desk.sh.has_mp3) {
           vidActs.appendChild(mkO25ExecRow(
             '③｜M10',
@@ -7196,8 +7297,7 @@ _TOPIC_UI_JS = r"""
             o25ExecOpts(
               slug, kit, cliV, '確認 鏡 ' + nn + '｜錄像', [
                 '代號：M10',
-                '輸出 movie.mp4（內嵌本鏡口播＋字幕）。',
-                '畫面不對＝先改 compose／RES。',
+                '輸出 movie.mp4（plate＋compose｜要 plate.png）。',
               ]
             )
           ));
@@ -7564,6 +7664,25 @@ _TOPIC_UI_JS = r"""
             }
           });
         }
+        openPanel();
+        return;
+      } else if (act === 'keywords-all') {
+        titleEl.textContent = kitDisplayTitle(kit, slug) + '｜渲全鏡關鍵字（M11）';
+        setPanelPlainText([
+          '【渲·全鏡關鍵字｜M11｜$0 ffmpeg】',
+          '等同逐鏡按③關鍵字｜M11；本鈕＝--all-shots',
+          '每鏡輸入：plate_layout.v1.json＋audio.mp3（免 plate.png）',
+          '每鏡輸出：deliver/shot_pieces/shot_NN/movie_keywords.mp4',
+          '工人：week_compose_keywords_render.py --all-shots',
+        ].join('\n'));
+        cmdsEl.classList.remove('hidden');
+        cmdsEl.appendChild(mkCopy('CLI｜--all-shots', kit.cli_keywords_render_shots));
+        cmdsEl.appendChild(mkO25ExecRow('本機', '渲全鏡關鍵字', o25ExecOpts(
+          slug, kit, kit.cli_keywords_render_shots, '確認 M11 全鏡關鍵字', [
+            '版面正本：plate_layout.config.json',
+            '與 M10 movie.mp4 並存｜覆寫前 archive',
+          ]
+        )));
         openPanel();
         return;
       } else if (act === 'capcut-all' || act === 'capcut-merge' || act === 'capcut-pick') {

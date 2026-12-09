@@ -164,6 +164,18 @@ def main() -> int:
         help="單鏡 → deliver/storyboard_shots/shot_NN.mp4",
     )
     ap.add_argument(
+        "--render-shot-keywords",
+        type=int,
+        metavar="N",
+        default=0,
+        help="單鏡 keywords 旁路 → shot_pieces/shot_NN/movie_keywords.mp4（不覆寫 movie.mp4）",
+    )
+    ap.add_argument(
+        "--render-shots-keywords",
+        action="store_true",
+        help="全鏡 keywords 旁路（各鏡須有 keywords[] 或 plate_layout）",
+    )
+    ap.add_argument(
         "--merge-shots",
         action="store_true",
         help="審核後合併 storyboard_shots → deliver/yt_upload.mp4",
@@ -218,13 +230,16 @@ def main() -> int:
     if (
         not args.render
         and not args.render_shots
-        and not args.render_shot
+        and         not args.render_shot
+        and not args.render_shot_keywords
+        and not args.render_shots_keywords
         and not args.merge_shots
         and not args.render_full
         and args.preview_sec <= 0
     ):
         ap.error(
             "需要 --plan、--preview-sec、--render-shots、--render-shot N、"
+            "--render-shot-keywords N、--render-shots-keywords、"
             "--merge-shots 或 --render-full"
         )
 
@@ -304,6 +319,35 @@ def main() -> int:
         _ken_burns_enabled,
         render_week_memo,
     )
+
+    if args.render_shot_keywords > 0 or args.render_shots_keywords:
+        from week_compose_keywords_render import render_compose_shot_keywords  # noqa: WPS433
+
+        if args.render_shots_keywords:
+            from flash_shot_pieces import list_piece_shot_ids  # noqa: WPS433
+
+            last: Path | None = None
+            for sid in list_piece_shot_ids(run):
+                try:
+                    last = render_compose_shot_keywords(run, sid)
+                except SystemExit as e:
+                    print(str(e), file=sys.stderr)
+            out = last or run
+            mode = "week_compose_keywords_shots"
+            last = "render_shots_keywords"
+        else:
+            out = render_compose_shot_keywords(run, args.render_shot_keywords)
+            mode = f"week_compose_keywords_shot_{args.render_shot_keywords:02d}"
+            last = "render_shot_keywords"
+        manifest = {
+            **capcut_plan(run),
+            "last_action": last,
+            "render_mode": mode,
+            "output_mp4": _rel(out) if out else "",
+        }
+        _write_manifest(run, manifest)
+        print(f"wrote {_rel(out)}")
+        return 0
 
     compose_json = run / "deliver" / "storyboard_compose.v1.json"
     if compose_json.is_file():

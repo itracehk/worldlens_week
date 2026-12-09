@@ -612,6 +612,37 @@ STEP_IO: dict[str, dict[str, Any]] = {
             "--run goods/week/<slug> --merge-shots｜或手覆蓋 yt_upload.mp4"
         ),
     },
+    "M11": {
+        "cmd": "M11",
+        "title": "關鍵字動畫錄像（layout｜不需 plate.png）",
+        "inputs": [
+            "逐鏡：plate_layout.v1.json＋audio.mp3（＋compose 可選）",
+            "版面：ops/template/WEEK/plate_layout.config.json",
+        ],
+        "outputs": [
+            "deliver/shot_pieces/shot_NN/movie_keywords.mp4（含口播＋keywords 動畫）",
+        ],
+        "deps": ["week_compose_keywords_render.py", "ffmpeg"],
+        "prompts_affecting": [
+            "ops/template/WEEK/prompts/分鏡合成機械軸.md",
+            "ops/template/WEEK/plate_layout.config.json",
+        ],
+        "when": [
+            "有 layout＋口播，要程式關鍵字動畫出片（旁路 M10／免 plate.png）",
+        ],
+        "how": [
+            "Maker workshop ③關鍵字｜M11（鏡旁或全鏡）",
+            "與 M10 movie.mp4 並存；併 YT 仍用 M10 鏡 mp4 或手剪",
+        ],
+        "cli": (
+            'OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/week_compose_keywords_render.py '
+            "--run goods/week/<slug> --all-shots"
+        ),
+        "alt": (
+            'OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/week_capcut_worker.py '
+            "--run goods/week/<slug> --render-shots-keywords"
+        ),
+    },
     "K07": {
         "title": "（廢）成片過",
         "inputs": ["—"],
@@ -765,6 +796,10 @@ def _cli_cmd_name(cli: str) -> str:
         return "L38"
     if "week_plate_layout" in s:
         return "L38"
+    if "week_compose_keywords_render" in s:
+        return "M11"
+    if "week_capcut_worker" in s and "render-shot-keywords" in s:
+        return "M11"
     if "week_capcut_worker" in s:
         return "M10"
     if "week_shot_audio_worker" in s:

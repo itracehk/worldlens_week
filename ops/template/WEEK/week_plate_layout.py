@@ -65,13 +65,54 @@ _FALLBACK = {
         "bullet_gap": 4,
         "after_title_gap": 6,
         "after_bullets_gap": 10,
+        "title_y": 40,
+        "content_pad_bottom": 16,
+        "chart": {
+            "card_pad": 12,
+            "card_radius": 24,
+            "card_outline_w": 2,
+            "inner_pad": 8,
+            "top_pad": 28,
+            "min_h": 120,
+            "min_block_h": 160,
+        },
+        "keywords": {
+            "title_after_gap": 10,
+            "bullet_after_gap": 8,
+            "chart_card_extra_w": 24,
+            "chart_before_gap": 20,
+            "chart_min_h": 220,
+            "chart_min_h_no_card": 200,
+            "bar_stack_top_pad": 28,
+            "footer_y_offset": 8,
+            "text_overlay_pad": 4,
+            "text_overlay_min_h": 32,
+            "inner_w_trim": 16,
+        },
         "bars": {
             "row_h_min": 64,
             "row_h_max": 96,
             "bar_h": 36,
-            "note_col_w": 240,
-            "label_col_frac": 0.3,
             "gap": 16,
+            "note_col_w": 240,
+            "note_col_frac_max": 0.28,
+            "left_col_frac_min": 0.58,
+            "label_col_frac": 0.3,
+            "label_col_frac_max": 0.42,
+            "label_col_frac_min": 0.22,
+            "label_budget_frac": 0.38,
+            "label_pad": 12,
+            "note_pad": 8,
+            "bar_min_w": 72,
+            "bar_min_w_plate": 120,
+            "fill_min_w": 8,
+            "bar_radius": 10,
+            "row_pad_y": 12,
+            "row_inner_pad": 8,
+            "label_line_h": 46,
+            "note_line_h": 40,
+            "label_lines_max": 2,
+            "note_lines_max": 2,
         },
         "two_col": {"label_line_h": 52, "note_line_h": 46},
         "steps": {"label_line_h": 52, "note_line_h": 46},
@@ -122,10 +163,79 @@ def load_plate_config() -> dict[str, Any]:
             out["fonts"]["candidates"] = fs["candidates"]
     if isinstance(raw.get("layout"), dict):
         lay = raw["layout"]
-        for sub in ("bars", "two_col", "steps"):
+        for sub in ("bars", "two_col", "steps", "chart", "keywords"):
             if isinstance(lay.get(sub), dict):
                 out["layout"].setdefault(sub, {}).update(lay[sub])
     return out
+
+
+def bar_column_widths(
+    inner_w: int,
+    bars_cfg: dict[str, Any] | None = None,
+    *,
+    label: str = "",
+    note: str = "",
+    font_label: ImageFont.ImageFont | None = None,
+    font_note: ImageFont.ImageFont | None = None,
+    plate_static: bool = False,
+) -> dict[str, int]:
+    """長條三欄寬度（layout.bars｜正本 plate_layout.config.json）。"""
+    bars_cfg = bars_cfg if bars_cfg is not None else (_cfg_layout().get("bars") or {})
+    gap = int(bars_cfg.get("gap") or 16)
+    note_frac_max = float(bars_cfg.get("note_col_frac_max") or 0.28)
+    left_frac_min = float(bars_cfg.get("left_col_frac_min") or 0.58)
+    label_col_frac = float(bars_cfg.get("label_col_frac") or 0.3)
+    label_frac_max = float(bars_cfg.get("label_col_frac_max") or 0.42)
+    label_frac_min = float(bars_cfg.get("label_col_frac_min") or 0.22)
+    label_budget_frac = float(bars_cfg.get("label_budget_frac") or 0.38)
+    label_pad = int(bars_cfg.get("label_pad") or 12)
+    note_pad = int(bars_cfg.get("note_pad") or 8)
+    bar_min = int(
+        bars_cfg.get("bar_min_w_plate" if plate_static else "bar_min_w") or (120 if plate_static else 72)
+    )
+
+    note_col_w = min(int(bars_cfg.get("note_col_w") or 260), int(inner_w * note_frac_max))
+    left_budget = max(int(inner_w * left_frac_min), inner_w - note_col_w - gap)
+
+    if plate_static or not (label and font_label):
+        label_col_w = int(left_budget * label_col_frac)
+        bar_max_w = max(bar_min, left_budget - label_col_w - gap)
+        return {
+            "gap": gap,
+            "label_col_w": label_col_w,
+            "bar_max_w": bar_max_w,
+            "note_col_w": note_col_w,
+            "left_budget": left_budget,
+        }
+
+    probe = ImageDraw.Draw(Image.new("RGB", (8, 8)))
+    label_max_w = int(left_budget * max(label_budget_frac, label_col_frac))
+    label_lines_max = int(bars_cfg.get("label_lines_max") or 2)
+    note_lines_max = int(bars_cfg.get("note_lines_max") or 2)
+    label_lines = _wrap(probe, label, font_label, label_max_w)[:label_lines_max]
+    label_need = max(
+        (int(probe.textlength(ln, font=font_label)) for ln in label_lines),
+        default=0,
+    )
+    label_col_w = min(
+        int(left_budget * label_frac_max),
+        max(int(left_budget * label_frac_min), label_need + label_pad),
+    )
+    if note and font_note:
+        note_lines = _wrap(probe, note, font_note, note_col_w)[:note_lines_max]
+        if note_lines:
+            note_need = max(int(probe.textlength(ln, font=font_note)) for ln in note_lines) + note_pad
+            note_col_w = min(max(note_col_w, note_need), int(inner_w * note_frac_max))
+    bar_max_w = max(bar_min, left_budget - label_col_w - gap)
+    if label_col_w + gap + bar_max_w + gap + note_col_w > inner_w:
+        bar_max_w = max(bar_min, inner_w - label_col_w - note_col_w - gap * 2)
+    return {
+        "gap": gap,
+        "label_col_w": label_col_w,
+        "bar_max_w": bar_max_w,
+        "note_col_w": note_col_w,
+        "left_budget": left_budget,
+    }
 
 
 def _cfg_sizes() -> dict[str, int]:
@@ -290,14 +400,23 @@ def render_plate(layout: dict[str, Any]) -> Image.Image:
     margin_x = int(L.get("margin_x") or 80)
     safe_bottom = int(L.get("safe_bottom") or 100)
     footer_h = int(L.get("footer_h") or 44)
-    content_bottom = h - safe_bottom - footer_h - 16
+    content_pad_bottom = int(L.get("content_pad_bottom") or 16)
+    content_bottom = h - safe_bottom - footer_h - content_pad_bottom
     title_line_h = int(L.get("title_line_h") or 84)
     bullet_line_h = int(L.get("bullet_line_h") or 62)
     bullet_gap = int(L.get("bullet_gap") or 4)
     after_title_gap = int(L.get("after_title_gap") or 6)
     after_bullets_gap = int(L.get("after_bullets_gap") or 10)
+    chart_cfg = L.get("chart") or {}
+    card_pad = int(chart_cfg.get("card_pad") or 12)
+    card_radius = int(chart_cfg.get("card_radius") or 24)
+    card_outline_w = int(chart_cfg.get("card_outline_w") or 2)
+    chart_inner_pad = int(chart_cfg.get("inner_pad") or 8)
+    chart_top_pad = int(chart_cfg.get("top_pad") or 28)
+    chart_min_h = int(chart_cfg.get("min_h") or 120)
+    chart_min_block = int(chart_cfg.get("min_block_h") or 160)
 
-    y = 40
+    y = int(L.get("title_y") or 40)
     max_text_w = w - margin_x * 2
 
     for line in _wrap(draw, lay["title"], font_title, max_text_w)[:2]:
@@ -318,20 +437,20 @@ def render_plate(layout: dict[str, Any]) -> Image.Image:
     kind = chart["kind"]
     items = chart["items"]
     chart_top = y
-    chart_bottom = max(chart_top + 160, content_bottom)
-    chart_h = max(120, chart_bottom - chart_top)
-    card_right = w - margin_x + 12
+    chart_bottom = max(chart_top + chart_min_block, content_bottom)
+    chart_h = max(chart_min_h, chart_bottom - chart_top)
+    card_right = w - margin_x + card_pad
 
     if kind != "none" and items:
         draw.rounded_rectangle(
-            (margin_x - 12, chart_top - 12, card_right, chart_bottom),
-            radius=24,
+            (margin_x - card_pad, chart_top - card_pad, card_right, chart_bottom),
+            radius=card_radius,
             fill=colors["card"],
             outline=colors["card_outline"],
-            width=2,
+            width=card_outline_w,
         )
-        inner_left = margin_x + 8
-        inner_right = w - margin_x - 8
+        inner_left = margin_x + chart_inner_pad
+        inner_right = w - margin_x - chart_inner_pad
         inner_w = inner_right - inner_left
 
         if kind == "two_col":
@@ -387,28 +506,29 @@ def render_plate(layout: dict[str, Any]) -> Image.Image:
             row_h_min = int(bars_cfg.get("row_h_min") or 64)
             row_h_max = int(bars_cfg.get("row_h_max") or 96)
             row_h = max(row_h_min, min(row_h_max, (chart_h - 40) // max(len(items), 1)))
-            note_col_w = int(bars_cfg.get("note_col_w") or 240)
-            label_col_frac = float(bars_cfg.get("label_col_frac") or 0.3)
-            label_col_w = int(inner_w * label_col_frac)
-            gap = int(bars_cfg.get("gap") or 16)
             bar_h = int(bars_cfg.get("bar_h") or 36)
-            bar_max_w = max(120, inner_w - label_col_w - note_col_w - gap * 2)
+            bar_radius = int(bars_cfg.get("bar_radius") or 10)
+            cols = bar_column_widths(inner_w, bars_cfg, plate_static=True)
+            gap = cols["gap"]
+            label_col_w = cols["label_col_w"]
+            bar_max_w = cols["bar_max_w"]
+            note_col_w = cols["note_col_w"]
             bx0 = inner_left + label_col_w + gap
             note_x = bx0 + bar_max_w + gap
             for i, it in enumerate(items):
-                y0 = chart_top + 28 + i * row_h
+                y0 = chart_top + chart_top_pad + i * row_h
                 lab = _fit_text(draw, it["label"], font_label, label_col_w - 8)
                 draw.text((inner_left, y0), lab, font=font_label, fill=colors["ink"])
                 by = y0 + 8
                 bw = max(8, int(bar_max_w * it["value"]))
                 draw.rounded_rectangle(
                     (bx0, by, bx0 + bar_max_w, by + bar_h),
-                    radius=10,
+                    radius=bar_radius,
                     fill=colors["bar_track"],
                 )
                 draw.rounded_rectangle(
                     (bx0, by, bx0 + bw, by + bar_h),
-                    radius=10,
+                    radius=bar_radius,
                     fill=colors["bar"],
                 )
                 if it["note"]:

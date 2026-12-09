@@ -238,6 +238,17 @@ def cli_week_capcut(slug: str, *flags: str) -> str:
     return f"{base} {tail}".rstrip() if tail else base
 
 
+def cli_week_keywords_render(slug: str, *flags: str) -> str:
+    """匯報 M11｜plate_layout keywords 動畫（不依 plate.png）。"""
+    rel = run_rel(slug)
+    tail = " ".join(f for f in flags if f)
+    base = (
+        f"{out_root_prefix()} python3 ops/template/WEEK/week_compose_keywords_render.py "
+        f"--run {rel}"
+    )
+    return f"{base} {tail}".rstrip() if tail else base
+
+
 def cli_week_shot_audio(slug: str, *flags: str) -> str:
     """匯報 M01｜week_shot_audio_worker（分鏡口播／合併）。"""
     rel = run_rel(slug)
