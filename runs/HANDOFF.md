@@ -9,14 +9,36 @@
 ## 下一 chat｜複製開場
 
 ```
-讀 runs/HANDOFF.md｜本收口 肖像上載（2026-12-10_0234）。
-chatlogs/2026-12-10_0234_肖像上載.md｜thinkings/2026-12-10_0234_肖像上載.md
-分支：cursor/tts-lyrics-keep-markup @ f4e541d（Mini ~/worldlens_week 已 pull）
-集：2026-12-08_celeb-slot-host-7000a2｜YT DccvH3U9bbA public｜肖像/template 已退役
-Mini Maker：http://192.168.50.174:9038/week/LIFECYCLE.html｜SSH=MINI_2014（禁 172.16.0.2）
-本機未 commit：WEEK_CATALOG.json、CHANGES.jsonl、HANDOFF（庫路徑戳）
-下一動：新集 O25 確認 title_desc 非 draft｜M11／製片另口令｜合 base 人點名
+讀 runs/HANDOFF.md｜本收口 重製重傳（2026-12-10_1655）。
+chatlogs/2026-12-10_1655_重製重傳.md｜thinkings/2026-12-10_1655_重製重傳.md
+集：2026-12-08_celeb-slot-host-7000a2｜YT PB-uZ7_8ECU public｜remake.off｜刪片→重傳已跑通
+頁：導入欄「刪片」｜④「重傳YT」｜重製／鎖（applyRemakeLock 已修）
+分支：cursor/tts-lyrics-keep-markup｜已 push（本 chat）
+Mini Maker：強刷 LIFECYCLE｜重啟 o25（studio_reupload_prepare API）
+下一動：驗鎖灰 M01｜optional M11/併片｜Studio 改 public／封面
 ```
+
+## 本 chat｜收口（重製重傳｜2026-12-10 16:55）
+
+| 項 | 內容 |
+|---|---|
+| **問答** | `chatlogs/2026-12-10_1655_重製重傳.md` |
+| **策略** | `thinkings/2026-12-10_1655_重製重傳.md` |
+| **落地** | Studio刪片登記+force M02；O25刪片/重傳鈕；重製鎖 UI bugfix；ybc 清理；LIFECYCLE 重印 |
+| **口徑** | 手刪 YT 必頁面「刪片」再「重傳YT」；重製≠上載 |
+
+**下一動：** 重啟 o25；人眼驗 7000a2 鎖／重製；public／封面按需 Studio。
+
+## 本 chat｜收口（重製M11｜2026-12-10 12:24）
+
+| 項 | 內容 |
+|---|---|
+| **問答** | `chatlogs/2026-12-10_1224_重製M11.md` |
+| **策略** | `thinkings/2026-12-10_1224_重製M11.md` |
+| **落地** | 重製旗標已有但 M11 仍灰 → JS WIP 閘未認 remake；修 unlock + workshop `data-remake-on`；lifecycle print |
+| **口徑** | public 鎖與 remake 分軌；stale workshop fragment 需重印或 JS 即時解鎖 |
+
+**下一動：** 人眼驗 M11 可點；製片；若要 Mini／git＝另口令。
 
 ## 本 chat｜收口（肖像上載｜2026-12-10 02:34）
 

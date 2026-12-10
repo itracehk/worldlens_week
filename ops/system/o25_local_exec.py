@@ -79,6 +79,8 @@ _ALLOWED_FLASH_PY = frozenset(
         "week_shot_audio_worker.py",
         "week_capcut_worker.py",
         "week_compose_keywords_render.py",
+        "week_video_remake.py",
+        "studio_reupload_prepare.py",
         "flash_part_archive.py",
         "flash_external_ai_import.py",
         "flash_product_discard.py",
@@ -1017,6 +1019,19 @@ def _product_discard_cli(slug: str, note: str) -> str:
     )
 
 
+def _studio_reupload_cli(slug: str, video_id: str, reason: str) -> str:
+    base = (
+        f"{_OUT_ROOT_PREFIX} python3 ops/template/WEEK/studio_reupload_prepare.py "
+        f"--slug {shlex.quote(slug)}"
+    )
+    vid = (video_id or "").strip()
+    if vid:
+        base += f" --video-id {shlex.quote(vid)}"
+    note = (reason or "O25 Studio刪片登記").strip()[:240]
+    base += f" --reason {shlex.quote(note)}"
+    return base
+
+
 def _sync_discard_cli(slug: str) -> str:
     return (
         f"{_OUT_ROOT_PREFIX} python3 ops/template/WEEK/flash_product_discard.py "
@@ -1570,6 +1585,8 @@ class _ExecHandler(BaseHTTPRequestHandler):
                         "admin_jobs_async": True,
                         "external_ai_import": True,
                         "product_discard": True,
+                        "video_remake": True,
+                        "studio_reupload_prepare": True,
                         "sync_discard_from_goods": True,
                         "sync_goods_to_db": True,
                         "sync_yt_to_goods": True,
@@ -1590,7 +1607,7 @@ class _ExecHandler(BaseHTTPRequestHandler):
         self._json(404, {"ok": False, "error": "not_found"})
 
     def do_POST(self) -> None:  # noqa: N802
-        path = self.path.rstrip("/")
+        path = urlparse(self.path).path.rstrip("/")
         if path == "/v1/o25_http/stop":
             data = self._read_json() or {}
             if data.get("confirm") is not True:
@@ -1741,6 +1758,67 @@ class _ExecHandler(BaseHTTPRequestHandler):
             self._json(
                 202,
                 _json_job_start(job_id, slug=slug, cli=cli, extra={"action": "product_discard"}),
+            )
+            return
+        if path == "/v1/studio_reupload_prepare":
+            data = self._read_json() or {}
+            if data.get("confirm") is not True:
+                self._json(400, {"ok": False, "error": "confirm_required"})
+                return
+            slug = str(data.get("slug") or "").strip()
+            if not _SLUG_RE.match(slug):
+                self._json(400, {"ok": False, "error": "bad_slug"})
+                return
+            video_id = str(data.get("video_id") or "").strip()
+            reason = str(data.get("reason") or "O25 Studio刪片登記").strip()
+            cli = _studio_reupload_cli(slug, video_id, reason)
+            job_id = _start_job(cli, slug)
+            self._json(
+                202,
+                _json_job_start(
+                    job_id,
+                    slug=slug,
+                    cli=cli,
+                    extra={"action": "studio_reupload_prepare"},
+                ),
+            )
+            return
+        if path == "/v1/video_remake":
+            data = self._read_json() or {}
+            if data.get("confirm") is not True:
+                self._json(400, {"ok": False, "error": "confirm_required"})
+                return
+            slug = str(data.get("slug") or "").strip()
+            mode = str(data.get("mode") or "").strip().lower()
+            if not _SLUG_RE.match(slug):
+                self._json(400, {"ok": False, "error": "bad_slug"})
+                return
+            if mode not in ("on", "off"):
+                self._json(400, {"ok": False, "error": "bad_mode"})
+                return
+            run = OUT / "goods" / "week" / slug
+            if not run.is_dir():
+                self._json(400, {"ok": False, "error": "miss_run"})
+                return
+            note = str(data.get("note") or ("O25 重製" if mode == "on" else "O25 鎖"))[:480]
+            sys.path.insert(0, str(OUT / "ops" / "template" / "WEEK"))
+            from week_video_remake import (  # noqa: WPS433
+                is_remake_mode,
+                set_remake_off,
+                set_remake_on,
+            )
+
+            flag_p = set_remake_on(run, note=note) if mode == "on" else set_remake_off(run, note=note)
+            rel = f"goods/week/{slug}/deliver/{flag_p.name}"
+            self._json(
+                200,
+                {
+                    "ok": True,
+                    "slug": slug,
+                    "mode": mode,
+                    "remake_mode": is_remake_mode(run),
+                    "flag_rel": rel,
+                },
             )
             return
         if path == "/v1/sync_goods_to_db":

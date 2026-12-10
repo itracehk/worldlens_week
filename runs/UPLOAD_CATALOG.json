@@ -1,6 +1,6 @@
 {
   "schema": "worldlens.upload_catalog.v3.2",
-  "updated_at": "2026-12-09T18:27:20Z",
+  "updated_at": "2026-12-10T08:53:56Z",
   "purpose": "上載紀錄庫（與產品庫、頻道庫無關）",
   "canon": "鍵＝product_uid/slug｜欄＝host_id,host_nickname,host_mac,channel_id,channel_url,channel_label,video_id,uploaded_at",
   "records": {
@@ -4591,16 +4591,16 @@
           "video_id": "1OhyuGGjOXI",
           "host_id": "ae63b8d1-340c-4d4f-a172-d888525bc89d",
           "host_nickname": "小秘书 MBP",
-          "uploaded_at": "2026-12-09T18:27:20Z",
+          "uploaded_at": "2026-12-10T08:53:56Z",
           "privacy": "public",
-          "title": "黃仁勳｜私人風波→辭職空窗與復職定錨｜2026年12月2日",
-          "recorded_at": "2026-12-09T18:27:20Z",
+          "title": "黃仁勳11天閃辭又復職！1400億信託風波背後，輝達董事會真正盤算曝光",
+          "recorded_at": "2026-12-10T08:53:56Z",
           "host_mac": "78:4f:43:4e:9e:57",
           "channel_label": "國際視野",
           "channel_url": "https://www.youtube.com/channel/UCk5HsRpgBAfxgthEmhzJM3g"
         }
       },
-      "updated_at": "2026-12-09T18:27:20Z"
+      "updated_at": "2026-12-10T08:53:56Z"
     },
     "week/2026-12-02_celeb-slot-host-f27b4d": {
       "product_uid": "week",
@@ -4613,16 +4613,16 @@
           "video_id": "PdD1DGPYe7g",
           "host_id": "ae63b8d1-340c-4d4f-a172-d888525bc89d",
           "host_nickname": "小秘书 MBP",
-          "uploaded_at": "2026-12-09T18:27:19Z",
+          "uploaded_at": "2026-12-10T08:53:56Z",
           "privacy": "public",
-          "title": "馬斯克｜軌道算力獲批與兒童帳戶配股｜2026年12月2日",
-          "recorded_at": "2026-12-09T18:27:20Z",
+          "title": "地面限電無解？馬斯克獲批發射100萬顆AI算力衛星，搶佔太空電網",
+          "recorded_at": "2026-12-10T08:53:56Z",
           "host_mac": "78:4f:43:4e:9e:57",
           "channel_label": "國際視野",
           "channel_url": "https://www.youtube.com/channel/UCk5HsRpgBAfxgthEmhzJM3g"
         }
       },
-      "updated_at": "2026-12-09T18:27:20Z"
+      "updated_at": "2026-12-10T08:53:56Z"
     },
     "week/2026-12-05_celeb-slot-host-22adae": {
       "product_uid": "week",
@@ -4635,16 +4635,16 @@
           "video_id": "VfD57DSwfT8",
           "host_id": "ae63b8d1-340c-4d4f-a172-d888525bc89d",
           "host_nickname": "小秘书 MBP",
-          "uploaded_at": "2026-12-09T18:27:19Z",
+          "uploaded_at": "2026-12-10T08:53:55Z",
           "privacy": "public",
-          "title": "阿爾諾 Arnault｜九十五歲與五子席｜2026年12月5日",
-          "recorded_at": "2026-12-09T18:27:19Z",
+          "title": "五個孩子都進了LVMH核心，77歲阿爾諾為何突然把退休線拉到95歲？",
+          "recorded_at": "2026-12-10T08:53:55Z",
           "host_mac": "78:4f:43:4e:9e:57",
           "channel_label": "國際視野",
           "channel_url": "https://www.youtube.com/channel/UCk5HsRpgBAfxgthEmhzJM3g"
         }
       },
-      "updated_at": "2026-12-09T18:27:19Z"
+      "updated_at": "2026-12-10T08:53:55Z"
     },
     "week/2026-12-05_celeb-slot-host-31b1f6": {
       "product_uid": "week",
@@ -4657,16 +4657,16 @@
           "video_id": "VVzp4mp__oQ",
           "host_id": "ae63b8d1-340c-4d4f-a172-d888525bc89d",
           "host_nickname": "小秘书 MBP",
-          "uploaded_at": "2026-12-09T18:27:18Z",
+          "uploaded_at": "2026-12-10T08:53:55Z",
           "privacy": "public",
-          "title": "薩勒曼 Salman｜千億體育與沙漠城｜2026年12月6日",
-          "recorded_at": "2026-12-09T18:27:18Z",
+          "title": "近兆美元主權基金大轉向！薩勒曼為何急踩170公里未來城煞車？",
+          "recorded_at": "2026-12-10T08:53:55Z",
           "host_mac": "78:4f:43:4e:9e:57",
           "channel_label": "國際視野",
           "channel_url": "https://www.youtube.com/channel/UCk5HsRpgBAfxgthEmhzJM3g"
         }
       },
-      "updated_at": "2026-12-09T18:27:18Z"
+      "updated_at": "2026-12-10T08:53:55Z"
     },
     "week/2026-12-06_celeb-slot-host-4f18db": {
       "product_uid": "week",
@@ -4679,16 +4679,16 @@
           "video_id": "jStH7_584dc",
           "host_id": "ae63b8d1-340c-4d4f-a172-d888525bc89d",
           "host_nickname": "小秘书 MBP",
-          "uploaded_at": "2026-12-09T18:27:18Z",
+          "uploaded_at": "2026-12-10T08:53:55Z",
           "privacy": "public",
-          "title": "祖克柏 Zuckerberg｜拆鏡頭與百款框｜2026年12月6日",
-          "recorded_at": "2026-12-09T18:27:18Z",
+          "title": "拆掉鏡頭反而漲價20%？祖克柏用百款鏡框打開智慧眼鏡新局",
+          "recorded_at": "2026-12-10T08:53:55Z",
           "host_mac": "78:4f:43:4e:9e:57",
           "channel_label": "國際視野",
           "channel_url": "https://www.youtube.com/channel/UCk5HsRpgBAfxgthEmhzJM3g"
         }
       },
-      "updated_at": "2026-12-09T18:27:18Z"
+      "updated_at": "2026-12-10T08:53:55Z"
     },
     "week/2026-11-30_celeb-slot-host-ac3a46": {
       "product_uid": "week",
@@ -8438,19 +8438,19 @@
         "dahang_kuaixun": {
           "channel_key": "dahang_kuaixun",
           "channel_id": "UCk5HsRpgBAfxgthEmhzJM3g",
-          "video_id": "DccvH3U9bbA",
+          "video_id": "PB-uZ7_8ECU",
           "host_id": "ae63b8d1-340c-4d4f-a172-d888525bc89d",
           "host_nickname": "小秘书 MBP",
-          "uploaded_at": "2026-12-09T18:13:59Z",
+          "uploaded_at": "2026-12-10T08:43:22Z",
           "privacy": "private",
           "title": "巴黎·傑克森｜百萬訴訟與六億信託案｜2026年12月8日",
-          "recorded_at": "2026-12-09T18:13:59Z",
+          "recorded_at": "2026-12-10T08:43:22Z",
           "host_mac": "78:4f:43:4e:9e:57",
           "channel_label": "國際視野",
           "channel_url": "https://www.youtube.com/channel/UCk5HsRpgBAfxgthEmhzJM3g"
         }
       },
-      "updated_at": "2026-12-09T18:13:59Z"
+      "updated_at": "2026-12-10T08:43:22Z"
     },
     "week/2026-12-08_celeb-slot-host-7000a2": {
       "product_uid": "week",
@@ -8460,19 +8460,19 @@
         "dahang_kuaixun": {
           "channel_key": "dahang_kuaixun",
           "channel_id": "UCk5HsRpgBAfxgthEmhzJM3g",
-          "video_id": "DccvH3U9bbA",
+          "video_id": "PB-uZ7_8ECU",
           "host_id": "ae63b8d1-340c-4d4f-a172-d888525bc89d",
           "host_nickname": "小秘书 MBP",
-          "uploaded_at": "2026-12-09T18:27:18Z",
+          "uploaded_at": "2026-12-10T08:53:55Z",
           "privacy": "public",
-          "title": "巴黎·傑克森｜百萬訴訟與六億信託案｜2026年12月8日",
-          "recorded_at": "2026-12-09T18:27:18Z",
+          "title": "對抗遺產執行人17年！邁克爾·傑克森之女贏得首勝，6億信託為何仍卡關？",
+          "recorded_at": "2026-12-10T08:53:55Z",
           "host_mac": "78:4f:43:4e:9e:57",
           "channel_label": "國際視野",
           "channel_url": "https://www.youtube.com/channel/UCk5HsRpgBAfxgthEmhzJM3g"
         }
       },
-      "updated_at": "2026-12-09T18:27:18Z"
+      "updated_at": "2026-12-10T08:53:55Z"
     }
   }
 }

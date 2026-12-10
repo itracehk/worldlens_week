@@ -620,7 +620,8 @@ STEP_IO: dict[str, dict[str, Any]] = {
             "版面：ops/template/WEEK/plate_layout.config.json",
         ],
         "outputs": [
-            "deliver/shot_pieces/shot_NN/movie_keywords.mp4（含口播＋keywords 動畫）",
+            "deliver/phase1_keywords_shots/keywords_shot_NN.mp4（含口播＋keywords 動畫）",
+            "deliver/phase1_keywords_shots/keywords_full_shots.mp4（--merge-keywords-shots）",
         ],
         "deps": ["week_compose_keywords_render.py", "ffmpeg"],
         "prompts_affecting": [
@@ -632,15 +633,16 @@ STEP_IO: dict[str, dict[str, Any]] = {
         ],
         "how": [
             "Maker workshop ③關鍵字｜M11（鏡旁或全鏡）",
-            "與 M10 movie.mp4 並存；併 YT 仍用 M10 鏡 mp4 或手剪",
+            "與 M10 movie.mp4 並存；併keywords_full_shots＝--merge-keywords-shots",
         ],
         "cli": (
             'OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/week_compose_keywords_render.py '
             "--run goods/week/<slug> --all-shots"
         ),
         "alt": (
-            'OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/week_capcut_worker.py '
-            "--run goods/week/<slug> --render-shots-keywords"
+            'OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/week_compose_keywords_render.py '
+            "--run goods/week/<slug> --merge-keywords-shots｜"
+            'week_capcut_worker --merge-keywords-shots'
         ),
     },
     "K07": {

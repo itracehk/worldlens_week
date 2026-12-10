@@ -75,6 +75,22 @@ def prepare(
             "upload_status": None,
         },
     )
+    item = get_item(slug) or {}
+    ybc = dict(item.get("youtube_by_channel") or {})
+    for ck, ent in list(ybc.items()):
+        if not isinstance(ent, dict):
+            continue
+        if str(ent.get("video_id") or "").strip() != vid:
+            continue
+        ent = dict(ent)
+        ent["video_id"] = None
+        ent["watch_uri"] = None
+        ent["studio_uri"] = None
+        ent["privacy"] = "deleted"
+        ent["upload_status"] = "deleted"
+        ybc[ck] = ent
+    if ybc:
+        patch_item(slug, youtube_by_channel=ybc)
 
     result = run / "deliver" / "yt_upload_result.txt"
     if result.is_file():

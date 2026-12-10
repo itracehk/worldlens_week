@@ -168,7 +168,7 @@ def main() -> int:
         type=int,
         metavar="N",
         default=0,
-        help="單鏡 keywords 旁路 → shot_pieces/shot_NN/movie_keywords.mp4（不覆寫 movie.mp4）",
+        help="單鏡 M11 → deliver/phase1_keywords_shots/keywords_shot_NN.mp4",
     )
     ap.add_argument(
         "--render-shots-keywords",
@@ -179,6 +179,11 @@ def main() -> int:
         "--merge-shots",
         action="store_true",
         help="審核後合併 storyboard_shots → deliver/yt_upload.mp4",
+    )
+    ap.add_argument(
+        "--merge-keywords-shots",
+        action="store_true",
+        help="M11 併片 → deliver/phase1_keywords_shots/keywords_full_shots.mp4",
     )
     ap.add_argument(
         "--render",
@@ -234,17 +239,32 @@ def main() -> int:
         and not args.render_shot_keywords
         and not args.render_shots_keywords
         and not args.merge_shots
+        and not args.merge_keywords_shots
         and not args.render_full
         and args.preview_sec <= 0
     ):
         ap.error(
             "需要 --plan、--preview-sec、--render-shots、--render-shot N、"
             "--render-shot-keywords N、--render-shots-keywords、"
-            "--merge-shots 或 --render-full"
+            "--merge-shots、--merge-keywords-shots 或 --render-full"
         )
 
     sys.path.insert(0, str(PKG))
     _apply_env(args)
+
+    if args.merge_keywords_shots:
+        from week_compose_keywords_render import merge_keywords_shots  # noqa: WPS433
+
+        out = merge_keywords_shots(run, out_mp4=args.output)
+        manifest = {
+            **capcut_plan(run),
+            "last_action": "merge_keywords_shots",
+            "render_mode": "week_keywords_merge",
+            "output_mp4": _rel(out),
+        }
+        _write_manifest(run, manifest)
+        print(f"wrote {_rel(out)}")
+        return 0
 
     if args.preview_sec > 0:
         if args.compose_overlays:

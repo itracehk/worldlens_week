@@ -89,13 +89,16 @@ from flash_product_id import (  # noqa: E402
     cli_m00_produce,
     cli_m01_audio,
     cli_m02_publish,
+    cli_m02_publish_force,
     cli_m02_publish_config_targets,
+    cli_studio_reupload_prepare,
     m02_default_channel_key,
     publish_channel_key,
     publish_channel_preview,
     cli_m10_video,
     cli_week_capcut,
     cli_week_keywords_render,
+    cli_week_video_remake,
     cli_week_shot_audio,
     cli_portrait_intake,
     cli_produce_pass,
@@ -855,6 +858,8 @@ def _build_produce_kit(
         "cli_shot_audio_merge_shots": cli_week_shot_audio(slug, "--merge-shots"),
         "cli_capcut_render_shots": cli_week_capcut(slug, "--render-shots"),
         "cli_keywords_render_shots": cli_week_keywords_render(slug, "--all-shots"),
+        "cli_keywords_merge_shots": cli_week_keywords_render(slug, "--merge-keywords-shots"),
+        "cli_keywords_full_shots": cli_week_keywords_render(slug, "--merge-keywords-shots"),
         "cli_capcut_merge_shots": cli_week_capcut(slug, "--merge-shots"),
         "cli_capcut_preview_3s": cli_week_capcut(
             slug, "--preview-sec", "3", "--compose-overlays"
@@ -904,6 +909,9 @@ def _build_produce_kit(
         "chat_publish": chat_cmd("影片發佈", slug),
         "publish_channel_key": m02_default_channel_key(slug, item),
         "cli_publish": cli_m02_publish(slug, m02_default_channel_key(slug, item)),
+        "cli_publish_force": cli_m02_publish_force(
+            slug, m02_default_channel_key(slug, item)
+        ),
         "cli_publish_config": cli_m02_publish_config_targets(slug),
         "cli_publish_a": cli_m02_publish(slug, "A"),
         "cli_publish_b": cli_m02_publish(slug, "B"),
@@ -1049,6 +1057,34 @@ def _build_produce_kit(
         out.setdefault("compose_piece_mismatch", False)
         out.setdefault("compose_piece_hint", "")
     out["flow_shots"] = _enrich_flow_shots(run, slug, out)
+    try:
+        from week_video_remake import is_remake_mode  # noqa: WPS433
+
+        out["remake_mode"] = is_remake_mode(run) if run.is_dir() else False
+    except Exception:  # noqa: BLE001
+        out["remake_mode"] = False
+    out["remake_on_rel"] = f"{rel}/deliver/remake.on"
+    out["wip_locked_public"] = _wip_locked_public(item)
+    out["cli_video_remake_on"] = cli_week_video_remake(slug, "--on")
+    out["cli_video_remake_off"] = cli_week_video_remake(slug, "--off")
+    receipt_vid = _upload_receipt_video_id(run)
+    hist_vid = _last_upload_history_video_id(item)
+    known_vid = str(out.get("video_id") or receipt_vid or hist_vid).strip()
+    out["upload_receipt_video_id"] = receipt_vid
+    out["last_upload_history_video_id"] = hist_vid
+    out["studio_reupload_video_id"] = known_vid
+    discarded = bool(out.get("is_discarded"))
+    out["studio_reupload_allowed"] = bool(known_vid) and not discarded
+    out["force_reupload_allowed"] = (
+        bool(out.get("has_mp4"))
+        and bool(receipt_vid or hist_vid or known_vid)
+        and not discarded
+    )
+    out["cli_studio_reupload_prepare"] = cli_studio_reupload_prepare(
+        slug,
+        video_id=known_vid,
+        reason="O25 Studio刪片登記",
+    )
     return out
 
 
@@ -1381,6 +1417,29 @@ def _is_live_uploaded(item: dict[str, Any]) -> bool:
     return priv not in ("deleted", "missing", "superseded")
 
 
+def _upload_receipt_video_id(run: Path) -> str:
+    """goods/…/upload/yt_upload_result*.txt 內 video_id（去重閘用）。"""
+    if not run.is_dir():
+        return ""
+    try:
+        from preflight_upload import read_upload_result_kv  # noqa: WPS433
+
+        return (read_upload_result_kv(run).get("video_id") or "").strip()
+    except Exception:  # noqa: BLE001
+        return ""
+
+
+def _last_upload_history_video_id(item: dict[str, Any]) -> str:
+    hist = item.get("upload_history") if isinstance(item.get("upload_history"), list) else []
+    for h in reversed(hist):
+        if not isinstance(h, dict):
+            continue
+        vid = str(h.get("video_id") or "").strip()
+        if vid:
+            return vid
+    return ""
+
+
 def _wip_locked_public(item: dict[str, Any]) -> bool:
     """已 public 上片 → 禁覆寫工序＋手動發（部件閘；對齊 flash Maker）。"""
     yt = effective_youtube(item)
@@ -1388,7 +1447,10 @@ def _wip_locked_public(item: dict[str, Any]) -> bool:
         return False
     if _is_dead(item):
         return False
-    return str(yt.get("privacy") or "").lower() == "public"
+    priv = str(yt.get("privacy") or "").lower()
+    if priv in ("deleted", "missing", "superseded"):
+        return False
+    return priv == "public"
 
 
 def _is_offline_uploaded(item: dict[str, Any]) -> bool:
@@ -2816,6 +2878,7 @@ def _enrich_flow_shots(run: Path, slug: str, kit: dict[str, Any]) -> list[dict[s
         piece_shot_pictures,
         piece_video_inputs,
     )
+    from week_compose_keywords_render import resolve_keywords_shot_mp4  # noqa: WPS433
 
     audio_by: dict[int, dict[str, Any]] = {}
     for sh in kit.get("audio_shots") or []:
@@ -2881,7 +2944,7 @@ def _enrich_flow_shots(run: Path, slug: str, kit: dict[str, Any]) -> list[dict[s
             if run.is_dir()
             else False
         )
-        kw_mp4 = piece_dir(run, sid) / "movie_keywords.mp4" if run.is_dir() else None
+        kw_mp4 = resolve_keywords_shot_mp4(run, sid) if run.is_dir() else None
         has_kw_mp4 = bool(
             kw_mp4 and kw_mp4.is_file() and kw_mp4.stat().st_size > 500
         )
@@ -3223,7 +3286,7 @@ def _produce_shots_flow_html(kit: dict[str, Any], *, wip_locked: bool = False) -
         audio_href = _canon_media_href(audio_rel) if sh.get("has_mp3") else ""
         kw_rel = str(sh.get("keywords_video_relpath") or "").strip()
         if not kw_rel and goods:
-            kw_rel = f"{goods}/deliver/shot_pieces/shot_{nn}/movie_keywords.mp4"
+            kw_rel = f"{goods}/deliver/phase1_keywords_shots/keywords_shot_{nn}.mp4"
         if sh.get("has_keywords_mp4") and kw_rel and (OUT / kw_rel).is_file():
             video_href = _canon_media_href(kw_rel)
             video_rel = kw_rel
@@ -3326,7 +3389,7 @@ def _produce_shots_flow_html(kit: dict[str, Any], *, wip_locked: bool = False) -
             )
         else:
             video_html = (
-                '<div class="prod-shot-media-miss">尚無 movie_keywords.mp4／movie.mp4</div>'
+                '<div class="prod-shot-media-miss">尚無 keywords_shot／movie.mp4</div>'
             )
         narr_btns = "".join(
             [
@@ -3380,7 +3443,7 @@ def _produce_shots_flow_html(kit: dict[str, Any], *, wip_locked: bool = False) -
             else (
                 f"鏡 {nn}｜先有 audio.mp3"
                 if need_mp3_for_video
-                else f"鏡 {nn}｜layout→movie_keywords（不需 plate.png）"
+                else f"鏡 {nn}｜layout→keywords_shot（不需 plate.png）"
             )
         )
         keywords_btns = _prod_tbtn(
@@ -3615,7 +3678,7 @@ def _produce_buttons_html(
                         "keywords-all",
                         "t-cmd",
                         "渲·全鏡關鍵字",
-                        "M11 --all-shots｜layout→movie_keywords（不需 plate.png）",
+                        "M11 --all-shots｜→ deliver/phase1_keywords_shots/keywords_shot_NN",
                         disabled=wip_locked,
                     ),
                     _prod_tbtn(
@@ -3636,8 +3699,8 @@ def _produce_buttons_html(
                     _prod_tbtn(
                         "capcut-merge",
                         "t-cmd",
-                        "併成YT成片",
-                        "各鏡 shot mp4 concat→yt_upload｜之後可 CapCut 手剪蓋回",
+                        "併keywords_full_shots",
+                        "deliver/phase1_keywords_shots/keywords_shot_* → keywords_full_shots.mp4（相容 output_phase1）",
                         disabled=wip_locked,
                     ),
                     _prod_tbtn(
@@ -3707,6 +3770,7 @@ def _produce_buttons_html(
             )
         return "".join(bits)
     if key == "publish":
+        force_ok = bool(kit.get("force_reupload_allowed"))
         return "".join(
             [
                 _prod_tbtn(
@@ -3727,6 +3791,13 @@ def _produce_buttons_html(
                     "上傳YouTube",
                     "M02｜或交發佈 cron",
                     disabled=wip_locked,
+                ),
+                _prod_tbtn(
+                    "force-publish",
+                    "t-cmd",
+                    "重傳YT",
+                    "M02 --force-reupload｜先按「刪片」或覆蓋舊收據",
+                    disabled=not force_ok,
                 ),
             ]
         )
@@ -3906,9 +3977,11 @@ def _produce_workshop_inner_html(
     *,
     kit: dict[str, Any],
     wip_locked: bool,
+    remake_mode: bool = False,
 ) -> str:
     """製片 workshop 內層（獨立頁／fragment｜禁再嵌進 LIFECYCLE 表列）。"""
     wip_attr = ' data-wip-locked="1"' if wip_locked else ""
+    remake_attr = ' data-remake-on="1"' if remake_mode else ""
     meta_html = _produce_workshop_meta_html(kit)
     video_title = str(
         kit.get("yt_studio_title") or kit.get("display_title") or kit.get("title") or ""
@@ -3924,7 +3997,7 @@ def _produce_workshop_inner_html(
         f"</div>"
         f"{meta_html}"
         f'<div class="prod-ctl" data-slug="{slug_attr}" '
-        f'data-step-key="{html.escape(step_key)}"{wip_attr}>'
+        f'data-step-key="{html.escape(step_key)}"{wip_attr}{remake_attr}>'
         f'<div class="prod-btns prod-stack prod-flow">{btns_html}</div>'
         f"</div></div>"
     )
@@ -3984,11 +4057,49 @@ def _row_tr(
             if d_ok
             else d_br
         )
+        wip_pub = bool(row.get("wip_locked_public"))
+        remake_on = bool(produce_kit_row.get("remake_mode"))
+        remake_on_tip = (
+            "重製中｜可重跑逐鏡 mp3／mp4（deliver/remake.on）"
+            if remake_on
+            else (
+                "public 上片後｜寫 deliver/remake.on 解鎖 M01／M10／M11"
+                if wip_pub
+                else "未 public 上片｜工序本未鎖"
+            )
+        )
+        remake_off_tip = (
+            "鎖回｜寫 deliver/remake.off 禁覆寫 mp3／mp4"
+            if remake_on
+            else "尚非重製模式"
+        )
+        r_on_dis = "" if (wip_pub and not remake_on) else " disabled"
+        r_on_aria = "" if (wip_pub and not remake_on) else ' aria-disabled="true"'
+        r_off_dis = "" if remake_on else " disabled"
+        r_off_aria = "" if remake_on else ' aria-disabled="true"'
+        sr_ok = bool(produce_kit_row.get("studio_reupload_allowed"))
+        sr_vid = str(produce_kit_row.get("studio_reupload_video_id") or "")
+        sr_tip = (
+            f"Studio 已刪片｜登記 deleted＋清庫 id｜參考 id={sr_vid}"
+            if sr_ok
+            else "無已知 video_id（或已廢）"
+        )
+        sr_dis = "" if sr_ok else " disabled"
+        sr_aria = "" if sr_ok else ' aria-disabled="true"'
         parts.append(
             f'<td class="import-lane col-narrow" title="{html.escape(imp_tip, quote=True)}">'
             f'<div class="import-ctl" data-slug="{slug_attr_early}">'
             f'<button type="button" class="tbtn t-import" data-import-slug="{slug_attr_early}"'
             f'{dis}{aria} title="{html.escape(imp_tip, quote=True)}">匯入</button>'
+            f'<button type="button" class="tbtn t-studio-del" data-studio-del-slug="{slug_attr_early}"'
+            f' data-studio-vid="{html.escape(sr_vid, quote=True)}"'
+            f' title="{html.escape(sr_tip, quote=True)}"{sr_dis}{sr_aria}>刪片</button>'
+            f'<button type="button" class="tbtn t-remake" data-remake-slug="{slug_attr_early}"'
+            f' data-remake-mode="on" title="{html.escape(remake_on_tip, quote=True)}"'
+            f"{r_on_dis}{r_on_aria}>重製</button>"
+            f'<button type="button" class="tbtn t-remake-lock" data-remake-slug="{slug_attr_early}"'
+            f' data-remake-mode="off" title="{html.escape(remake_off_tip, quote=True)}"'
+            f"{r_off_dis}{r_off_aria}>鎖</button>"
             f'<button type="button" class="tbtn t-discard" data-discard-slug="{slug_attr_early}"'
             f' title="{html.escape(d_tip, quote=True)}"{d_dis}{d_aria}>廢</button>'
             f"</div></td>"
@@ -3996,11 +4107,20 @@ def _row_tr(
     else:
         parts.append('<td class="import-lane col-narrow">—</td>')
     lit_i = int(row.get("lit_step") if row.get("lit_step") is not None else 0)
-    wip_locked = bool(row.get("wip_locked_public"))
-    lock_tip = "已 public 上片｜禁覆寫工序"
+    wip_locked_public = bool(row.get("wip_locked_public"))
+    remake_mode = bool((row.get("produce_kit") or {}).get("remake_mode"))
+    produce_wip_locked = wip_locked_public and not remake_mode
+    wip_locked = wip_locked_public
+    lock_tip = (
+        "重製模式｜可覆寫 mp3／mp4"
+        if (wip_locked_public and remake_mode)
+        else "已 public 上片｜禁覆寫工序"
+    )
     lock_dis = " disabled" if wip_locked else ""
     lock_aria = ' aria-disabled="true"' if wip_locked else ""
     # Py3.9：禁 f-string 運算式內反斜線；屬性字串先算好
+    prod_wip_attr = ' data-wip-locked="1"' if produce_wip_locked else ""
+    prod_remake_attr = ' data-remake-on="1"' if remake_mode else ""
     wip_attr = ' data-wip-locked="1"' if wip_locked else ""
     for i, cell in enumerate(row["steps"]):
         tip = html.escape(
@@ -4072,10 +4192,10 @@ def _row_tr(
             )
         elif has_prod_btns and cell.key == "produce":
             dot = html.escape(_cell_display(cell, lit=bool(lit)))
-            btns = _produce_buttons_html(cell, produce_kit, wip_locked=wip_locked)
+            btns = _produce_buttons_html(cell, produce_kit, wip_locked=produce_wip_locked)
             body = (
                 f'<div class="prod-ctl prod-ctl-compact" data-slug="{slug_attr}"'
-                f'{wip_attr}>'
+                f'{prod_wip_attr}{prod_remake_attr}>'
                 f'<span class="prod-dot" title="{tip}">{dot}</span>'
                 f'<button type="button" class="tbtn t-cmd t-prod-workshop-open" '
                 f'data-prod-workshop-open data-workshop-slug="{slug_attr}" '
@@ -4088,15 +4208,16 @@ def _row_tr(
                     btns,
                     cell.key,
                     kit=produce_kit,
-                    wip_locked=wip_locked,
+                    wip_locked=produce_wip_locked,
+                    remake_mode=remake_mode,
                 )
         elif has_prod_btns:
             dot = html.escape(_cell_display(cell, lit=bool(lit)))
-            btns = _produce_buttons_html(cell, produce_kit, wip_locked=wip_locked)
+            btns = _produce_buttons_html(cell, produce_kit, wip_locked=produce_wip_locked)
             body = (
                 f'<div class="prod-ctl" data-slug="{slug_attr}" '
                 f'data-step-key="{html.escape(cell.key)}"'
-                f'{wip_attr}>'
+                f'{prod_wip_attr}{prod_remake_attr}>'
                 f'<span class="prod-dot" title="{tip}">{dot}</span>'
                 f'<div class="prod-btns prod-stack">{btns}</div></div>'
             )
@@ -4240,6 +4361,103 @@ _TOPIC_UI_JS = r"""
     const el3 = document.getElementById('lc-produce-kits');
     if (el3 && el3.textContent) prodKits = JSON.parse(el3.textContent);
   } catch (e) { prodKits = {}; }
+  const WIP_PROD_LOCK = new Set([
+    'portrait-public', 'audio-make', 'audio-all', 'audio-pick', 'audio-merge',
+    'audio-shot', 'openart-shot', 'plates-shot', 'plates-all',
+    'produce-chain', 'video-make',
+    'capcut-all', 'capcut-pick', 'capcut-merge', 'capcut-shot',
+    'keywords-all', 'keywords-shot', 'manual-publish',
+  ]);
+  const REMAKE_UNLOCK_ACTS = new Set([
+    'audio-shot', 'capcut-shot', 'keywords-shot',
+    'audio-all', 'capcut-all', 'keywords-all',
+    'capcut-merge', 'audio-merge',
+  ]);
+  function kitRemakeMode(slug, wrap) {
+    const kit = slug && prodKits[slug];
+    if (kit && kit.remake_mode) return true;
+    if (wrap && wrap.getAttribute('data-remake-on') === '1') return true;
+    return false;
+  }
+  function applyRemakeUnlock(slug) {
+    if (!slug) return;
+    if (prodKits[slug]) prodKits[slug].remake_mode = true;
+    document.querySelectorAll('.prod-ctl[data-slug="' + slug + '"]').forEach(function (wrap) {
+      wrap.removeAttribute('data-wip-locked');
+      wrap.setAttribute('data-remake-on', '1');
+    });
+    document.querySelectorAll(
+      '.prod-ctl[data-slug="' + slug + '"] button[data-prod-act]'
+    ).forEach(function (btn) {
+      const act = btn.getAttribute('data-prod-act') || '';
+      if (!REMAKE_UNLOCK_ACTS.has(act)) return;
+      btn.disabled = false;
+      btn.removeAttribute('aria-disabled');
+      const t = btn.getAttribute('title') || '';
+      if (t.indexOf('已 public 上片｜禁覆寫') === 0) {
+        btn.setAttribute('title', t.replace(/^已 public 上片｜禁覆寫｜?/, '重製模式｜'));
+      }
+    });
+    updateRemakeImportButtons(slug, true);
+  }
+  function updateRemakeImportButtons(slug, remakeOn) {
+    const kit = (slug && prodKits[slug]) || {};
+    const wipPub = !!kit.wip_locked_public;
+    document.querySelectorAll('.t-remake[data-remake-slug="' + slug + '"]').forEach(function (b) {
+      const en = wipPub && !remakeOn;
+      b.disabled = !en;
+      if (en) b.removeAttribute('aria-disabled');
+      else b.setAttribute('aria-disabled', 'true');
+    });
+    document.querySelectorAll('.t-remake-lock[data-remake-slug="' + slug + '"]').forEach(function (b) {
+      b.disabled = !remakeOn;
+      if (remakeOn) b.removeAttribute('aria-disabled');
+      else b.setAttribute('aria-disabled', 'true');
+    });
+  }
+  function applyRemakeLock(slug) {
+    if (!slug) return;
+    if (prodKits[slug]) prodKits[slug].remake_mode = false;
+    const wipPub = !!(prodKits[slug] && prodKits[slug].wip_locked_public);
+    document.querySelectorAll('.prod-ctl[data-slug="' + slug + '"]').forEach(function (wrap) {
+      wrap.removeAttribute('data-remake-on');
+      if (wipPub) wrap.setAttribute('data-wip-locked', '1');
+      else wrap.removeAttribute('data-wip-locked');
+    });
+    document.querySelectorAll(
+      '.prod-ctl[data-slug="' + slug + '"] button[data-prod-act]'
+    ).forEach(function (btn) {
+      const act = btn.getAttribute('data-prod-act') || '';
+      if (!REMAKE_UNLOCK_ACTS.has(act) || !wipPub) return;
+      btn.disabled = true;
+      btn.setAttribute('aria-disabled', 'true');
+      const t = btn.getAttribute('title') || '';
+      if (t.indexOf('重製模式｜') === 0) {
+        btn.setAttribute('title', t.replace(/^重製模式｜/, '已 public 上片｜禁覆寫｜'));
+      } else if (t.indexOf('已 public 上片｜禁覆寫') !== 0) {
+        btn.setAttribute('title', '已 public 上片｜禁覆寫｜' + t);
+      }
+    });
+    updateRemakeImportButtons(slug, false);
+  }
+  function applyRemakeFromFlag(slug, remakeOn) {
+    if (remakeOn) applyRemakeUnlock(slug);
+    else applyRemakeLock(slug);
+  }
+  window.__lcApplyRemakeUnlock = applyRemakeUnlock;
+  window.__lcApplyRemakeLock = applyRemakeLock;
+  function isProdWipLocked(wrap, slug, act) {
+    if (act === 'force-publish') return false;
+    if (!wrap || wrap.getAttribute('data-wip-locked') !== '1') return false;
+    if (!WIP_PROD_LOCK.has(act)) return false;
+    if (REMAKE_UNLOCK_ACTS.has(act) && kitRemakeMode(slug, wrap)) return false;
+    return true;
+  }
+  try {
+    Object.keys(prodKits).forEach(function (s) {
+      if (prodKits[s] && prodKits[s].remake_mode) applyRemakeUnlock(s);
+    });
+  } catch (e) {}
   function rowKit(slug) {
     const s = String(slug || '').trim();
     const p = (s && prodKits[s]) || {};
@@ -5246,10 +5464,14 @@ _TOPIC_UI_JS = r"""
     const sid = Number(shotId) || 0;
     if (!slug || sid < 1) return;
     const nn = String(sid).padStart(2, '0');
-    const base = 'goods/week/' + slug + '/deliver/shot_pieces/shot_' + nn + '/';
-    const file = kind === 'keywords' ? 'movie_keywords.mp4'
-      : (kind === 'video' ? 'movie.mp4' : (kind === 'audio' ? 'audio.mp3' : 'plate.png'));
-    const rel = base + file;
+    const rel = kind === 'keywords'
+      ? ('goods/week/' + slug + '/deliver/phase1_keywords_shots/keywords_shot_' + nn + '.mp4')
+      : (function () {
+        const base = 'goods/week/' + slug + '/deliver/shot_pieces/shot_' + nn + '/';
+        const file = kind === 'video' ? 'movie.mp4'
+          : (kind === 'audio' ? 'audio.mp3' : 'plate.png');
+        return base + file;
+      }());
     const href = '/' + rel;
     const kit = prodKits[slug];
     if (kit && Array.isArray(kit.flow_shots)) {
@@ -5887,7 +6109,38 @@ _TOPIC_UI_JS = r"""
       ? '｜$0｜可手備輸入後再跑／或手丟輸出檔跳過'
       : '';
 
-    /* 併成YT成片＝ffmpeg concat 各鏡 movie.mp4 → yt_upload.mp4 */
+    /* M11 併關鍵字成片＝concat keywords_shot → keywords_full_shots.mp4 */
+    if (/week_compose_keywords_render|week_capcut_worker/.test(sCli)
+      && /--merge-keywords-shots\b/.test(sCli)) {
+      out.push('【輸入｜只吃各鏡 keywords_shot mp4｜$0 concat】');
+      const shots = shotListForKit(kit, 'video') || [];
+      let nOk = 0;
+      if (!shots.length) {
+        out.push('· goods/week/' + slug + '/deliver/phase1_keywords_shots/keywords_shot_NN.mp4');
+      } else {
+        shots.forEach(function (sh) {
+          const sid = Number(sh.id) || 0;
+          if (sid < 1) return;
+          const sn = String(sid).padStart(2, '0');
+          const rel = sh.keywords_video_relpath
+            || ('goods/week/' + slug + '/deliver/phase1_keywords_shots/keywords_shot_' + sn + '.mp4');
+          const has = !!(sh.has_keywords_mp4);
+          if (has) nOk += 1;
+          out.push('· [' + (has ? '有' : '缺') + '] ' + rel);
+        });
+      }
+      out.push('【輸出｜跑完應有】');
+      out.push(
+        '· goods/week/' + slug + '/deliver/phase1_keywords_shots/keywords_full_shots.mp4'
+        + '（相容 deliver/output_phase1/）'
+      );
+      if (shots.length) {
+        out.push('現況：有片 ' + nOk + '/' + shots.length
+          + (nOk < shots.length ? '｜缺鏡先 M11 渲 keywords_shot' : '｜可併'));
+      }
+      return out;
+    }
+    /* 舊併片：movie.mp4 → yt_upload（手動 CLI；workshop 主鈕＝keywords_full_shots） */
     if (/week_capcut_worker/.test(sCli) && /--merge-shots\b/.test(sCli)) {
       out.push('【輸入｜只吃各鏡 movie.mp4｜$0 concat】');
       const shots = shotListForKit(kit, 'video') || [];
@@ -5970,7 +6223,7 @@ _TOPIC_UI_JS = r"""
       }
       out.push('【輸出｜跑完應有】');
       out.push('· deliver/shot_pieces/shot_NN/movie.mp4（各鏡｜含音＋字）');
-      out.push('不做：不寫 yt_upload（下一步【併成YT成片】）');
+      out.push('不做：不併 keywords_full_shots（下一步【併keywords_full_shots】）');
       if (shots.length) {
         out.push('現況：可渲(mp3+plate) ' + nReady + '/' + shots.length);
       }
@@ -6113,7 +6366,21 @@ _TOPIC_UI_JS = r"""
       out.push('· ' + (fs.video_relpath || (piece + '/movie.mp4')));
       out.push('【現況】' + (fs.has_mp4 ? '已有 movie.mp4（再跑＝覆寫前 archive）'
         : ((fs.has_mp3 ? '有 mp3｜可渲' : '缺 mp3｜先①口播或手丟'))));
-      out.push('全鏡審過 →【併成YT成片】｜或 CapCut 手剪蓋 deliver/yt_upload.mp4');
+      out.push('全鏡審過 →【併keywords_full_shots】（M11）｜或手蓋 keywords_full_shots.mp4');
+      return out;
+    }
+    if (code === 'M11' && shotN > 0) {
+      const kwOut = fs.keywords_video_relpath
+        || ('goods/week/' + slug + '/deliver/phase1_keywords_shots/keywords_shot_' + nn + '.mp4');
+      out.push('【輸入｜跑前須有' + freeHint + '】');
+      out.push('· ' + (piece + '/plate_layout.v1.json'));
+      out.push('· ' + (fs.audio_relpath || (piece + '/audio.mp3')));
+      out.push('【輸出｜跑完應有】');
+      out.push('· ' + kwOut);
+      out.push('【現況】' + (fs.has_keywords_mp4
+        ? '已有 keywords_shot（再跑＝覆寫前 archive）'
+        : ((fs.has_plate_layout && fs.has_mp3) ? '可渲' : '缺 layout 或 mp3')));
+      out.push('全鏡審過 →【併keywords_full_shots】');
       return out;
     }
 
@@ -6352,7 +6619,7 @@ _TOPIC_UI_JS = r"""
     const m = resolveMp4Media(kit, slug);
     const shots = (kit && kit.video_shots) || [];
     const note = !m.href && m.relpath
-      ? '<p class="lc-exec-hint">尚無 yt_upload；逐鏡審 shot_NN.mp4 後點【併成YT成片】（串接各鏡，不重掛 ep_auto）。</p>'
+      ? '<p class="lc-exec-hint">尚無 keywords_full_shots；逐鏡審 keywords_shot 後點【併keywords_full_shots】（concat，不重掛 ep_auto）。</p>'
       : '';
     let html = '<div class="lc-watch-wrap">';
     html += '<section class="lc-watch-sec"><h3 class="lc-watch-h">YT 合成片</h3>';
@@ -6985,6 +7252,146 @@ _TOPIC_UI_JS = r"""
       ),
     });
   }
+  async function waitO25JobDone(jobId) {
+    const cfg = getO25Exec();
+    let status = 'running';
+    for (let n = 0; n < 90 && status === 'running'; n++) {
+      await new Promise(function (r) { setTimeout(r, 700); });
+      const r = await fetch(cfg.base + '/v1/job/' + encodeURIComponent(jobId));
+      const data = await r.json().catch(function () { return {}; });
+      status = data.status || (r.ok ? 'running' : 'done');
+      if (status === 'done' || status === 'cancelled') return data;
+    }
+    return null;
+  }
+  async function runVideoRemakeCli(cli, slug) {
+    const res = await execO25Cli(cli, slug);
+    if (!res.httpOk || !res.data) return null;
+    if (res.data.job_id) return waitO25JobDone(res.data.job_id);
+    return res.data;
+  }
+  async function doVideoRemake(slug, mode, btn) {
+    const prev = btn ? btn.textContent : '';
+    const kit = (slug && prodKits[slug]) || {};
+    const isOff = mode === 'off';
+    const fallbackCli = isOff
+      ? (kit.cli_video_remake_off || '')
+      : (kit.cli_video_remake_on || '');
+    const fallbackCliBuilt = fallbackCli || (
+      'OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/week_video_remake.py '
+      + '--run goods/week/' + slug + (isOff ? ' --off' : ' --on')
+    );
+    function finishRemakeBtn(ok, remakeOn) {
+      const on = !!remakeOn;
+      if (!btn) {
+        if (ok && typeof window.__lcPullSnapshot === 'function') {
+          window.__lcPullSnapshot(true);
+        } else if (ok) window.location.reload();
+        return;
+      }
+      if (ok) {
+        applyRemakeFromFlag(slug, on);
+        btn.textContent = isOff ? '已鎖' : '已重製';
+        if (typeof window.__lcPullSnapshot === 'function') {
+          window.__lcPullSnapshot(true);
+          setTimeout(function () {
+            btn.textContent = isOff ? '鎖' : '重製';
+            updateRemakeImportButtons(slug, on);
+          }, 600);
+        } else {
+          setTimeout(function () { window.location.reload(); }, 400);
+        }
+      } else {
+        btn.disabled = false;
+        btn.textContent = prev;
+      }
+    }
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = '…';
+    }
+    try {
+      const cfg = getO25Exec();
+      const r = await fetch(cfg.base + '/v1/video_remake', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          slug,
+          mode: isOff ? 'off' : 'on',
+          confirm: true,
+        }),
+      });
+      const j = await r.json().catch(function () { return {}; });
+      if (r.status === 404 || j.error === 'not_found') {
+        const job = await runVideoRemakeCli(fallbackCliBuilt, slug);
+        if (job && job.ok !== false && !job.error) {
+          const on = isOff ? false : true;
+          if (prodKits[slug]) prodKits[slug].remake_mode = on;
+          finishRemakeBtn(true, on);
+          return;
+        }
+        openO25ResponsePanel(
+          (isOff ? '鎖' : '重製') + '｜' + slug,
+          (job && (job.log || job.error)) || 'sidecar 無 /v1/video_remake｜CLI 未完成',
+          { ok: false, error: (job && job.error) || 'remake_fallback_failed' },
+        );
+        finishRemakeBtn(false);
+        return;
+      }
+      if (!r.ok || !j.ok) {
+        openO25ResponsePanel(
+          (isOff ? '鎖' : '重製') + '｜' + slug,
+          JSON.stringify(j, null, 2),
+          { ok: false, error: (j && j.error) || ('HTTP ' + r.status) },
+        );
+        finishRemakeBtn(false);
+        return;
+      }
+      const on = !!j.remake_mode;
+      if (prodKits[slug]) prodKits[slug].remake_mode = on;
+      finishRemakeBtn(true, on);
+    } catch (e) {
+      try {
+        const job = await runVideoRemakeCli(fallbackCliBuilt, slug);
+        if (job && job.ok !== false && !job.error) {
+          const on = !isOff;
+          if (prodKits[slug]) prodKits[slug].remake_mode = on;
+          finishRemakeBtn(true, on);
+          return;
+        }
+      } catch (e2) { /* fall through */ }
+      openO25ResponsePanel('重製旗標｜' + slug, '', { ok: false, error: String(e) });
+      finishRemakeBtn(false);
+    }
+  }
+  async function doStudioReuploadPrepare(slug, videoId, btn) {
+    const kit = (slug && prodKits[slug]) || {};
+    const cliHint = kit.cli_studio_reupload_prepare || (
+      'OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/studio_reupload_prepare.py '
+      + '--slug ' + slug
+      + (videoId ? (' --video-id ' + videoId) : '')
+      + ' --reason O25\\ Studio刪片登記'
+    );
+    await runO25JobFromPost({
+      url: '/v1/studio_reupload_prepare',
+      body: {
+        slug,
+        confirm: true,
+        video_id: videoId || '',
+        reason: 'O25 Studio刪片登記',
+      },
+      title: 'Studio刪片登記｜' + slug,
+      cliHint: cliHint,
+      slug: slug,
+      btn: btn,
+      doneLabel: '已登記',
+      onBtnText: (j, b, prev) => {
+        if (j && j.status === 'cancelled') b.textContent = '已中斷';
+        else if (j && j.ok) b.textContent = '已登記';
+        else b.textContent = prev || '刪片';
+      },
+    });
+  }
   async function doProductDiscard(slug, btn) {
     await runO25JobFromPost({
       url: '/v1/product_discard',
@@ -7045,6 +7452,55 @@ _TOPIC_UI_JS = r"""
       }
       return;
     }
+    const studioDelBtn = ev.target.closest('.t-studio-del');
+    if (studioDelBtn && !studioDelBtn.disabled) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      const slug = studioDelBtn.dataset.studioDelSlug || '';
+      const videoId = (studioDelBtn.dataset.studioVid || '').trim();
+      const kit = (slug && prodKits[slug]) || {};
+      const title = kitDisplayTitle(kit, slug) || slug;
+      openConfirm({
+        title: 'Studio 已刪片？',
+        lines: [
+          '登記 deleted＋清活躍 video_id（upload_history 保留）。',
+          '本機 upload 收據將在重傳時 archive。',
+          videoId ? ('參考 video_id：' + videoId) : '（自動讀收據／庫）',
+          '登記後請用④「重傳YT」（--force-reupload）。',
+          '產品：' + title,
+        ],
+        okLabel: '刪片登記',
+        onOk: () => doStudioReuploadPrepare(slug, videoId, studioDelBtn),
+      });
+      return;
+    }
+    const remakeBtn = ev.target.closest('.t-remake,.t-remake-lock');
+    if (remakeBtn && !remakeBtn.disabled) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      const slug = remakeBtn.dataset.remakeSlug || '';
+      const mode = (remakeBtn.dataset.remakeMode || 'on').trim();
+      const kit = (slug && prodKits[slug]) || {};
+      const title = kitDisplayTitle(kit, slug) || slug;
+      const lines = mode === 'off'
+        ? [
+          '寫 deliver/remake.off｜刪 remake.on',
+          '製片 workshop 恢復 public 鎖（禁覆寫 mp3／mp4）。',
+          '產品：' + title,
+        ]
+        : [
+          '寫 deliver/remake.on｜刪 remake.off',
+          '解鎖逐鏡 ①口播／③錄像／③關鍵字（僅 mp3／mp4 鏈）。',
+          '產品：' + title,
+        ];
+      openConfirm({
+        title: mode === 'off' ? '確認鎖回' : '確認重製模式',
+        lines: lines,
+        okLabel: mode === 'off' ? '鎖' : '重製',
+        onOk: () => doVideoRemake(slug, mode, remakeBtn),
+      });
+      return;
+    }
     const discardBtn = ev.target.closest('.t-discard');
     if (discardBtn && !discardBtn.disabled) {
       ev.preventDefault();
@@ -7094,22 +7550,21 @@ _TOPIC_UI_JS = r"""
       const shotId = parseInt(pbtn.dataset.shotId || '0', 10);
       const viewOnlyShot = act === 'listen-shot' || act === 'watch-shot'
         || act === 'shot-desk' || act === 'view-shot-narr' || act === 'view-shot-frame';
-      const wipProdLock = new Set([
-        'portrait-public', 'audio-make', 'audio-all', 'audio-pick', 'audio-merge',
-        'audio-shot', 'openart-shot', 'plates-shot', 'plates-all',
-        'produce-chain', 'video-make',
-        'capcut-all', 'capcut-pick', 'capcut-merge', 'capcut-shot',
-        'keywords-all', 'keywords-shot', 'manual-publish',
-      ]);
+      const slugEarly = wrap && wrap.dataset.slug;
+      const forcePub = act === 'force-publish';
       if (
         pbtn.disabled
-        || (!viewOnlyShot && wrap && wrap.dataset.wipLocked === '1' && wipProdLock.has(act))
+        || (!viewOnlyShot && !forcePub && isProdWipLocked(wrap, slugEarly, act))
       ) {
         return;
       }
+      if (forcePub) {
+        const fk = (slugEarly && prodKits[slugEarly]) || {};
+        if (!fk.force_reupload_allowed) return;
+      }
       ev.preventDefault();
       ev.stopPropagation();
-      const slug = wrap && wrap.dataset.slug;
+      const slug = slugEarly;
       const kit = (slug && prodKits[slug]) || { slug: slug || '', title: slug || '' };
       if (act === 'openart-shot' || act === 'plates-shot') {
         if (!shotId) return;
@@ -7180,8 +7635,8 @@ _TOPIC_UI_JS = r"""
           '確認 鏡 ' + nn + '｜' + actLab,
           extra.concat([
             act === 'keywords-shot'
-              ? '輸出 movie_keywords.mp4（與 M10 movie.mp4 並存）｜覆寫前 archive。'
-              : '覆寫前 archive｜全鏡審過再【併成YT成片】（或 CapCut 蓋 yt_upload）。',
+              ? '輸出 deliver/phase1_keywords_shots/keywords_shot_NN.mp4｜覆寫前 archive。'
+              : '覆寫前 archive｜全鏡審過再【併keywords_full_shots】。',
           ])
         ));
         return;
@@ -7204,7 +7659,7 @@ _TOPIC_UI_JS = r"""
         const nn = String(shotId).padStart(2, '0');
         const openartFocus = false;
         const fs = flowShot(kit, shotId) || {};
-        const wipLock = wrap && wrap.dataset.wipLocked === '1';
+        const wipLock = wrap && wrap.dataset.wipLocked === '1' && !kitRemakeMode(slug, wrap);
         const cliA = (desk.sh && desk.sh.cli_audio) || cliForShotAudio(kit, shotId);
         const cliV = (desk.sh && desk.sh.cli_video) || cliForShotVideo(kit, shotId);
         const cliOa = (fs.cli_openart || '').trim();
@@ -7341,7 +7796,7 @@ _TOPIC_UI_JS = r"""
             o25ExecOpts(
               slug, kit, cliKw, '確認 鏡 ' + nn + '｜關鍵字', [
                 '代號：M11',
-                '輸出 movie_keywords.mp4（layout 動畫｜免 plate.png）。',
+                '輸出 deliver/phase1_keywords_shots/keywords_shot_NN.mp4（layout 動畫｜免 plate.png）。',
               ]
             )
           ));
@@ -7675,7 +8130,7 @@ _TOPIC_UI_JS = r"""
             '只做一件事：把各鏡 audio.mp3 串成 audio/ep_auto_1p2x.mp3',
             '輸入：deliver/shot_pieces/shot_NN/audio.mp3（已審聽）',
             '輸出：audio/ep_auto_1p2x.mp3（整軌試聽）',
-            '禁誤解：YT 成片【併成YT成片】只吃各鏡 movie.mp4，不吃 ep_auto',
+            '併片正路【併keywords_full_shots】＝各鏡 keywords_shot mp4（M11）',
             '禁：不重跑 TTS、不讀 narration／memo（那些是①口播）',
             '工人：week_shot_audio_worker --merge-shots',
           ].join('\n'));
@@ -7733,7 +8188,8 @@ _TOPIC_UI_JS = r"""
           '【渲·全鏡關鍵字｜M11｜$0 ffmpeg】',
           '等同逐鏡按③關鍵字｜M11；本鈕＝--all-shots',
           '每鏡輸入：plate_layout.v1.json＋audio.mp3（免 plate.png）',
-          '每鏡輸出：deliver/shot_pieces/shot_NN/movie_keywords.mp4',
+          '每鏡輸出：deliver/phase1_keywords_shots/keywords_shot_NN.mp4',
+          '併片：【併keywords_full_shots】',
           '工人：week_compose_keywords_render.py --all-shots',
         ].join('\n'));
         cmdsEl.classList.remove('hidden');
@@ -7757,37 +8213,39 @@ _TOPIC_UI_JS = r"""
             '等同逐鏡按③錄像｜M10；本鈕＝--render-shots 跑完全部鏡',
             '每鏡輸入：audio.mp3＋plate.png＋compose／memo（鏡內含音＋字）',
             '每鏡輸出：deliver/shot_pieces/shot_NN/movie.mp4',
-            '不做：不自動併 yt_upload（那是【併成YT成片】只 concat）',
+            '不做：不併 keywords_full_shots（那是【併keywords_full_shots】只 concat）',
             '工人：week_capcut_worker --render-shots',
           ].join('\n'));
           cmdsEl.classList.remove('hidden');
           cmdsEl.appendChild(mkCopy('CLI｜--render-shots', kit.cli_capcut_render_shots));
           cmdsEl.appendChild(mkO25ExecRow('本機', '渲染全部鏡', o25ExecOpts(
             slug, kit, kit.cli_capcut_render_shots, '確認渲染全部鏡｜ffmpeg×N', [
-              '每鏡獨立渲 movie.mp4｜不併 yt_upload｜$0｜覆寫前 archive',
-              '完成後【試看】逐鏡，再【併成YT成片】。',
+              '每鏡獨立渲 movie.mp4｜不併 keywords_full｜$0｜覆寫前 archive',
+              '關鍵字鏈：M11 全鏡後【併keywords_full_shots】。',
             ]
           )));
         } else if (act === 'capcut-merge') {
-          titleEl.textContent = kitDisplayTitle(kit, slug) + '｜併成YT成片（concat）';
-          /* 併片≠渲鏡：禁套 M10 全套 I/O；只認各鏡 movie.mp4 */
+          titleEl.textContent = kitDisplayTitle(kit, slug) + '｜併keywords_full_shots（concat）';
+          const cliKwMerge = kit.cli_keywords_full_shots
+            || kit.cli_keywords_merge_shots
+            || '';
           setPanelPlainText([
-            '【併成YT成片｜$0】',
-            '只做一件事：把各鏡 movie.mp4 ffmpeg concat → deliver/yt_upload.mp4',
-            '輸入：deliver/shot_pieces/shot_NN/movie.mp4（已審）',
-            '輸出：deliver/yt_upload.mp4',
-            '禁：不重掛 ep_auto、不重燒全軌 ASS、不重讀 compose／plate／講稿',
-            '工人：week_capcut_worker --merge-shots',
-            'Plan B：亦可 CapCut 手剪後直接蓋 yt_upload.mp4',
+            '【併keywords_full_shots｜M11｜$0】',
+            'concat 各鏡 keywords_shot_NN.mp4 → deliver/phase1_keywords_shots/keywords_full_shots.mp4',
+            '輸入：deliver/phase1_keywords_shots/keywords_shot_NN.mp4（相容 deliver/output_phase1/）',
+            '禁：不重掛 ep_auto、不重讀 compose／plate',
+            '工人：week_compose_keywords_render.py --merge-keywords-shots',
           ].join('\n'));
           cmdsEl.classList.remove('hidden');
-          cmdsEl.appendChild(mkCopy('CLI｜--merge-shots', kit.cli_capcut_merge_shots));
-          cmdsEl.appendChild(mkO25ExecRow('本機', '併成YT成片', o25ExecOpts(
-            slug, kit, kit.cli_capcut_merge_shots, '確認併成YT成片｜只 concat', [
-              '只串接各鏡 movie.mp4 → yt_upload.mp4｜$0',
-              '覆寫前自動 archive 舊 yt_upload.mp4。',
-            ]
-          )));
+          if (cliKwMerge) {
+            cmdsEl.appendChild(mkCopy('CLI｜--merge-keywords-shots', cliKwMerge));
+            cmdsEl.appendChild(mkO25ExecRow('本機', '併keywords_full_shots', o25ExecOpts(
+              slug, kit, cliKwMerge, '確認併 keywords_full_shots｜只 concat', [
+                '串接各鏡 keywords_shot → keywords_full_shots.mp4｜$0',
+                '覆寫前自動 archive 舊 keywords_full_shots.mp4。',
+              ]
+            )));
+          }
         } else {
           titleEl.textContent = kitDisplayTitle(kit, slug) + '｜渲一鏡影片（P05）';
           setPanelStepIo('M10', slug, [
@@ -7920,20 +8378,31 @@ _TOPIC_UI_JS = r"""
         if (stTitle && stTitle !== slug && kit.has_yt_desc) {
           cmdsEl.appendChild(mkCopy('複製標題', stTitle));
         }
-      } else if (act === 'manual-publish') {
+      } else if (act === 'manual-publish' || act === 'force-publish') {
         const pk = kit.publish_channel_key || '';
-        const hint = '⑥ M02：沒有值得看的就別發｜日 0～2 支｜部件非空才跑 CLI。'
+        const isForce = act === 'force-publish';
+        const hint = (isForce
+          ? '⑥ M02 重傳：須 --force-reupload｜Studio 刪片後先按導入欄「刪片」登記。'
+          : '⑥ M02：沒有值得看的就別發｜日 0～2 支｜部件非空才跑 CLI。')
           + ' YouTube Studio 手動上載＝人眼自判，不經此檢查。'
           + ' 預設 dahang_kuaixun；多頻道＝--channel 或 upload_config。'
           + (pk ? ('｜upload_config 首目標：' + pk) : '');
         setPanelStepIo('M02', slug, hint);
         cmdsEl.classList.remove('hidden');
-        cmdsEl.appendChild(mkCopy('本 chat｜影片發佈', kit.chat_publish));
-        if (kit.cli_publish) {
-          cmdsEl.appendChild(mkCopy('CLI｜大亨快訊（預設）', kit.cli_publish));
-          cmdsEl.appendChild(mkO25ExecRow('本機', '⑥ 大亨快訊上載', o25ExecOpts(
-            slug, kit, kit.cli_publish, '確認⑥影片發佈（dahang_kuaixun）', [
-              '單集 YouTube 上載；須有成片 deliver。',
+        if (!isForce) {
+          cmdsEl.appendChild(mkCopy('本 chat｜影片發佈', kit.chat_publish));
+        }
+        const cliPub = isForce ? kit.cli_publish_force : kit.cli_publish;
+        const pubLab = isForce ? '⑥ 重傳（force）' : '⑥ 大亨快訊上載';
+        if (cliPub) {
+          cmdsEl.appendChild(mkCopy('CLI｜' + (isForce ? '重傳' : '預設'), cliPub));
+          cmdsEl.appendChild(mkO25ExecRow('本機', pubLab, o25ExecOpts(
+            slug, kit, cliPub,
+            isForce ? '確認⑥重傳（--force-reupload）' : '確認⑥影片發佈（dahang_kuaixun）',
+            [
+              isForce
+                ? '覆蓋本機收據／上載索引；須有成片 deliver。'
+                : '單集 YouTube 上載；須有成片 deliver。',
             ].concat(channelVerifyBrief(kit.publish_ch_b || {}))
           )));
         }
@@ -8779,6 +9248,12 @@ _TOPIC_UI_JS = r"""
       const el3 = document.getElementById('lc-produce-kits');
       if (el3) el3.textContent = JSON.stringify(prodKits);
     } catch (e) {}
+    try {
+      Object.keys(prodKits).forEach(function (s) {
+        if (prodKits[s] && prodKits[s].remake_mode) applyRemakeUnlock(s);
+        else applyRemakeFromFlag(s, false);
+      });
+    } catch (e2) {}
   };
 })();
 </script>
@@ -8962,8 +9437,23 @@ _LIFECYCLE_JS = """
     document.body.classList.add('lc-workshop-page-mode');
     document.title = '製片workshop｜' + slug;
     window.scrollTo(0, 0);
+    function wsUnlockRemakeIfNeeded(s) {
+      try {
+        const el3 = document.getElementById('lc-produce-kits');
+        const pk = el3 && el3.textContent ? JSON.parse(el3.textContent) : {};
+        const onFrag = wsMount.querySelector('.prod-ctl[data-remake-on="1"]');
+        if (
+          (pk[s] && pk[s].remake_mode) || onFrag
+        ) {
+          if (typeof window.__lcApplyRemakeUnlock === 'function') {
+            window.__lcApplyRemakeUnlock(s);
+          }
+        }
+      } catch (_e) {}
+    }
     const fill = (html) => {
       wsMount.innerHTML = html || '<p class="hint">（無 workshop fragment）</p>';
+      wsUnlockRemakeIfNeeded(slug);
     };
     // 優先：獨立 fragment（reports/workshop/<slug>.html｜動態 fetch）
     if (location.protocol !== 'file:') {
@@ -9390,6 +9880,8 @@ def render_html(data: dict[str, Any]) -> tuple[str, dict[str, Any], dict[str, st
         "td.import-lane .t-import:disabled{opacity:.45;background:#f3f4f6}",
         "td.import-lane .t-discard{font-weight:700;color:#b91c1c;border-color:#dc2626;background:#fef2f2}",
         "td.import-lane .t-discard:disabled{opacity:.45;color:#888}",
+        "td.import-lane .t-studio-del{font-weight:700;color:#9a3412;border-color:#ea580c;background:#fff7ed}",
+        "td.import-lane .t-studio-del:disabled{opacity:.45;color:#888;background:#f3f4f6}",
         ".lc-import-warn{color:#b91c1c;font-weight:700;line-height:1.45;margin:8px 0}",
         ".lc-import-list{font-size:var(--lc-fs-hint);line-height:1.45;margin:6px 0 10px}",
         ".topic-rec{display:inline-block;margin-right:4px;padding:0 5px;border-radius:4px;"

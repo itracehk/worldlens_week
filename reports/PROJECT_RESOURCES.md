@@ -1,6 +1,6 @@
 # 項目資源全景（給人看｜打開即知｜不必問 AI）
 
-> 機器 DB：`ops/template/WEEK/WEEK_CATALOG.json` ｜ 更新：`2026-12-08T15:47:24Z` ｜ 管家：`ops/catalog_steward.py`
+> 機器 DB：`ops/template/WEEK/WEEK_CATALOG.json` ｜ 更新：`2026-12-10T08:42:33Z` ｜ 管家：`ops/catalog_steward.py`
 
 ## 怎麼用
 
@@ -323,17 +323,18 @@
 | `2026-12-05_celeb-slot-host-22adae` | uploaded | `bernard-arnault` | `VfD57DSwfT8` | public | deferred |
 | `2026-12-05_celeb-slot-host-31b1f6` | uploaded | `mohammed-bin-salman` | `VVzp4mp__oQ` | public | — |
 | `2026-12-06_celeb-slot-host-4f18db` | uploaded | `mark-zuckerberg` | `jStH7_584dc` | public | deferred |
-| `2026-12-08_celeb-slot-host-7000a2` | draft | `paris-jackson` | `—` | — | — |
+| `2026-12-08_celeb-slot-host-7000a2` | produced | `paris-jackson` | `—` | — | deferred |
 
 ### 按 stage
 
-- **draft** ×2
+- **draft** ×1
+- **produced** ×1
 - **uploaded** ×175
 ---
 
 ## 匯報（177）｜正本 `ops/template/WEEK/WEEK_CATALOG.json`｜≠ flash queue
 
-> 更新：`2026-12-08T15:47:24Z` ｜ 線上工人：`ops/week_online_refresh.py` ｜ 看庫＝**報表／更新**（口令「匯報庫」已撤）
+> 更新：`2026-12-10T08:42:33Z` ｜ 線上工人：`ops/week_online_refresh.py` ｜ 看庫＝**報表／更新**（口令「匯報庫」已撤）
 
 | 跨 chat | run | 狀態 | 試聽秒 | video_id | privacy | views | 下一步 |
 |---|---|---|---|---|---|---|---|

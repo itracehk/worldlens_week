@@ -1,6 +1,6 @@
 {
   "schema": "worldlens.flash_catalog/v1",
-  "updated_at": "2026-12-08T15:47:24Z",
+  "updated_at": "2026-12-10T08:54:17Z",
   "product_sheet": "docs/PRODUCT_SHEET.md",
   "human_panorama": "reports/PROJECT_RESOURCES.md",
   "produce_queue": [],
@@ -10,11 +10,11 @@
     "2026-12-01_celeb-slot-host-e1dc8a": {
       "run": "2026-12-01_celeb-slot-host-e1dc8a",
       "stage": "uploaded",
-      "updated_at": "2026-12-07T14:04:02Z",
-      "narration_uri": "/Users/dev1012/Projects/goods-week/week/2026-12-01_celeb-slot-host-e1dc8a/audio/narration_chunks.txt",
+      "updated_at": "2026-12-10T08:54:17Z",
+      "narration_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-01_celeb-slot-host-e1dc8a/audio/narration_v2_hormone.txt",
       "portrait": {
         "library_slug": "jensen-huang",
-        "file_uri": "/Users/dev1012/Projects/goods-week/week/2026-12-01_celeb-slot-host-e1dc8a/assets/portrait.jpg",
+        "file_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-01_celeb-slot-host-e1dc8a/assets/portrait.jpg",
         "source_uri": null,
         "attribution_uri": null,
         "meta_uri": null,
@@ -23,11 +23,11 @@
         "openart_resource_id": null
       },
       "deliver": {
-        "vertical_uri": "/Users/dev1012/Projects/goods-week/week/2026-12-01_celeb-slot-host-e1dc8a/deliver/yt_upload.mp4",
+        "video_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-01_celeb-slot-host-e1dc8a/deliver/yt_upload.mp4",
+        "vertical_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-01_celeb-slot-host-e1dc8a/deliver/yt_upload.mp4",
         "thumb_uri": "https://i.ytimg.com/vi/1OhyuGGjOXI/maxresdefault.jpg",
-        "title_desc_uri": "/Users/dev1012/Projects/goods-week/week/2026-12-01_celeb-slot-host-e1dc8a/deliver/week_yt_title_desc.txt",
-        "cover_preview_uri": null,
-        "video_uri": "/Users/dev1012/Projects/goods-week/week/2026-12-01_celeb-slot-host-e1dc8a/deliver/yt_upload.mp4"
+        "title_desc_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-01_celeb-slot-host-e1dc8a/deliver/week_yt_title_desc.txt",
+        "cover_preview_uri": null
       },
       "youtube": {
         "video_id": "1OhyuGGjOXI",
@@ -36,8 +36,8 @@
         "privacy": "public",
         "upload_status": "uploaded",
         "thumb_status": "deferred",
-        "title": "黃仁勳｜私人風波→辭職空窗與復職定錨｜2026年12月2日",
-        "studio_synced_at": "2026-12-07T14:04:01Z",
+        "title": "黃仁勳｜私人風波→辭職空窗與復職定錨",
+        "studio_synced_at": "2026-12-10T08:53:56Z",
         "published_at": "2026-12-01T17:34:31Z"
       },
       "channel_key": "dahang_kuaixun",
@@ -56,8 +56,8 @@
           "privacy": "public",
           "upload_status": "uploaded",
           "thumb_status": null,
-          "title": "黃仁勳｜私人風波→辭職空窗與復職定錨｜2026年12月2日",
-          "studio_synced_at": "2026-12-07T14:04:01Z"
+          "title": "黃仁勳11天閃辭又復職！1400億信託風波背後，輝達董事會真正盤算曝光",
+          "studio_synced_at": "2026-12-10T08:53:56Z"
         }
       },
       "upload_history": [
@@ -65,11 +65,11 @@
           "video_id": "1OhyuGGjOXI",
           "privacy": "public",
           "upload_status": "uploaded",
-          "title": "黃仁勳｜私人風波→辭職空窗與復職定錨｜2026年12月2日",
+          "title": "黃仁勳11天閃辭又復職！1400億信託風波背後，輝達董事會真正盤算曝光",
           "watch_uri": "https://youtu.be/1OhyuGGjOXI",
           "studio_uri": "https://studio.youtube.com/video/1OhyuGGjOXI/edit",
           "recorded_at": "2026-12-01T17:23:21Z",
-          "updated_at": "2026-12-07T14:04:01Z",
+          "updated_at": "2026-12-10T08:53:56Z",
           "receipt": {
             "video_id": "1OhyuGGjOXI",
             "privacy": "public",
@@ -78,7 +78,7 @@
             "thumb": null,
             "uploaded_at": "2026-12-01T17:23:21Z",
             "upload_status": "uploaded",
-            "title": "黃仁勳｜私人風波→辭職空窗與復職定錨｜2026年12月2日"
+            "title": "黃仁勳11天閃辭又復職！1400億信託風波背後，輝達董事會真正盤算曝光"
           },
           "product_code": "匯報",
           "channel_key": "dahang_kuaixun",
@@ -17989,11 +17989,11 @@
     "2026-12-02_celeb-slot-host-f27b4d": {
       "run": "2026-12-02_celeb-slot-host-f27b4d",
       "stage": "uploaded",
-      "updated_at": "2026-12-07T14:04:01Z",
-      "narration_uri": "/Users/dev1012/Projects/goods-week/week/2026-12-02_celeb-slot-host-f27b4d/audio/narration_v2_hormone.txt",
+      "updated_at": "2026-12-10T08:54:17Z",
+      "narration_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-02_celeb-slot-host-f27b4d/audio/narration_v2_hormone.txt",
       "portrait": {
         "library_slug": "elon-musk",
-        "file_uri": "/Users/dev1012/Projects/goods-week/week/2026-12-02_celeb-slot-host-f27b4d/assets/portrait.jpg",
+        "file_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-02_celeb-slot-host-f27b4d/assets/portrait.jpg",
         "source_uri": null,
         "attribution_uri": null,
         "meta_uri": null,
@@ -18002,11 +18002,11 @@
         "openart_resource_id": null
       },
       "deliver": {
-        "vertical_uri": "/Users/dev1012/Projects/goods-week/week/2026-12-02_celeb-slot-host-f27b4d/deliver/yt_upload.mp4",
-        "thumb_uri": "/Users/dev1012/Projects/goods-week/week/2026-12-02_celeb-slot-host-f27b4d/deliver/thumb.jpg",
-        "title_desc_uri": "/Users/dev1012/Projects/goods-week/week/2026-12-02_celeb-slot-host-f27b4d/deliver/week_yt_title_desc.txt",
-        "cover_preview_uri": null,
-        "video_uri": "/Users/dev1012/Projects/goods-week/week/2026-12-02_celeb-slot-host-f27b4d/deliver/yt_upload.mp4"
+        "video_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-02_celeb-slot-host-f27b4d/deliver/yt_upload.mp4",
+        "vertical_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-02_celeb-slot-host-f27b4d/deliver/yt_upload.mp4",
+        "thumb_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-02_celeb-slot-host-f27b4d/deliver/thumb.jpg",
+        "title_desc_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-02_celeb-slot-host-f27b4d/deliver/week_yt_title_desc.txt",
+        "cover_preview_uri": null
       },
       "youtube": {
         "video_id": "PdD1DGPYe7g",
@@ -18016,7 +18016,7 @@
         "upload_status": "uploaded",
         "thumb_status": "human_pass",
         "title": "馬斯克｜軌道算力獲批與兒童帳戶配股｜2026年12月2日",
-        "studio_synced_at": "2026-12-07T14:04:01Z",
+        "studio_synced_at": "2026-12-10T08:53:55Z",
         "published_at": "2026-12-04T14:38:26Z"
       },
       "channel_key": "dahang_kuaixun",
@@ -18035,8 +18035,8 @@
           "privacy": "public",
           "upload_status": "uploaded",
           "thumb_status": null,
-          "title": "馬斯克｜軌道算力獲批與兒童帳戶配股｜2026年12月2日",
-          "studio_synced_at": "2026-12-07T14:04:01Z"
+          "title": "地面限電無解？馬斯克獲批發射100萬顆AI算力衛星，搶佔太空電網",
+          "studio_synced_at": "2026-12-10T08:53:55Z"
         }
       },
       "upload_history": [
@@ -18044,11 +18044,11 @@
           "video_id": "PdD1DGPYe7g",
           "privacy": "public",
           "upload_status": "uploaded",
-          "title": "馬斯克｜軌道算力獲批與兒童帳戶配股｜2026年12月2日",
+          "title": "地面限電無解？馬斯克獲批發射100萬顆AI算力衛星，搶佔太空電網",
           "watch_uri": "https://youtu.be/PdD1DGPYe7g",
           "studio_uri": "https://studio.youtube.com/video/PdD1DGPYe7g/edit",
           "recorded_at": "2026-12-04T14:24:00Z",
-          "updated_at": "2026-12-07T14:04:01Z",
+          "updated_at": "2026-12-10T08:53:55Z",
           "receipt": {
             "video_id": "PdD1DGPYe7g",
             "privacy": "public",
@@ -18057,7 +18057,7 @@
             "thumb": null,
             "uploaded_at": "2026-12-04T14:24:00Z",
             "upload_status": "uploaded",
-            "title": "馬斯克｜軌道算力獲批與兒童帳戶配股｜2026年12月2日"
+            "title": "地面限電無解？馬斯克獲批發射100萬顆AI算力衛星，搶佔太空電網"
           },
           "product_code": "匯報",
           "channel_key": "dahang_kuaixun",
@@ -18160,11 +18160,11 @@
     "2026-12-05_celeb-slot-host-22adae": {
       "run": "2026-12-05_celeb-slot-host-22adae",
       "stage": "uploaded",
-      "updated_at": "2026-12-07T14:04:01Z",
-      "narration_uri": "/Users/dev1012/Projects/goods-week/week/2026-12-05_celeb-slot-host-22adae/audio/narration_v2_hormone.txt",
+      "updated_at": "2026-12-10T08:54:16Z",
+      "narration_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-05_celeb-slot-host-22adae/audio/narration_v2_hormone.txt",
       "portrait": {
         "library_slug": "bernard-arnault",
-        "file_uri": "/Users/dev1012/Projects/goods-week/week/2026-12-05_celeb-slot-host-22adae/assets/portrait.jpg",
+        "file_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-05_celeb-slot-host-22adae/assets/portrait.jpg",
         "source_uri": null,
         "attribution_uri": null,
         "meta_uri": null,
@@ -18173,11 +18173,11 @@
         "openart_resource_id": null
       },
       "deliver": {
-        "vertical_uri": "/Users/dev1012/Projects/goods-week/week/2026-12-05_celeb-slot-host-22adae/deliver/yt_upload.mp4",
-        "thumb_uri": "/Users/dev1012/Projects/goods-week/week/2026-12-05_celeb-slot-host-22adae/deliver/thumb.jpg",
-        "title_desc_uri": "/Users/dev1012/Projects/goods-week/week/2026-12-05_celeb-slot-host-22adae/deliver/week_yt_title_desc.txt",
-        "cover_preview_uri": null,
-        "video_uri": "/Users/dev1012/Projects/goods-week/week/2026-12-05_celeb-slot-host-22adae/deliver/yt_upload.mp4"
+        "video_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-05_celeb-slot-host-22adae/deliver/yt_upload.mp4",
+        "vertical_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-05_celeb-slot-host-22adae/deliver/yt_upload.mp4",
+        "thumb_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-05_celeb-slot-host-22adae/deliver/thumb.jpg",
+        "title_desc_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-05_celeb-slot-host-22adae/deliver/week_yt_title_desc.txt",
+        "cover_preview_uri": null
       },
       "youtube": {
         "video_id": "VfD57DSwfT8",
@@ -18186,8 +18186,8 @@
         "privacy": "public",
         "upload_status": "uploaded",
         "thumb_status": "deferred",
-        "title": "阿爾諾 Arnault｜九十五歲與五子席｜2026年12月5日",
-        "studio_synced_at": "2026-12-07T14:04:01Z",
+        "title": "阿爾諾 Arnault｜九十五歲與五子席｜國際視野匯報",
+        "studio_synced_at": "2026-12-10T08:53:55Z",
         "published_at": "2026-12-05T04:07:51Z"
       },
       "channel_key": "dahang_kuaixun",
@@ -18206,8 +18206,8 @@
           "privacy": "public",
           "upload_status": "uploaded",
           "thumb_status": null,
-          "title": "阿爾諾 Arnault｜九十五歲與五子席｜2026年12月5日",
-          "studio_synced_at": "2026-12-07T14:04:01Z"
+          "title": "五個孩子都進了LVMH核心，77歲阿爾諾為何突然把退休線拉到95歲？",
+          "studio_synced_at": "2026-12-10T08:53:55Z"
         }
       },
       "upload_history": [
@@ -18215,11 +18215,11 @@
           "video_id": "VfD57DSwfT8",
           "privacy": "public",
           "upload_status": "uploaded",
-          "title": "阿爾諾 Arnault｜九十五歲與五子席｜2026年12月5日",
+          "title": "五個孩子都進了LVMH核心，77歲阿爾諾為何突然把退休線拉到95歲？",
           "watch_uri": "https://youtu.be/VfD57DSwfT8",
           "studio_uri": "https://studio.youtube.com/video/VfD57DSwfT8/edit",
           "recorded_at": "2026-12-05T04:01:20Z",
-          "updated_at": "2026-12-07T14:04:01Z",
+          "updated_at": "2026-12-10T08:53:55Z",
           "receipt": {
             "video_id": "VfD57DSwfT8",
             "privacy": "public",
@@ -18228,7 +18228,7 @@
             "thumb": null,
             "uploaded_at": "2026-12-05T04:01:20Z",
             "upload_status": "uploaded",
-            "title": "阿爾諾 Arnault｜九十五歲與五子席｜2026年12月5日"
+            "title": "五個孩子都進了LVMH核心，77歲阿爾諾為何突然把退休線拉到95歲？"
           },
           "product_code": "匯報",
           "channel_key": "dahang_kuaixun",
@@ -18360,11 +18360,11 @@
     "2026-12-05_celeb-slot-host-31b1f6": {
       "run": "2026-12-05_celeb-slot-host-31b1f6",
       "stage": "uploaded",
-      "updated_at": "2026-12-07T14:04:01Z",
-      "narration_uri": "/Users/dev1012/Projects/goods-week/week/2026-12-05_celeb-slot-host-31b1f6/audio/narration_v2_hormone.txt",
+      "updated_at": "2026-12-10T08:54:16Z",
+      "narration_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-05_celeb-slot-host-31b1f6/audio/narration_v2_hormone.txt",
       "portrait": {
         "library_slug": "mohammed-bin-salman",
-        "file_uri": "/Users/dev1012/Projects/goods-week/week/2026-12-05_celeb-slot-host-31b1f6/assets/portrait.jpg",
+        "file_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-05_celeb-slot-host-31b1f6/assets/portrait.jpg",
         "source_uri": null,
         "attribution_uri": null,
         "meta_uri": null,
@@ -18373,11 +18373,11 @@
         "openart_resource_id": null
       },
       "deliver": {
-        "vertical_uri": "/Users/dev1012/Projects/goods-week/week/2026-12-05_celeb-slot-host-31b1f6/deliver/yt_upload.mp4",
+        "video_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-05_celeb-slot-host-31b1f6/deliver/yt_upload.mp4",
+        "vertical_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-05_celeb-slot-host-31b1f6/deliver/yt_upload.mp4",
         "thumb_uri": "https://i.ytimg.com/vi/VVzp4mp__oQ/maxresdefault.jpg",
-        "title_desc_uri": "/Users/dev1012/Projects/goods-week/week/2026-12-05_celeb-slot-host-31b1f6/deliver/week_yt_title_desc.txt",
-        "cover_preview_uri": null,
-        "video_uri": "/Users/dev1012/Projects/goods-week/week/2026-12-05_celeb-slot-host-31b1f6/deliver/yt_upload.mp4"
+        "title_desc_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-05_celeb-slot-host-31b1f6/deliver/week_yt_title_desc.txt",
+        "cover_preview_uri": null
       },
       "youtube": {
         "video_id": "VVzp4mp__oQ",
@@ -18386,8 +18386,8 @@
         "privacy": "public",
         "upload_status": "uploaded",
         "thumb_status": null,
-        "title": "薩勒曼 Salman｜千億體育與沙漠城｜2026年12月6日",
-        "studio_synced_at": "2026-12-07T14:04:01Z",
+        "title": "薩勒曼 Salman｜千億體育與沙漠城｜國際視野匯報",
+        "studio_synced_at": "2026-12-10T08:53:55Z",
         "published_at": "2026-12-05T16:39:10Z"
       },
       "channel_key": "dahang_kuaixun",
@@ -18406,8 +18406,8 @@
           "privacy": "public",
           "upload_status": "uploaded",
           "thumb_status": null,
-          "title": "薩勒曼 Salman｜千億體育與沙漠城｜2026年12月6日",
-          "studio_synced_at": "2026-12-07T14:04:01Z"
+          "title": "近兆美元主權基金大轉向！薩勒曼為何急踩170公里未來城煞車？",
+          "studio_synced_at": "2026-12-10T08:53:55Z"
         }
       },
       "upload_history": [
@@ -18415,11 +18415,11 @@
           "video_id": "VVzp4mp__oQ",
           "privacy": "public",
           "upload_status": "uploaded",
-          "title": "薩勒曼 Salman｜千億體育與沙漠城｜2026年12月6日",
+          "title": "近兆美元主權基金大轉向！薩勒曼為何急踩170公里未來城煞車？",
           "watch_uri": "https://youtu.be/VVzp4mp__oQ",
           "studio_uri": "https://studio.youtube.com/video/VVzp4mp__oQ/edit",
           "recorded_at": "2026-12-05T18:56:14Z",
-          "updated_at": "2026-12-07T14:04:01Z",
+          "updated_at": "2026-12-10T08:53:55Z",
           "receipt": {
             "video_id": "VVzp4mp__oQ",
             "privacy": "public",
@@ -18428,7 +18428,7 @@
             "thumb": null,
             "uploaded_at": "2026-12-05T18:56:14Z",
             "upload_status": "uploaded",
-            "title": "薩勒曼 Salman｜千億體育與沙漠城｜2026年12月6日"
+            "title": "近兆美元主權基金大轉向！薩勒曼為何急踩170公里未來城煞車？"
           },
           "product_code": "匯報",
           "channel_key": "dahang_kuaixun",
@@ -18464,11 +18464,11 @@
     "2026-12-06_celeb-slot-host-4f18db": {
       "run": "2026-12-06_celeb-slot-host-4f18db",
       "stage": "uploaded",
-      "updated_at": "2026-12-07T14:04:01Z",
-      "narration_uri": "/Users/dev1012/Projects/goods-week/week/2026-12-06_celeb-slot-host-4f18db/audio/narration_v2_hormone.txt",
+      "updated_at": "2026-12-10T08:54:16Z",
+      "narration_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-06_celeb-slot-host-4f18db/audio/narration_v2_hormone.txt",
       "portrait": {
         "library_slug": "mark-zuckerberg",
-        "file_uri": "/Users/dev1012/Projects/goods-week/week/2026-12-06_celeb-slot-host-4f18db/assets/portrait.jpg",
+        "file_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-06_celeb-slot-host-4f18db/assets/portrait.jpg",
         "source_uri": null,
         "attribution_uri": null,
         "meta_uri": null,
@@ -18477,11 +18477,11 @@
         "openart_resource_id": null
       },
       "deliver": {
-        "vertical_uri": "/Users/dev1012/Projects/goods-week/week/2026-12-06_celeb-slot-host-4f18db/deliver/yt_upload.mp4",
+        "video_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-06_celeb-slot-host-4f18db/deliver/yt_upload.mp4",
+        "vertical_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-06_celeb-slot-host-4f18db/deliver/yt_upload.mp4",
         "thumb_uri": "https://i.ytimg.com/vi/jStH7_584dc/maxresdefault.jpg",
-        "title_desc_uri": "/Users/dev1012/Projects/goods-week/week/2026-12-06_celeb-slot-host-4f18db/deliver/yt_title_desc.txt",
-        "cover_preview_uri": null,
-        "video_uri": "/Users/dev1012/Projects/goods-week/week/2026-12-06_celeb-slot-host-4f18db/deliver/yt_upload.mp4"
+        "title_desc_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-06_celeb-slot-host-4f18db/deliver/yt_title_desc.txt",
+        "cover_preview_uri": null
       },
       "youtube": {
         "video_id": "jStH7_584dc",
@@ -18490,8 +18490,8 @@
         "privacy": "public",
         "upload_status": "uploaded",
         "thumb_status": "deferred",
-        "title": "祖克柏 Zuckerberg｜拆鏡頭與百款框｜2026年12月6日",
-        "studio_synced_at": "2026-12-07T14:04:00Z",
+        "title": "祖克柏 Zuckerberg｜拆鏡頭與百款框｜國際視野匯報",
+        "studio_synced_at": "2026-12-10T08:53:55Z",
         "published_at": "2026-12-06T11:59:46Z"
       },
       "channel_key": "dahang_kuaixun",
@@ -18510,8 +18510,8 @@
           "privacy": "public",
           "upload_status": "uploaded",
           "thumb_status": null,
-          "title": "祖克柏 Zuckerberg｜拆鏡頭與百款框｜2026年12月6日",
-          "studio_synced_at": "2026-12-07T14:04:00Z"
+          "title": "拆掉鏡頭反而漲價20%？祖克柏用百款鏡框打開智慧眼鏡新局",
+          "studio_synced_at": "2026-12-10T08:53:55Z"
         }
       },
       "upload_history": [
@@ -18519,11 +18519,11 @@
           "video_id": "jStH7_584dc",
           "privacy": "public",
           "upload_status": "uploaded",
-          "title": "祖克柏 Zuckerberg｜拆鏡頭與百款框｜2026年12月6日",
+          "title": "拆掉鏡頭反而漲價20%？祖克柏用百款鏡框打開智慧眼鏡新局",
           "watch_uri": "https://youtu.be/jStH7_584dc",
           "studio_uri": "https://studio.youtube.com/video/jStH7_584dc/edit",
           "recorded_at": "2026-12-06T11:50:27Z",
-          "updated_at": "2026-12-07T14:04:00Z",
+          "updated_at": "2026-12-10T08:53:55Z",
           "receipt": {
             "video_id": "jStH7_584dc",
             "privacy": "public",
@@ -18532,7 +18532,7 @@
             "thumb": null,
             "uploaded_at": "2026-12-06T11:50:27Z",
             "upload_status": "uploaded",
-            "title": "祖克柏 Zuckerberg｜拆鏡頭與百款框｜2026年12月6日"
+            "title": "拆掉鏡頭反而漲價20%？祖克柏用百款鏡框打開智慧眼鏡新局"
           },
           "product_code": "匯報",
           "channel_key": "dahang_kuaixun",
@@ -18571,12 +18571,12 @@
     },
     "2026-12-08_celeb-slot-host-7000a2": {
       "run": "2026-12-08_celeb-slot-host-7000a2",
-      "stage": "draft",
-      "updated_at": "2026-12-08T15:47:24Z",
-      "narration_uri": "/Users/dev1012/Projects/goods-week/week/2026-12-08_celeb-slot-host-7000a2/audio/narration_v2_hormone.txt",
+      "stage": "uploaded",
+      "updated_at": "2026-12-10T08:54:16Z",
+      "narration_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-08_celeb-slot-host-7000a2/audio/narration_v2_hormone.txt",
       "portrait": {
         "library_slug": "paris-jackson",
-        "file_uri": null,
+        "file_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-08_celeb-slot-host-7000a2/assets/portrait.jpg",
         "source_uri": null,
         "attribution_uri": null,
         "meta_uri": null,
@@ -18585,26 +18585,96 @@
         "openart_resource_id": null
       },
       "deliver": {
-        "vertical_uri": null,
+        "vertical_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-08_celeb-slot-host-7000a2/deliver/yt_upload.mp4",
         "thumb_uri": null,
-        "title_desc_uri": null,
-        "cover_preview_uri": null
+        "title_desc_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-08_celeb-slot-host-7000a2/deliver/week_yt_title_desc.txt",
+        "cover_preview_uri": null,
+        "video_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-08_celeb-slot-host-7000a2/deliver/yt_upload.mp4"
       },
       "youtube": {
-        "video_id": null,
-        "watch_uri": null,
-        "studio_uri": null,
-        "privacy": null,
-        "upload_status": null,
-        "thumb_status": null,
-        "title": "巴黎·傑克森｜百萬訴訟與六億信託案｜2026年12月8日",
-        "studio_synced_at": null
+        "video_id": "PB-uZ7_8ECU",
+        "watch_uri": "https://youtu.be/PB-uZ7_8ECU",
+        "studio_uri": "https://studio.youtube.com/video/PB-uZ7_8ECU/edit",
+        "privacy": "public",
+        "upload_status": "uploaded",
+        "thumb_status": "deferred",
+        "title": "對抗遺產執行人17年！邁克爾·傑克森之女贏得首勝，6億信託為何仍卡關？",
+        "studio_synced_at": "2026-12-10T08:53:55Z",
+        "published_at": "2026-12-10T08:48:23Z"
       },
-      "channel_key": null,
-      "channel_keys": [],
-      "channel_id": null,
-      "youtube_by_channel": {},
-      "upload_history": [],
+      "channel_key": "dahang_kuaixun",
+      "channel_keys": [
+        "dahang_kuaixun"
+      ],
+      "channel_id": "UCk5HsRpgBAfxgthEmhzJM3g",
+      "youtube_by_channel": {
+        "dahang_kuaixun": {
+          "product_code": "匯報",
+          "channel_key": "dahang_kuaixun",
+          "channel_id": "UCk5HsRpgBAfxgthEmhzJM3g",
+          "video_id": "PB-uZ7_8ECU",
+          "watch_uri": "https://youtu.be/PB-uZ7_8ECU",
+          "studio_uri": "https://studio.youtube.com/video/PB-uZ7_8ECU/edit",
+          "privacy": "public",
+          "upload_status": "uploaded",
+          "thumb_status": null,
+          "title": "對抗遺產執行人17年！邁克爾·傑克森之女贏得首勝，6億信託為何仍卡關？",
+          "studio_synced_at": "2026-12-10T08:53:55Z"
+        }
+      },
+      "upload_history": [
+        {
+          "video_id": "DccvH3U9bbA",
+          "privacy": "deleted",
+          "upload_status": "deleted",
+          "title": "對抗遺產執行人17年！邁克爾·傑克森之女贏得首勝，6億信託為何仍卡關？",
+          "watch_uri": "https://youtu.be/DccvH3U9bbA",
+          "studio_uri": "https://studio.youtube.com/video/DccvH3U9bbA/edit",
+          "recorded_at": "2026-12-09T18:13:59Z",
+          "updated_at": "2026-12-10T08:42:33Z",
+          "receipt": {
+            "video_id": "DccvH3U9bbA",
+            "privacy": "deleted",
+            "studio": "https://studio.youtube.com/video/DccvH3U9bbA/edit",
+            "watch": "https://youtu.be/DccvH3U9bbA",
+            "thumb": null,
+            "uploaded_at": "2026-12-09T18:13:59Z",
+            "upload_status": "deleted",
+            "title": "對抗遺產執行人17年！邁克爾·傑克森之女贏得首勝，6億信託為何仍卡關？",
+            "deleted_at": "2026-12-10T08:42:33Z",
+            "delete_reason": "清youtube_by_channel｜待重上載"
+          },
+          "product_code": "匯報",
+          "channel_key": "dahang_kuaixun",
+          "channel_id": "UCk5HsRpgBAfxgthEmhzJM3g",
+          "deleted_at": "2026-12-10T08:42:33Z",
+          "reason": "清youtube_by_channel｜待重上載",
+          "result_archive_uri": null
+        },
+        {
+          "video_id": "PB-uZ7_8ECU",
+          "privacy": "public",
+          "upload_status": "uploaded",
+          "title": "對抗遺產執行人17年！邁克爾·傑克森之女贏得首勝，6億信託為何仍卡關？",
+          "watch_uri": "https://youtu.be/PB-uZ7_8ECU",
+          "studio_uri": "https://studio.youtube.com/video/PB-uZ7_8ECU/edit",
+          "recorded_at": "2026-12-10T08:43:22Z",
+          "updated_at": "2026-12-10T08:53:55Z",
+          "receipt": {
+            "video_id": "PB-uZ7_8ECU",
+            "privacy": "public",
+            "studio": "https://studio.youtube.com/video/PB-uZ7_8ECU/edit",
+            "watch": "https://youtu.be/PB-uZ7_8ECU",
+            "thumb": null,
+            "uploaded_at": "2026-12-10T08:43:22Z",
+            "upload_status": "uploaded",
+            "title": "對抗遺產執行人17年！邁克爾·傑克森之女贏得首勝，6億信託為何仍卡關？"
+          },
+          "product_code": "匯報",
+          "channel_key": "dahang_kuaixun",
+          "channel_id": "UCk5HsRpgBAfxgthEmhzJM3g"
+        }
+      ],
       "narration_archive": [
         {
           "uri": "/Users/dev1012/Projects/goods-week/week/2026-12-08_celeb-slot-host-7000a2/audio/archive/narration_v2_hormone_REV_20261208T154724Z.txt",
@@ -18635,12 +18705,12 @@
       "audio_archive": [],
       "video_archive": [],
       "portrait_run_archive": [],
-      "last_error": null,
+      "last_error": "清youtube_by_channel｜待重上載｜old_id=DccvH3U9bbA deleted｜upload_retry",
       "lifecycle": {
         "cur_no": 2,
         "cur_key": "narration",
         "topic_payload": {
-          "studio_title": "巴黎·傑克森｜百萬訴訟與六億信託案｜2026年12月8日",
+          "studio_title": "對抗遺產執行人17年！邁克爾·傑克森之女贏得首勝，6億信託為何仍卡關？",
           "gate_check": "門檻自檢｜①過｜②過｜③過｜④過｜⑥過（洛杉磯法院裁定遺產執行人須支付巴黎·傑克森百萬美元律師費，階段性確認其對抗執行人、保護遺產信託的法律勝利）",
           "vs_public": "近窗無同人同軸，傑克森家族信託案為首次選題｜可過",
           "hooks": [
@@ -18653,12 +18723,18 @@
           "slot_reserved_at": "2026-12-08T23:42:03.765152+08:00",
           "slot_note": "flash_open_product",
           "knife_summary": "洛杉磯法院於2026年11月30日（12月4日公開）裁定，邁克爾·傑克森遺產委員會必須在30天內向其女兒巴黎·傑克森支付104萬美元律師費，正式確認她為保護信託基金免受執行人濫用而進行的抗爭取得階段性勝利。",
-          "topic_brief": "邁克爾·傑克森逝世17年後，其高達20億美元的遺產信託仍未足額撥付，導致三名子女（巴黎、普林斯、比吉）與遺產執行人約翰·布蘭卡爆發激烈內鬥。\n巴黎·傑克森指控執行人布蘭卡利用遺產資金過著奢華生活（如用私人飛機進行個人旅行），並支付律師巨額未授權獎金，涉嫌財務管理不善與濫用職權。\n本次裁決中，法官認定巴黎的訴訟成功為遺產受益人收回並保護了至少175萬美元資產，因此判令遺產委員會全額報銷其百萬美元訴訟費，為這場涉及6億美元信託撥付的豪門宮鬥落槌了關鍵的階段性成果。"
+          "topic_brief": "刀：洛杉磯法院於2026年11月30日（12月4日公開）裁定，邁克爾·傑克森遺產委員會必須在30天內向其女兒巴黎·傑克森支付104萬美元律師費，正式確認她為保護信託基金免受執行人濫用而進行的抗爭取得階段性勝利。\n\nvs public：近窗無同人同軸，傑克森家族信託案為首次選題｜可過\n\n邁克爾·傑克森逝世17年後，其高達20億美元的遺產信託仍未足額撥付，導致三名子女（巴黎、普林斯、比吉）與遺產執行人約翰·布蘭卡爆發激烈內鬥。\n巴黎·傑克森指控執行人布蘭卡利用遺產資金過著奢華生活（如用私人飛機進行個人旅行），並支付律師巨額未授權獎金，涉嫌財務管理不善與濫用職權。\n本次裁決中，法官認定巴黎的訴訟成功為遺產受益人收回並保護了至少175萬美元資產，因此判令遺產委員會全額報銷其百萬美元訴訟費，為這場涉及6億美元信託撥付的豪門宮鬥落槌了關鍵的階段性成果。\n\ngate：門檻自檢｜①過｜②過｜③過｜④過｜⑥過（洛杉磯法院裁定遺產執行人須支付巴黎·傑克森百萬美元律師費，階段性確認其對抗執行人、保護遺產信託的法律勝利）",
+          "title_desc_stale": false,
+          "title_desc_refresh_reason": "import_ready",
+          "title_desc_refreshed_at": "2026-12-09T17:56:48Z"
         }
       },
       "product_code": "快訊",
       "topic_note": "vertex_topic",
-      "title": "新集｜國際視野匯報｜2026年12月8日"
+      "title": "對抗遺產執行人17年！邁克爾·傑克森之女贏得首勝，6億信託為何仍卡關？",
+      "publish_channel_id": "dahang_kuaixun",
+      "publish_youtube_channel_id": "UCk5HsRpgBAfxgthEmhzJM3g",
+      "publish_secrets_slot": "B"
     }
   },
   "portraits": {

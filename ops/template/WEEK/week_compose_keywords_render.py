@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compose keywords 動畫旁路｜不依 plate.png，吃 shot compose 內 keywords[]（$0｜ffmpeg）。
 
-產物：deliver/shot_pieces/shot_NN/movie_keywords.mp4（不覆寫 movie.mp4）
+產物：deliver/phase1_keywords_shots/keywords_shot_NN.mp4；併片＝keywords_full_shots.mp4（不覆寫 movie.mp4）
 
 全鏡統一（硬）：渲片一律 plate_layout.v1.json → keywords_from_plate_layout；
 compose keywords[] 僅供備份／檢視（--sync-*）；手調須 shot.keywords_manual=true。
@@ -24,7 +24,40 @@ from PIL import Image, ImageDraw
 
 PKG = Path(__file__).resolve().parent
 OUT = PKG.parents[2]
-SHOT_MOVIE_KEYWORDS = "movie_keywords.mp4"
+KEYWORDS_PHASE1_DIR = "phase1_keywords_shots"
+KEYWORDS_PHASE1_DIR_LEGACY = "output_phase1"
+KEYWORDS_SHOT_BASENAME = "keywords_shot_{:02d}.mp4"
+KEYWORDS_FULL_BASENAME = "keywords_full_shots.mp4"
+SHOT_MOVIE_KEYWORDS_LEGACY = "movie_keywords.mp4"
+
+
+def keywords_phase1_dir(run: Path) -> Path:
+    return run.resolve() / "deliver" / KEYWORDS_PHASE1_DIR
+
+
+def keywords_shot_out_path(run: Path, shot_id: int) -> Path:
+    return keywords_phase1_dir(run) / KEYWORDS_SHOT_BASENAME.format(shot_id)
+
+
+def keywords_full_out_path(run: Path) -> Path:
+    return keywords_phase1_dir(run) / KEYWORDS_FULL_BASENAME
+
+
+def resolve_keywords_shot_mp4(run: Path, shot_id: int) -> Path | None:
+    """讀關鍵字鏡片：phase1_keywords_shots 正本；相容 output_phase1／movie_keywords.mp4。"""
+    from flash_shot_pieces import piece_dir  # noqa: WPS433
+
+    run = run.resolve()
+    leg_dir = run / "deliver" / KEYWORDS_PHASE1_DIR_LEGACY
+    leg_shot = leg_dir / KEYWORDS_SHOT_BASENAME.format(shot_id)
+    for p in (
+        keywords_shot_out_path(run, shot_id),
+        leg_shot,
+        piece_dir(run, shot_id) / SHOT_MOVIE_KEYWORDS_LEGACY,
+    ):
+        if p.is_file() and p.stat().st_size > 500:
+            return p
+    return None
 
 
 def _run_ffmpeg(cmd: list[str], *, shot_id: int) -> None:
@@ -759,8 +792,8 @@ def render_compose_shot_keywords(
             f"或 keyword_source＋plate_layout.v1.json｜{_KW_SCHEMA_NOTE}"
         )
 
-    shot_home = piece_dir(run, shot_id)
-    out = out_mp4 or (shot_home / SHOT_MOVIE_KEYWORDS)
+    out = out_mp4 or keywords_shot_out_path(run, shot_id)
+    keywords_phase1_dir(run).mkdir(parents=True, exist_ok=True)
     arch = prepare_replace(out, note=f"compose_keywords_shot_{shot_id:02d}")
     if arch:
         print(f"archive ← {arch}", flush=True)
@@ -836,6 +869,54 @@ def sync_shot_compose_keywords(run: Path, shot_id: int) -> Path:
     return compose_p
 
 
+def merge_keywords_shots(run: Path, *, out_mp4: Path | None = None) -> Path:
+    """串接各鏡 keywords_shot_NN.mp4 → deliver/phase1_keywords_shots/keywords_full_shots.mp4。"""
+    from flash_shot_pieces import list_piece_shot_ids, out_rel  # noqa: WPS433
+    from goods_write_archive import prepare_replace  # noqa: WPS433
+    from make_yt_video import media_duration  # noqa: WPS433
+    from week_storyboard_compose_render import (  # noqa: WPS433
+        _concat_compose_shots_copy,
+        _input_has_audio,
+    )
+
+    run = run.resolve()
+    shot_ids = list_piece_shot_ids(run)
+    if not shot_ids:
+        raise SystemExit("MISS shot_pieces（無鏡可併）")
+    segments: list[tuple[Path, float]] = []
+    silent: list[int] = []
+    for sid in shot_ids:
+        p = resolve_keywords_shot_mp4(run, sid)
+        if not p:
+            raise SystemExit(
+                f"MISS keywords_shot_{sid:02d}.mp4"
+                f"（deliver/phase1_keywords_shots/ 或 deliver/output_phase1/｜先 M11）"
+            )
+        if not _input_has_audio(p):
+            silent.append(sid)
+        ad = media_duration(p)
+        dur = float(ad) if ad and ad > 0.1 else 10.0
+        segments.append((p, dur))
+    if silent:
+        raise SystemExit(
+            "FAIL 併片：鏡 "
+            + ",".join(f"{i:02d}" for i in silent)
+            + " 的 keywords mp4 無音軌｜正路＝M11 預設嵌 shot audio.mp3"
+        )
+    out = out_mp4 or keywords_full_out_path(run)
+    keywords_phase1_dir(run).mkdir(parents=True, exist_ok=True)
+    arch = prepare_replace(out, note="keywords_full_shots_merge")
+    if arch:
+        print(f"archive ← {arch}", flush=True)
+    print(
+        f"merge: {len(segments)}× keywords_shot → {out.name}（concat copy｜各鏡自含口播）",
+        flush=True,
+    )
+    _concat_compose_shots_copy(segments, out)
+    print(f"merged {len(segments)} keywords shots → {out_rel(out)}", flush=True)
+    return out
+
+
 def sync_all_compose_keywords(
     run: Path,
     shot_ids: list[int] | None = None,
@@ -861,10 +942,21 @@ def sync_all_compose_keywords(
 def main() -> int:
     import argparse
 
-    ap = argparse.ArgumentParser(description="compose keywords → movie_keywords.mp4")
+    ap = argparse.ArgumentParser(
+        description="compose keywords → deliver/phase1_keywords_shots/keywords_shot_NN.mp4",
+    )
     ap.add_argument("--run", type=Path, required=True)
     ap.add_argument("--shot", type=int, default=0)
-    ap.add_argument("--all-shots", action="store_true", help="渲全部鏡 movie_keywords.mp4")
+    ap.add_argument(
+        "--all-shots",
+        action="store_true",
+        help="渲全部鏡 deliver/phase1_keywords_shots/keywords_shot_NN.mp4",
+    )
+    ap.add_argument(
+        "--merge-keywords-shots",
+        action="store_true",
+        help="concat 各鏡 keywords_shot → deliver/phase1_keywords_shots/keywords_full_shots.mp4",
+    )
     ap.add_argument(
         "--sync-keywords",
         action="store_true",
@@ -878,7 +970,7 @@ def main() -> int:
     ap.add_argument(
         "--union",
         action="store_true",
-        help="--sync-all ＋ --all-shots（全鏡同步並渲 movie_keywords）",
+        help="--sync-all ＋ --all-shots（全鏡同步並渲 keywords_shot）",
     )
     ap.add_argument(
         "--no-audio",
@@ -893,6 +985,7 @@ def main() -> int:
     if args.union:
         args.sync_all = True
         args.all_shots = True
+    merge_after = bool(args.merge_keywords_shots)
     if args.sync_all:
         sync_all_compose_keywords(run)
     elif args.sync_keywords:
@@ -920,17 +1013,26 @@ def main() -> int:
                 failed.append(sid)
         if failed:
             raise SystemExit(f"M11 failed shots: {failed}")
+        if merge_after:
+            merge_keywords_shots(run)
         return 0
     if args.sync_all or args.sync_keywords:
         if not args.all_shots and args.shot <= 0:
+            if merge_after:
+                merge_keywords_shots(run)
             return 0
+    if merge_after and args.shot <= 0:
+        merge_keywords_shots(run)
+        return 0
     if args.shot <= 0:
-        ap.error("需要 --shot N、--all-shots 或 --sync-keywords／--sync-all")
+        ap.error("需要 --shot N、--all-shots、--merge-keywords-shots 或 --sync-keywords／--sync-all")
     render_compose_shot_keywords(
         run,
         args.shot,
         with_review_audio=not args.no_audio,
     )
+    if merge_after:
+        merge_keywords_shots(run)
     return 0
 
 

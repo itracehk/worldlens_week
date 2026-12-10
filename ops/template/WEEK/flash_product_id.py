@@ -6,6 +6,8 @@
 """
 from __future__ import annotations
 
+import shlex
+
 ENV_VAR = "WEEK_RUN_SLUG"
 CHAT_LABEL = "產品ID"
 RUN_REL_TEMPLATE = "goods/week/{slug}"
@@ -249,6 +251,17 @@ def cli_week_keywords_render(slug: str, *flags: str) -> str:
     return f"{base} {tail}".rstrip() if tail else base
 
 
+def cli_week_video_remake(slug: str, *flags: str) -> str:
+    """deliver/remake.on｜remake.off（public 上片後重製 mp3／mp4）。"""
+    rel = run_rel(slug)
+    tail = " ".join(f for f in flags if f)
+    base = (
+        f"{out_root_prefix()} python3 ops/template/WEEK/week_video_remake.py "
+        f"--run {rel}"
+    )
+    return f"{base} {tail}".rstrip() if tail else base
+
+
 def cli_week_shot_audio(slug: str, *flags: str) -> str:
     """匯報 M01｜week_shot_audio_worker（分鏡口播／合併）。"""
     rel = run_rel(slug)
@@ -389,6 +402,31 @@ def cli_m02_publish(slug: str, channel_key: str | None = None) -> str:
         f"{out_root_prefix()} /bin/bash ops/template/WEEK/run_episode.sh "
         f"{rel} --upload-only --channel {ck}"
     )
+
+
+def cli_m02_publish_force(slug: str, channel_key: str | None = None) -> str:
+    """M02 重傳（Studio 刪片登記後或須覆蓋本機收據）。"""
+    return cli_m02_publish(slug, channel_key) + " --force-reupload"
+
+
+def cli_studio_reupload_prepare(
+    slug: str,
+    *,
+    video_id: str = "",
+    reason: str = "",
+) -> str:
+    """用戶已在 Studio 刪片 → 庫標 deleted、清活躍 id、入隊待重傳。"""
+    s = slug.strip()
+    base = (
+        f"{out_root_prefix()} python3 ops/template/WEEK/studio_reupload_prepare.py "
+        f"--slug {shlex.quote(s)}"
+    )
+    vid = (video_id or "").strip()
+    if vid:
+        base += f" --video-id {shlex.quote(vid)}"
+    note = (reason or "O25 Studio刪片登記").strip()
+    base += f" --reason {shlex.quote(note[:240])}"
+    return base
 
 
 def cli_m02_publish_multi(slug: str, channel_refs: str) -> str:
