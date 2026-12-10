@@ -502,7 +502,7 @@ STEP_IO: dict[str, dict[str, Any]] = {
     "M00": {
         "title": "影片製片（連做）",
         "inputs": [
-            "goods/week/<slug>/audio/narration_v2_hormone.txt｜講稿正本（ hormone 段；禁 .PLACEHOLDER）",
+            "goods/week/<slug>/audio/narration_v2_hormone.txt｜講稿正本（純意群行；禁激素／|ms；禁 .PLACEHOLDER）",
             "goods/week/<slug>/assets/portrait.jpg｜≥500B；無 portrait.jpg.PLACEHOLDER",
             "goods/week/<slug>/assets/portrait_library_slug.txt｜肖像庫 slug（K05 掛庫）",
             "goods/week/<slug>/audio/ep_auto_1p2x.mp3｜（可缺）真 mp3≥500B 則跳過 TTS",

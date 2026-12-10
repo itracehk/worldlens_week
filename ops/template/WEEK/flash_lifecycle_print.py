@@ -891,7 +891,7 @@ def _build_produce_kit(
         "narration_preview_path": narr_preview_path,
         "narration_hormone_rel": narr_hormone_rel,
         "pipeline_chain_note": (
-            "hormone→memo chunk→shot_N.mp3→shot_N.mp4（鏡內已含口播＋字幕）｜"
+            "講稿→memo chunk→shot_N.mp3→shot_N.mp4（鏡內已含口播＋字幕）｜"
             "YT成片＝串接各鏡 mp4｜ep_auto＝可選試聽整軌｜快訊＝單鏡同鏈｜"
             "Plan B＝手替 topic／講稿／memo／compose／plate／mp3／mp4 後仍可①M01＋③M10；"
             "亦可 CapCut 手剪蓋回 yt_upload.mp4 再發佈"
@@ -3643,7 +3643,7 @@ def _produce_buttons_html(
         if use_shot_lane:
             bits.extend(
                 [
-                    _prod_grp("②逐鏡｜hormone→鏡旁白→mp3→mp4"),
+                    _prod_grp("②逐鏡｜講稿→鏡旁白→mp3→mp4"),
                     (
                         '<span class="prod-chain-hint" title="'
                         + html.escape(

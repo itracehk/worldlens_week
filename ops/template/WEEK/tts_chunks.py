@@ -6,7 +6,6 @@ import argparse
 import asyncio
 import json
 import os
-import re
 import shutil
 import subprocess
 import sys
@@ -20,15 +19,12 @@ except ImportError:
     sys.stderr.write("需要: pip3 install --user edge-tts\n")
     sys.exit(1)
 
-TAG_RE = re.compile(r"^(\[[A-Z$]+\])+")
-LINE_RE = re.compile(r"^(.*)\|(\d+)\s*$")
-
 _OPS = Path(__file__).resolve().parent
 _OUT = _OPS.parents[2]
 _TTS_CONFIG = _OPS / "tts.config.json"
 if str(_OPS) not in sys.path:
     sys.path.insert(0, str(_OPS))
-from keep_markup import strip_keep_markup  # noqa: E402
+from narration_format import parse_narration_lines  # noqa: E402
 
 _REQUIRED_TOP = (
     "voice",
@@ -162,24 +158,15 @@ def pronounce_for_tts(text: str, cfg: dict[str, Any] | None = None) -> str:
 def parse_chunks(path: Path, cfg: dict[str, Any] | None = None) -> list[tuple[str, int]]:
     if cfg is None:
         cfg = load_tts_config()
-    default_ms = int(cfg["pause"]["default_ms"])
-    chunks: list[tuple[str, int]] = []
-    for line in path.read_text(encoding="utf-8").splitlines():
-        raw = line.strip()
-        if not raw or raw.startswith("#"):
-            continue
-        m = LINE_RE.match(raw)
-        body = m.group(1).strip() if m else raw
-        body = TAG_RE.sub("", body).strip()
-        body, _ = strip_keep_markup(body)
-        body = re.sub(r"\*+", "", body)
-        if not body:
-            continue
-        chunks.append((body, clamp_pause_ms(default_ms, cfg)))
-    if chunks:
-        t, p = chunks[-1]
-        chunks[-1] = (t, apply_last_pause_ms(p, cfg))
-    return chunks
+    pcfg = cfg["pause"]
+    rows = parse_narration_lines(
+        path,
+        default_pause_ms=int(pcfg["default_ms"]),
+        min_pause_ms=int(pcfg["min_ms"]),
+        max_pause_ms=int(pcfg["max_ms"]),
+        last_max_ms=int(pcfg["last_max_ms"]),
+    )
+    return [(t, clamp_pause_ms(p, cfg)) for t, p, _tags in rows]
 
 
 async def synth_one(

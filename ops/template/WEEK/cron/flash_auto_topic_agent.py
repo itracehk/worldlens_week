@@ -210,7 +210,7 @@ def build_full_existing_prompt(*, run_slug: str, run_rel: str) -> str:
 目錄（硬）＝`{run_rel}/`。
 1. 只服務此產品ID；讀庫 lifecycle.topic_payload（刀／大標）；**勿** `flash_topic_register` 新 slug。
 2. 肖像：庫有→重用；缺頭→OpenArt 後 `portrait_intake`（詳 PROMPT）。
-3. 寫 `audio/narration_v2_hormone.txt`（**＞180s**｜階段章＋「記住這兩件」；禁按日週記；禁 `# 結構：基本公式`／禁快訊短稿）；齊 `assets/portrait_library_slug.txt`／portrait；README 跑 `flash_run_readme.py --from-catalog --merge`（禁手寫第二種版型）。
+3. 寫 `audio/narration_v2_hormone.txt`（**＞180s**｜純意群行；禁 [DA]／禁 |毫秒；階段章＋「記住這兩件」；禁按日週記；禁 `# 結構：基本公式`／禁快訊短稿）；齊 `assets/portrait_library_slug.txt`／portrait；README 跑 `flash_run_readme.py --from-catalog --merge`（禁手寫第二種版型）。
 4. 寫 `runs/.auto_full_last_run.txt` 單行＝`{run_rel}`。
 5. **勿**手動入隊（殼腳本視 FLASH_WRITE_ONLY 收尾）。回覆≤8 行：產品ID／大標／庫 slug／OpenArt historyId。
 """

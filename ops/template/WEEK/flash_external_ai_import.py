@@ -545,6 +545,10 @@ def run_import(
         if dest_rel == "topic/CURRENT.md":
             body = _normalize_topic_current(body, slug)
             lib_slug = _pick_library_slug(body) or lib_slug
+        if dest_rel == "audio/narration_v2_hormone.txt":
+            from narration_format import normalize_narration_text  # noqa: WPS433
+
+            body = normalize_narration_text(body)
         from goods_write_archive import write_text as _goods_write_text  # noqa: WPS433
 
         # 若上段已 copy-archive，此處再 move-archive 僅當檔仍在；禁裸覆寫

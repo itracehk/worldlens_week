@@ -110,7 +110,7 @@ def build_prompt(bundle: dict[str, Any]) -> str:
 【產品ID】`{bundle["slug"]}`
 【輸出硬】只輸出講稿正文。禁 markdown 圍欄、禁前言、禁「結構／解說」、禁分鏡、禁品牌報幕。
 稿首可一行註解：`# 匯報｜主角｜階段名｜…｜橫板長片`
-其後每行一段意群；可選前綴 [DA][CO][AD][TR][DE][$$]；行末 |毫秒停頓。
+其後每行一段意群（純口播文字）；**禁**行首 [DA][CO][AD][TR][DE][$$]；**禁**行末 |毫秒；段間停頓由 TTS 設定。
 口播 **＞180 秒**（匯報長片｜非 Shorts）；**不要求**肖像／top10。結構＝階段章（前情→結果與依據→意義／跟家庭關→可選卡一下）＋收束「記住這兩件」。
 **禁**按日週記、**禁**`# 結構：基本公式`、**禁**快訊 Shorts 短稿骨架。
 專名華語一枚＋〔〕：例〔阿爾諾〕〔LVMH〕；禁「貝佐斯 Bezos」中英疊。
@@ -146,6 +146,8 @@ def build_prompt(bundle: dict[str, Any]) -> str:
 
 
 def postprocess_narration(text: str) -> str:
+    from narration_format import normalize_narration_text  # noqa: WPS433
+
     body = _strip_fence(text or "")
     lines: list[str] = []
     for ln in body.splitlines():
@@ -157,7 +159,7 @@ def postprocess_narration(text: str) -> str:
         if s.startswith("# 結構：基本公式"):
             continue
         lines.append(ln.rstrip())
-    out = "\n".join(lines).strip() + "\n"
+    out = normalize_narration_text("\n".join(lines))
     if len(out) < 80:
         raise ValueError(f"narration too short: {out[:80]!r}")
     return out

@@ -139,26 +139,22 @@ def find_segs_dir(run: Path) -> Path | None:
 
 
 def parse_chunks(path: Path) -> list[tuple[str, int, list[str]]]:
-    """→ (純文字, 停頓ms, 標籤列表)。〔名詞〕括號會剝掉。"""
-    chunks: list[tuple[str, int, list[str]]] = []
-    for line in path.read_text(encoding="utf-8").splitlines():
-        raw = line.strip()
-        if not raw or raw.startswith("#"):
-            continue
-        m = LINE_RE.match(raw)
-        body, pause = (m.group(1).strip(), int(m.group(2))) if m else (raw, 400)
-        tags = TAG_TOKEN_RE.findall(body)
-        body = TAG_RE.sub("", body).strip()
-        body, _ = strip_keep_markup(body)
-        body = re.sub(r"\*+", "", body)
-        if not body:
-            continue
-        pause = max(200, min(pause, 800))
-        chunks.append((body, pause, tags))
-    if chunks:
-        t, p, tags = chunks[-1]
-        chunks[-1] = (t, min(p, 280), tags)
-    return chunks
+    """→ (純文字, 停頓ms, 標籤列表)。〔名詞〕括號會剝掉；停頓＝tts.config。"""
+    from narration_format import parse_narration_lines  # noqa: WPS433
+
+    try:
+        from tts_chunks import load_tts_config  # noqa: WPS433
+
+        pcfg = load_tts_config()["pause"]
+        return parse_narration_lines(
+            path,
+            default_pause_ms=int(pcfg["default_ms"]),
+            min_pause_ms=int(pcfg["min_ms"]),
+            max_pause_ms=int(pcfg["max_ms"]),
+            last_max_ms=int(pcfg["last_max_ms"]),
+        )
+    except (FileNotFoundError, RuntimeError, KeyError):
+        return parse_narration_lines(path)
 
 
 def ensure_scene_library() -> None:

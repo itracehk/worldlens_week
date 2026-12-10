@@ -32,7 +32,7 @@ def _mmss(mm: str, ss: str) -> float:
 
 
 def _extract_narration_block(section: str) -> str:
-    """從單鏡 memo 段抽出「對應講稿」（支援多行 [DA]/[CO]…）。"""
+    """從單鏡 memo 段抽出「對應講稿」（可多行；舊稿激素標由對齊層剝離）。"""
     lines = (section or "").splitlines()
     out: list[str] = []
     mode = False
@@ -84,8 +84,10 @@ def parse_memo_narration_blocks(memo: Path) -> list[tuple[int, str]]:
 
 def _norm_chunk_match(s: str) -> str:
     from make_yt_video import strip_keep_markup  # noqa: WPS433
+    from narration_format import strip_hormone_line  # noqa: WPS433
 
-    body, _ = strip_keep_markup(s)
+    body = strip_hormone_line(s)
+    body, _ = strip_keep_markup(body)
     body = re.sub(r"[\s\u3000]+", "", body)
     body = re.sub(r"[〔〕\[\]\(\)（）]", "", body)
     return body
