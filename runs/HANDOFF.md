@@ -9,13 +9,47 @@
 ## 下一 chat｜複製開場
 
 ```
-讀 runs/HANDOFF.md｜本收口 歌詞整詞（2026-12-09_1724）。
-chatlogs/2026-12-09_1724_歌詞整詞.md｜thinkings/2026-12-09_1724_歌詞整詞.md
-整詞／TTS 口徑：lyrics_keep_phrases.txt 只 keep｜TTS 念原文｜禁 |念法／regex 表
-工人：ops/template/WEEK/lyrics_keep_phrases.py｜tts.config.json（pause/audio/retry）
-分支 cursor/tts-lyrics-keep-markup｜未 commit：make_yt_video／tts_chunks／keep／assets／prompts
-下一動：點名 slug 重錄 TTS 或 --vertical 驗聽感；要 sync flash 整詞 → cp ops/assets/lyrics_keep_phrases.txt
+讀 runs/HANDOFF.md｜本收口 肖像上載（2026-12-10_0234）。
+chatlogs/2026-12-10_0234_肖像上載.md｜thinkings/2026-12-10_0234_肖像上載.md
+分支：cursor/tts-lyrics-keep-markup @ f4e541d（Mini ~/worldlens_week 已 pull）
+集：2026-12-08_celeb-slot-host-7000a2｜YT DccvH3U9bbA public｜肖像/template 已退役
+Mini Maker：http://192.168.50.174:9038/week/LIFECYCLE.html｜SSH=MINI_2014（禁 172.16.0.2）
+本機未 commit：WEEK_CATALOG.json、CHANGES.jsonl、HANDOFF（庫路徑戳）
+下一動：新集 O25 確認 title_desc 非 draft｜M11／製片另口令｜合 base 人點名
 ```
+
+## 本 chat｜收口（肖像上載｜2026-12-10 02:34）
+
+| 項 | 內容 |
+|---|---|
+| **問答** | `chatlogs/2026-12-10_0234_肖像上載.md` |
+| **策略** | `thinkings/2026-12-10_0234_肖像上載.md` |
+| **落地** | 肖像閘+template 退役；title_desc 工人；上載登記；Mini SSH MINI_2014；Mini pull+weekMaker |
+| **口徑** | 匯報不強制 portrait；G02 git 同步 Mini；O26/week_deploy_sync 仍廢 |
+
+**下一動：** 庫戳若要入 git＝另 commit WEEK_CATALOG；合 g02／PR 另口令。
+
+## 本 chat｜收口（M11關鍵字｜2026-12-10 01:43）
+
+| 項 | 內容 |
+|---|---|
+| **問答** | `chatlogs/2026-12-10_0143_M11關鍵字.md` |
+| **策略** | `thinkings/2026-12-10_0143_M11關鍵字.md` |
+| **落地** | O25 0.23＋ffmpeg 靜默；kill 卡死 M11；bar 列高／多行 note／config 52px 行高 |
+| **口徑** | 截斷 log 必 drain；列高問題非 row_gap |
+
+**下一動：** 重渲 M11；驗兩行說明；可選 commit 修補。
+
+## 本 chat｜收口（Mini驗收｜2026-12-09 17:34）
+
+| 項 | 內容 |
+|---|---|
+| **問答** | `chatlogs/2026-12-09_1734_Mini驗收.md` |
+| **策略** | `thinkings/2026-12-09_1734_Mini驗收.md` |
+| **落地** | push cfce39e；Mini pull；weekMaker --lan；區網 LIFECYCLE HTTP 200 |
+| **口徑** | 推 Mini＝G02 git；9037 o25／9038 reports |
+
+**下一動：** 人眼驗 LIFECYCLE；製片聽測；合 base 另口令。
 
 ## 本 chat｜收口（歌詞整詞｜2026-12-09 17:24）
 
