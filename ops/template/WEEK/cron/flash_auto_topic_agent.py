@@ -253,7 +253,7 @@ def build_narration_prompt(*, run_slug: str, run_rel: str) -> str:
     return f"""你是 Worldlens OUT 無頭 Agent。任務＝**K03 寫稿 only**（產品ID＝`{run_slug}`）。
 
 {must_read}
-目錄（硬）＝`{run_rel}/`（講稿→`audio/narration_v2_hormone.txt`；**匯報 P02**｜口播**＞180s**｜階段章＋收束兩件；禁按日週記；稿首註解例：`# 匯報｜主角｜階段名｜…｜橫板長片`；**禁**快訊短稿／`# 結構：基本公式`）。
+目錄（硬）＝`{run_rel}/`（講稿→`audio/narration_v2_hormone.txt`；**匯報 P02**｜口播**＞180s**｜純口播行；禁 `#`／聽眾＝／目標時長等產線詞；階段章＋收束兩件；禁按日週記；**禁**快訊短稿／`# 結構：基本公式`）。
 1. 讀庫與 run 內 README／lifecycle，勿換題。
 2. 寫入或覆寫 `audio/narration_v2_hormone.txt`。
 3. 收尾必跑（文稿寫完；≠文稿過）：

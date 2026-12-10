@@ -9,6 +9,25 @@ from keep_markup import strip_keep_markup
 TAG_RE = re.compile(r"^((?:\[[A-Z$]+\])+)")
 TAG_TOKEN_RE = re.compile(r"\[([A-Z$]+)\]")
 LINE_RE = re.compile(r"^(.*)\|(\d+)\s*$")
+# 產線／門牌提示（不得進口播檔；含舊稿首 # 匯報｜…｜聽眾＝…）
+_PRODUCTION_META_RE = re.compile(
+    r"(?:^#\s*)?"
+    r"(?:匯報[｜|]|結構：|【結構|PROMPT｜"
+    r"聽眾＝|目標時長|橫板長片|基本公式|寫稿三閘)",
+    re.IGNORECASE,
+)
+
+
+def is_production_meta_line(line: str) -> bool:
+    """產線註解／規則提示行（非口播）。"""
+    s = (line or "").strip()
+    if not s:
+        return False
+    if s.startswith("#"):
+        return True
+    if _PRODUCTION_META_RE.search(s):
+        return True
+    return False
 
 
 def strip_hormone_line(line: str) -> str:
@@ -26,17 +45,16 @@ def strip_hormone_line(line: str) -> str:
 
 
 def normalize_narration_text(text: str) -> str:
-    """寫入前正規化：去掉激素／|毫秒，保留稿首 `#` 註解。"""
+    """寫入前正規化：去掉激素／|毫秒／產線註解（#、聽眾＝等）。"""
     out: list[str] = []
     for line in (text or "").splitlines():
         s = line.strip()
         if not s:
             continue
-        if s.startswith("#"):
-            out.append(line.rstrip())
+        if is_production_meta_line(s):
             continue
         cleaned = strip_hormone_line(line)
-        if cleaned:
+        if cleaned and not is_production_meta_line(cleaned):
             out.append(cleaned)
     if not out:
         return ""
