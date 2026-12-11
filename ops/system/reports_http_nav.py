@@ -105,3 +105,60 @@ def nav_bar_css(*, dark: bool = False) -> str:
         "font-weight:700;cursor:pointer;vertical-align:baseline}"
         ".wl-reports-nav .lc-o25-shutdown:hover{background:#fef2f2}"
     )
+
+
+def peer_corner_css() -> str:
+    return (
+        ".wl-peer-corner{position:fixed;top:12px;right:16px;z-index:50;"
+        "font:700 14px/1.2 -apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;"
+        "color:#1f4b3a;text-decoration:none;background:#fff;border:1px solid #c5d0dc;"
+        "border-radius:8px;padding:7px 12px;"
+        "box-shadow:0 1px 0 rgba(18,34,51,.06)}"
+        ".wl-peer-corner:hover{text-decoration:underline;border-color:#8fa8bc;background:#f8faf9}"
+    )
+
+
+def peer_corner_link(*, anchor: str) -> str:
+    """右上角：OPS ↔ week Maker。"""
+    base = _ANCHOR_DIR.get(anchor) or _ANCHOR_DIR["lifecycle"]
+    if anchor == "ops_console":
+        href = _href_from(base, "ops/template/WEEK/reports/LIFECYCLE.html")
+        label = O25_PAGE_TITLE
+    else:
+        href = _href_from(base, "reports/OPS_CONSOLE.html")
+        label = "OPS"
+    return (
+        f'<a class="wl-peer-corner" href="{html.escape(href, quote=True)}">'
+        f"{html.escape(label)}</a>"
+    )
+
+
+def ops_section_nav(*, anchor: str = "ops_console") -> str:
+    """OPS 頁內錨點＋主菜單連結。"""
+    base = _ANCHOR_DIR.get(anchor) or _ANCHOR_DIR["ops_console"]
+    lc = _href_from(base, "ops/template/WEEK/reports/LIFECYCLE.html")
+    links: list[str] = []
+    for frag, label in (
+        ("ops-reports", "報表"),
+        ("ops-pipeline", "出貨節奏"),
+        ("ops-minister", "資源大臣"),
+        ("ops-commands", "口令菜單"),
+    ):
+        links.append(
+            f'<a href="#{html.escape(frag, quote=True)}">{html.escape(label)}</a>'
+        )
+    links.append(
+        f'<a href="{html.escape(lc, quote=True)}">{html.escape(O25_PAGE_TITLE)}</a>'
+    )
+    return (
+        '<nav class="wl-reports-nav wl-ops-anchors" aria-label="OPS 區塊">'
+        + " · ".join(links)
+        + "</nav>"
+    )
+
+
+def reports_http_nav_fixup_script() -> str:
+    """reports-http 連結修正（委派 reports_http_pages 正本）。"""
+    from reports_http_pages import reports_http_fixup_script  # noqa: WPS433
+
+    return reports_http_fixup_script()

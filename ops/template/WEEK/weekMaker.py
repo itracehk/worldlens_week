@@ -82,8 +82,10 @@ def apply_weekmaker_config_env(cfg: dict[str, Any]) -> None:
 
 
 def _reports_http_port() -> int:
-    raw = (os.environ.get("WORLDLENS_REPORTS_HTTP_PORT") or "8765").strip()
-    return int(raw) if raw.isdigit() else 8765
+    raw = (os.environ.get("WORLDLENS_REPORTS_HTTP_PORT") or "").strip()
+    if raw.isdigit():
+        return int(raw)
+    return 9038 if (PKG / "WEEK_CATALOG.json").is_file() else 8765
 
 
 def open_in_browser(app: str | None, target: str) -> None:
@@ -176,6 +178,11 @@ def main() -> int:
         help="停 reports-http + o25-exec（不開頁、不刷新列表）",
     )
     ap.add_argument(
+        "--ops",
+        action="store_true",
+        help="開 OPS 控制台（共用 weekMaker.config 的 reports-http）",
+    )
+    ap.add_argument(
         "--config",
         metavar="PATH",
         help="設定檔（預設 ops/template/WEEK/weekMaker.config.json）",
@@ -228,6 +235,24 @@ def main() -> int:
     if args.stop:
         apply_weekmaker_config_env(load_weekmaker_config(cfg_path))
         return stop_maker_sidecars()
+    if args.ops:
+        cfg = load_weekmaker_config(cfg_path) if cfg_path.is_file() else {}
+        apply_weekmaker_config_env(cfg)
+        try:
+            sys.path.insert(0, str(OUT / "ops" / "system"))
+            from ops_console_print import open_ops_console_in_browser, refresh_ops_console  # noqa: WPS433
+
+            refresh_ops_console(quiet=True)
+            http_cfg = bool(cfg.get("http", True)) if cfg else True
+            open_ops_console_in_browser(
+                browser=str(cfg.get("browser") or "Opera"),
+                http=http_cfg,
+                lan=bool(cfg.get("lan", False)),
+            )
+        except Exception as exc:
+            print(f"[ops] 外開失敗: {exc}", file=sys.stderr)
+            return 1
+        return 0
     if args.launch:
         _merge_launch_from_config(args, load_weekmaker_config(cfg_path))
     elif cfg_path.is_file() and not args.config:

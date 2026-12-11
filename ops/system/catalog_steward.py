@@ -817,6 +817,8 @@ def write_human_panorama(cat: dict) -> Path:
             f"|------|-----|",
             f"| 影片產品｜產線 | `{PIPELINE_STATUS_REL}` |",
             f"| 影片列表（O25） | `ops/template/WEEK/reports/LIFECYCLE.html` |",
+            f"| 市場研究｜YT 成效 | `reports/MARKET_YT_PERFORMANCE.html` |",
+            f"| 市場研究｜頻道洞察 | `reports/MARKET_YT_INSIGHTS.html` |",
             "",
         ]
     )
@@ -836,6 +838,8 @@ def _reports_catalog() -> dict[str, str]:
         "panorama_md": HUMAN_PANORAMA_REL,
         "pipeline": PIPELINE_STATUS_REL,
         "lifecycle": "ops/template/WEEK/reports/LIFECYCLE.html",
+        "market_yt": "reports/MARKET_YT_PERFORMANCE.html",
+        "market_insights": "reports/MARKET_YT_INSIGHTS.html",
     }
 
 
@@ -901,6 +905,9 @@ def main() -> None:
             refresh_pending_thumbs,
         )
 
+        import os as _os
+
+        _os.environ["WORLDLENS_MARKET_STATS_SEPARATE"] = "1"
         print("[steward] → online worker（flash｜整批一次寫庫）", flush=True)
         online_refresh(dry_run=False)
         # 硬｜默認對齊訂閱：頻道 youtube_live（API 即時｜禁靠 Dropbox 舊數）
@@ -924,6 +931,32 @@ def main() -> None:
             f"[steward] post-online reload｜flash.updated_at={cat.get('updated_at')}",
             flush=True,
         )
+        try:
+            from market_yt_performance import sync_market_performance  # noqa: WPS433
+
+            sync_market_performance(dry_run=False)
+            print(
+                "[steward] → runs/MARKET_YT_PERFORMANCE.json｜reports/MARKET_YT_PERFORMANCE.html",
+                flush=True,
+            )
+        except Exception as e:  # noqa: BLE001
+            print(f"[steward] WARN market_yt: {type(e).__name__}: {e}", flush=True)
+        try:
+            from market_yt_insights import sync_market_insights  # noqa: WPS433
+
+            sync_market_insights(dry_run=False)
+            print(
+                "[steward] → runs/MARKET_YT_INSIGHTS.json｜reports/MARKET_YT_INSIGHTS.html",
+                flush=True,
+            )
+        except Exception as e:  # noqa: BLE001
+            print(f"[steward] WARN market_insights: {type(e).__name__}: {e}", flush=True)
+            try:
+                from market_yt_insights import write_insights_html  # noqa: WPS433
+
+                write_insights_html()
+            except Exception as e2:  # noqa: BLE001
+                print(f"[steward] WARN insights_html: {type(e2).__name__}: {e2}", flush=True)
     else:
         print("[steward] offline：略過線上工人（flash＋匯報）", flush=True)
     # 3) 人眼全景（MD＋可點擊 HTML｜含匯報段｜必用 post-online cat）

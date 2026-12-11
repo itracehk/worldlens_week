@@ -9233,6 +9233,18 @@ _TOPIC_UI_JS = r"""
     }
   }
   renderWriteAiSwitch();
+  document.querySelectorAll(
+    'a.wl-peer-corner[href*="OPS"], .wl-reports-nav a[href*="OPS_CONSOLE"], #lc-flash-cmds a[href*="OPS_CONSOLE"]'
+  ).forEach(function(a) {
+    var raw = a.getAttribute('href') || '';
+    var hash = raw.indexOf('#');
+    var frag = hash >= 0 ? raw.slice(hash) : '';
+    if (location.protocol === 'http:' || location.protocol === 'https:') {
+      a.setAttribute('href', '/OPS_CONSOLE.html' + frag);
+    } else {
+      a.setAttribute('href', relOutHref('OPS_CONSOLE.html') + frag);
+    }
+  });
   document.getElementById('lc-write-ai-open-cfg-btn')?.addEventListener('click', openWriteAiConfigFile);
   document.getElementById('lc-write-ai-help-btn')?.addEventListener('click', openWriteAiCliHelp);
 
@@ -9766,15 +9778,25 @@ def render_html(data: dict[str, Any]) -> tuple[str, dict[str, Any], dict[str, st
             f"（slug <code>{html.escape(str(rec.get('slug') or ''))}</code>）"
         )
     meta_inner = _lifecycle_meta_inner(data, rec_hint)
+    peer_corner_css_s = ""
+    peer_corner_html = ""
     try:
-        from reports_http_nav import nav_bar, nav_bar_css, ops_console_href  # noqa: WPS433
+        from reports_http_nav import (  # noqa: WPS433
+            nav_bar,
+            nav_bar_css,
+            ops_console_href,
+            peer_corner_css,
+            peer_corner_link,
+        )
 
-        reports_nav_css = nav_bar_css()
+        reports_nav_css = nav_bar_css() + peer_corner_css()
         reports_nav_html = nav_bar(anchor="lifecycle", o25=True)
+        peer_corner_html = peer_corner_link(anchor="lifecycle")
         href_ops_cmds = ops_console_href(anchor="lifecycle", fragment="ops-commands")
     except Exception:  # noqa: BLE001
         reports_nav_css = ""
         reports_nav_html = ""
+        peer_corner_html = ""
         href_ops_cmds = "../../../../reports/OPS_CONSOLE.html#ops-commands"
     try:
         from command_menu_print import flash_commands_section_css  # noqa: WPS433
@@ -10531,6 +10553,7 @@ def render_html(data: dict[str, Any]) -> tuple[str, dict[str, Any], dict[str, st
         "video.lc-media{max-height:min(80vh,calc(96vh - 4rem))}"
         "}",
         "</style></head><body>",
+        peer_corner_html,
         f'<header class="wl-page-head" aria-label="{html.escape(O25_PAGE_TITLE)}">',
         f"<h1>{html.escape(O25_PAGE_TITLE)}</h1>",
         reports_nav_html,

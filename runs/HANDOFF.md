@@ -9,14 +9,26 @@
 ## 下一 chat｜複製開場
 
 ```
-讀 runs/HANDOFF.md｜本收口 重製重傳（2026-12-10_1655）。
-chatlogs/2026-12-10_1655_重製重傳.md｜thinkings/2026-12-10_1655_重製重傳.md
-集：2026-12-08_celeb-slot-host-7000a2｜YT PB-uZ7_8ECU public｜remake.off｜刪片→重傳已跑通
-頁：導入欄「刪片」｜④「重傳YT」｜重製／鎖（applyRemakeLock 已修）
-分支：cursor/tts-lyrics-keep-markup｜已 push（本 chat）
-Mini Maker：強刷 LIFECYCLE｜重啟 o25（studio_reupload_prepare API）
-下一動：驗鎖灰 M01｜optional M11/併片｜Studio 改 public／封面
+讀 runs/HANDOFF.md｜本收口 講稿淨稿（2026-12-11_1014）。
+chatlogs/2026-12-11_1014_講稿淨稿.md｜thinkings/2026-12-11_1014_講稿淨稿.md
+分支：cursor/tts-lyrics-keep-markup｜HEAD 71a16d4（hormone廢＋講稿禁產線註解）｜Mini 已 hard reset 同步
+工人：ops/template/WEEK/narration_format.py（normalize CLI）
+口徑：講稿＝純口播；禁 [DA]|ms、禁 #／聽眾＝／目標時長；整詞＝lyrics_keep_phrases.txt
+既有集：python3 ops/template/WEEK/narration_format.py goods/week/<slug>/audio/narration_v2_hormone.txt
+上一線：7000a2 重製重傳見 chatlogs/2026-12-10_1655_重製重傳.md
+下一動：normalize 在製講稿｜可選 week_spec_sync／刷 LIFECYCLE
 ```
+
+## 本 chat｜收口（講稿淨稿｜2026-12-11 10:14）
+
+| 項 | 內容 |
+|---|---|
+| **問答** | `chatlogs/2026-12-11_1014_講稿淨稿.md` |
+| **策略** | `thinkings/2026-12-11_1014_講稿淨稿.md` |
+| **落地** | `narration_format.py`｜廢 hormone 門牌｜strip 產線註解｜git `4626134`+`71a16d4`｜Mini `71a16d4` |
+| **口徑** | 預覽秀原檔→normalize 後才淨稿；P05 片長＝TTS 實測 |
+
+**下一動：** 近線集跑 normalize；MBP `CHANGES.jsonl` 未 commit 可忽略或另存。
 
 ## 本 chat｜收口（重製重傳｜2026-12-10 16:55）
 

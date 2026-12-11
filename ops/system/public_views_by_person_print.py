@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""flash public｜按人總 views 排名（刪片參考）。
+"""public｜按人總 views 排名（刪片參考）。
 
-讀 steward 後的 `WEEK_CATALOG.json`（只計 youtube.privacy=public）。
+讀市場專庫 `runs/MARKET_YT_PERFORMANCE.json`（public 逐片成效｜禁混產線庫）。
 寫 `runs/PUBLIC_VIEWS_BY_PERSON.md`（不呼叫 YouTube API）。
 
   python3 ops/system/public_views_by_person_print.py
@@ -15,7 +15,7 @@ from pathlib import Path
 
 from _paths import OUT  # noqa: E402
 
-FLASH_DB = OUT / "ops" / "template" / "FLASH" / "WEEK_CATALOG.json"
+MARKET_DB = OUT / "runs" / "MARKET_YT_PERFORMANCE.json"
 OUT_MD = OUT / "runs" / "PUBLIC_VIEWS_BY_PERSON.md"
 _ZH = re.compile(r"^([\u4e00-\u9fff·・]+)")
 
@@ -31,48 +31,29 @@ def _person_label(title: str) -> str:
     return parts[0] if parts else head
 
 
-def _views(item: dict) -> int:
-    yt = item.get("youtube") if isinstance(item.get("youtube"), dict) else {}
-    st = yt.get("stats") if isinstance(yt.get("stats"), dict) else {}
-    v = st.get("view_count")
-    if v is None:
-        v = yt.get("view_count")
-    try:
-        return int(v or 0)
-    except (TypeError, ValueError):
-        return 0
-
-
 def main() -> int:
-    data = json.loads(FLASH_DB.read_text(encoding="utf-8"))
-    items = data.get("items") or {}
-    synced = (
-        ((data.get("channel") or {}).get("youtube_live") or {}).get("synced_at")
-        or data.get("updated_at")
-        or "—"
-    )
-    ch = ((data.get("channel") or {}).get("youtube_live") or {}).get("channel") or {}
+    if not MARKET_DB.is_file():
+        print(f"SKIP {MARKET_DB.relative_to(OUT)} 缺｜先跑 market_yt_performance.py", flush=True)
+        return 1
+    data = json.loads(MARKET_DB.read_text(encoding="utf-8"))
+    rollup = data.get("rollup") if isinstance(data.get("rollup"), dict) else {}
+    ch_snap = data.get("channel_snapshot") if isinstance(data.get("channel_snapshot"), dict) else {}
+    synced = rollup.get("stats_synced_at") or data.get("updated_at") or "—"
 
+    from market_yt_performance import iter_public_video_rows  # noqa: WPS433
+
+    pub_rows = iter_public_video_rows(data)
     rows: list[dict] = []
-    for slug, item in items.items():
-        if not isinstance(item, dict):
-            continue
-        yt = item.get("youtube") if isinstance(item.get("youtube"), dict) else {}
-        if (yt.get("privacy") or "").strip().lower() != "public":
-            continue
-        title = str(yt.get("title") or "")
-        vid = str(yt.get("video_id") or "").strip()
-        if not vid:
-            continue
-        views = _views(item)
+    for r in pub_rows:
+        title = str(r.get("title") or "")
         label = _person_label(title)
         rows.append(
             {
                 "person": label,
-                "views": views,
-                "video_id": vid,
+                "views": int(r.get("views") or 0),
+                "video_id": str(r.get("video_id") or ""),
                 "title": title,
-                "slug": slug,
+                "slug": str(r.get("slug") or ""),
             }
         )
 
@@ -93,9 +74,9 @@ def main() -> int:
     ranked.sort(key=lambda x: x[1], reverse=True)
 
     lines: list[str] = [
-        "# flash public｜按人總 views（手動刪片）",
+        "# public｜按人總 views（手動刪片）",
         "",
-        f"> 同步 `{synced}`｜頻道 Studio public **{ch.get('video_count', '—')}**｜"
+        f"> 市場庫 `{synced}`｜頻道上架 **{ch_snap.get('video_count', '—')}**｜"
         f"庫內 public **{n_public}** 支｜**{n_people}** 人｜views **{total_views}**",
         "> Studio：`https://studio.youtube.com/video/<video_id>/edit`",
         "",

@@ -1,0 +1,821 @@
+{
+  "schema": "worldlens.market_yt_insights/v1",
+  "purpose": "市場研究｜YouTube Analytics 洞察（禁混產線）",
+  "updated_at": "2026-12-11T05:43:53Z",
+  "windows": {
+    "28d": {
+      "start": "2026-11-13",
+      "end": "2026-12-11",
+      "audience": {
+        "ok": true,
+        "window_days": 28,
+        "start": "2026-11-13",
+        "end": "2026-12-11",
+        "countries": [
+          {
+            "code": "TW",
+            "label": "台灣",
+            "views": 7523,
+            "pct": 51.9
+          },
+          {
+            "code": "US",
+            "label": "美國",
+            "views": 2332,
+            "pct": 16.1
+          },
+          {
+            "code": "HK",
+            "label": "香港",
+            "views": 1477,
+            "pct": 10.2
+          },
+          {
+            "code": "MY",
+            "label": "馬來西亞",
+            "views": 463,
+            "pct": 3.2
+          },
+          {
+            "code": "SG",
+            "label": "新加坡",
+            "views": 445,
+            "pct": 3.1
+          }
+        ],
+        "age_groups": [
+          {
+            "code": "age13-17",
+            "label": "13–17 歲",
+            "pct": 0.0
+          },
+          {
+            "code": "age18-24",
+            "label": "18–24 歲",
+            "pct": 0.0
+          },
+          {
+            "code": "age25-34",
+            "label": "25–34 歲",
+            "pct": 1.8
+          },
+          {
+            "code": "age35-44",
+            "label": "35–44 歲",
+            "pct": 1.8
+          },
+          {
+            "code": "age45-54",
+            "label": "45–54 歲",
+            "pct": 6.9
+          },
+          {
+            "code": "age55-64",
+            "label": "55–64 歲",
+            "pct": 21.5
+          },
+          {
+            "code": "age65-",
+            "label": "65 歲以上",
+            "pct": 67.9
+          }
+        ],
+        "genders": [
+          {
+            "code": "female",
+            "label": "女性",
+            "pct": 38.2
+          },
+          {
+            "code": "male",
+            "label": "男性",
+            "pct": 61.8
+          },
+          {
+            "code": "userSpecified",
+            "label": "由使用者指定",
+            "pct": 0.0
+          }
+        ],
+        "country_views_total": 14494,
+        "country_views_attributed": 12710,
+        "devices": [
+          {
+            "code": "MOBILE",
+            "label": "手機",
+            "views": 12733,
+            "pct": 87.9
+          },
+          {
+            "code": "TABLET",
+            "label": "平板",
+            "views": 877,
+            "pct": 6.1
+          },
+          {
+            "code": "DESKTOP",
+            "label": "桌面",
+            "views": 754,
+            "pct": 5.2
+          },
+          {
+            "code": "TV",
+            "label": "電視",
+            "views": 120,
+            "pct": 0.8
+          }
+        ],
+        "traffic": [
+          {
+            "code": "SHORTS",
+            "label": "Shorts 餵",
+            "views": 13637,
+            "pct": 94.1
+          },
+          {
+            "code": "YT_SEARCH",
+            "label": "搜尋",
+            "views": 613,
+            "pct": 4.2
+          },
+          {
+            "code": "YT_CHANNEL",
+            "label": "頻道頁",
+            "views": 68,
+            "pct": 0.5
+          },
+          {
+            "code": "YT_OTHER_PAGE",
+            "label": "站內其他",
+            "views": 46,
+            "pct": 0.3
+          },
+          {
+            "code": "NO_LINK_OTHER",
+            "label": "無連結／其他",
+            "views": 39,
+            "pct": 0.3
+          }
+        ],
+        "subscribed": [
+          {
+            "code": "UNSUBSCRIBED",
+            "label": "未訂閱",
+            "views": 14434,
+            "pct": 99.6
+          },
+          {
+            "code": "SUBSCRIBED",
+            "label": "已訂閱",
+            "views": 56,
+            "pct": 0.4
+          }
+        ]
+      },
+      "daily": [
+        {
+          "day": "2026-11-13",
+          "views": 513,
+          "minutes_watched": 255.0
+        },
+        {
+          "day": "2026-11-14",
+          "views": 746,
+          "minutes_watched": 346.0
+        },
+        {
+          "day": "2026-11-15",
+          "views": 207,
+          "minutes_watched": 100.0
+        },
+        {
+          "day": "2026-11-16",
+          "views": 84,
+          "minutes_watched": 28.0
+        },
+        {
+          "day": "2026-11-17",
+          "views": 115,
+          "minutes_watched": 39.0
+        },
+        {
+          "day": "2026-11-18",
+          "views": 204,
+          "minutes_watched": 37.0
+        },
+        {
+          "day": "2026-11-19",
+          "views": 413,
+          "minutes_watched": 75.0
+        },
+        {
+          "day": "2026-11-20",
+          "views": 889,
+          "minutes_watched": 285.0
+        },
+        {
+          "day": "2026-11-21",
+          "views": 797,
+          "minutes_watched": 191.0
+        },
+        {
+          "day": "2026-11-22",
+          "views": 418,
+          "minutes_watched": 110.0
+        },
+        {
+          "day": "2026-11-23",
+          "views": 816,
+          "minutes_watched": 265.0
+        },
+        {
+          "day": "2026-11-24",
+          "views": 614,
+          "minutes_watched": 162.0
+        },
+        {
+          "day": "2026-11-25",
+          "views": 374,
+          "minutes_watched": 71.0
+        },
+        {
+          "day": "2026-11-26",
+          "views": 399,
+          "minutes_watched": 65.0
+        },
+        {
+          "day": "2026-11-27",
+          "views": 796,
+          "minutes_watched": 153.0
+        },
+        {
+          "day": "2026-11-28",
+          "views": 476,
+          "minutes_watched": 83.0
+        },
+        {
+          "day": "2026-11-29",
+          "views": 419,
+          "minutes_watched": 70.0
+        },
+        {
+          "day": "2026-11-30",
+          "views": 446,
+          "minutes_watched": 169.0
+        },
+        {
+          "day": "2026-12-01",
+          "views": 550,
+          "minutes_watched": 128.0
+        },
+        {
+          "day": "2026-12-02",
+          "views": 157,
+          "minutes_watched": 34.0
+        },
+        {
+          "day": "2026-12-03",
+          "views": 60,
+          "minutes_watched": 11.0
+        },
+        {
+          "day": "2026-12-04",
+          "views": 531,
+          "minutes_watched": 78.0
+        },
+        {
+          "day": "2026-12-05",
+          "views": 1718,
+          "minutes_watched": 413.0
+        },
+        {
+          "day": "2026-12-06",
+          "views": 1301,
+          "minutes_watched": 287.0
+        },
+        {
+          "day": "2026-12-07",
+          "views": 781,
+          "minutes_watched": 211.0
+        },
+        {
+          "day": "2026-12-08",
+          "views": 670,
+          "minutes_watched": 126.0
+        }
+      ],
+      "videos": [
+        {
+          "video_id": "jStH7_584dc",
+          "views": 8,
+          "minutes_watched": 5,
+          "avg_view_duration_sec": 45,
+          "likes": 0,
+          "comments": 0,
+          "shares": 1,
+          "subscribers_gained": 0,
+          "subscribers_lost": 0,
+          "studio_uri": "https://studio.youtube.com/video/jStH7_584dc/analytics/tab-overview/period-default",
+          "title": "拆掉鏡頭反而漲價20%？祖克柏用百款鏡框打開智慧眼鏡新局",
+          "watch_uri": "https://youtu.be/jStH7_584dc",
+          "search_terms": []
+        },
+        {
+          "video_id": "1OhyuGGjOXI",
+          "views": 7,
+          "minutes_watched": 5,
+          "avg_view_duration_sec": 60,
+          "likes": 0,
+          "comments": 0,
+          "shares": 0,
+          "subscribers_gained": 0,
+          "subscribers_lost": 0,
+          "studio_uri": "https://studio.youtube.com/video/1OhyuGGjOXI/analytics/tab-overview/period-default",
+          "title": "黃仁勳11天閃辭又復職！1400億信託風波背後，輝達董事會真正盤算曝光",
+          "watch_uri": "https://youtu.be/1OhyuGGjOXI",
+          "search_terms": []
+        },
+        {
+          "video_id": "PdD1DGPYe7g",
+          "views": 3,
+          "minutes_watched": 0,
+          "avg_view_duration_sec": 21,
+          "likes": 0,
+          "comments": 0,
+          "shares": 0,
+          "subscribers_gained": 0,
+          "subscribers_lost": 0,
+          "studio_uri": "https://studio.youtube.com/video/PdD1DGPYe7g/analytics/tab-overview/period-default",
+          "title": "地面限電無解？馬斯克獲批發射100萬顆AI算力衛星，搶佔太空電網",
+          "watch_uri": "https://youtu.be/PdD1DGPYe7g",
+          "search_terms": []
+        },
+        {
+          "video_id": "VVzp4mp__oQ",
+          "views": 0,
+          "minutes_watched": 0,
+          "avg_view_duration_sec": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "subscribers_gained": null,
+          "subscribers_lost": null,
+          "studio_uri": "https://studio.youtube.com/video/VVzp4mp__oQ/analytics/tab-overview/period-default",
+          "title": "近兆美元主權基金大轉向！薩勒曼為何急踩170公里未來城煞車？",
+          "watch_uri": "https://youtu.be/VVzp4mp__oQ",
+          "search_terms": []
+        },
+        {
+          "video_id": "VfD57DSwfT8",
+          "views": 0,
+          "minutes_watched": 0,
+          "avg_view_duration_sec": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "subscribers_gained": null,
+          "subscribers_lost": null,
+          "studio_uri": "https://studio.youtube.com/video/VfD57DSwfT8/analytics/tab-overview/period-default",
+          "title": "五個孩子都進了LVMH核心，77歲阿爾諾為何突然把退休線拉到95歲？",
+          "watch_uri": "https://youtu.be/VfD57DSwfT8",
+          "search_terms": []
+        }
+      ],
+      "search_links": {
+        "ok": true,
+        "mode": "channel_only",
+        "by_term": [],
+        "by_video": {},
+        "note": "逐片無列（樣本／隱私）；僅頻道層",
+        "errors": 0
+      },
+      "search_terms": []
+    },
+    "90d": {
+      "start": "2026-09-12",
+      "end": "2026-12-11",
+      "audience": {
+        "ok": true,
+        "window_days": 90,
+        "start": "2026-09-12",
+        "end": "2026-12-11",
+        "countries": [
+          {
+            "code": "TW",
+            "label": "台灣",
+            "views": 7523,
+            "pct": 51.9
+          },
+          {
+            "code": "US",
+            "label": "美國",
+            "views": 2332,
+            "pct": 16.1
+          },
+          {
+            "code": "HK",
+            "label": "香港",
+            "views": 1477,
+            "pct": 10.2
+          },
+          {
+            "code": "MY",
+            "label": "馬來西亞",
+            "views": 463,
+            "pct": 3.2
+          },
+          {
+            "code": "SG",
+            "label": "新加坡",
+            "views": 445,
+            "pct": 3.1
+          }
+        ],
+        "age_groups": [
+          {
+            "code": "age13-17",
+            "label": "13–17 歲",
+            "pct": 0.0
+          },
+          {
+            "code": "age18-24",
+            "label": "18–24 歲",
+            "pct": 0.0
+          },
+          {
+            "code": "age25-34",
+            "label": "25–34 歲",
+            "pct": 1.8
+          },
+          {
+            "code": "age35-44",
+            "label": "35–44 歲",
+            "pct": 1.8
+          },
+          {
+            "code": "age45-54",
+            "label": "45–54 歲",
+            "pct": 6.9
+          },
+          {
+            "code": "age55-64",
+            "label": "55–64 歲",
+            "pct": 21.5
+          },
+          {
+            "code": "age65-",
+            "label": "65 歲以上",
+            "pct": 67.9
+          }
+        ],
+        "genders": [
+          {
+            "code": "female",
+            "label": "女性",
+            "pct": 38.2
+          },
+          {
+            "code": "male",
+            "label": "男性",
+            "pct": 61.8
+          },
+          {
+            "code": "userSpecified",
+            "label": "由使用者指定",
+            "pct": 0.0
+          }
+        ],
+        "country_views_total": 14498,
+        "country_views_attributed": 12710,
+        "devices": [
+          {
+            "code": "MOBILE",
+            "label": "手機",
+            "views": 12734,
+            "pct": 87.8
+          },
+          {
+            "code": "TABLET",
+            "label": "平板",
+            "views": 877,
+            "pct": 6.0
+          },
+          {
+            "code": "DESKTOP",
+            "label": "桌面",
+            "views": 757,
+            "pct": 5.2
+          },
+          {
+            "code": "TV",
+            "label": "電視",
+            "views": 120,
+            "pct": 0.8
+          }
+        ],
+        "traffic": [
+          {
+            "code": "SHORTS",
+            "label": "Shorts 餵",
+            "views": 13637,
+            "pct": 94.1
+          },
+          {
+            "code": "YT_SEARCH",
+            "label": "搜尋",
+            "views": 613,
+            "pct": 4.2
+          },
+          {
+            "code": "YT_CHANNEL",
+            "label": "頻道頁",
+            "views": 69,
+            "pct": 0.5
+          },
+          {
+            "code": "YT_OTHER_PAGE",
+            "label": "站內其他",
+            "views": 47,
+            "pct": 0.3
+          },
+          {
+            "code": "NO_LINK_OTHER",
+            "label": "無連結／其他",
+            "views": 41,
+            "pct": 0.3
+          }
+        ],
+        "subscribed": [
+          {
+            "code": "UNSUBSCRIBED",
+            "label": "未訂閱",
+            "views": 14438,
+            "pct": 99.6
+          },
+          {
+            "code": "SUBSCRIBED",
+            "label": "已訂閱",
+            "views": 56,
+            "pct": 0.4
+          }
+        ]
+      },
+      "daily": [
+        {
+          "day": "2026-11-12",
+          "views": 4,
+          "minutes_watched": 4.0
+        },
+        {
+          "day": "2026-11-13",
+          "views": 513,
+          "minutes_watched": 255.0
+        },
+        {
+          "day": "2026-11-14",
+          "views": 746,
+          "minutes_watched": 346.0
+        },
+        {
+          "day": "2026-11-15",
+          "views": 207,
+          "minutes_watched": 100.0
+        },
+        {
+          "day": "2026-11-16",
+          "views": 84,
+          "minutes_watched": 28.0
+        },
+        {
+          "day": "2026-11-17",
+          "views": 115,
+          "minutes_watched": 39.0
+        },
+        {
+          "day": "2026-11-18",
+          "views": 204,
+          "minutes_watched": 37.0
+        },
+        {
+          "day": "2026-11-19",
+          "views": 413,
+          "minutes_watched": 75.0
+        },
+        {
+          "day": "2026-11-20",
+          "views": 889,
+          "minutes_watched": 285.0
+        },
+        {
+          "day": "2026-11-21",
+          "views": 797,
+          "minutes_watched": 191.0
+        },
+        {
+          "day": "2026-11-22",
+          "views": 418,
+          "minutes_watched": 110.0
+        },
+        {
+          "day": "2026-11-23",
+          "views": 816,
+          "minutes_watched": 265.0
+        },
+        {
+          "day": "2026-11-24",
+          "views": 614,
+          "minutes_watched": 162.0
+        },
+        {
+          "day": "2026-11-25",
+          "views": 374,
+          "minutes_watched": 71.0
+        },
+        {
+          "day": "2026-11-26",
+          "views": 399,
+          "minutes_watched": 65.0
+        },
+        {
+          "day": "2026-11-27",
+          "views": 796,
+          "minutes_watched": 153.0
+        },
+        {
+          "day": "2026-11-28",
+          "views": 476,
+          "minutes_watched": 83.0
+        },
+        {
+          "day": "2026-11-29",
+          "views": 419,
+          "minutes_watched": 70.0
+        },
+        {
+          "day": "2026-11-30",
+          "views": 446,
+          "minutes_watched": 169.0
+        },
+        {
+          "day": "2026-12-01",
+          "views": 550,
+          "minutes_watched": 128.0
+        },
+        {
+          "day": "2026-12-02",
+          "views": 157,
+          "minutes_watched": 34.0
+        },
+        {
+          "day": "2026-12-03",
+          "views": 60,
+          "minutes_watched": 11.0
+        },
+        {
+          "day": "2026-12-04",
+          "views": 531,
+          "minutes_watched": 78.0
+        },
+        {
+          "day": "2026-12-05",
+          "views": 1718,
+          "minutes_watched": 413.0
+        },
+        {
+          "day": "2026-12-06",
+          "views": 1301,
+          "minutes_watched": 287.0
+        },
+        {
+          "day": "2026-12-07",
+          "views": 781,
+          "minutes_watched": 211.0
+        },
+        {
+          "day": "2026-12-08",
+          "views": 670,
+          "minutes_watched": 126.0
+        }
+      ],
+      "videos": [
+        {
+          "video_id": "jStH7_584dc",
+          "views": 8,
+          "minutes_watched": 5,
+          "avg_view_duration_sec": 45,
+          "likes": 0,
+          "comments": 0,
+          "shares": 1,
+          "subscribers_gained": 0,
+          "subscribers_lost": 0,
+          "studio_uri": "https://studio.youtube.com/video/jStH7_584dc/analytics/tab-overview/period-default",
+          "title": "拆掉鏡頭反而漲價20%？祖克柏用百款鏡框打開智慧眼鏡新局",
+          "watch_uri": "https://youtu.be/jStH7_584dc",
+          "search_terms": []
+        },
+        {
+          "video_id": "1OhyuGGjOXI",
+          "views": 7,
+          "minutes_watched": 5,
+          "avg_view_duration_sec": 60,
+          "likes": 0,
+          "comments": 0,
+          "shares": 0,
+          "subscribers_gained": 0,
+          "subscribers_lost": 0,
+          "studio_uri": "https://studio.youtube.com/video/1OhyuGGjOXI/analytics/tab-overview/period-default",
+          "title": "黃仁勳11天閃辭又復職！1400億信託風波背後，輝達董事會真正盤算曝光",
+          "watch_uri": "https://youtu.be/1OhyuGGjOXI",
+          "search_terms": []
+        },
+        {
+          "video_id": "PdD1DGPYe7g",
+          "views": 3,
+          "minutes_watched": 0,
+          "avg_view_duration_sec": 21,
+          "likes": 0,
+          "comments": 0,
+          "shares": 0,
+          "subscribers_gained": 0,
+          "subscribers_lost": 0,
+          "studio_uri": "https://studio.youtube.com/video/PdD1DGPYe7g/analytics/tab-overview/period-default",
+          "title": "地面限電無解？馬斯克獲批發射100萬顆AI算力衛星，搶佔太空電網",
+          "watch_uri": "https://youtu.be/PdD1DGPYe7g",
+          "search_terms": []
+        },
+        {
+          "video_id": "VVzp4mp__oQ",
+          "views": 0,
+          "minutes_watched": 0,
+          "avg_view_duration_sec": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "subscribers_gained": null,
+          "subscribers_lost": null,
+          "studio_uri": "https://studio.youtube.com/video/VVzp4mp__oQ/analytics/tab-overview/period-default",
+          "title": "近兆美元主權基金大轉向！薩勒曼為何急踩170公里未來城煞車？",
+          "watch_uri": "https://youtu.be/VVzp4mp__oQ",
+          "search_terms": []
+        },
+        {
+          "video_id": "VfD57DSwfT8",
+          "views": 0,
+          "minutes_watched": 0,
+          "avg_view_duration_sec": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "subscribers_gained": null,
+          "subscribers_lost": null,
+          "studio_uri": "https://studio.youtube.com/video/VfD57DSwfT8/analytics/tab-overview/period-default",
+          "title": "五個孩子都進了LVMH核心，77歲阿爾諾為何突然把退休線拉到95歲？",
+          "watch_uri": "https://youtu.be/VfD57DSwfT8",
+          "search_terms": []
+        }
+      ],
+      "search_links": {
+        "ok": true,
+        "mode": "channel_only",
+        "by_term": [],
+        "by_video": {},
+        "note": "逐片無列（樣本／隱私）；僅頻道層",
+        "errors": 0
+      },
+      "search_terms": []
+    }
+  },
+  "limitations": "API≠Studio 全量：留存曲線、封面 A/B、部分 Shorts 專欄、版權主张等可能僅 Studio。本庫＝Analytics API reports.query 可拉取之維度。",
+  "sync": {
+    "last_run": "2026-12-11T05:43:31Z",
+    "api": "youtubeAnalytics.reports.query"
+  },
+  "channel_live": {
+    "ok": true,
+    "token": "token_analytics.json",
+    "channel_id": "UCk5HsRpgBAfxgthEmhzJM3g",
+    "title": "國際視野-大亨",
+    "custom_url": "@國際視野-大亨",
+    "published_at": "2026-11-13T05:49:07.11069Z",
+    "subscriber_count": 22,
+    "hidden_subscriber_count": false,
+    "view_count": 15359,
+    "video_count": 186,
+    "privacy_status": "public",
+    "is_linked": true,
+    "made_for_kids": false,
+    "long_uploads_status": "allowed"
+  },
+  "ypp_probe": {
+    "status": "likely_not_ypp_or_no_access",
+    "reason": "HttpError: <HttpError 401 when requesting https://youtubeanalytics.googleapis.com/v2/reports?ids=channel%3D%3DMINE&startDate=2026-11-13&endDate=2026-12-11&metrics=estimatedRevenue%2CestimatedAdRevenue%2CmonetizedPlaybacks&alt=json returned \"Insufficient permission to access this report.\". Details: \"",
+    "estimated_revenue_usd": null,
+    "window_days": 28
+  },
+  "scope": {
+    "week_longform_only": true,
+    "min_duration_sec": 180,
+    "allowed_video_n": 5,
+    "source": "runs/MARKET_YT_PERFORMANCE.json"
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "schema": "worldlens.market_yt_performance/v1",
+  "purpose": "市場研究專庫｜匯報長片（>180s）｜week OUT 禁列入快訊 Shorts｜refs→WEEK_CATALOG slug",
+  "updated_at": "2026-12-11T05:41:59Z",
+  "sync": {
+    "last_run": "2026-12-11T05:41:59Z",
+    "api": "videos.list(statistics)"
+  },
+  "channel_snapshot": {
+    "synced_at": "2026-11-30T14:56:45Z",
+    "subscriber_count": 0,
+    "view_count": 0,
+    "video_count": 0
+  },
+  "rollup": {
+    "video_n": 5,
+    "public_n": 5,
+    "total_views": 29,
+    "stats_synced_at": "2026-12-11T05:41:59Z",
+    "week_min_duration_sec": 180,
+    "shorts_skipped": 89
+  },
+  "videos": {
+    "1OhyuGGjOXI": {
+      "video_id": "1OhyuGGjOXI",
+      "title": "黃仁勳11天閃辭又復職！1400億信託風波背後，輝達董事會真正盤算曝光",
+      "privacy": "public",
+      "published_at": "2026-12-01T17:34:31Z",
+      "duration_sec": 204,
+      "watch_uri": "https://youtu.be/1OhyuGGjOXI",
+      "studio_uri": "https://studio.youtube.com/video/1OhyuGGjOXI/analytics",
+      "stats": {
+        "view_count": 7,
+        "like_count": 0,
+        "comment_count": 0,
+        "source": "data_api"
+      },
+      "stats_synced_at": "2026-12-11T05:41:59Z",
+      "refs": [
+        {
+          "product": "week",
+          "slug": "2026-12-01_celeb-slot-host-e1dc8a"
+        },
+        {
+          "product": "week",
+          "slug": "2026-12-01_celeb-slot-host-e1dc8a"
+        }
+      ]
+    },
+    "PdD1DGPYe7g": {
+      "video_id": "PdD1DGPYe7g",
+      "title": "地面限電無解？馬斯克獲批發射100萬顆AI算力衛星，搶佔太空電網",
+      "privacy": "public",
+      "published_at": "2026-12-04T14:38:26Z",
+      "duration_sec": 246,
+      "watch_uri": "https://youtu.be/PdD1DGPYe7g",
+      "studio_uri": "https://studio.youtube.com/video/PdD1DGPYe7g/analytics",
+      "stats": {
+        "view_count": 5,
+        "like_count": 0,
+        "comment_count": 0,
+        "source": "data_api"
+      },
+      "stats_synced_at": "2026-12-11T05:41:59Z",
+      "refs": [
+        {
+          "product": "week",
+          "slug": "2026-12-02_celeb-slot-host-f27b4d"
+        },
+        {
+          "product": "week",
+          "slug": "2026-12-02_celeb-slot-host-f27b4d"
+        }
+      ]
+    },
+    "VfD57DSwfT8": {
+      "video_id": "VfD57DSwfT8",
+      "title": "五個孩子都進了LVMH核心，77歲阿爾諾為何突然把退休線拉到95歲？",
+      "privacy": "public",
+      "published_at": "2026-12-05T04:07:51Z",
+      "duration_sec": 235,
+      "watch_uri": "https://youtu.be/VfD57DSwfT8",
+      "studio_uri": "https://studio.youtube.com/video/VfD57DSwfT8/analytics",
+      "stats": {
+        "view_count": 5,
+        "like_count": 0,
+        "comment_count": 0,
+        "source": "data_api"
+      },
+      "stats_synced_at": "2026-12-11T05:41:59Z",
+      "refs": [
+        {
+          "product": "week",
+          "slug": "2026-12-05_celeb-slot-host-22adae"
+        },
+        {
+          "product": "week",
+          "slug": "2026-12-05_celeb-slot-host-22adae"
+        }
+      ]
+    },
+    "VVzp4mp__oQ": {
+      "video_id": "VVzp4mp__oQ",
+      "title": "近兆美元主權基金大轉向！薩勒曼為何急踩170公里未來城煞車？",
+      "privacy": "public",
+      "published_at": "2026-12-05T16:39:10Z",
+      "duration_sec": 186,
+      "watch_uri": "https://youtu.be/VVzp4mp__oQ",
+      "studio_uri": "https://studio.youtube.com/video/VVzp4mp__oQ/analytics",
+      "stats": {
+        "view_count": 3,
+        "like_count": 0,
+        "comment_count": 0,
+        "source": "data_api"
+      },
+      "stats_synced_at": "2026-12-11T05:41:59Z",
+      "refs": [
+        {
+          "product": "week",
+          "slug": "2026-12-05_celeb-slot-host-31b1f6"
+        },
+        {
+          "product": "week",
+          "slug": "2026-12-05_celeb-slot-host-31b1f6"
+        }
+      ]
+    },
+    "jStH7_584dc": {
+      "video_id": "jStH7_584dc",
+      "title": "拆掉鏡頭反而漲價20%？祖克柏用百款鏡框打開智慧眼鏡新局",
+      "privacy": "public",
+      "published_at": "2026-12-06T11:59:46Z",
+      "duration_sec": 216,
+      "watch_uri": "https://youtu.be/jStH7_584dc",
+      "studio_uri": "https://studio.youtube.com/video/jStH7_584dc/analytics",
+      "stats": {
+        "view_count": 9,
+        "like_count": 0,
+        "comment_count": 0,
+        "source": "data_api"
+      },
+      "stats_synced_at": "2026-12-11T05:41:59Z",
+      "refs": [
+        {
+          "product": "week",
+          "slug": "2026-12-06_celeb-slot-host-4f18db"
+        },
+        {
+          "product": "week",
+          "slug": "2026-12-06_celeb-slot-host-4f18db"
+        }
+      ]
+    }
+  },
+  "audience": "市場研究｜PM｜對外可讀 reports 鏡像"
+}

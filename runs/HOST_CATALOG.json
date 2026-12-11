@@ -1,6 +1,6 @@
 {
   "schema": "worldlens.host_catalog.v3.0",
-  "updated_at": "2026-12-04T15:42:18Z",
+  "updated_at": "2026-12-11T05:33:23Z",
   "purpose": "主機 plugin 正本｜各機 host_id+status；詳情 ops/host/<host_id>/host-detail.json",
   "plugin_model": {
     "one_liner": "主機原子｜互不知他庫，只管 host_id／status／HOST_JOBS",

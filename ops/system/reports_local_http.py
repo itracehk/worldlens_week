@@ -30,10 +30,43 @@ from urllib.parse import unquote, urlparse
 from _paths import OUT  # noqa: E402
 
 _WEEK_CATALOG = OUT / "ops" / "template" / "WEEK" / "WEEK_CATALOG.json"
+_WEEKMAKER_CONFIG = OUT / "ops" / "template" / "WEEK" / "weekMaker.config.json"
 
 
 def _is_week_out() -> bool:
     return _WEEK_CATALOG.is_file()
+
+
+def load_weekmaker_config() -> dict:
+    if not _WEEKMAKER_CONFIG.is_file():
+        return {}
+    try:
+        raw = json.loads(_WEEKMAKER_CONFIG.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    return raw if isinstance(raw, dict) else {}
+
+
+def apply_weekmaker_config_env(cfg: dict | None = None) -> dict:
+    """寫入 WORLDLENS_* 埠 env（與 weekMaker.config 一致）。"""
+    data = cfg if isinstance(cfg, dict) else load_weekmaker_config()
+    rp = data.get("reports_http_port")
+    if rp is not None and str(rp).strip().isdigit():
+        os.environ["WORLDLENS_REPORTS_HTTP_PORT"] = str(int(rp))
+    o25 = data.get("o25_port")
+    if o25 is not None and str(o25).strip().isdigit():
+        os.environ["WORLDLENS_O25_EXEC_PORT"] = str(int(o25))
+    return data
+
+
+def prefer_reports_http_open() -> bool:
+    """week OUT 預設與 weekMaker.config 的 http 一致（缺檔視為 True）。"""
+    if not _is_week_out():
+        return False
+    cfg = load_weekmaker_config()
+    if "http" in cfg:
+        return bool(cfg.get("http"))
+    return True
 
 
 def _default_lifecycle_http() -> str:
@@ -53,6 +86,7 @@ _REPORTS = OUT / "reports"
 _WEEK_REPORTS = OUT / "ops" / "template" / "WEEK" / "reports"
 _FLASH_REPORTS = OUT / "ops" / "template" / "FLASH" / "reports"
 _GOODS = OUT / "goods"
+_RUNS = OUT / "runs"
 _ASSETS = OUT / "ops" / "assets"
 _COMMAND_MENU = OUT / "ops" / "COMMAND_MENU.html"
 _PID_FILE = OUT / "runs" / "reports_http.pid"
@@ -96,6 +130,36 @@ class ReportsHandler(SimpleHTTPRequestHandler):
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
             self.wfile.write(body)
+            return
+        if clean == "/v1/reports/catalog":
+            try:
+                sys.path.insert(0, str(OUT / "ops" / "system"))
+                from reports_http_pages import reports_http_catalog  # noqa: WPS433
+
+                body = json.dumps(
+                    reports_http_catalog(), ensure_ascii=False
+                ).encode("utf-8")
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+            except Exception as exc:  # noqa: BLE001
+                body = json.dumps(
+                    {"ok": False, "error": str(exc)}, ensure_ascii=False
+                ).encode("utf-8")
+                self.send_response(500)
+                self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+            return
+        if clean.startswith("/reports/"):
+            inner = clean[len("/reports/") :].lstrip("/") or _default_lifecycle_http()
+            loc = "/" + inner
+            self.send_response(302)
+            self.send_header("Location", loc)
+            self.end_headers()
             return
         return super().do_GET()
 
@@ -157,9 +221,12 @@ class ReportsHandler(SimpleHTTPRequestHandler):
             rel = clean[len("/ops/assets/") :].lstrip("/")
             p = self._safe_under(_ASSETS, rel)
             return str(p) if p else str(_REPORTS / ".forbidden")
-        if clean.rstrip("/") == "/COMMAND_MENU.html" and _COMMAND_MENU.is_file():
-            return str(_COMMAND_MENU.resolve())
         rel = clean.lstrip("/") or _default_lifecycle_http()
+        # 碟上路徑常寫 reports/Foo.html；HTTP 根即 reports/ 目錄，勿重複前綴
+        if rel.startswith("reports/"):
+            rel = rel[len("reports/") :].lstrip("/") or _default_lifecycle_http()
+        if rel.rstrip("/") == "COMMAND_MENU.html" and _COMMAND_MENU.is_file():
+            return str(_COMMAND_MENU.resolve())
         if rel.startswith("week/"):
             inner = rel[len("week/") :]
             p = self._safe_under(_WEEK_REPORTS, inner)
@@ -170,6 +237,10 @@ class ReportsHandler(SimpleHTTPRequestHandler):
             if p and p.is_file():
                 return str(p)
             p = self._safe_under(_FLASH_REPORTS, inner)
+            return str(p) if p else str(_REPORTS / ".forbidden")
+        if rel.startswith("runs/"):
+            inner = rel[len("runs/") :]
+            p = self._safe_under(_RUNS, inner)
             return str(p) if p else str(_REPORTS / ".forbidden")
         p = self._safe_under(_REPORTS, rel)
         return str(p) if p else str(_REPORTS / ".forbidden")
@@ -292,7 +363,7 @@ def open_report_in_browser(
     fallback: Path | None = None,
     log_label: str = "report",
 ) -> None:
-    """預設 file:// fallback；prefer_http 或 lan 才起 8765。"""
+    """預設 file:// fallback；prefer_http 或 lan 才起 reports-http（week 常 9038）。"""
     page = (page or "").lstrip("/")
     if not page and fallback is None:
         return

@@ -1564,7 +1564,7 @@ def main() -> int:
     ap.add_argument(
         "--http",
         action="store_true",
-        help="搭配 --open：改起 reports-http（8765）外開",
+        help="搭配 --open：強制 reports-http（week 預設 9038；不加旗標仍跟 weekMaker.config http）",
     )
     ap.add_argument(
         "--lan",
@@ -1616,9 +1616,14 @@ def main() -> int:
             try:
                 sys.path.insert(0, str(SYSTEM))
                 from reports_layout import OPS_CONSOLE  # noqa: WPS433
-                from reports_local_http import open_report_in_browser  # noqa: WPS433
+                from reports_local_http import (  # noqa: WPS433
+                    apply_weekmaker_config_env,
+                    open_report_in_browser,
+                    prefer_reports_http_open,
+                )
 
-                prefer_http = bool(args.http) or bool(args.lan)
+                apply_weekmaker_config_env()
+                prefer_http = bool(args.http) or bool(args.lan) or prefer_reports_http_open()
                 open_report_in_browser(
                     "OPS_CONSOLE.html#ops-commands",
                     browser=browser,

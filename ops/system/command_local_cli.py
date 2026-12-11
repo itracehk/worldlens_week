@@ -152,8 +152,13 @@ LOCAL_CLI_BY_CMD.update(
 LOCAL_CLI_BY_CMD.update(
     {
         "菜單": "python3 ops/system/command_menu_print.py --html --open",
+        "OPS": "python3 ops/system/ops_console_print.py --open",
+        "ops": "python3 ops/system/ops_console_print.py --open",
+        "刷新OPS": "python3 ops/system/ops_console_print.py --open",
         "讀本地報表": "cat reports/PROJECT_RESOURCES.md",
         "同步線上數據": "python3 ops/system/catalog_steward.py",
+        "市場成效同步": "python3 ops/system/market_yt_performance.py",
+        "市場洞察同步": "python3 ops/system/market_yt_insights.py",
         "產品管理": "# 已撤｜見 ops/PRODUCT_STATUS.off｜改：week Maker",
         "影片列表": "python3 ops/template/WEEK/flash_lifecycle_print.py --open",
         "影片製作主頁": "python3 ops/template/WEEK/flash_lifecycle_print.py --open",

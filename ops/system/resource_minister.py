@@ -1699,7 +1699,7 @@ def _html_bar_chart(
     compact: bool = False,
     empty_hint: str = "—",
 ) -> str:
-    max_ev = max((r.get("events") or 0) for r in rows) or 1
+    max_ev = max((r.get("events") or 0 for r in rows), default=0) or 1
     parts = [
         f'<h3 class="rm-h3">{html.escape(heading)}</h3>',
         '<div class="bar-chart">',
