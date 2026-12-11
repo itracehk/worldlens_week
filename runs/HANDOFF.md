@@ -9,15 +9,25 @@
 ## 下一 chat｜複製開場
 
 ```
-讀 runs/HANDOFF.md｜本收口 講稿淨稿（2026-12-11_1014）。
-chatlogs/2026-12-11_1014_講稿淨稿.md｜thinkings/2026-12-11_1014_講稿淨稿.md
-分支：cursor/tts-lyrics-keep-markup｜HEAD 71a16d4（hormone廢＋講稿禁產線註解）｜Mini 已 hard reset 同步
-工人：ops/template/WEEK/narration_format.py（normalize CLI）
-口徑：講稿＝純口播；禁 [DA]|ms、禁 #／聽眾＝／目標時長；整詞＝lyrics_keep_phrases.txt
-既有集：python3 ops/template/WEEK/narration_format.py goods/week/<slug>/audio/narration_v2_hormone.txt
-上一線：7000a2 重製重傳見 chatlogs/2026-12-10_1655_重製重傳.md
-下一動：normalize 在製講稿｜可選 week_spec_sync／刷 LIFECYCLE
+讀 runs/HANDOFF.md｜本收口 市場YT報表（2026-12-11_1359）。
+chatlogs/2026-12-11_1359_市場YT報表.md｜thinkings/2026-12-11_1359_市場YT報表.md
+git main c783073（G02）｜Mini ~/worldlens_week 已 pull main
+市場：runs/MARKET_YT_PERFORMANCE.json｜INSIGHTS 逐片＝成效庫 5 支長片；HTTP :9038/OPS_CONSOLE.html#ops-reports
+口令：同步線上數據｜market_yt_performance.py｜market_yt_insights.py
+講稿口徑仍見 2026-12-11_1014 講稿淨稿
+下一動：Mini 若要報表 HTTP→weekMaker --ops；製片／cron 按需
 ```
+
+## 本 chat｜收口（市場YT報表｜2026-12-11 13:59）
+
+| 項 | 內容 |
+|---|---|
+| **問答** | `chatlogs/2026-12-11_1359_市場YT報表.md` |
+| **策略** | `thinkings/2026-12-11_1359_市場YT報表.md` |
+| **落地** | 市場工人＋reports-http｜insights 長片口徑｜G02→**c783073**｜Mini pull OK |
+| **口徑** | 推 Mini＝G02 工作區 git only（本輪未 G01 文稿） |
+
+**下一動：** Mini 重啟 reports-http 驗市場頁；MBP 分支 cursor/tts-lyrics-keep-markup 仍可比對 main。
 
 ## 本 chat｜收口（講稿淨稿｜2026-12-11 10:14）
 
