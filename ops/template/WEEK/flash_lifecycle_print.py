@@ -9023,10 +9023,10 @@ _TOPIC_UI_JS = r"""
       + '</code></div>'
     );
   const runbook = op.full_ai_runbook || 'ops/template/WEEK/prompts/GoogleAI模擬產線prompt.md';
-    parts.push('<p class="lc-io-sec">【執行 bundle 後｜用法正本（非打包來源）】</p>');
+    parts.push('<p class="lc-io-sec">【交件格式 A／B｜已併入 FULL bundle】</p>');
     parts.push(
       '<div class="lc-io-line">· ' + linkifyIoLine(runbook)
-      + '<span class="lc-io-note">上傳 bundle 後照此匯入</span></div>'
+      + '<span class="lc-io-note">產出格式 A＝WEEK_FULL｜B＝out_source 分檔</span></div>'
     );
     bodyEl.innerHTML = parts.join('');
     cmdsEl.classList.remove('hidden');

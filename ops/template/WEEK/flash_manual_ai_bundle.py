@@ -35,18 +35,13 @@ HANDOFF_LINES = 48
 PITFALLS_LINES = 80
 _K00_SLUGS = frozenset({"_open_product_", "_k00_", "_new_"})
 _MANIFEST_PATH = OUT / "ops/template/WEEK/PROMPT_MANIFEST.json"
-_FULL_SKIP_REL = frozenset(
-    {
-        "ops/template/WEEK/prompts/GoogleAI模擬產線prompt.md",
-        "prompts/GoogleAI模擬產線prompt.md",
-    }
-)
 FULL_RUNBOOK_REL = "ops/template/WEEK/prompts/GoogleAI模擬產線prompt.md"
 FULL_BUNDLE_TEMPLATE_REL = "ops/template/WEEK/export/WEEK_FULL_bundle.md"
 MANUAL_AI_EXPORT_DIR_REL = "ops/template/WEEK/export/manual_ai"
 _FULL_RUNBOOK_REL = FULL_RUNBOOK_REL
 _FULL_PRIOR = (
     "ops/template/WEEK/prompts/00_手動工序索引.md",
+    FULL_RUNBOOK_REL,
     "ops/template/WEEK/prompts/快訊產品通路prompt.md",
 )
 
@@ -224,22 +219,20 @@ def bundle_out_path(slug: str, step: str) -> Path:
 def manifest_prompt_paths() -> list[str]:
     """FULL bundle 嵌入路徑＝`PROMPT_MANIFEST.parts` 聯集（每檔一次｜禁再疊 _p05_extra）。"""
     if not _MANIFEST_PATH.is_file():
-        return [p for p in _FULL_PRIOR if p not in _FULL_SKIP_REL]
+        return list(_FULL_PRIOR)
     data = json.loads(_MANIFEST_PATH.read_text(encoding="utf-8"))
     seen: set[str] = set()
     ordered: list[str] = []
     for rel in _FULL_PRIOR:
-        if rel not in _FULL_SKIP_REL and rel not in seen:
+        if rel not in seen:
             seen.add(rel)
             ordered.append(rel)
     for part in data.get("parts") or []:
-        if str(part.get("id") or "") == "google_sim":
-            continue
         f = str(part.get("file") or "").strip().replace("\\", "/")
         if not f.endswith(".md"):
             continue
         rel = f"ops/template/WEEK/{f}" if not f.startswith("ops/") else f
-        if rel in _FULL_SKIP_REL or rel in seen:
+        if rel in seen:
             continue
         seen.add(rel)
         ordered.append(rel)
@@ -264,7 +257,7 @@ def _task_shell_full(slug: str) -> str:
 
 硬規則：
 1. 產品ID＝`{pid}`（固定；開產品後不可改）。
-2. **交件＝單檔總包** `WEEK_FULL_<產品ID>——<studio短標>.md`；內用多段 **## FILE: `goods/week/<產品ID>/…`** ＋ fenced 正文（見 `GoogleAI模擬產線prompt.md`「產出格式」）。須含：
+2. **交件二擇一**（見本包 `GoogleAI模擬產線prompt.md`「產出格式 A／B」）：**A**＝單檔總包 `WEEK_FULL_<產品ID>——<studio短標>.md`（`## FILE:` 多段）；**B**＝分檔直放 `out_source/`。無論 A／B 須含：
    - topic/CURRENT.md（**`# 選題｜` 條列**｜見 `選題prompt` 產出版型）｜audio/narration_v2_hormone.txt
    - out_source/shot_pieces/_memo_header.md
    - **A2 簡法：** storyboard_memo_v14.md + storyboard_compose.v1.json（整檔成對）→ 匯入 export 拆鏡
@@ -291,10 +284,10 @@ def build_full_bundle(slug: str) -> str:
         "## 怎麼用\n\n"
         "1. 上傳本檔至 **Google AI**（或分段貼入）。\n"
         "2. 依【任務】一次跑選題→寫稿→分鏡（或分輪對話）。\n"
-        "3. 產出 **WEEK_FULL_….md 單檔多段** → 放入 `goods/week/<產品ID>/out_source/` → "
-        "`flash_week_full_unpack.py --import` 拆檔匯入。\n"
-        "4. 尚未有產品ID：先本機 `flash_open_product.py` 再匯入（路徑 slug 可與總包內舊 id 不同，工人會改寫）。\n"
-        f"執行 bundle 後見：`{_FULL_RUNBOOK_REL}`（非打包來源）。\n\n"
+        f"3. **交件二擇一**（細節見下文 **`{_FULL_RUNBOOK_REL}`**｜已嵌入本包）：\n"
+        "   - **A｜WEEK_FULL 總包** `WEEK_FULL_….md`（`## FILE:` 多段）→ `flash_week_full_unpack.py --import`\n"
+        "   - **B｜分檔** 多檔入 `goods/week/<產品ID>/out_source/` → `flash_external_ai_import.py --dir …/out_source`\n"
+        "4. 尚未有產品ID：先本機 `flash_open_product.py` 再匯入（路徑 slug 可與總包內舊 id 不同，工人會改寫）。\n\n"
     )
     parts.append("## 全流程須寫入（匯入檢查）\n")
     for line in (

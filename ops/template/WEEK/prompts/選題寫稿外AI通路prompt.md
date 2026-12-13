@@ -22,8 +22,8 @@
 
 ## 全流程外 AI（K01+K03+P05）
 
-- **首選交件：** 單檔 **`WEEK_FULL_<slug>….md`**（段首 `## FILE:`｜見 `GoogleAI模擬產線prompt.md`）→ 本機 `flash_week_full_unpack.py --import`。
-- **餵法：** 上傳 **`export/WEEK_FULL_bundle.md`**（`--slug _open_product_ --step FULL --write`；＝`PROMPT_MANIFEST` 聯集）或手貼 `prompts/` 分檔；**廢** `manual_ai/<slug>/FULL_bundle.md`。
+- **餵法：** 上傳 **`export/WEEK_FULL_bundle.md`**（`--slug _open_product_ --step FULL --write`；含 `GoogleAI模擬產線prompt.md` 全文＝**產出格式 A／B**）或手貼 `prompts/` 分檔；**廢** `manual_ai/<slug>/FULL_bundle.md`。
+- **交件二擇一：** **A** 總包 `WEEK_FULL_<slug>….md` → `flash_week_full_unpack.py --import`；**B** 分檔 `out_source/` → `flash_external_ai_import.py --dir …`（見嵌入的 `GoogleAI模擬產線prompt.md`）。
 
 ## 分鏡（P05）
 

@@ -1,12 +1,13 @@
 # WEEK 全流程外 AI 包｜FULL｜K00（開產品前）
-生成：2026-12-07 01:27 CST
+生成：2026-12-13 23:06 CST
 ## 怎麼用
 
 1. 上傳本檔至 **Google AI**（或分段貼入）。
 2. 依【任務】一次跑選題→寫稿→分鏡（或分輪對話）。
-3. 產出 **WEEK_FULL_….md 單檔多段** → 放入 `goods/week/<產品ID>/out_source/` → `flash_week_full_unpack.py --import` 拆檔匯入。
+3. **交件二擇一**（細節見下文 **`ops/template/WEEK/prompts/GoogleAI模擬產線prompt.md`**｜已嵌入本包）：
+   - **A｜WEEK_FULL 總包** `WEEK_FULL_….md`（`## FILE:` 多段）→ `flash_week_full_unpack.py --import`
+   - **B｜分檔** 多檔入 `goods/week/<產品ID>/out_source/` → `flash_external_ai_import.py --dir …/out_source`
 4. 尚未有產品ID：先本機 `flash_open_product.py` 再匯入（路徑 slug 可與總包內舊 id 不同，工人會改寫）。
-執行 bundle 後見：`ops/template/WEEK/prompts/GoogleAI模擬產線prompt.md`（非打包來源）。
 
 ## 全流程須寫入（匯入檢查）
 - goods/week/<產品ID>/topic/CURRENT.md
@@ -27,7 +28,7 @@
 
 硬規則：
 1. 產品ID＝`<產品ID（K00 配號後替換）>`（固定；開產品後不可改）。
-2. **交件＝單檔總包** `WEEK_FULL_<產品ID>——<studio短標>.md`；內用多段 **## FILE: `goods/week/<產品ID>/…`** ＋ fenced 正文（見 `GoogleAI模擬產線prompt.md`「產出格式」）。須含：
+2. **交件二擇一**（見本包 `GoogleAI模擬產線prompt.md`「產出格式 A／B」）：**A**＝單檔總包 `WEEK_FULL_<產品ID>——<studio短標>.md`（`## FILE:` 多段）；**B**＝分檔直放 `out_source/`。無論 A／B 須含：
    - topic/CURRENT.md（**`# 選題｜` 條列**｜見 `選題prompt` 產出版型）｜audio/narration_v2_hormone.txt
    - out_source/shot_pieces/_memo_header.md
    - **A2 簡法：** storyboard_memo_v14.md + storyboard_compose.v1.json（整檔成對）→ 匯入 export 拆鏡
@@ -64,45 +65,45 @@ P05 正路＝`out_source/shot_pieces/`（O25 匯入後 assemble）；整本 memo
 ## 下一 chat｜複製開場
 
 ```
-讀 runs/HANDOFF.md｜chatlogs/2026-12-06_1729_goods路徑.md｜thinkings/2026-12-06_1729_goods路徑.md。
-集：2026-12-06_celeb-slot-host-4f18db。goods/＝symlink；路徑一律 out_rel（goods/week/…）。
-續：--render-shot N／OpenArt；新碼禁裸 relative_to(OUT)。
+讀 runs/HANDOFF.md｜本收口 上載史UI（2026-12-13_2230）。
+chatlogs/2026-12-13_2230_上載史UI.md｜thinkings/2026-12-13_2230_上載史UI.md
+分支 cursor/tts-lyrics-keep-markup｜G02 MBP+Mini cc5ab24（含 823b708 YT sync）
+Mini Maker：http://192.168.50.174:9038/week/LIFECYCLE.html｜標題下「上載史」chip｜workshop 表
+口徑：上載史＝goods/upload｜⑥仍現行 id
+下一動：7000a2 PB 刪片登記+G01｜站務 sync｜PR→g02-workspace-versioning
 ```
 
-## 本 chat｜收口（goods路徑｜2026-12-06 17:29）
+## 本 chat｜收口（上載史UI｜2026-12-13 22:30）
 
 | 項 | 內容 |
 |---|---|
-| **問答** | `chatlogs/2026-12-06_1729_goods路徑.md` |
-| **策略** | `thinkings/2026-12-06_1729_goods路徑.md` |
-| **根因** | compose 成片後 `relative_to(OUT)` 遇 goods symlink resolve 炸 |
-| **改動** | `week_storyboard_compose_render`｜`o25_local_exec._workfile_path`｜多工人→`out_rel`｜`flash_lifecycle_print._out_rel` |
-| **集** | `2026-12-06_celeb-slot-host-4f18db`｜鏡1 OK |
+| **問答** | `chatlogs/2026-12-13_2230_上載史UI.md` |
+| **策略** | `thinkings/2026-12-13_2230_上載史UI.md` |
+| **落地** | Maker 上載史 chip＋workshop 表｜**cc5ab24**｜Mini stash+pull+重印 |
+| **口徑** | 展示讀 goods；多 id 已刪+public 同屏 |
 
-**下一動：** 續逐鏡 render／OpenArt；路徑 helper 只認 `out_rel`。
+**下一動：** PB 刪片；G01；worldlens.link；PR。
 
-## 本 chat｜收口（分鏡連修｜2026-12-06 17:11）
-
-| 項 | 內容 |
-|---|---|
-| **問答** | `chatlogs/2026-12-06_1711_分鏡連修.md` |
-| **策略** | `thinkings/2026-12-06_1711_分鏡連修.md` |
-| **改動** | `flash_storyboard_openart.py`（推 run）｜`reports_local_http.py`（charset）｜`flash_shot_pieces.out_rel`｜`flash_lifecycle_print`（title／desc 路徑鏈＋全文） |
-| **集** | `2026-12-06_celeb-slot-host-4f18db` |
-
-**下一動：** 硬刷 workshop；續逐鏡 OpenArt／成片。
-
-## 本 chat｜收口（修補同步｜2026-12-06 01:10｜來自 week-copilot）
+## 本 chat｜收口（YT同步口徑｜2026-12-13 22:10）
 
 | 項 | 內容 |
 |---|---|
-| **問答** | `chatlogs/2026-12-06_0110_修補同步.md` |
-| **策略** | `thinkings/2026-12-06_0110_修補同步.md` |
-| **來源** | `worldlens_week-copilot` 同日薩勒曼收口 chat |
-| **改動** | `flash_yt_records_to_goods.py`、`flash_lifecycle_print.py` |
+| **問答** | `chatlogs/2026-12-13_2210_YT同步口徑.md` |
+| **策略** | `thinkings/2026-12-13_2210_YT同步口徑.md` |
+| **落地** | `flash_yt_records_to_goods.py` goods-only scope｜git **823b708**｜Mini pull+重印 LIFECYCLE |
+| **口徑** | **goods ＞ 庫**｜YT sync 不用 WEEK_CATALOG 列 id |
 
+**下一動：** 刪片檔進 G01；站務同步腳本；可選 PR 合 g02。
 
-（僅前 48 行；共 2064 行）
+## 本 chat｜收口（G01跨機｜2026-12-13 21:40）
+
+| 項 | 內容 |
+|---|---|
+| **問答** | `chatlogs/2026-12-13_2140_G01跨機.md` |
+| **策略** | `thinkings/2026-12-13_2140_G01跨機.md` |
+| **落地** | `flash_upload_history_goods.py`｜goods push upload 史｜git b79853d｜Mini pull+weekMaker |
+
+（僅前 48 行；共 2320 行）
 
 ```
 
@@ -111,7 +112,7 @@ P05 正路＝`out_source/shot_pieces/`（O25 匯入後 assemble）；整本 memo
 ### ops/template/WEEK/prompts/00_手動工序索引.md
 
 ```
-<!-- 正本：ops/template/WEEK/prompts/00_手動工序索引.md｜手改優先｜2026-12-01 -->
+<!-- 正本：ops/template/WEEK/prompts/00_手動工序索引.md｜手改優先｜2026-12-09 Plan B -->
 # WEEK 手動工序索引（正路）
 
 **原則（硬）：**
@@ -120,6 +121,27 @@ P05 正路＝`out_source/shot_pieces/`（O25 匯入後 assemble）；整本 memo
 2. **`ops/template/WEEK/export/manual_ai/<slug>/*_bundle.md`** ＝**選配中間產物**（template 內整合 `prompts/`＋本集現況；與分散上傳分檔**等價**）；產不出 bundle 照常手貼分檔。
 3. **禁**把 `COMPOSED_FULL`／整包 `prompts/` 當唯一入口（易卡 token、難手改）。
 4. **可**在 Google AI **上傳整包 `prompts/`** 模擬完整產線、產出**同路徑**檔文再匯入——見 `GoogleAI模擬產線prompt.md`（與 bundle 無關）。
+5. **Plan B（硬｜必留）：** K00 開產品後＝完整骨架；**可手替全部** topic／narration／memo／compose／plate／mp3／mp4；**①口播｜M01**（TTS）與 **③錄像｜M10**（ffmpeg／capcut worker）**不依賴寫作 AI**；亦可 CapCut 手剪 `yt_upload.mp4` 後再上載。
+
+---
+
+## Plan B｜K00 後純手工（可跳過寫作 AI）
+
+| 步 | 做什麼 | 路徑／口令 |
+|---|---|---|
+| 0 | **開產品** | Maker **K00** → `goods/week/<slug>/`（clone `product_template`） |
+| 1 | 手替選題 | `topic/CURRENT.md` |
+| 2 | 手替講稿 | `audio/narration_v2_hormone.txt` |
+| 3 | 手替分鏡 | `deliver/storyboard_memo_v14.md`＋`storyboard_compose.v1.json` **或** `deliver/shot_pieces/shot_NN/{memo.md,compose.json}` |
+| 4 | 手替畫面 | `deliver/shot_pieces/shot_NN/plate.png`（可跳過 L38） |
+| 5 | **①口播｜M01** | Maker 逐鏡／全鏡 TTS＝`week_shot_audio_worker`；**或手丟** `shot_NN/audio.mp3` |
+| 6 | **③錄像｜M10** | Maker 逐鏡／全鏡＝`week_capcut_worker`；**或手丟** `shot_NN/shot.mp4` → **併成YT成片** |
+| 7 | **CapCut 手剪（可）** | 用 CapCut／他軟改 `deliver/yt_upload.mp4` → **蓋回同路徑** → 再 **M02 發佈**（上次用法） |
+| 8 | 發佈 | Maker 發佈／`run_episode --upload-only` |
+
+**禁誤解：** Plan B ≠ 廢 AI；＝**AI 全線掛了／太貴時仍能出片**。未 public 前手替自由；已 public 上片才鎖覆寫。
+
+O25 代號 **H00**＝本表彈層說明。
 
 ---
 
@@ -132,7 +154,7 @@ P05 正路＝`out_source/shot_pieces/`（O25 匯入後 assemble）；整本 memo
 | 1 | 選題 | **L01**／**L11** 外AI | `白名單prompt.md`（主角門檻｜廢top10）→ `選題prompt.md`（豪門宮鬥軸）｜bundle＝`匯報外AI選題` | `goods/week/<slug>/topic/CURRENT.md` |
 | 2 | 寫稿 | **L03**／**L13** 外AI | `寫文稿prompt.md` → `禁詞prompt.md`｜bundle＝`匯報外AI寫稿` | `goods/week/<slug>/audio/narration_v2_hormone.txt` |
 | 3 | 分鏡 | **L35** `匯報分鏡` | `P05_分鏡外AI告示.md` → `分鏡外AI再製prompt.md` → `分鏡prompt.md` → `分鏡memo寫作規範.md` → `short畫面佈局prompt.md` → `分鏡合成機械軸.md`｜或 `--step P05` | `out_source/shot_pieces/`（正路）／組回 `storyboard_memo_v14.md` |
-| 3b | 頭像（畫面） | **K06** | `AI頭像製作prompt.md`｜bundle＝`--step K06`（外AI頭像） | `assets/portrait.jpg` |
+| 3b | 頭像 | **選配｜非必** | 匯報長片**不要求**肖像／top10；K06 僅人手想補頭時 | （可無 `portrait.jpg`） |
 | 4 | 歌詞／時軸 | P04 | `歌詞prompt.md`（文稿過過＋錄音後） | `deliver/lyrics_week.ass` 等（工人） |
 | 5 | 封面 | M03 | `short封面佈局prompt.md` | `deliver/week_thumb.jpg`（工人） |
 | 6 | 發佈 | L07 | `發佈prompt.md` | `deliver/week_yt_title_desc.txt` |
@@ -183,6 +205,150 @@ CLI（選配）：`python3 ops/template/WEEK/flash_manual_ai_bundle.py --slug <i
 
 - **豪門宮鬥軸**｜聽眾＝八卦中產｜**階段性結果**才出片；無結果 SKIP。
 - 文稿／分鏡：**階段章**；禁按日七鏡週記模板。
+```
+
+### ops/template/WEEK/prompts/GoogleAI模擬產線prompt.md
+
+```
+<!-- 正本：ops/template/WEEK/prompts/GoogleAI模擬產線prompt.md｜外平台＝本系統鏡像｜2026-12-05 WEEK_FULL 單檔交件 -->
+# Google AI｜模擬 WEEK 產線（同路徑匯入）
+
+## 用途（與昨晚流程對齊）
+
+在 **Google AI（Gemini）** 一次帶齊匯報規範後，由模型扮演本 OUT 的 **選題 → 寫稿 →（可選）分鏡 → 標題說明**；  
+產出 **路徑與本系統相同**，複製回本機 `goods/week/<slug>/` 即視為匯入，**無需** Cursor／bundle。
+
+**三種餵法（擇一）：**
+
+| 方式 | 適合 | 依賴 |
+|---|---|---|
+| **A｜全檔模擬（昨晚）** | 要在 Gemini 內連做 K01→K03→P05 | 上傳／貼 `prompts/` 全集 + P00 + BANNED 摘要 |
+| **B｜手動分檔** | 省 token、好改規則 | `00_手動工序索引.md` 表，一階一貼 |
+| **C｜bundle 選配** | 本機已產 bundle | 只貼 `export/manual_ai/<slug>/K01_bundle.md` 等（≈ A 的單檔版） |
+
+## 給 Gemini 的開場殼（複製貼上）
+
+```
+你是 Worldlens OUT「匯報」產線代理（uid=week｜橫板 16:9 ＞180s｜豪門宮鬥軸｜聽眾＝八卦中產｜僅階段性結果才出片）。
+
+硬規則：
+1. **全流程文字交件**＝`WEEK_FULL_….md` 或分檔（照標竿 **`goods/week/2026-12-02_celeb-slot-host-f27b4d/`**）。**主檔必分**（選題條列、全文講稿、標題說明）。**P05 簡法：** 交 **整檔 `storyboard_memo_v14.md` + 整檔 `storyboard_compose.v1.json`**（六鏡合併在兩檔內）；本機匯入 **export 拆鏡** + **split 產 openart**。或交每鏡四件件包（二擇一）。
+2. 禁止改產品ID（我給的 slug 與總包內路徑頭須一致；本機 K00 若配新號，匯入工人會改寫正文路徑）。
+3. 選題／文稿／分鏡＝階段章；禁止按日七鏡週記。
+4. 無階段性結果 → 回覆 SKIP 與原因，勿硬寫稿。
+5. 我附上的 prompt 分檔優先於你自創規則。
+6. 選題偏向：**帝王豪門宮鬥戲**（階段閘必過；**廢 top10**）；**比刀窗 72h public**；**廢強制行業打散**。
+7. 分鏡「AI 視覺生成 Prompt」**必須中文**；**全部畫面禁外框**（見 `分鏡prompt`／`short畫面佈局`）。
+8. P05＝**分鏡獨立製作→審各鏡→才合併**；圖層2／JSON＝**本鏡 0:00**；禁 `global_in`／`duration_sec`（見 bundle 內 `P05_分鏡外AI告示`）。
+
+本輪產品ID=<貼我給的 slug>
+本輪工序=<K01|K03|P05|K01+K03|全流程文字>
+```
+
+## 建議上傳包（A｜全檔模擬）
+
+**必帶（可 zip `ops/template/WEEK/prompts/`）：**
+
+- `00_手動工序索引.md`｜`快訊產品通路prompt.md`｜`白名單prompt.md`｜`選題prompt.md`
+- `寫文稿prompt.md`｜`禁詞prompt.md`｜`分鏡prompt.md`｜`short畫面佈局prompt.md`｜`發佈prompt.md`
+- 本集：`goods/week/<slug>/topic/CURRENT.md`（若有）
+
+**建議附（不必全文）：**
+
+- `ops/system/docs/BANNED_WORDS.md`（可只上傳 §E–G）
+
+**可省略（省容量）：** `COMPOSED_FULL`、整份 `PRODUCT_SHEET`、`runs/*`、工人腳本文。
+
+本機一鍵匯出鏡像目錄（選配）：
+
+```bash
+python3 ops/template/WEEK/flash_prompt_io.py --export-dir ops/template/WEEK/export/portable_prompts
+```
+
+把 `portable_prompts/` 丟進 Gemini 即 ≈昨晚「全 WEEK 文檔」（**廢**必帶 top10 JSON）。
+
+## 產出格式 B（分檔｜仍支援｜與 A 二選一）
+
+直接產出獨立檔，複製到 `goods/week/<產品ID>/out_source/`：
+
+- `CURRENT.md`（`# 選題｜` 條列）
+- `narration_v2_hormone.txt`
+- `shot_pieces/shot_NN/…`（P05 四件）
+- `week_yt_title_desc.txt`（可選）
+
+匯入：
+
+```bash
+python3 ops/template/WEEK/flash_external_ai_import.py \
+  --slug <產品ID> --dir goods/week/<產品ID>/out_source --confirm-overwrite
+```
+
+單階（只 K01 或只 K03）＝只放對應檔再匯入。
+
+---
+
+## 產出格式 A（細節｜WEEK_FULL）
+
+**一個下載檔**內按段列出全部部件；每段：
+
+```markdown
+## FILE: `goods/week/<產品ID>/topic/CURRENT.md`
+
+```markdown
+（CURRENT 正文…）
+```
+
+## FILE: `goods/week/<產品ID>/audio/narration_v2_hormone.txt`
+
+```text
+（講稿全文…）
+```
+
+## FILE: `goods/week/<產品ID>/out_source/shot_pieces/_memo_header.md`
+## FILE: `goods/week/<產品ID>/out_source/shot_pieces/shot_01/narration.txt`
+## FILE: `goods/week/<產品ID>/out_source/shot_pieces/shot_01/memo.md`
+## FILE: `goods/week/<產品ID>/out_source/shot_pieces/shot_01/compose.json`
+## FILE: `goods/week/<產品ID>/out_source/shot_pieces/shot_01/res.md`
+（鏡 02…N 同上四件）
+## FILE: `goods/week/<產品ID>/out_source/storyboard_memo_v14.md`
+（**A2｜六鏡 memo 合併**；檔首規範＋各 `## 分鏡 N｜`）
+## FILE: `goods/week/<產品ID>/out_source/storyboard_compose.v1.json`
+（**A2｜與上成對**；`shots[]` 含全鏡；**禁**只交 memo 無 compose）
+## FILE: `goods/week/<產品ID>/deliver/storyboard_memo_v14.md`
+（相容｜路徑亦可寫 deliver/；與 out_source 擇一）
+## FILE: `goods/week/<產品ID>/deliver/storyboard_compose.v1.json`
+## FILE: `goods/week/<產品ID>/deliver/week_yt_title_desc.txt`
+```
+
+- `compose.json` 段用 **\`\`\`json** fence**；講稿用 **\`\`\`text**。
+- **禁** 只交 `shot_pieces` 無 `topic`／`audio`／標題說明；**禁** 總包內 slug 與任務產品ID 不一致不說明。
+- 檔首可標 `# WEEK 全流程匯入總包｜<產品ID>`＋一句說明。
+- 全流程可交 **A 總包** 或 **B 分檔**；勿只留總包又不跑拆檔工人。
+
+## 匯回本機（匯入檢查）
+
+**B 分檔：** 檔入 `out_source/` → `flash_external_ai_import.py --dir goods/week/<產品ID>/out_source --confirm-overwrite`（O25 同）。
+
+**A 總包：**
+
+1. K00 已有本集目錄 → 總包存入 `goods/week/<產品ID>/out_source/WEEK_FULL_….md`。
+2. 拆檔＋匯入（覆寫前 archive｜shot_pieces→assemble；**總包本檔移入** `out_source/archive/`）：
+   ```bash
+   python3 ops/template/WEEK/flash_week_full_unpack.py \
+     --slug <產品ID> --file goods/week/<產品ID>/out_source/WEEK_FULL_….md --import
+   ```
+3. 或 O25【導入】同等 API；成功後 LIFECYCLE **製片 workshop** ③ 鏈可用。
+4. 再跑本機：K05 資源／OpenArt 逐鏡／TTS／CapCut（Gemini 不做）。
+
+## 與 bundle 的關係
+
+- **全檔模擬（A）** ＝分散上傳 `prompts/`；**bundle（C）** ＝同一規範的單檔快照（**template `export/manual_ai/` 中間產物**，非 goods 部件）。
+- 兩者 **等價擇一**；規則正本永遠是 `prompts/*.md`（改檔 → 重產 bundle 或重傳分檔）。
+
+## 風險（記住兩條即可）
+
+- 外 AI **不能**替你做 `flash_topic_register`／TTS／上載；路徑對齊只解決 **文案部件**。
+- 貼太多舊版「一週五記」範例會帶偏 → 以 **2026-12-01 階段閘** 分檔為準。
 ```
 
 ### ops/template/WEEK/prompts/快訊產品通路prompt.md
@@ -295,8 +461,8 @@ CLI（選配）：`python3 ops/template/WEEK/flash_manual_ai_bundle.py --slug <i
 
 ## 全流程外 AI（K01+K03+P05）
 
-- **首選交件：** 單檔 **`WEEK_FULL_<slug>….md`**（段首 `## FILE:`｜見 `GoogleAI模擬產線prompt.md`）→ 本機 `flash_week_full_unpack.py --import`。
-- **餵法：** 上傳 **`export/WEEK_FULL_bundle.md`**（`--slug _open_product_ --step FULL --write`；＝`PROMPT_MANIFEST` 聯集）或手貼 `prompts/` 分檔；**廢** `manual_ai/<slug>/FULL_bundle.md`。
+- **餵法：** 上傳 **`export/WEEK_FULL_bundle.md`**（`--slug _open_product_ --step FULL --write`；含 `GoogleAI模擬產線prompt.md` 全文＝**產出格式 A／B**）或手貼 `prompts/` 分檔；**廢** `manual_ai/<slug>/FULL_bundle.md`。
+- **交件二擇一：** **A** 總包 `WEEK_FULL_<slug>….md` → `flash_week_full_unpack.py --import`；**B** 分檔 `out_source/` → `flash_external_ai_import.py --dir …`（見嵌入的 `GoogleAI模擬產線prompt.md`）。
 
 ## 分鏡（P05）
 
@@ -344,7 +510,7 @@ CLI（選配）：`python3 ops/template/WEEK/flash_manual_ai_bundle.py --slug <i
 - 每鏡對應講稿（關鍵數字／日期勿省）。
 - **資訊圖優先：** 可掃讀圖＋字；不是裝飾抽象畫。
 - **成片另疊：** ASS 歌詞可後製；靜幀以資訊清楚為先（標題／要點／標籤**須入畫**）。
-- **動畫友善（硬｜2026-12-04）：** ffmpeg **圖層 1**＝滿幅 `#F6F3EC`；OpenArt 主視覺改 **同色滿幅實底**（透明 PNG 常失敗／破邊）。圖層 2＝`RES-xx` 等仍可透明疊加；滑入／生長由 compose `effect` 處理。
+- **動畫友善（硬｜2026-12-09）：** ffmpeg **圖層 1**＝滿幅 `#F6F3EC`；OpenArt 主視覺 **同色滿幅實底**。**圖層 2 只准 `SHOT-NN-PLATE`**（禁 RES／URI 疊圖｜OpenArt 合不了外部資源）。
 
 ## 靜幀畫布（硬｜2026-12-04）
 
@@ -352,10 +518,8 @@ CLI（選配）：`python3 ops/template/WEEK/flash_manual_ai_bundle.py --slug <i
 - **生圖＝畫布實底（硬）：** OpenArt 輸出 **滿幅實底 `#F6F3EC`／RGB(246,243,236)**（與 ffmpeg 圖層 1 同色）；**禁**透明／RGBA 鏤空／棋盤格／純白底。
 - **構圖（硬｜寫進 Prompt 用白話，禁座標公式）：** 主視覺偏上與中部、底部留白給 ASS 歌詞；勿縮成小方塊置中。**禁**把 `x∈…`、`1920×1080 PNG`、解析度／檔名等**規格字畫進畫面**（模型會當正文繪出）。compose 落點 px 只寫在 **圖層 2／JSON**（見 `分鏡合成機械軸.md`），**不寫進** AI 視覺 Prompt。
 - **雙時鐘（硬）：** 鏡標題 `（MM:SS – MM:SS）`＝**全片**錨點；**圖層 2** 與 compose JSON `layers[].in.at`＝**本鏡 `00:00` 起**（全片 `03:26`、本鏡自 `03:12`→圖層 2 寫 `00:14`）。「動畫節奏」可括註全片時間供編輯。
-- **入庫／成片（硬）：** OpenArt → **`shot_pieces/…/plate.png`** 登 **`SHOT-NN-PLATE`**；ffmpeg **圖層 1**＝`#F6F3EC`；**圖層 2**＝盤與 `RES-xx` 的 `in`/`out`＋**`x y w h` px 落點**（見 `分鏡合成機械軸.md`）。
-- **疊圖落點（硬）：** 圖層 2／JSON **必寫整數 `x` `y`**（`SHOT-NN-PLATE` 與 `RES-*` 同）；建議 `w` `h`。**禁**工人默認居中／`0:0`；**禁**只寫「右上角嵌入」不給座標。
-- **lib_id（硬）：** compose `resources.*.lib_id`＝**主檔 MD5（32 hex）**；memo **rid 仍 `RES-01`…**；禁把庫目錄 `RES-000005` 當 lib_id（`resources_sync_goods` 不符＝FAIL）。
-- **橫向 logo xywh：** SpaceX 類字標 **`h≥80`**、`w` 按約 8∶1（例 `400×80`）；角標 **`w=h` 160–220** 另寫一行，與字標勿重疊。
+- **入庫／成片（硬）：** OpenArt → **`shot_pieces/…/plate.png`** 登 **`SHOT-NN-PLATE`**；ffmpeg **圖層 1**＝`#F6F3EC`；**圖層 2**＝**僅**盤 `in`/`out`＋**`x y w h`**（見 `分鏡合成機械軸.md`）。肖像／logo／圖表 → **畫進 Prompt／plate**。
+- **盤落點（硬）：** JSON **必寫** `SHOT-NN-PLATE` 整數 `x y w h`；新稿預設 **`0 0 1920 1080`**。**禁** RES 層；**禁**缺 plate 因 portrait／slug 卡门。
 - **字級（硬｜手機可讀）：** 標題**超大粗體**置頂；①②③ 要點約標題**六至七成**、**禁細小字**；圖表錨點／數字**粗體大標**。
 - **禁外框**（金／描邊／相框／卡框／螢幕框）。
 - **必須中文 Prompt**（可末句英補：solid cream canvas `#F6F3EC`；**禁**寫 `transparent PNG`／座標公式進 Prompt）。
@@ -375,7 +539,7 @@ CLI（選配）：`python3 ops/template/WEEK/flash_manual_ai_bundle.py --slug <i
 
 ## AI 視覺生成 Prompt｜固定殼（每鏡必套）
 
-> 扁平商業資訊圖元素（非抽象藝術、非無字 logo），16:9 橫板滿幅資訊圖，實底畫布色 #F6F3EC 奶油米（禁透明底、禁棋盤格、禁純白底）。主視覺偏上與中部、底部留白給字幕；勿縮成小方塊置中。字級硬規（必守）：標題超大粗體置頂；標題下三條要點字級加大（約標題六至七成）、禁細小字；圖表錨點與數字粗體大標；手機可讀。**上方居中超大標題「……」（必畫字）。標題下三條大字要點「①…」「②…」「③…」（必畫字）。**中部：（具體圖表＋每節點繁中大字標籤／數字，必畫字）。可選同段寫「右上角嵌入參考圖」＋ HTTPS（memo 一稿）；OpenArt 工人送前自動剝離，頭像／logo 由 **圖層 2**＋compose 疊。低飽和海軍藍／霧金／鼠尾草。無描邊外框。繁中大字清晰可讀、資訊完整。Flat infographic on solid cream canvas #F6F3EC. Do NOT paint resolution, coordinates, or file-format text into the image.
+> 扁平商業資訊圖元素（非抽象藝術、非無字 logo），16:9 橫板滿幅資訊圖，實底畫布色 #F6F3EC 奶油米（禁透明底、禁棋盤格、禁純白底）。主視覺偏上與中部、底部留白給字幕；勿縮成小方塊置中。字級硬規（必守）：標題超大粗體置頂；標題下三條要點字級加大（約標題六至七成）、禁細小字；圖表錨點與數字粗體大標；手機可讀。**上方居中超大標題「……」（必畫字）。標題下三條大字要點「①…」「②…」「③…」（必畫字）。**中部：（具體圖表＋每節點繁中大字標籤／數字，必畫字）。肖像／logo／角標若需要 → **直接畫進本圖**（禁另層 RES／URI 疊加）。低飽和海軍藍／霧金／鼠尾草。無描邊外框。繁中大字清晰可讀、資訊完整。Flat infographic on solid cream canvas #F6F3EC. Do NOT paint resolution, coordinates, or file-format text into the image.
 
 ## 每鏡欄位
 
@@ -385,35 +549,29 @@ CLI（選配）：`python3 ops/template/WEEK/flash_manual_ai_bundle.py --slug <i
 - **UI 版面配置與動畫拆層**：
   - **背景板**：`#F6F3EC`（ffmpeg｜非生圖）
   - **OpenArt 資源**：`SHOT-NN-PLATE`｜標題＋①②③＋主圖表（滿幅實底 `#F6F3EC`）
-  - **圖層 2（進出背景板｜本鏡 0:00）**：`00:00` 起 ＋ `SHOT-NN-PLATE` 或 `RES-xx` ＋ `effect` ＋ **`x y w h` px**
-  - **動畫節奏建議**：與圖層 2 逐條對齊…
+  - **圖層 2（進出背景板｜本鏡 0:00）**：`00:00` 起 ＋ **`SHOT-NN-PLATE`** ＋ `effect` ＋ **`x y w h`**（預設 `0 0 1920 1080`）
+  - **動畫節奏建議**：與圖層 2 對齊…
   - **成片底欄**：…
-- **AI 視覺生成 Prompt**：（套固定殼；16:9 滿幅實底 `#F6F3EC`；可含嵌入 URI 全句；**須入畫**；**禁**透明底；**禁**把座標／解析度規格字畫進圖）
+- **AI 視覺生成 Prompt**：（套固定殼；16:9 滿幅實底 `#F6F3EC`；要畫的元素入畫；**禁**透明底；**禁** RES 疊層軸）
 ```
 
 ## 結尾鏡
 
 - 「結尾｜帶走這兩件」；左右雙欄「01／02」；欄內寫入兩條帶走要旨（可讀短句｜大字）。
 
-## 資源編號（硬｜2026-12-03｜雙層）
+## compose 資源（硬｜2026-12-09｜plate-only）
 
 | 層級 | 格式 | 用途 |
 |------|------|------|
-| **工作區庫** | `RES-NNNNNN`（**六位**） | 目錄 `resources/RES-000005/`＋`source.*`＋`META.md` |
-| **本集 compose** | `RES-01`…`RES-99`（兩位連號） | memo 檔首表、JSON `resources` 鍵、`shots[].layers[].rid` |
-| **肖像掛庫** | `library_slug`（例 `elon-musk`） | 對應庫目錄 `kind=portrait`；**不等於**集內 `RES-01` |
+| **本集 compose** | `SHOT-NN-PLATE` | JSON `resources`／`layers[].rid` **唯一准許** |
+| **肖像／logo** | 畫進 OpenArt Prompt | **禁** `RES-*`、禁 `storyboard_refs` 當合成輸入 |
+| **掛庫（選）** | `library_slug` | 匯報長片＞180s｜**可不掛**｜主角不限 top10｜缺肖像 **不擋** |
 
-- compose 每一條 `RES-xx` **必附** `lib_id`＝工作區六位號；`local_ref`＝**僅**集內 `assets/…`（**禁**指 `resources/`）。
-- memo 檔首只寫 **集內** `RES-01`＋HTTPS；庫號由 K05／`resources_sync_goods` 對表，勿在 memo 混寫六位號。
-- **禁資源 DB（硬）：** 真相＝碟上目錄＋META；手測改庫後跑 sync（可 `--refresh-from-library`）；合成只吃集內 `local_ref`。
-- OpenArt 盤：`SHOT-NN-PLATE` → `deliver/storyboard_frames/shot_NN.png`。
-
-## 機械軸（硬｜2026-12-03｜合成工人）
+## 機械軸（硬｜plate-only）
 
 - **必交付：** `deliver/storyboard_compose.v1.json`（schema 見 `分鏡合成機械軸.md`）。
-- memo 內 **叙述** 可保留；**入出點／effect** 只認 JSON `shots[].layers[].in|out`。
-- 每個 `RES-xx`（＋`lib_id`）、每鏡 `SHOT-NN-PLATE` 先入庫／抄入本集 `assets`，再被 layers 引用。
-- 工人：`flash_storyboard_compose_intake.py --validate` → `resources_sync_goods.py`。
+- **入出點／effect** 只認 JSON；每鏡 **一筆** `SHOT-NN-PLATE`。
+- 工人：`flash_storyboard_compose_intake.py --validate`（自動剝 RES、對齊 slug）。
 
 ## 外 AI 再製｜貼什麼、收什麼
 
@@ -492,23 +650,20 @@ CLI（選配）：`python3 ops/template/WEEK/flash_manual_ai_bundle.py --slug <i
 | **圖層 2** 每一條 `00:xx` | **本鏡專用**；**開場必 `00:00`** |
 | JSON `layers[].in.at` | **同圖層 2**（本鏡、`00:00` 起） |
 
-## 疊圖定位（硬｜px｜禁籠統方位）
+## 盤定位（硬｜plate-only｜2026-12-09）
 
-- **畫布**：合成 **1920×1080**，原點 **左上 (0,0)**；底欄歌詞約 **y≥820** 盡量不疊 RES。
-- **每一條 `RES-xx`（圖層 2）** 必給 **外接框像素**：`x`、`y`、`w`、`h`（整數 px，左上＋寬高）。
-- **`SHOT-NN-PLATE`（OpenArt 滿幅資訊圖｜圖層 2 第一條）** 必給 **`x`、`y`、`w`、`h`**（硬）；新稿預設 **`x=0 y=0 w=1920 h=1080`**（與實底畫布一致）。**工人只讀 JSON 落點；禁程式默認 `0:0`／禁自動居中。**
-- **memo 圖層 2** 與 **compose JSON** 同一組數字；例：`00:00`＋`SHOT-03-PLATE`｜`x=0 y=0 w=1920 h=1080`；`00:08`＋`RES-02`｜`x=1680 y=56 w=250 h=60`。
-- **資源對帳（硬）：** compose `resources` 每筆 Commons／肖像 **`lib_id`＝主檔 MD5**（intake 後工人寫入；外 AI 可留空或抄檔尾 JSON）。**rid（RES-01…）** 仍對 memo 兩位編號；勿把六位庫目錄號當 lib_id。
-- **橫向 logo（RES-02 等字標｜硬｜新稿）：** 外接框建議 **`h≥80`**（手機可讀）；寬度按 SVG 橫縱比（SpaceX 類約 **8∶1**，例 `w=400 h=80` 或 `w=480 h=96`）。**禁** 全鏡統一 `h=56` 過小。角標／徽章（肖像、FCC、Tesla 圖章）可 **`w=h` 約 160–220**；字標與角標**分開** xywh，勿重疊。
-- **禁** 只寫「右上角／左下／mid-right／w_pct 14%」**不給 xywh**；**RES 角標**勿壓 ASS 底欄（約 **y≥820**）。
-- `anchor`／`w_pct` 僅作舊稿相容；**新稿以外 AI 必寫 xywh**（含 **SHOT-PLATE**）。
+- **畫布**：合成 **1920×1080**，原點 **左上 (0,0)**。
+- **只准 `SHOT-NN-PLATE`**：每鏡圖層 2／JSON **一筆**；必給 **`x y w h`**；新稿預設 **`0 0 1920 1080`**。
+- **禁 `RES-*`／URI 疊圖**：OpenArt 合不了外部資源；肖像／logo／圖表 → **畫進 Prompt／plate**。
+- **禁卡门**：缺肖像庫、缺庫 slug、舊 RES 殘層 → 工人 **剝／WARN**，**不擋**拆鏡／成片。
+- memo 圖層 2 與 compose **同一組 plate 數字**。
 
 **禁**
 
 - 圖層 2 寫全片時間（例鏡 2 進場 `01:02`）
 - 「動畫節奏」在圖層 2 混寫 `00:16（全片 00:50）` 當主要時鐘
 - JSON：`duration_sec`、`global_in`、`global_out`、全片秒數當 `in.at`
-- 用講稿 header「目標時長 235s」當成片／各鏡片長真值（**以錄音口播 cue 為準**）
+- 片長真值＝**錄音口播 cue**（TTS／`ep_auto` 實測）；**禁**讀講稿檔 header（講稿不再含目標時長）
 
 ## 任務書全文
 
@@ -570,10 +725,10 @@ CLI（選配）：`python3 ops/template/WEEK/flash_manual_ai_bundle.py --slug <i
 
 | 必帶 | 內容 |
 |------|------|
-| **定題** | `topic/CURRENT.md` 或標題＋主角〔名〕 |
+| **定題** | `topic/CURRENT.md` 或標題＋主角〔名〕（不限 top10｜長片＞180s） |
 | **講稿** | `audio/narration_*.txt` 全文（保留 `|毫秒` 若有） |
 | **產品 ID** | `goods/week/<slug>` 的 slug 字串 |
-| **肖像掛庫** | `library_slug`（例 `elon-musk`），用於檔首 metadata |
+| **肖像／庫 slug** | **選配**（匯報可不掛；禁因缺頭擋件） |
 
 | 選帶 | 用途 |
 |------|------|
@@ -601,16 +756,16 @@ shot_pieces/
 ### 3.1 `_memo_header.md`（一次）
 
 ```markdown
-# P05 分鏡備忘卡（v14｜橫板 16:9 滿幅實底 #F6F3EC）｜〔主角名〕｜〔本集短題〕
+# P05 分鏡備忘卡（v14｜橫板 16:9 滿幅實底 #F6F3EC｜長片＞180s）｜〔主角名〕｜〔本集短題〕
 - **產品ID**：`<slug>`
-- **肖像掛庫**：`<library_slug>`
+- **肖像／庫 slug**：選配（可空｜不限 top10）
 
-## 動畫後製與公開資源直連 URI 總規範
-- **背景板（ffmpeg 圖層 1）**：1920×1080，`#F6F3EC`（與 OpenArt 實底同色）
-- **OpenArt**：每鏡 → `SHOT-NN-PLATE`（**滿幅實底 `#F6F3EC`** 資訊圖）
-- **製作單位（硬）**：**一鏡＝一個獨立合成單元**（審核通過才與他鏡合併）
-- **圖層 2 時鐘（硬）**：**本鏡內從 `00:00` 起**；表頭 `（MM:SS – MM:SS）`＝全片編輯錨點（僅供人對講稿，**勿**寫進圖層 2 的 `00:xx`）
-- **RES-xx**：（編號）說明：`https://…`（全部 HTTPS，禁短鏈）
+## 動畫後製總規範（plate-only｜2026-12-09）
+- **背景板（ffmpeg 圖層 1）**：1920×1080，`#F6F3EC`
+- **OpenArt**：每鏡 → `SHOT-NN-PLATE`（滿幅實底；肖像／logo／圖表**入畫**）
+- **製作單位（硬）**：**一鏡＝一個獨立合成單元**
+- **圖層 2**：只寫 `SHOT-NN-PLATE` 進出（本鏡 `00:00` 起）；**禁 RES／URI 疊層**
+- **不擋產線**：缺肖像庫／庫 slug／舊 RES → WARN，禁自造卡门
 ```
 
 ### 3.2 每鏡 `memo.md`（結構固定｜一檔一鏡）
@@ -623,12 +778,11 @@ shot_pieces/
   - **背景板**：`#F6F3EC`（ffmpeg｜非生圖）
   - **OpenArt 資源**：`SHOT-NN-PLATE`｜標題＋①②③＋主圖表（滿幅實底 `#F6F3EC`）
   - **圖層 2（進出背景板｜本鏡 0:00）**：
-    - `00:00` ＋ `SHOT-NN-PLATE` ＋ `effect` ＋ **落點 `x y w h`（px｜必寫）**
-    - `00:xx` ＋ `RES-xx` ＋ `effect` ＋ **落點 `x y w h`（px）**
+    - `00:00` ＋ `SHOT-NN-PLATE` ＋ `effect` ＋ **`x=0 y=0 w=1920 h=1080`**
   - **動畫節奏建議**：…（**只用本鏡 `00:xx`**）
   - **成片底欄**：…
 - **AI 視覺生成 Prompt**：
-  > （見 §4 固定殼；填入本鏡文案）
+  > （見 §4 固定殼；要畫元素入畫；禁 RES 軸）
 ```
 
 講稿「另篇／下階」→ **獨立一鏡四件**。結尾鏡標題含「結尾｜帶走這兩件」。
@@ -640,7 +794,7 @@ shot_pieces/
   "schema": "worldlens.storyboard_compose/v1",
   "slug": "<slug>",
   "canvas": { "w": 1920, "h": 1080, "bg": "#F6F3EC", "fps": 25 },
-  "resources": { "RES-xx": { }, "SHOT-NN-PLATE": { } },
+  "resources": { "SHOT-NN-PLATE": { "kind": "openart_plate" } },
   "shots": [ { "id": N, "name": "…", "t0": "00:00.000", "t1": "00:xx.000", "layers": [ ] } ],
   "piece": { "shot_id": N, "kind": "shot_piece" }
 }
@@ -659,7 +813,7 @@ shot_pieces/
 ### 3.4 每鏡 `narration.txt`／`res.md`
 
 - **narration.txt**：本鏡口播全文（與 memo「對應講稿」對齊；可含 `|毫秒`）
-- **res.md**：本鏡用到的 `RES-xx`／`SHOT-NN-PLATE` 列表（編號＋HTTPS／local_ref）
+- **res.md**：本鏡 `SHOT-NN-PLATE`（可註「plate-only｜無 RES」）
 
 ### 3.5 相容（非正路）
 
@@ -669,7 +823,7 @@ shot_pieces/
 
 ## 4. AI 視覺生成 Prompt｜固定殼（每鏡必套、只替換〔〕內容）
 
-> 扁平商業資訊圖元素（非抽象藝術、非無字 logo），16:9 橫板滿幅資訊圖，實底畫布色 #F6F3EC 奶油米（禁透明底、禁棋盤格、禁純白底）。主視覺偏上與中部、底部留白給字幕；勿縮成小方塊置中。字級硬規（必守）：標題超大粗體置頂；標題下三條要點字級加大（約標題六至七成）、禁細小字；圖表錨點與數字粗體大標；手機可讀。**上方居中超大標題「〔標題〕」（必畫字）。標題下三條大字要點「①…」「②…」「③…」（必畫字）。**中部：（〔圖表敘述＋每節點繁中大字標籤／數字〕，必畫字）。可選同段寫「右上角嵌入參考圖」＋ HTTPS（與檔首 RES 一致）。低飽和海軍藍／霧金／鼠尾草。無描邊外框。繁中大字清晰可讀、資訊完整。Flat infographic on solid cream canvas #F6F3EC. Do NOT paint resolution, coordinates, or file-format text into the image.
+> 扁平商業資訊圖元素（非抽象藝術、非無字 logo），16:9 橫板滿幅資訊圖，實底畫布色 #F6F3EC 奶油米（禁透明底、禁棋盤格、禁純白底）。主視覺偏上與中部、底部留白給字幕；勿縮成小方塊置中。字級硬規（必守）：標題超大粗體置頂；標題下三條要點字級加大（約標題六至七成）、禁細小字；圖表錨點與數字粗體大標；手機可讀。**上方居中超大標題「〔標題〕」（必畫字）。標題下三條大字要點「①…」「②…」「③…」（必畫字）。**中部：（〔圖表敘述＋每節點繁中大字標籤／數字〕，必畫字）。肖像／logo 若需要 → **直接畫進本圖**（禁另層 RES）。低飽和海軍藍／霧金／鼠尾草。無描邊外框。繁中大字清晰可讀、資訊完整。Flat infographic on solid cream canvas #F6F3EC. Do NOT paint resolution, coordinates, or file-format text into the image.
 
 **禁：** 透明／RGBA 鏤空／棋盤格／純白底；禁「無文字」「勿寫字」；**禁**把 `x∈…`、`1920×1080 PNG`、解析度等規格字寫進 Prompt 當會入畫的句子（模型會畫成正文）。compose 落點 px 只寫 JSON／圖層 2。
 
@@ -689,11 +843,10 @@ shot_pieces/
 
 ---
 
-## 6. 資源編號（摘要）
+## 6. 資源（摘要｜plate-only）
 
-- 檔首 **`RES-01`…**（兩位）＋ HTTPS；鏡內只引用編號。
-- 每鏡 OpenArt 盤：**`SHOT-NN-PLATE`**（必在圖層 2 有進場）。
-- 缺圖：**`待 K05`**，禁假 Commons 連結。
+- 每鏡 OpenArt 盤：**`SHOT-NN-PLATE`**（圖層 2 唯一准許）。
+- **禁** compose `RES-*`；缺肖像庫／slug **不擋**交件。
 
 ---
 
@@ -701,14 +854,11 @@ shot_pieces/
 
 - [ ] 鏡數 6～8，階段章非週記
 - [ ] **每鏡四件齊**：`narration.txt`／`memo.md`／`compose.json`／`res.md`
-- [ ] `_memo_header.md` 有產品ID＋RES 總表
-- [ ] 每鏡 compose **只含本鏡** `shots`＋本鏡 `resources`
-- [ ] 檔首／res 表齊；每鏡有 `SHOT-NN-PLATE`＋圖層 2≥1 條
+- [ ] 每鏡 compose **只含本鏡**＋**僅** `SHOT-*-PLATE`
 - [ ] 圖層 2 時間皆 **≤ 本鏡長度**、自 `00:00` 起
-- [ ] 每鏡 AI Prompt 套 **實底 `#F6F3EC` 固定殼**＋繁中入畫（禁透明底／禁座標公式入畫）
-- [ ] 每鏡 compose `in.at` 與 memo 圖層 2 一致、**無** `global_*`／`duration_sec`
-- [ ] 每條 **`SHOT-NN-PLATE` 與 `RES-*` layer** **含整數 `x` `y`**
-- [ ] 己知產線＝**件包匯入 → 組整檔 → 分鏡獨立出片 → 審核 → 合併**
+- [ ] 每鏡 AI Prompt 套 **實底 `#F6F3EC` 固定殼**＋繁中入畫
+- [ ] 每鏡 compose `in.at` 與 memo 一致、**無** `global_*`／`RES-*`
+- [ ] `SHOT-NN-PLATE` **含整數 `x y w h`**（預設滿幅）
 - [ ] 結尾鏡 01／02 雙欄；標題圈禁「一週」系列名
 
 ---
@@ -739,8 +889,8 @@ shot_pieces/
 
 1. **一稿正本**：memo 寫完即給產線；**禁** Agent／工人為 OpenArt「拆句改檔」。
 2. **叙述與機械軸並行**：人讀 **memo**；工人疊層 **`storyboard_compose.v1.json`**（時間／effect **只認 JSON**）。
-3. **圖層三分（硬）**：**背景板（ffmpeg 圖層 1）**＝滿幅 `#F6F3EC`；**OpenArt 產物**＝`SHOT-NN-PLATE`（標題①②③＋主圖表，**滿幅實底 `#F6F3EC`**，與圖層 1 同色）；**圖層 2**＝盤進出＋`RES-xx` 等透明疊加（`effect`＋`x y w h`）。
-4. **同一畫面可寫兩遍**：圖層 2 敘述與 **AI Prompt** 可重複；OpenArt 送 API 前由 `flash_storyboard_openart` **自動剝** wikimedia／「嵌入參考圖」句。
+3. **圖層（硬｜2026-12-09）**：**背景板**＝`#F6F3EC`；**OpenArt**＝`SHOT-NN-PLATE`（標題①②③＋圖表／肖像／logo **一律入畫**）；**圖層 2 只寫盤進出**（禁 `RES-xx` URI 疊層｜OpenArt 合不了）。
+4. **同一畫面可寫兩遍**：圖層 2 與 **AI Prompt** 可重複；要畫的元素寫進 Prompt，**勿**另開 RES 軸。
 
 ---
 
@@ -758,20 +908,13 @@ shot_pieces/
 ## 3. 檔首必備（全片一次）
 
 ```markdown
-## 動畫後製與公開資源直連 URI 總規範
-- **背景板（ffmpeg）**：成片 **1920×1080（16:9）**，底 **`#F6F3EC`**（compose `canvas.bg`；**非** OpenArt 內容、不寫進生圖）
-- **OpenArt**：每鏡一張 **滿幅實底** 主視覺 → `shot_pieces/…/plate.png`（或 `storyboard_frames/shot_NN.png`）→ compose 登 **`SHOT-NN-PLATE`**
-- **圖層 2 運鏡**：標題淡入、要點滑入、盤整體入場／換鏡＝**寫在圖層 2 時間軸**（**本鏡 `00:00` 起**），對齊 JSON `layers[].in.at`
-- **雙時鐘**：表頭 `（MM:SS – MM:SS）`＝全片錨點；圖層 2 ＝本鏡相對（例表頭 `03:12–03:55`，層內 `00:14`＝全片 `03:26`）
-- **公開資源直連 URI（後製獨立圖層疊加）**：
-  - `RES-01`（…）：`https://…`
-  - `RES-02`（…）：`https://…`
-  …（本集用到的全部 RES，HTTPS 直連，禁短鏈）
+## 動畫後製總規範（plate-only｜2026-12-09）
+- **背景板（ffmpeg）**：成片 **1920×1080（16:9）**，底 **`#F6F3EC`**
+- **OpenArt**：每鏡一張 **滿幅實底** → `shot_pieces/…/plate.png` → **`SHOT-NN-PLATE`**
+- **圖層 2**：只寫 **`SHOT-NN-PLATE`** 進出（本鏡 `00:00` 起）；**禁** RES／URI 疊層
+- **雙時鐘**：表頭 `（MM:SS – MM:SS）`＝全片錨點；圖層 2 ＝本鏡相對
+- **肖像／logo／圖表**：寫進各鏡 OpenArt Prompt **入畫**；匯報可不掛 portrait／庫 slug（**不擋**產線）
 ```
-
-`RES-xx` 編號全集連號；鏡內只**引用**編號，不重定義新 URL（除非本鏡獨有資源，先入檔首表）。
-
-**與工作區庫（硬）：** 檔首 **`RES-01`＝本集短號**；跨集正本＝`resources/RES-NNNNNN/`（六位）。寫 memo **勿**把六位庫號當鏡內 rid；`storyboard_compose.v1.json` 用 `lib_id` 橋接（見 `分鏡prompt.md` §資源編號）。
 
 ---
 
@@ -785,11 +928,10 @@ shot_pieces/
   - **背景板**：`#F6F3EC` 全幅（compose；memo 一句即可）
   - **OpenArt 主視覺（資源）**：`SHOT-NN-PLATE`｜標題＋①②③＋主圖表（**滿幅實底 `#F6F3EC`**；Prompt 見下）
   - **圖層 2（動態合成｜進出背景板｜本鏡 0:00）**：
-    - `00:00`（或本鏡內 `00:xx`）＋ **`SHOT-NN-PLATE`** ＋ `effect`（fade／cut／ken_burns）
-    - `00:xx` ＋ **`RES-xx`** ＋ `effect` ＋ **`x y w h`（px｜1920×1080 左上為 0）**（例 `x=56 y=620 w=211 h=211`）；**禁**只寫「右上／左下」不給數字
-  - **動畫節奏建議**：與圖層 2 逐條對齊（供人眼；**工人只認 JSON**）
+    - `00:00` ＋ **`SHOT-NN-PLATE`** ＋ `effect` ＋ **`x=0 y=0 w=1920 h=1080`**
+  - **動畫節奏建議**：與圖層 2 對齊（供人眼；**工人只認 JSON**）
   - **成片底欄**：階段進度 …｜…
-- **AI 視覺生成 Prompt**：…（一整段；可含「右上角嵌入參考圖」+ HTTPS）
+- **AI 視覺生成 Prompt**：…（一整段；肖像／logo／圖表入畫；禁 RES 軸）
 ```
 
 ### 畫面內容（每鏡）
@@ -806,7 +948,7 @@ shot_pieces/
 
 固定殼正文見 **`分鏡prompt.md` §「AI 視覺生成 Prompt｜固定殼」**。
 
-- **可**同段寫嵌入 URI（OpenArt 工人預設剝離；頭像／logo 由圖層 2）
+- 頭像／logo／數字 **畫進 Prompt**；**禁**另層 RES
 - **禁** `transparent PNG`／`x∈…`／解析度字串寫進會入畫的 Prompt 句
 
 ---
@@ -816,11 +958,11 @@ shot_pieces/
 | 產物 | 誰寫 | 說明 |
 |------|------|------|
 | `storyboard_memo_v14.md` | 人／外 AI | 本規範 |
-| `storyboard_compose.v1.json` | 人 bootstrap 或 `flash_storyboard_compose_intake --bootstrap-from-memo` | `layers[].in.at` 對齊 memo 圖層 2（含 `SHOT-*` 與 `RES-*`） |
-| `storyboard_openart_batches/batch_NN.md` | split 或手貼 | 正文＝各鏡 AI Prompt（可與 memo 同句） |
-| `storyboard_frames/shot_NN.jpg` | OpenArt 工人 | 入庫後登 `SHOT-NN-PLATE` |
+| `storyboard_compose.v1.json` | 人／Vertex／intake | 每鏡 **僅** `SHOT-*-PLATE` layer（plate-only） |
+| `storyboard_openart_batches/batch_NN.md` | split 或手貼 | 正文＝各鏡 AI Prompt |
+| `shot_pieces/…/plate.png` | OpenArt 工人 | 登 `SHOT-NN-PLATE` |
 
-**MISS 條件：** 有 Prompt 無圖層 2（含盤進出）；有圖層 2 無 OpenArt Prompt／無 `SHOT-NN-PLATE`；無 compose JSON 卻要疊任何動態層。
+**MISS 條件：** 無 compose／無 plate layer／無 OpenArt Prompt。**不**因缺 RES／portrait／庫 slug 擋線。
 
 ---
 
@@ -829,19 +971,17 @@ shot_pieces/
 | 階段 | 行為 |
 |------|------|
 | OpenArt | `--doc` batch／memo 鏡段；剥 URI 後生 **`shot_NN.png`→`SHOT-NN-PLATE`** |
-| compose intake / validate | RES 對檔首；鏡 `layers` 對 **圖層 2**（盤＋RES 每條一層） |
-| 預覽 | `--compose-overlays --preview-sec N` 單鏡試剪；全鏡 `--render-shots` → 審核 → `--merge-shots` |
-
-除錯送全句進 OpenArt：`WEEK_OPENART_KEEP_COMPOSE_REFS=1`（非產線預設）。
+| compose intake / validate | 自動剝 RES；只驗 `SHOT-*-PLATE`；slug 自動對齊 |
+| 預覽 | `--compose-overlays --preview-sec N`；全鏡 `--render-shots` → `--merge-shots` |
 
 ---
 
 ## 8. 禁（寫 memo）
 
 - 用週記式「每天一鏡」取代階段章
-- 只口頭「右下放个 logo」、檔首無 `RES-xx` HTTPS
-- 臆造 Commons 連結；缺資源寫 **`待 K05`**
-- 改 memo 方便工人（剝句、拆檔＝工人責任）
+- compose／圖層 2 寫 `RES-*`／URI 疊層
+- 因缺肖像庫／庫 slug 自造卡门擋拆鏡／成片
+- 改 memo 方便工人（拆檔＝工人責任）
 
 ---
 
@@ -853,7 +993,7 @@ shot_pieces/
 ### ops/template/WEEK/prompts/分鏡合成機械軸.md
 
 ```
-<!-- 正本：ops/template/WEEK/prompts/分鏡合成機械軸.md｜P05 合成工人｜2026-12-03 -->
+<!-- 正本：ops/template/WEEK/prompts/分鏡合成機械軸.md｜P05 合成工人｜2026-12-09 廢 RES 疊層 -->
 # P05｜分鏡合成機械軸（工人唯一可執行格式）
 
 ## 分工（硬）
@@ -861,40 +1001,42 @@ shot_pieces/
 | 給人看 | 給工人看 |
 |--------|----------|
 | `storyboard_memo_v14.md` 叙述、講稿對照、OpenArt 長 Prompt（**一稿不改**） | **`deliver/storyboard_compose.v1.json`**（本檔 schema） |
-| 檔首 `RES-xx` 總表；鏡內 **圖層 2** ＝**所有動態疊進背景板的進出** | **每鏡 `layers[]`** 必含 `in` / `out` 時間與 `effect`（含 `SHOT-NN-PLATE`） |
-| Prompt 可含嵌入 URI（人眼） | OpenArt 送前剝 URI；疊加只認 compose |
+| 鏡內 **圖層 2** ＝**OpenArt 盤**進出背景板 | **每鏡 `layers[]`** 只含 `SHOT-NN-PLATE`（`in`／`out`／`effect`） |
 
 ## 圖層語意（硬｜memo ↔ compose）
 
 | 名稱 | 是什麼 | compose 怎麼寫 |
 |------|--------|----------------|
 | **背景板**（memo 勿叫「圖層 1 生圖」） | ffmpeg `color`＝`canvas.bg`（例 `#F6F3EC`） | **不**進 `layers[]` |
-| **OpenArt 滿幅資訊圖** | 本集 `shot_pieces/…/plate.png` 或 `storyboard_frames/shot_NN.png`；**實底 `#F6F3EC`**；登記 **`SHOT-NN-PLATE`** | `resources` 一筆 ＋ `layers[]` 一筆（`in`/`out`/`effect`；常 **滿幅 1920×1080**） |
-| **圖層 2（動態合成）** | 公開／庫資源 `RES-xx` **以及** OpenArt 盤的時序、運鏡叙述 | **每一條**動態元素（含 `SHOT-*`、含 `RES-*`）→ `shots[].layers[]` |
+| **OpenArt 滿幅資訊圖** | 本集 `shot_pieces/…/plate.png`；**實底 `#F6F3EC`**；登記 **`SHOT-NN-PLATE`** | `resources` 一筆 ＋ `layers[]` **僅此一筆**（常 **滿幅 1920×1080**） |
 
-**禁**只靠「圖層 2 淡入 `RES-01`」自然語言跑合成；**缺 OpenArt 盤的 `layers[]` 進出**＝與背景板脫節。無 compose JSON＝工人 **MISS**。寫 memo：**`分鏡memo寫作規範.md`**。
+### 廢 RES／URI 疊圖（硬｜2026-12-09）
 
-### 實底與疊加（硬｜2026-12-04）
+- **OpenArt 無法**把 Commons／logo **URI** 合成進生圖工作流。
+- **compose 禁** `RES-*`：`resources`／`layers[].rid` **只准** `SHOT-NN-PLATE`（`kind=openart_plate`）。
+- 肖像、logo、圖表、數字 → **畫進 OpenArt Prompt／plate 畫面**；**禁**另層 RES 疊加、禁 `storyboard_refs` 當合成輸入。
+- 舊稿若仍有 `RES-*`：合成工人可略過或當相容；**新寫必 plate-only**。
 
-- **圖層 1：** ffmpeg **背景板** `canvas.bg`＝`#F6F3EC`（合成底）。
-- **OpenArt `SHOT-NN-PLATE`：** **滿幅實底 `#F6F3EC`**（與圖層 1 同色）；主標題①②③＋圖表**須入畫**；**禁**透明／RGBA 鏤空／棋盤格。
-- **圖層 2 其餘素材：** `RES-xx` 等 **透明 PNG／SVG** 疊在盤上；肖像＝`crop: circle` 或小塊圖。
+**禁**只靠自然語言跑合成；**缺 OpenArt 盤的 `layers[]` 進出**＝與背景板脫節。無 compose JSON＝工人 **MISS**。寫 memo：**`分鏡memo寫作規範.md`**。
+
+### 實底（硬）
+
+- **圖層 1：** ffmpeg **背景板** `canvas.bg`＝`#F6F3EC`。
+- **OpenArt `SHOT-NN-PLATE`：** **滿幅實底 `#F6F3EC`**；主標題①②③＋圖表**須入畫**；**禁**透明／RGBA 鏤空／棋盤格。
 - **舊片相容：** `WEEK_STORYBOARD_CREAM_FILL=1`／透明舊盤僅救舊 `goods`；**新寫禁透明主盤**。
 
 ## 審片／試剪正本（硬）
 
-- **正確作法**＝`deliver/storyboard_compose_preview_<秒數>s.mp4`（`week_capcut_worker --compose-overlays --preview-sec N` → `week_storyboard_compose_render`）。
-- 含：**圖層 1 ffmpeg 背景板** ＋ **OpenArt 盤 `in/out`** ＋ **RES 疊層**（與 `storyboard_compose.v1.json` 同一時鐘）；例：鏡 1 試看 `…_34s.mp4`。
-- **旁路試剪**＝`storyboard_capcut_preview.mp4`（xfade 換鏡、無鏡內 RES）；僅粗看節奏／歌詞，**不作**成片審核依據。
+- **正確作法**＝`deliver/storyboard_compose_preview_<秒數>s.mp4`（`week_capcut_worker --compose-overlays --preview-sec N`）。
+- 含：**圖層 1 背景板** ＋ **OpenArt 盤 `in/out`**（與 compose 同一時鐘）。
+- **旁路試剪**＝`storyboard_capcut_preview.mp4`（粗看節奏／歌詞，**不作**成片審核依據）。
 
 ## 產物路徑
 
 - `goods/week/<slug>/deliver/storyboard_compose.v1.json`
-- 工作區庫：`resources/RES-NNNNNN/`（六位｜`META.md`＋`source.*`）
-- 本集副本：`goods/week/<slug>/assets/storyboard_refs/`＋對應 `RES-xx.META.md`
-- OpenArt 成片：`deliver/storyboard_frames/shot_NN.png` → `SHOT-NN-PLATE`
+- OpenArt 成片：`deliver/shot_pieces/shot_NN/plate.png` → `SHOT-NN-PLATE`
 
-## Schema：`worldlens.storyboard_compose/v1`
+## Schema：`worldlens.storyboard_compose/v1`（plate-only）
 
 ```json
 {
@@ -902,20 +1044,12 @@ shot_pieces/
   "slug": "<產品ID>",
   "canvas": { "w": 1920, "h": 1080, "bg": "#F6F3EC", "fps": 25 },
   "resources": {
-    "RES-01": {
-      "reuse_key": "elon-musk-royal-society-crop",
-      "kind": "commons",
-      "uri": "https://upload.wikimedia.org/wikipedia/commons/3/34/Elon_Musk_Royal_Society_%28crop2%29.jpg",
-      "title": "馬斯克肖像",
-      "license_note": "Commons｜署名見 META",
-      "lib_id": "RES-000001",
-      "local_ref": "assets/storyboard_refs/RES-01.jpg"
-    },
     "SHOT-01-PLATE": {
-      "reuse_key": "openart-2026-12-02-shot-01",
+      "reuse_key": "openart-<slug>-shot-01",
       "kind": "openart_plate",
-      "uri": "deliver/storyboard_frames/shot_01.jpg",
-      "title": "鏡1 OpenArt 滿幅資訊圖（本集專用）"
+      "uri": "deliver/shot_pieces/shot_01/plate.png",
+      "title": "鏡1 OpenArt 滿幅資訊圖",
+      "local_ref": "deliver/shot_pieces/shot_01/plate.png"
     }
   },
   "shots": [
@@ -928,23 +1062,12 @@ shot_pieces/
         {
           "rid": "SHOT-01-PLATE",
           "z": 10,
-          "x": 448,
-          "y": 28,
-          "w": 1024,
-          "h": 1024,
+          "x": 0,
+          "y": 0,
+          "w": 1920,
+          "h": 1080,
           "in": { "at": "00:00.000", "effect": "fade", "dur_sec": 0.3 },
           "out": { "at": "00:34.000", "effect": "cut", "dur_sec": 0 }
-        },
-        {
-          "rid": "RES-01",
-          "z": 20,
-          "x": 1680,
-          "y": 56,
-          "w": 268,
-          "h": 268,
-          "crop": "circle",
-          "in": { "at": "00:04.000", "effect": "fade", "dur_sec": 0.5 },
-          "out": { "at": "00:32.000", "effect": "fade", "dur_sec": 0.3 }
         }
       ]
     }
@@ -954,74 +1077,56 @@ shot_pieces/
 
 ### 欄位（硬）
 
-- **時間（硬｜本鏡 0:00）：** 表頭 `（MM:SS–MM:SS）`＝全片編輯錨點；**`layers[].in.at` / `out.at` 一律寫本鏡相對**（`00:00` 起）。例：分鏡 7 表頭 `03:12–03:55`，動畫 `03:26`→JSON **`00:14`**。工人合併＝**每鏡獨立渲染再 concat**；片長＝該鏡口播 cue 實長（**禁**全片時間比例縮放）。
-- **動畫結束≠鏡結束（硬）：** `out.at` 僅標 **運鏡／進場結束**；口播 cue 更長時，合成 **凍結畫面**至 cue 結束（各分鏡 mp4 須含完整口播，合併才連得上）。
-- **口播切鏡（硬）：** 逐鏡 `--render-shots` **唯** memo **`對應講稿`** 對齊 TTS chunk；**禁**表頭 `（00:00–00:xx）` 時間比例／權重四捨五入切分；對齊失敗＝`FAIL` 停線；漏句＝分割錯。
-- **鏡長（硬）：** 每鏡口播＝`cues[本鏡首chunk]` 至 **`cues[下一鏡首chunk]`**（含末句 pause）；**禁**只卡上一 chunk 的 `wav` 結束秒（易切掉句尾如「另篇再報」）。
-- **OpenArt 圖片區（px）：** 生圖階段訂 **x∈[40,1840] y∈[40,820]**；合成**不裁切、不縮放** OpenArt（`shot_*` 原像素疊上；`WEEK_COMPOSE_PLATE_SCALE=1` 才走舊 scale 路徑）。
-- **落點（硬｜外 AI 必寫）：** **每條 `layers[]`（含 `SHOT-NN-PLATE` 與 `RES-*`）** **必**整數 **`x` `y`**；`w` `h` 建議與疊圖實檔像素一致（盤通常 1024×1024）。memo 圖層 2 **同數**。工人**只**用 JSON xy；**禁**默認居中／`0:0`；**禁**新稿只寫 anchor／w_pct。
-- **橫向字標（例 RES-02 SpaceX）：** **`h` 建議 ≥80**；`w` 依 logo 橫縱比（約 **7–9∶1**）。角標方形 **`w=h` 160–220** 與字標**分層**落點，勿共用同一小框。
-- **anchor（舊稿相容）：** 缺 xywh 時才用 `top-right` 等枚舉；新外 AI 交件 **勿依賴**。
-- **effect（枚舉）：** `cut`｜`fade`｜`slide_left`｜`slide_up`｜`scale_in`｜`ken_burns`（僅 `openart_plate`）。
-- **kind：** `commons`｜`openart_plate`｜`vector`｜`icon`｜`chart`（登記用；肖像可另 `portrait` 併入庫）。
-- **reuse_key：** 全 OUT 唯一、可複用；缺則工人由 URI 指紋生成。
-- **lib_id（硬）：** **主檔 MD5**（32 位小寫 hex，＝集內 `local_ref` 檔案內容指紋）；`resources_sync_goods` 校驗不符＝`FAIL`。舊稿 `RES-NNNNNN` 目錄名可留庫內，但 compose **須寫 MD5**（工人回填）。**memo 鏡層仍用 `RES-01`… 兩位 rid**；與 lib_id 分工：rid＝本集編號，lib_id＝防錯指紋。禁 `local_ref` 指 `resources/`。
-- **local_ref（硬）：** 相對本集 goods；合成工人**不回落** `resources/`。
-- **z：** 越大越靠前；**背景板**＝`canvas.bg`（ffmpeg），不寫入 layers；OpenArt 盤通常 `z` 低於 RES 小圖。
-- **工人（硬）：** `week_storyboard_compose_render`：每鏡單獨 `render_shot_with_compose` → concat；層內時鐘＝**本鏡 0:00**（`timeline:local` 或 at≤鏡長）；圖層 1＝`canvas.bg`；**禁**合成時 crop OpenArt。
+- **時間（硬｜本鏡 0:00）：** 表頭 `（MM:SS–MM:SS）`＝全片編輯錨點；**`layers[].in.at` / `out.at` 一律本鏡相對**（`00:00` 起）。工人＝**每鏡獨立渲染再 concat**；片長＝該鏡口播 cue 實長。
+- **動畫結束≠鏡結束（硬）：** `out.at` 標運鏡結束；口播更長則凍結至 cue 結束。
+- **口播切鏡（硬）：** 逐鏡 `--render-shots` **唯** memo **`對應講稿`** 對齊 TTS chunk。
+- **落點（硬）：** 每條 `layers[]`（僅 `SHOT-NN-PLATE`）必整數 **`x` `y` `w` `h`**；新稿預設 **`0 0 1920 1080`**。
+- **effect：** `cut`｜`fade`｜`slide_left`｜`slide_up`｜`scale_in`｜`ken_burns`（僅 `openart_plate`）。
+- **kind（新稿）：** 只准 `openart_plate`。
+- **禁：** `RES-*`、`commons` URI 疊層、`storyboard_refs` 當合成輸入、`duration_sec`／`global_in`／`global_out`。
 
 ## 外 AI 產出規則（與 memo 並存）
 
-1. 照 `分鏡prompt.md` 寫完整 memo（人眼＋OpenArt Prompt）。
-2. **另輸出** `storyboard_compose.v1.json`（可貼檔尾 fenced）：
+1. 照 `分鏡prompt.md` 寫完整 memo（人眼＋OpenArt Prompt；**要畫的元素寫進 Prompt，勿另開 RES**）。
+2. **另輸出** `storyboard_compose.v1.json`：每鏡 **一個** `SHOT-NN-PLATE` resource ＋ **一條** layer。
+3. memo 圖層 2 **只寫** `SHOT-NN-PLATE` 進出；**禁** `RES-xx` 淡入敘事當合成軸。
 
-````markdown
-## 機械軸（工人｜勿刪）
+## 旁路｜keywords 動畫（硬｜2026-12-09｜不取代 plate）
 
-```storyboard-compose
-{ ...完整 JSON... }
+- **正路 M10** 仍＝`plate.png`＋compose `SHOT-*-PLATE` → `movie.mp4`
+- **旁路**＝**全鏡統一**：渲片吃 **`plate_layout.v1.json`**（`keywords_from_plate_layout`）；`--sync-*` 可鏡像進 compose。手調時間軸須 `shots[].keywords_manual: true`。
+- **音軌（硬）**：`deliver/phase1_keywords_shots/keywords_shot_NN.mp4` **預設嵌入**同鏡 `shot_pieces/shot_NN/audio.mp3`（＋可選 review ASS）；僅 `--no-audio` 略過。
+- **版面正本**：`ops/template/WEEK/plate_layout.config.json`（`layout`／`layout.bars`／`layout.keywords`／`fonts.sizes`）；plate 與 keywords 共用。
+- `keywords[].in.at`／`effect`（本鏡 0:00 起）：`cut`｜`slide_*`｜`grow`（長條；禁全幅淡入底）
+- `kind`：`title`｜`bullet`｜`chart_card`｜`bar`（`label`/`note`/`value`）｜`footer`
+
+```bash
+OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/week_compose_keywords_render.py \
+  --run goods/week/<slug> --union
 ```
-````
-
-3. `resources` **必先列** memo 內每一個 `RES-xx` 與各鏡 OpenArt 盤 `SHOT-NN-PLATE`。
-4. 每一條 memo **圖層 2**（`SHOT-NN-PLATE` 進出背景板 ＋ 各 `RES-xx`）→ `shots[].layers[]` 各一筆（含 `in`/`out`）。
 
 ## 工人鏈
 
 ```bash
-# 解析／校驗／從 memo 抽 JSON
 OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/flash_storyboard_compose_intake.py \
   --slug <產品ID> --validate
 
-# 下載 commons → visual_refs + 本集 storyboard_refs；回寫 local_ref
-OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/flash_storyboard_compose_intake.py \
-  --slug <產品ID> --intake
-
-# 舊稿無 JSON：粗轉一版（仍須人眼補 effect）
-OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/flash_storyboard_compose_intake.py \
-  --slug <產品ID> --bootstrap-from-memo
-
-# 鏡內合成試剪（審片正本）
 OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/week_capcut_worker.py \
-  --run goods/week/<slug> --preview-sec 34 --compose-overlays
-# → deliver/storyboard_compose_preview_34s.mp4
-
-# 逐鏡成片（審核）→ 合併上載版
-OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/week_capcut_worker.py \
-  --run goods/week/<slug> --render-shots
-# 審 deliver/storyboard_shots/shot_NN.mp4 後：
-OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/week_capcut_worker.py \
-  --run goods/week/<slug> --merge-shots
+  --slug <產品ID> --compose-overlays --preview-sec 8
 ```
+
 ```
 
 ### ops/template/WEEK/prompts/白名單prompt.md
 
 ```
-<!-- 正本：ops/template/WEEK/prompts/白名單prompt.md｜廢 TOP10｜2026-12-04｜豪門宮鬥軸 -->
-# 主角門檻（廢 top10 JSON 硬閘）
+<!-- 正本：ops/template/WEEK/prompts/白名單prompt.md｜廢 TOP10｜廢必肖像｜2026-12-09｜豪門宮鬥軸 -->
+# 主角門檻（廢 top10｜廢必掛肖像）
 
-**廢（2026-12-04）：** `TOP10_PERSON_ALLOW.json` **不再**當選題硬閘；檔可留作歷史參考，**禁**「不在名單＝SKIP」。
+**廢（2026-12-04／09）：**
+- `TOP10_PERSON_ALLOW.json` **不再**當選題硬閘；**禁**「不在名單＝SKIP」。
+- **匯報不要求肖像庫／`library_slug`**；缺頭、未掛庫 **不擋** 選題／寫稿／分鏡／成片。
+- 成片＝橫板長片，口播 **＞180s**（非 Shorts）。
 
 **聽眾正本：** **八卦中產**（見 `快訊產品通路prompt.md` P00、`寫文稿prompt.md`）。
 
@@ -1032,36 +1137,38 @@ OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/week_capcut_worker.py \
 ## 題材硬軸（硬）
 
 - **優先：** **帝王／豪門家族宮鬥戲**——繼承凍結、五子席、信託、親屬卡位、表面體面底下的防兒防女算計；須 **階段閘**（見 `選題prompt.md`）。
-- **次選：** 其他頂級大亨 **階段性結果**（仍須 ①–④⑥＋可掛肖像）；**禁**冷門臉、禁投機吸血鬼主鉤（見 `topic_auto_gate` 弱題規則）。
+- **次選：** 其他大亨／家族 **階段性結果**（須 ①–③⑥＋④事實可核）；主角**不限**舊 top10 表；**禁**投機吸血鬼主鉤（見 `topic_auto_gate`）。
 
 ## register／K01／auto 共通
 
-- **`portrait.library_slug`：** 須 **真實可掛庫**＋**④已有肖像**（或本輪 OpenArt 補頭）；**禁**空 slug／臆造人。
-- **auto 可鎖：** 過 **①–④⑥**＋階段閘＋近 **72h** 可驗證新事實（見 `選題prompt.md`）；無合格階段 → **SKIP／失敗停**（禁硬塞填槽）。
+- **`library_slug`／肖像：** **選配**。有則可抄庫；無則照常鎖題。**禁**空 slug／缺頭當 FAIL。
+- **auto 可鎖：** 過 **①–③⑥**＋**④事實可核**＋階段閘＋近 **72h** 可驗證新事實；無合格階段 → **SKIP／失敗停**（禁硬塞填槽）。
 - **人工選題：** 候選 **寧可 0～3，禁湊滿 5 槽**。
 - **降權實驗（須人點名）：** 管家型 CEO 等 **至多 1** 題；禁 ★1／#1 建議。
 
 ## 工人
 
-- `topic_auto_gate.py`：校 **gate_check**、投機主鉤、**vs public**；**不**再校 top10。
+- `topic_auto_gate.py`：校 **gate_check**、投機主鉤、**vs public**；**不**校 top10、**不**校必肖像。
 - 選題全文：`選題prompt.md`。
+
 ```
 
 ### ops/template/WEEK/prompts/選題prompt.md
 
 ```
-<!-- 正本：ops/template/WEEK/prompts/選題prompt.md｜匯報規格｜sync｜2026-12-04 廢TOP10｜豪門宮鬥｜八卦中產 -->
+<!-- 正本：ops/template/WEEK/prompts/選題prompt.md｜匯報規格｜sync｜2026-12-09 廢TOP10｜廢必肖像｜長片＞180s -->
 # 選題
 
 # PROMPT｜匯報｜P01 選題
 
-前置：已讀 **P00**（聽眾＝**八卦中產**）。本階產出鎖題表，**不寫口播正文**。
+前置：已讀 **P00**（聽眾＝**八卦中產**）。本階產出鎖題表，**不寫口播正文**。成片＝橫板長片，口播 **＞180s**。
 
 **外 AI：** 手動＝`00_手動工序索引.md` 貼本分檔；bundle **選配**（`export/manual_ai/<slug>/K01_bundle.md`）。禁整包 `COMPOSED_FULL`。
 
-## 題材（硬｜2026-12-04）
+## 題材（硬｜2026-12-09）
 
-- **廢 top10 白名單硬閘**（`TOP10_PERSON_ALLOW.json` 不作 SKIP 依據）。
+- **廢 top10 白名單硬閘**（`TOP10_PERSON_ALLOW.json` 不作 SKIP 依據）；主角**不限**該表。
+- **廢必肖像／必掛 `library_slug`**（缺頭不擋鎖題）。
 - **主軸：** **帝王／豪門家族宮鬥戲**（繼承、五子席、信託凍結、親屬對撞）＋可命名的 **階段性結果**；例：LVMH 阿爾諾延任與子女接班卡位。
 - **出片條件：** 該主角／家族有一個可命名的 **階段收束** 才鎖題。例：董事會裁示、繼承協議落地、辭職—復職落槌、處分／和解落地…（須「本階段起點—收束點」）。
 - **時間框：** 敘事可跨週；**瓶頸＝階段收束**，≠「最近一週日程密度」。
@@ -1073,7 +1180,7 @@ OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/week_capcut_worker.py \
 - 同輪「宮鬥裂縫→公開治理／繼承結果」且過階段閘 → **優於**純財報／純股價／純科技產品發表。
 - **AI 算力／晶片／軌道算力：不是每日必須品**——頭條天天有也不必跟；**無**可命名階段收束 → **SKIP**（算力最多當豪門題背景一句）。
 - 非豪門題仍可鎖（須階段閘＋①–④⑥）；**禁**為湊八卦硬寫未公開私密。
-- **人手 LOCK（硬）：** `topic/CURRENT.md` 或 chat **LOCK** → 採納該題；自動排序不覆蓋；仍須階段閘＋可掛 `library_slug`。
+- **人手 LOCK（硬）：** `topic/CURRENT.md` 或 chat **LOCK** → 採納該題；自動排序不覆蓋；仍須階段閘。`library_slug`／肖像＝**選配**（匯報長片＞180s｜**禁**因缺頭／不在 top10 擋題）。
 - 成品標題可體面雙拍權力對撞（見 `發佈prompt.md`）。
 
 ## 階段閘（硬）
@@ -1121,7 +1228,7 @@ OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/week_capcut_worker.py \
 
 ```markdown
 # 選題｜<產品ID>
-- **主角:** 中英文名（公司／家族）｜`library_slug`
+- **主角:** 中英文名（公司／家族）｜`library_slug`（可空）
 - **studio_title:** 〔中文名〕〔英文名〕｜權力衝突短標｜國際視野匯報
 - **階段名稱:** …
 - **階段起訖:** 起點 — **收束日**
@@ -1141,7 +1248,7 @@ OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/week_capcut_worker.py \
 
 | 欄位 | 說明 |
 |---|---|
-| 主角 | 中英文名＋公司／家族｜`library_slug` |
+| 主角 | 中英文名＋公司／家族｜`library_slug` 可空｜**不限 top10** |
 | **階段名稱** | 短標題式 |
 | **階段起訖** | 可跨週；標收束日 |
 | 主線一句 | 本階段亮與收束（成品禁「刀」字） |
@@ -1157,7 +1264,7 @@ OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/week_capcut_worker.py \
 | ① | 帝國席（CEO／創辦人／家族掌門面孔） |
 | ② | 路人日常離不開其產品／服務（豪門題可改：消費符號／品牌帝國） |
 | ③ | 華語熟臉（少科普即懂誰＋哪家） |
-| ④ | 已有可用肖像 |
+| ④ | 公開事實可核（來源可點名）；**廢**必掛肖像／top10 |
 | ⑥ | 創辦人／家族敘事空間足（降權實驗須人點名） |
 
 - 候選 **寧可 0～3，禁湊滿 5 槽**。
@@ -1224,10 +1331,10 @@ OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/week_capcut_worker.py \
 
 ## 稿面格式
 
-- 稿首註解：`匯報｜主角｜階段名段名｜聽眾＝八卦中產｜目標時長｜橫板長片`
-- 每行一意群；行首可選 `[DA][CO][AD][TR][DE][$$]`（**勿念**，見 P04）。
-- 行末 `|毫秒` 停頓（與畫面時軸綁定）。
-- 易切壞詞組：`〔詞組〕` 整詞不拆。
+- **只寫口播正文**：檔內**禁** `#` 註解行；**禁** `聽眾＝`／`目標時長`／`橫板長片`／`匯報｜` 等產線詞（規則只在門牌，不進 `narration_*.txt`）。
+- 每行一意群＝**純口播一句**（禁空行夾段）。
+- **禁**行首 `[DA][CO][AD][TR][DE][$$]`（激素標已廢）；**禁**行末 `|毫秒`（段間停頓只認 `tts.config.json`）。
+- 易切壞詞組：`〔詞組〕` 整詞不拆（見 P04／`lyrics_keep_phrases.txt`）。
 
 ### 專名〔〕＝大眾叫法一枚
 
@@ -1344,12 +1451,12 @@ OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/week_capcut_worker.py \
 
 **TTS 切段（硬）**
 
-格式：每行一段意群；可選前綴激素標籤 [DA][CO][AD][TR][DE][$$]（僅產線，勿念出）；行末 |毫秒停頓。  
+格式：每行一段意群（純口播）；**禁** `[DA]` 等激素標與 `|毫秒`（已廢）。段間停頓＝`tts.config.json` 的 `pause`。  
 易被歌詞誤切的專名可用 `〔祖克柏〕`／`〔義大利〕` 標註（念與畫面去括號，換行整詞不拆）；常用名已在 `ops/assets/lyrics_keep_phrases.txt`。
 
-- **講稿用字（硬｜歌詞＝原文）：** 職稱寫 **執行長／財務長** 等正字；**禁**稿面寫「執行掌」（TTS 多音由 `tts_chunks.py` 代換，勿人工寫掌字）。證券申報寫 **〔8-K〕** 或 **〔8-K〕表**；**禁** `〔八〕〔K〕〔8-K〕` 三重疊（字幕會變「八 K 8-K」）
+- **講稿用字（硬｜歌詞＝原文）：** 職稱寫 **執行長／財務長** 等正字；TTS **念原文**（禁詞對表／禁 `顯示|念法`／禁 regex 替換）。證券申報寫 **〔8-K〕** 或 **〔8-K〕表**；**禁** `〔八〕〔K〕〔8-K〕` 三重疊（字幕會變「八 K 8-K」）
 
-- **工人：** `tts_chunks.py`（意群 `|毫秒`、多音替換、`#` 註解行略過）
+- **工人：** `tts_chunks.py`（意群、停頓＝`tts.config.json`；講稿檔禁 `#` 產線註解）
 - **錄音口令：** 快訊錄音（M01）→ 見 `錄音prompt.md`
 
 ```
@@ -1373,9 +1480,8 @@ OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/week_capcut_worker.py \
 
 ## 切段規則
 
-- **每行＝一意群**（一句可拆多行）。
-- 行首 `[DA][CO][AD][TR][DE][$$]`：**剝掉不念**（僅節奏標記）。
-- 行末 `|毫秒`：**停頓時長**（畫面章節／歌詞翻頁依此）。
+- **每行＝一意群**（一句可拆多行）；講稿禁激素標／`|毫秒`。
+- 段間停頓＝`tts.config.json`。
 - `#` 開頭註解行：略過。
 - 多音字：**稿面用正字**（執行長），勿寫「執行掌」賭 TTS。
 
@@ -1387,10 +1493,10 @@ OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/week_capcut_worker.py \
 
 ## 歌詞／底欄字幕（與口播同源）
 
-- 歌詞文字＝**口播原文去標記**（剝 `[DA]`、去 `〔〕` 規則）。
+- 歌詞文字＝**口播去括**（`〔〕` 規則）。
 - **單次只顯示一行**；字級偏大；左右留白。
 - 長句：**按寬度分頁**；每頁時長按字數比例切。
-- 切頁時間＝TTS 時間軸（含 `|毫秒`）。
+- 切頁時間＝TTS 時間軸（含段間 pause）。
 
 ## 音畫同步
 
@@ -1411,8 +1517,8 @@ OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/week_capcut_worker.py \
 
 ## 總則
 
-- 成片時長＝口播（＞180s）。
-- 臉＝主角圓頭＋相關人 icon（新人頭須先入庫再重用）。
+- 成片時長＝口播（**＞180s**｜匯報長片）。
+- **廢必肖像：** 臉／主角圖若需要 → **畫進 OpenArt plate**；**禁**因缺 `portrait.jpg`／庫 slug 擋產線；主角**不限** top10。
 - 視覺類型：**橫板影片資訊層**（頂欄＋中章內容＋底欄歌詞日曆）。
 - **全部畫面禁外框（硬｜2026-12-01）：** 禁金／白／彩邊、矩形描邊、相框、賀卡框、卡片邊線、螢幕框、UI 金線；滿幅內容＋底色，**無邊框裝飾**。
 
@@ -1420,10 +1526,10 @@ OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/week_capcut_worker.py \
 
 | 區塊 | 規格 |
 |---|---|
-| **頂欄** | 成片層：主角小圓頭＋「〔名〕｜國際視野匯報」（禁「的一週」）；**靜幀可不畫頂欄** |
+| **頂欄** | 成片層：「〔名〕｜國際視野匯報」（禁「的一週」）；圓頭＝選配；**靜幀可不畫頂欄** |
 | **中卡** | 開場章 → **階段段落章**（3～4 段）→ **結尾章**；關鍵段可字重／淡底強調（**禁任何外框線**） |
 | **章內容** | **圖表＋可讀繁中（硬｜取消禁字）**：短標題＋①②③ 要點＋圖表／數字錨；禁抽象無字空圖；套話長文仍少用 |
-| **靜幀輸出（硬｜2026-12-04）** | **16:9（1920×1080）滿幅實底 `#F6F3EC`**（與 ffmpeg **圖層 1** 同色；OpenArt 主資訊圖＝實底畫布）；主視覺偏上與中部、**底欄留白給 ASS 歌詞**（歌詞仍只疊在成片）；**圖層 2**＝`SHOT-NN-PLATE`（若需）＋`RES-xx` 透明疊加；**禁**透明 PNG 主盤／RGB 鏤空／棋盤格 |
+| **靜幀輸出（硬｜2026-12-09）** | **16:9（1920×1080）滿幅實底 `#F6F3EC`**；主視覺偏上與中部、**底欄留白給 ASS 歌詞**；**圖層 2 只准 `SHOT-NN-PLATE`**（禁 RES／URI 疊圖）；肖像／logo 入畫；**禁**透明 PNG 主盤／棋盤格 |
 | **結尾兩件** | 左右大區純文案意向；①② **禁 icon**；**禁描邊外框** |
 | **結尾標題字** | 「結尾｜帶走這兩件」（禁「刺」「收束」當大標） |
 | **底欄（成片）** | **歌詞一行＝ASS（P04）**＋可選階段進度格；**禁畫進 OpenArt 靜幀** |
@@ -1431,7 +1537,7 @@ OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/week_capcut_worker.py \
 
 ## Icon 規則
 
-- 只放本段點到的人／品牌；無命中 → **主角頭像**。
+- 只放本段點到的人／品牌（入畫即可）；**無**必掛庫頭。
 - **禁一切外框線／描邊矩形**；內容勿貼螢幕邊。
 - **歌詞＝合成層（硬）：** AI 靜幀 **禁**預留歌詞色帶／底欄空白／進度格；勿用「給歌詞留白」壓縮中卡。
 
@@ -1466,11 +1572,10 @@ OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/week_capcut_worker.py \
 
 ## 切段規則
 
-- **每行＝一意群**（一句可拆多行）。
-- 行首 `[DA][CO][AD][TR][DE][$$]`：**剝掉不念**（僅節奏標記）。
-- 行末 `|毫秒`：**停頓時長**（畫面章節／歌詞翻頁依此）。
+- **每行＝一意群**（一句可拆多行）；講稿禁激素標／`|毫秒`（讀舊稿工人仍自動剝）。
+- 段間停頓＝`tts.config.json`（與 TTS 切段一致）。
 - `#` 開頭註解行：略過。
-- 多音字：**稿面用正字**（執行長），勿寫「執行掌」賭 TTS。
+- 多音字：**稿面用正字**（執行長）；TTS 念原文，不靠表內替換。
 
 ## 〔〕保留詞
 
@@ -1480,11 +1585,11 @@ OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/week_capcut_worker.py \
 
 ## 歌詞／底欄字幕（與口播同源）
 
-- 歌詞文字＝**口播原文去標記**（剝 `[DA]`、去 `〔〕` 規則）。
+- 歌詞文字＝**口播去括**（`〔〕` 規則；禁 markdown 粗體）。
 - **單次只顯示一行**；字級偏大；左右留白。
 - **每行字數（硬｜2026-12-02）：** 橫板預設 **約 18 字**（舊 12＋6）；`WEEK_LYRIC_WRAP_MAX` 可覆寫。
 - 長句：**按寬度分頁**；每頁時長按字數比例切。
-- 切頁時間＝TTS 時間軸（含 `|毫秒`）。
+- 切頁時間＝TTS 時間軸（含段間 pause）。
 
 ## 音畫同步
 
