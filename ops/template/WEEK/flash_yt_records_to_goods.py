@@ -1,21 +1,20 @@
 #!/usr/bin/env python3
-"""YouTube **長片（>180s）紀錄** → goods/week（僅庫／goods 既有 video_id）。
+"""YouTube **長片（>180s）紀錄** → goods/week（**只**認 goods 樹上的 video_id）。
 
-硬範圍（2026-12-06）：
-- **只**同步匯報長片 meta／收據 → ``goods/week/<slug>/``（口播規格 >180s）
-- **禁**掃頻道 playlist 把全部 Shorts 拉進來
-- **禁**下載片檔／Shorts 媒體（不下 yt_upload.mp4；只寫 URI／upload 收據／庫欄）
-- 有 duration 且 ≤180s → **略過**（當 Shorts／短片，不寫入）
+硬範圍（2026-12-06｜scope 2026-12-13）：
+- **候選 id**＝``goods/week/*/upload/``（收據、`upload_history.json`、`deleted/`、archive）
+  ＋ ``WEEK_UPLOAD_ID_INDEX.txt``｜**禁**用 ``WEEK_CATALOG`` 列舉要跟 YT 查的 id
+- **只**同步匯報長片 meta／收據 → ``goods/week/<slug>/``（>180s）
+- **禁**掃頻道 playlist／Shorts｜**禁**下載片檔
 
-優先級（硬｜2026-12-07）：**YT status ＞ goods 收據 ＞ DB**。
-同步寫入／覆寫本機 ``upload/yt_upload_result*.txt`` 的 privacy／title／watch
-（含上載工人舊收據）；再經 goods→DB。G01 只認 goods 收據＋上傳索引。
+優先級（硬）：**YT 回傳 ＞ 寫入 goods 收據**；本機庫僅 **goods 寫完後**可選鏡像（`record_studio`），
+**不是** sync 的輸入。跨機＝G01 goods，不是 catalog。
 
-硬｜2026-12-01：DB＝紀錄≠閘門；DB／YT → goods **禁工人自動**（cron／emit／無頭／Agent 自跑）。
-僅人手：CLI 必加 ``--human``，或 O25 按鈕（confirm→sidecar 代加 ``--human``）。
+人手 only：``--human`` 或 O25 按鈕。
 """
 from __future__ import annotations
 
+import json
 import os
 import re
 import subprocess
@@ -41,9 +40,7 @@ sys.path.insert(0, str(OPS / "system"))
 
 from flash_goods_to_catalog_sync import list_goods_run_slugs  # noqa: E402
 from flash_manifest import (  # noqa: E402
-    effective_youtube,
     get_item,
-    load_catalog,
     record_studio,
     rel_uri,
     upsert_item,
@@ -118,7 +115,7 @@ def _clamp_int(val: Any, default: int, lo: int, hi: int) -> int:
 
 
 def resolve_sync_day_filter(sync_date: str | None = None) -> str | None:
-    """同步範圍：``None``＝**全部**庫／goods 已知 video_id；``YYYY-MM-DD``＝只該日前綴。
+    """同步範圍：``None``＝**全部** goods 樹已知 video_id；``YYYY-MM-DD``＝只該日前綴。
 
     空／``all``／``*``／「全部」＝全量（硬預設｜2026-12-07）。
     """
@@ -161,58 +158,105 @@ def resolve_sync_limits(*, max_videos: int | None = None) -> int:
     return _clamp_int(max_videos, env_mv, 0, 2000)
 
 
-def _vid_slug_from_catalog(cat: dict, *, sync_day: str | None = None) -> dict[str, str]:
-    out: dict[str, str] = {}
-    items = cat.get("items") if isinstance(cat.get("items"), dict) else {}
-    for slug, it in items.items():
-        if not isinstance(it, dict) or not _valid_slug(str(slug)):
-            continue
-        if sync_day and str(slug)[:10] != sync_day:
-            continue
-        yt = effective_youtube(it)
-        vid = str(yt.get("video_id") or "").strip()
-        if vid and vid != "—":
-            out.setdefault(vid, str(slug))
-        hist = it.get("upload_history") if isinstance(it.get("upload_history"), list) else []
-        for row in hist:
-            if not isinstance(row, dict):
-                continue
-            hv = str(row.get("video_id") or "").strip()
-            if hv and hv != "—":
-                out.setdefault(hv, str(slug))
-    return out
+def _video_id_from_kv_file(path: Path) -> str:
+    if not path.is_file():
+        return ""
+    for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+        if line.startswith("video_id="):
+            return line.split("=", 1)[1].strip()
+    return ""
+
+
+def _video_ids_from_upload_history_json(path: Path) -> list[str]:
+    if not path.is_file():
+        return []
+    try:
+        data = json.loads(path.read_text(encoding="utf-8", errors="replace"))
+    except (json.JSONDecodeError, OSError):
+        return []
+    ids: list[str] = []
+    if isinstance(data, dict):
+        yt = data.get("youtube")
+        if isinstance(yt, dict):
+            v = str(yt.get("video_id") or "").strip()
+            if v:
+                ids.append(v)
+        for row in data.get("upload_history") or []:
+            if isinstance(row, dict):
+                v = str(row.get("video_id") or "").strip()
+                if v:
+                    ids.append(v)
+    return ids
 
 
 def _vid_slug_from_goods(*, sync_day: str | None = None) -> dict[str, str]:
+    """正本：goods/week 樹（upload 營運檔）；**不讀** WEEK_CATALOG。"""
     out: dict[str, str] = {}
+
+    def _add(slug: str, vid: str) -> None:
+        v = (vid or "").strip()
+        if v and v != "—":
+            out.setdefault(v, slug)
+
     for slug in list_goods_run_slugs():
         if sync_day and (len(slug) < 10 or slug[:10] != sync_day):
             continue
         run = GOODS_WEEK / slug
+        upload = run / "upload"
         kv = read_upload_result_kv(run)
-        vid = str(kv.get("video_id") or "").strip()
-        if vid:
+        _add(slug, str(kv.get("video_id") or ""))
+        for vid in _video_ids_from_upload_history_json(upload / "upload_history.json"):
+            _add(slug, vid)
+        deleted = upload / "deleted"
+        if deleted.is_dir():
+            for p in sorted(deleted.glob("*.txt")):
+                _add(slug, _video_id_from_kv_file(p) or p.stem)
+        arch = upload / "archive"
+        if arch.is_dir():
+            for p in sorted(arch.glob("yt_upload_result*.txt")):
+                _add(slug, _video_id_from_kv_file(p))
+    return out
+
+
+def _vid_slug_from_upload_index(*, sync_day: str | None = None) -> dict[str, str]:
+    idx = PKG / "WEEK_UPLOAD_ID_INDEX.txt"
+    out: dict[str, str] = {}
+    if not idx.is_file():
+        return out
+    for ln in idx.read_text(encoding="utf-8", errors="replace").splitlines():
+        row = ln.strip()
+        if not row or row.startswith("#"):
+            continue
+        parts = row.split("\t")
+        if len(parts) < 2:
+            continue
+        vid, slug = parts[0].strip(), parts[1].strip()
+        if not vid or not _valid_slug(slug):
+            continue
+        if sync_day and slug[:10] != sync_day:
+            continue
+        if (GOODS_WEEK / slug).is_dir():
             out.setdefault(vid, slug)
     return out
 
 
-def _choose_slug(vid: str, cat_map: dict[str, str], goods_map: dict[str, str]) -> str | None:
-    for m in (goods_map, cat_map):
-        s = m.get(vid)
-        if s and _valid_slug(s) and (GOODS_WEEK / s).is_dir():
-            return s
-    return cat_map.get(vid) or goods_map.get(vid)
+def _merge_vid_slug_maps(*maps: dict[str, str]) -> dict[str, str]:
+    out: dict[str, str] = {}
+    for m in maps:
+        for vid, slug in m.items():
+            out.setdefault(vid, slug)
+    return out
 
 
-def _sort_vids_newest_slug(
-    vids: list[str],
-    cat_map: dict[str, str],
-    goods_map: dict[str, str],
-) -> list[str]:
-    def _slug(vid: str) -> str:
-        return goods_map.get(vid) or cat_map.get(vid) or ""
+def _choose_slug(vid: str, goods_map: dict[str, str]) -> str | None:
+    s = goods_map.get(vid)
+    if s and _valid_slug(s) and (GOODS_WEEK / s).is_dir():
+        return s
+    return goods_map.get(vid)
 
-    return sorted(vids, key=_slug, reverse=True)
+
+def _sort_vids_newest_slug(vids: list[str], goods_map: dict[str, str]) -> list[str]:
+    return sorted(vids, key=lambda vid: goods_map.get(vid) or "", reverse=True)
 
 
 def _resolve_sync_channel() -> dict[str, str]:
@@ -417,7 +461,7 @@ def sync_yt_records_to_goods(
     max_videos: int | None = None,
     human: bool = False,
 ) -> dict[str, Any]:
-    """O25【同步YT長片紀錄>goods】｜庫＋goods **全部**已知 id（可選日過濾）；>180s；不下片／不掃 Shorts。
+    """O25【同步YT長片紀錄>goods】｜goods 樹 **全部**已知 id（可選日過濾）；>180s；不下片／不掃 Shorts。
 
     預設全量。``sync_date=YYYY-MM-DD`` 才限該日前綴。
     ``human=True`` 必填（人手確認）；禁 cron／emit／無頭省略。
@@ -430,10 +474,11 @@ def sync_yt_records_to_goods(
     scope_label = sync_day or "ALL"
     mv = resolve_sync_limits(max_videos=max_videos)
     chctx = _resolve_sync_channel()
-    cat = load_catalog()
-    cat_map = _vid_slug_from_catalog(cat, sync_day=sync_day)
-    goods_map = _vid_slug_from_goods(sync_day=sync_day)
-    vids = _sort_vids_newest_slug(sorted(set(cat_map) | set(goods_map)), cat_map, goods_map)
+    goods_map = _merge_vid_slug_maps(
+        _vid_slug_from_goods(sync_day=sync_day),
+        _vid_slug_from_upload_index(sync_day=sync_day),
+    )
+    vids = _sort_vids_newest_slug(sorted(goods_map.keys()), goods_map)
     total_candidates = len(vids)
     if mv > 0 and len(vids) > mv:
         vids = vids[:mv]
@@ -445,7 +490,7 @@ def sync_yt_records_to_goods(
         flush=True,
     )
     for i, vid in enumerate(vids, start=1):
-        slug_hint = cat_map.get(vid) or goods_map.get(vid) or "—"
+        slug_hint = goods_map.get(vid) or "—"
         print(f"[sync_yt] queue {i}/{len(vids)} {slug_hint} vid={vid}", flush=True)
 
     yt, _ = _yt_service_for_sync()
@@ -470,7 +515,7 @@ def sync_yt_records_to_goods(
     n_vids = len(vids)
     for idx, vid in enumerate(vids, start=1):
         try:
-            slug = _choose_slug(vid, cat_map, goods_map)
+            slug = _choose_slug(vid, goods_map)
             m = meta.get(vid) or {}
             title = m.get("title") or ""
             dur_sec = m.get("duration_sec")
@@ -583,7 +628,7 @@ def main() -> int:
 
     ap = argparse.ArgumentParser(
         description=(
-            "YT 長片（>180s）紀錄→goods/week（人手 only｜庫／goods 已知 id；"
+            "YT 長片（>180s）紀錄→goods/week（人手 only｜**goods** 已知 id；"
             "禁掃／下載 Shorts；禁下片檔；禁自動）"
         )
     )
@@ -591,7 +636,7 @@ def main() -> int:
         "--sync-date",
         default="",
         metavar="YYYY-MM-DD|all",
-        help="可選過濾日；預設／all／空＝**全部**庫＋goods 已知 video_id",
+        help="可選過濾日；預設／all／空＝**全部** goods 樹已知 video_id",
     )
     ap.add_argument(
         "--max-videos",

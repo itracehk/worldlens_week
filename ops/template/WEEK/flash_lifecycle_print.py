@@ -8897,7 +8897,7 @@ _TOPIC_UI_JS = r"""
           '人手 only：禁 cron／emit／Agent 自跑；本鈕＝確認人手',
           day
             ? ('可選日過濾：' + day + '｜僅產品 ID 前綴 ' + day + '_*')
-            : '同步範圍：ALL｜庫＋goods 全部已知 video_id',
+            : '同步範圍：ALL｜goods 樹全部已知 video_id',
           'duration≤180s 略過｜批次 ' + n + '（0＝全部）',
           'goods/week 無樹→K00 clone；只寫 URI／upload 收據（不下 mp4）',
         ];
@@ -10574,12 +10574,12 @@ def render_html(data: dict[str, Any]) -> tuple[str, dict[str, Any], dict[str, st
         '<label class="lc-sync-yt-limit" title="可選｜填日才過濾；空＝全部已知 video_id">可選日'
         '<input type="date" id="lc-sync-yt-day" class="lc-sync-yt-day" '
         'value="" aria-label="YT 同步可選日（空＝全部）"></label>'
-        '<label class="lc-sync-yt-limit" title="每輪最多處理幾筆庫／goods 已知 video_id（0＝全）">批次'
+        '<label class="lc-sync-yt-limit" title="每輪最多處理幾筆 goods 已知 video_id（0＝全）">批次'
         '<input type="number" id="lc-sync-yt-max-videos" class="lc-sync-yt-max" '
         f'min="0" max="500" value="0" aria-label="同步批次上限"></label>'
         '<span class="lc-sync-pair" title="YT→goods｜goods→DB 同列">'
         '<button type="button" id="lc-sync-yt-goods-btn" class="lc-sync-yt-goods" '
-        'title="人手 only｜預設全部已知長片紀錄→goods/week｜YT＞goods＞DB｜禁掃 Shorts｜不下片檔">'
+        'title="人手 only｜候選 id＝goods/week/upload（禁用庫列舉）｜YT 回傳→寫收據｜禁掃 Shorts｜不下片檔">'
         '同步YT長片紀錄&gt;goods/week</button>'
         '<button type="button" id="lc-sync-goods-db-btn" class="lc-sync-goods-db" '
         'title="單向 goods/week/* → 庫｜廢棄標記＋部件＋upload/ 營運收據">同步 goods→DB</button>'
