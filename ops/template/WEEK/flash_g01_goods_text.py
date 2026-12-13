@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""G01 文稿倉版控（硬｜2026-12-09｜week）。
+"""G01 文稿倉版控（硬｜2026-12-09｜week｜跨機共享）。
 
-遠端：itracehk/worldlens_flash_goods_text（與快訊共用；goods/week／goods/flash）。
-本機：OUT/goods → symlink 進該倉 goods/；git 根＝symlink 解析後的父目錄。
+遠端：itracehk/worldlens_flash_goods_text — **機與機之間共享 goods 文字＋營運狀態**（pull／push）。
+含：`topic`／講稿／`_PRODUCT_DISCARDED.md`／`upload/yt_upload_result*`／`upload/upload_history.json`／`upload/deleted/`。
+本機：OUT/goods → symlink 進該倉 goods/；push 後他機 pull → OUT「同步 goods→DB」鏡像上載史。
 ≠ G02 工作區。禁媒體／secrets。失敗只印 [G01] skip，不擋產線。
 """
 from __future__ import annotations
@@ -198,7 +199,14 @@ def pull() -> None:
             print(f"[{CODE}] skip｜pull {err}", flush=True)
             return
         print(f"[{CODE}] pull ok ← {remote}", flush=True)
-        print(f"[{CODE}] 下一步｜Maker「同步 goods → DB」鏡像列表", flush=True)
+        print(
+            f"[{CODE}] 跨機狀態＝goods/week/*/upload/（history／deleted／yt_upload_result）｜勿靠 WEEK_CATALOG 傳機",
+            flush=True,
+        )
+        print(
+            f"[{CODE}] 可選本機 O25：python3 ops/template/WEEK/flash_upload_history_goods.py --refresh-local-catalog-all",
+            flush=True,
+        )
     except Exception as exc:  # noqa: BLE001
         print(f"[{CODE}] skip｜{type(exc).__name__}: {exc}", flush=True)
 

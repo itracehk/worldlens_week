@@ -1225,6 +1225,12 @@ def sync_item_from_run(slug: str, run: Path | None = None) -> dict[str, Any]:
             if fields.get("studio_title"):
                 item["title"] = fields["studio_title"]
     try:
+        from flash_upload_history_goods import apply_upload_history_from_goods  # noqa: WPS433
+
+        item = apply_upload_history_from_goods(slug, run, item)
+    except Exception:
+        pass
+    try:
         from flash_product_discard import (  # noqa: WPS433
             is_discarded_goods,
             sync_discard_from_goods,
@@ -1685,6 +1691,12 @@ def record_studio(
             )
     except Exception as e:
         print(f"WARN upload_record: {type(e).__name__}: {e}", flush=True)
+    try:
+        from flash_upload_history_goods import mirror_upload_history_to_goods  # noqa: WPS433
+
+        mirror_upload_history_to_goods(slug, item=item, note="record_studio")
+    except Exception as ex:  # noqa: BLE001
+        print(f"WARN mirror_upload_history: {type(ex).__name__}: {ex}", flush=True)
     return item
 
 
@@ -1744,12 +1756,19 @@ def record_video_deleted(
                 "upload_status": "deleted",
             }
         )
-    return patch_item(
+    out = patch_item(
         slug,
         youtube=yt,
         upload_history=hist,
         stage="deleted" if (yt.get("video_id") or "") == video_id else item.get("stage"),
     )
+    try:
+        from flash_upload_history_goods import mirror_upload_history_to_goods  # noqa: WPS433
+
+        mirror_upload_history_to_goods(slug, item=out, note=f"record_video_deleted {video_id}")
+    except Exception as ex:  # noqa: BLE001
+        print(f"WARN mirror_upload_history: {type(ex).__name__}: {ex}", flush=True)
+    return out
 
 
 def main() -> None:
