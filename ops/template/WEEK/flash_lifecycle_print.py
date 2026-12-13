@@ -1085,6 +1085,11 @@ def _build_produce_kit(
         video_id=known_vid,
         reason="O25 Studio刪片登記",
     )
+    uh_entries = _upload_history_entries_from_goods(run)
+    out["upload_history_entries"] = uh_entries
+    out["upload_history_workshop_html"] = _upload_history_workshop_html(
+        uh_entries, active_video_id=known_vid or vid
+    )
     return out
 
 
@@ -1438,6 +1443,157 @@ def _last_upload_history_video_id(item: dict[str, Any]) -> str:
         if vid:
             return vid
     return ""
+
+
+def _upload_history_entries_from_goods(run: Path) -> list[dict[str, Any]]:
+    """上載史正本＝goods/upload（json＋收據＋deleted/）；禁只讀庫。"""
+    if not run.is_dir():
+        return []
+    try:
+        from flash_upload_history_goods import (  # noqa: WPS433
+            _payload_from_goods_files,
+            load_upload_history_goods,
+        )
+
+        data = load_upload_history_goods(run)
+        if isinstance(data, dict):
+            hist = [
+                dict(r)
+                for r in (data.get("upload_history") or [])
+                if isinstance(r, dict) and str(r.get("video_id") or "").strip()
+            ]
+        else:
+            hist = []
+        if not hist:
+            hist, _, _ = _payload_from_goods_files(run, run.name)
+        return _sort_upload_history_entries(hist)
+    except Exception:  # noqa: BLE001
+        return []
+
+
+def _sort_upload_history_entries(hist: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    def _key(row: dict[str, Any]) -> str:
+        rec = row.get("receipt") if isinstance(row.get("receipt"), dict) else {}
+        for k in (
+            "recorded_at",
+            "updated_at",
+            "deleted_at",
+            "uploaded_at",
+        ):
+            v = str(row.get(k) or rec.get(k) or "").strip()
+            if v:
+                return v
+        return str(row.get("video_id") or "")
+
+    return sorted(hist, key=_key)
+
+
+def _upload_history_state(row: dict[str, Any]) -> tuple[str, str]:
+    """(css_class_suffix, 中文狀態)。"""
+    priv = str(row.get("privacy") or "").strip().lower()
+    us = str(row.get("upload_status") or "").strip().lower()
+    if priv == "deleted" or us == "deleted":
+        return "deleted", "已刪"
+    if priv == "public":
+        return "public", "公開"
+    if priv == "private":
+        return "private", "私人"
+    if priv == "unlisted":
+        return "unlisted", "不公開連結"
+    return "other", priv or us or "—"
+
+
+def _upload_history_row_summary_html(
+    entries: list[dict[str, Any]],
+    *,
+    active_video_id: str = "",
+) -> str:
+    if not entries:
+        return ""
+    active = (active_video_id or "").strip()
+    chips: list[str] = []
+    for row in entries:
+        vid = str(row.get("video_id") or "").strip()
+        if not vid:
+            continue
+        css, lab = _upload_history_state(row)
+        watch = str(row.get("watch_uri") or "").strip()
+        if not watch:
+            watch = f"https://youtu.be/{vid}"
+        rec = row.get("receipt") if isinstance(row.get("receipt"), dict) else {}
+        extra = str(row.get("deleted_at") or rec.get("deleted_at") or "").strip()
+        if extra and css == "deleted":
+            tip = f"{vid}｜{lab}｜{extra}"
+        else:
+            tip = f"{vid}｜{lab}"
+        active_mark = " lc-uh-active" if active and vid == active else ""
+        chip = (
+            f'<a class="lc-uh-chip lc-uh-{css}{active_mark}" href="{html.escape(watch, quote=True)}" '
+            f'target="_blank" rel="noopener" title="{html.escape(tip, quote=True)}">'
+            f"{html.escape(vid)} <span class=\"lc-uh-st\">{html.escape(lab)}</span></a>"
+        )
+        chips.append(chip)
+    if not chips:
+        return ""
+    return (
+        '<div class="lc-upload-hist" title="goods/upload 上載史（含已刪）">'
+        '<span class="lc-uh-lab">上載史</span>'
+        + "".join(chips)
+        + "</div>"
+    )
+
+
+def _upload_history_workshop_html(entries: list[dict[str, Any]], *, active_video_id: str = "") -> str:
+    if not entries:
+        return (
+            '<div class="lc-ws-upload-hist">'
+            '<p class="lc-ws-meta-line"><span class="lab">上載史</span>'
+            '<span class="muted">（goods/upload 尚無紀錄）</span></p></div>'
+        )
+    active = (active_video_id or "").strip()
+    rows_html: list[str] = []
+    for row in entries:
+        vid = str(row.get("video_id") or "").strip()
+        if not vid:
+            continue
+        css, lab = _upload_history_state(row)
+        watch = str(row.get("watch_uri") or "").strip() or f"https://youtu.be/{vid}"
+        rec = row.get("receipt") if isinstance(row.get("receipt"), dict) else {}
+        when = (
+            str(row.get("deleted_at") or rec.get("deleted_at") or "").strip()
+            or str(row.get("recorded_at") or rec.get("uploaded_at") or "").strip()
+            or str(row.get("updated_at") or "").strip()
+            or "—"
+        )
+        reason = str(
+            row.get("reason")
+            or row.get("delete_reason")
+            or rec.get("delete_reason")
+            or ""
+        ).strip()
+        cur = "現行" if active and vid == active else ""
+        title = str(row.get("title") or rec.get("title") or "").strip()
+        rows_html.append(
+            "<tr>"
+            f'<td class="lc-uh-vid"><a href="{html.escape(watch, quote=True)}" target="_blank" '
+            f'rel="noopener">{html.escape(vid)}</a></td>'
+            f'<td class="lc-uh-st lc-uh-{css}">{html.escape(lab)}</td>'
+            f"<td>{html.escape(cur)}</td>"
+            f'<td class="lc-uh-when" title="{html.escape(when, quote=True)}">{html.escape(when[:19])}</td>'
+            f'<td class="lc-uh-reason" title="{html.escape(reason or title, quote=True)}">'
+            f"{html.escape((reason or title)[:48] or '—')}</td>"
+            "</tr>"
+        )
+    body = "".join(rows_html)
+    return (
+        '<div class="lc-ws-upload-hist">'
+        '<p class="lab">上載史</p>'
+        '<table class="lc-uh-table"><thead><tr>'
+        "<th>video_id</th><th>狀態</th><th></th><th>時間</th><th>備註</th>"
+        f"</tr></thead><tbody>{body}</tbody></table>"
+        '<p class="hint muted">正本＝goods/week/…/upload/upload_history.json＋deleted/</p>'
+        "</div>"
+    )
 
 
 def _wip_locked_public(item: dict[str, Any]) -> bool:
@@ -2434,6 +2590,8 @@ def _build_row(
         "next_cmd": next_cmd,
         "steps": cells,
         "wip_locked_public": _wip_locked_public(item),
+        "active_video_id": vid,
+        "upload_history_entries": _upload_history_entries_from_goods(run),
     }
 
 
@@ -3966,6 +4124,7 @@ def _produce_workshop_meta_html(kit: dict[str, Any]) -> str:
         f'<code class="lc-ws-slug">{slug_e}</code></div>'
         + _ws_doc_block("選題", topic_path, topic, empty="（尚無選題正本）")
         + _ws_doc_block("講稿", narr_path, narr, empty="（尚無講稿正本）")
+        + str(kit.get("upload_history_workshop_html") or "")
         + "</div>"
     )
 
@@ -4261,6 +4420,12 @@ def _title_cell_html(row: dict[str, Any]) -> str:
         )
     title_bits.append(html.escape(str(row.get("title") or "—")))
     parts.append(f'<div class="lc-product-title">{" ".join(title_bits)}</div>')
+    uh_html = _upload_history_row_summary_html(
+        row.get("upload_history_entries") or [],
+        active_video_id=str(row.get("active_video_id") or ""),
+    )
+    if uh_html:
+        parts.append(uh_html)
     return "".join(parts)
 
 
@@ -9913,6 +10078,25 @@ def render_html(data: dict[str, Any]) -> tuple[str, dict[str, Any], dict[str, st
         "line-height:1.3;color:#555;word-break:break-all}",
         ".lc-product-title{line-height:1.35;color:#111;display:-webkit-box;"
         "-webkit-box-orient:vertical;overflow:hidden}",
+        ".lc-upload-hist{margin-top:4px;display:flex;flex-wrap:wrap;align-items:center;gap:3px 4px;"
+        "line-height:1.25;max-width:100%}",
+        ".lc-uh-lab{font-size:10px;font-weight:700;color:#64748b;flex:0 0 auto}",
+        ".lc-uh-chip{font-size:10px;font-family:ui-monospace,Menlo,Consolas,monospace;"
+        "padding:1px 4px;border-radius:4px;border:1px solid #cbd5e1;text-decoration:none;"
+        "color:#334155;word-break:break-all}",
+        ".lc-uh-chip.lc-uh-active{border-color:#047857;box-shadow:0 0 0 1px #a7f3d0}",
+        ".lc-uh-chip.lc-uh-deleted{background:#fef2f2;border-color:#fecaca;color:#991b1b}",
+        ".lc-uh-chip.lc-uh-public{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}",
+        ".lc-uh-st{font-weight:700;margin-left:2px}",
+        ".lc-ws-upload-hist{margin:10px 0 6px;padding:8px 10px;background:#f8fafc;"
+        "border:1px solid #e2e8f0;border-radius:6px}",
+        ".lc-ws-upload-hist .lab{font-weight:700;font-size:12px;margin:0 0 6px}",
+        ".lc-uh-table{width:100%;border-collapse:collapse;font-size:11px}",
+        ".lc-uh-table th,.lc-uh-table td{border:1px solid #e2e8f0;padding:3px 5px;text-align:left;"
+        "vertical-align:top}",
+        ".lc-uh-table th{background:#eef2f7;font-weight:700}",
+        ".lc-uh-table .lc-uh-deleted{color:#b91c1c;font-weight:700}",
+        ".lc-uh-table .lc-uh-public{color:#047857;font-weight:700}",
         "th.lc-grid{width:3.2em;max-width:3.5em;font-size:var(--lc-fs-th);line-height:1.2;text-align:center;padding:3px 2px}",
         "th.lc-grid .n{font-size:13px;font-weight:700}",
         "th.lc-grid .h{font-size:var(--lc-fs-compact);line-height:1.2}",

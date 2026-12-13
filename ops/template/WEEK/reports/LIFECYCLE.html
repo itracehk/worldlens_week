@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-lc-generated="2026-12-11T05:26:51Z"><head><meta charset="utf-8"/>
+<html lang="zh-Hant" data-lc-generated="2026-12-13T14:29:58Z"><head><meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <title>week Maker</title>
 <style>
@@ -75,6 +75,20 @@ td.import-lane .t-studio-del:disabled{opacity:.45;color:#888;background:#f3f4f6}
 .topic-rank{display:inline-block;margin-right:4px;font-size:var(--lc-fs-compact);font-weight:600;color:#888}
 .lc-product-id{font-family:ui-monospace,Menlo,Consolas,monospace;line-height:1.3;color:#555;word-break:break-all}
 .lc-product-title{line-height:1.35;color:#111;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+.lc-upload-hist{margin-top:4px;display:flex;flex-wrap:wrap;align-items:center;gap:3px 4px;line-height:1.25;max-width:100%}
+.lc-uh-lab{font-size:10px;font-weight:700;color:#64748b;flex:0 0 auto}
+.lc-uh-chip{font-size:10px;font-family:ui-monospace,Menlo,Consolas,monospace;padding:1px 4px;border-radius:4px;border:1px solid #cbd5e1;text-decoration:none;color:#334155;word-break:break-all}
+.lc-uh-chip.lc-uh-active{border-color:#047857;box-shadow:0 0 0 1px #a7f3d0}
+.lc-uh-chip.lc-uh-deleted{background:#fef2f2;border-color:#fecaca;color:#991b1b}
+.lc-uh-chip.lc-uh-public{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}
+.lc-uh-st{font-weight:700;margin-left:2px}
+.lc-ws-upload-hist{margin:10px 0 6px;padding:8px 10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px}
+.lc-ws-upload-hist .lab{font-weight:700;font-size:12px;margin:0 0 6px}
+.lc-uh-table{width:100%;border-collapse:collapse;font-size:11px}
+.lc-uh-table th,.lc-uh-table td{border:1px solid #e2e8f0;padding:3px 5px;text-align:left;vertical-align:top}
+.lc-uh-table th{background:#eef2f7;font-weight:700}
+.lc-uh-table .lc-uh-deleted{color:#b91c1c;font-weight:700}
+.lc-uh-table .lc-uh-public{color:#047857;font-weight:700}
 th.lc-grid{width:3.2em;max-width:3.5em;font-size:var(--lc-fs-th);line-height:1.2;text-align:center;padding:3px 2px}
 th.lc-grid .n{font-size:13px;font-weight:700}
 th.lc-grid .h{font-size:var(--lc-fs-compact);line-height:1.2}
@@ -413,7 +427,7 @@ body.lc-workshop-page-mode{margin:0!important;padding:0!important}
 <p class="wl-reports-nav"><a href="../../../../reports/OPS_CONSOLE.html">OPS</a> · <button type="button" class="tbtn lc-o25-shutdown" id="lc-o25-shutdown-btn" title="停本機全部 O25 HTTP（reports-http＋o25-exec）">關閉系統</button></p>
 </header>
 <div id="lc-workshop-page" class="lc-workshop-page hidden" hidden aria-label="製片workshop"><div class="lc-workshop-page-bar"><button type="button" class="tbtn t-cmd t-prod-workshop-back" data-prod-workshop-back title="回 week Maker 原位置">← week Maker</button><code id="lc-workshop-page-slug" class="lc-workshop-page-slug"></code></div><div id="lc-workshop-page-mount" class="lc-workshop-page-mount"></div></div>
-<div class="toolbar"><label class="lc-sync-yt-limit" title="可選｜填日才過濾；空＝全部已知 video_id">可選日<input type="date" id="lc-sync-yt-day" class="lc-sync-yt-day" value="" aria-label="YT 同步可選日（空＝全部）"></label><label class="lc-sync-yt-limit" title="每輪最多處理幾筆庫／goods 已知 video_id（0＝全）">批次<input type="number" id="lc-sync-yt-max-videos" class="lc-sync-yt-max" min="0" max="500" value="0" aria-label="同步批次上限"></label><span class="lc-sync-pair" title="YT→goods｜goods→DB 同列"><button type="button" id="lc-sync-yt-goods-btn" class="lc-sync-yt-goods" title="人手 only｜預設全部已知長片紀錄→goods/week｜YT＞goods＞DB｜禁掃 Shorts｜不下片檔">同步YT長片紀錄&gt;goods/week</button><button type="button" id="lc-sync-goods-db-btn" class="lc-sync-goods-db" title="單向 goods/week/* → 庫｜廢棄標記＋部件＋upload/ 營運收據">同步 goods→DB</button></span><button type="button" id="lc-open-product-btn" class="lc-open-product" title="K00｜完整產品樹（可發佈；覆寫自動備份）">開產品</button><button type="button" id="lc-open-product-ai-btn" class="lc-open-product-ai" title="K00｜外AI：打包 WEEK 全規範→Google AI 全流程">開產品·外AI</button><span class="lc-write-ai-wrap" id="lc-write-ai-wrap" title="寫作＋製圖 AI｜正本 write_ai.config.json｜總開關＝選題＋寫稿＋分鏡"><span>寫作AI</span><span id="lc-write-ai-btns"></span><span>製圖</span><span id="lc-write-ai-plates-btns"></span><span class="hint" id="lc-write-ai-plates-hint" title="stages 現況"></span><button type="button" id="lc-write-ai-open-cfg-btn" class="tbtn t-cmd" title="開 write_ai.config.json｜檢視／手改現況">開config</button><button type="button" id="lc-write-ai-help-btn" class="tbtn t-cmd" title="寫作／製圖 CLI｜何時用／如何用">AI·CLI說明</button></span><button type="button" id="lc-g01-push-btn" class="lc-g01-push-top" title="G01a｜goods_text 推 goods/week（旁路｜非閘門）">G01 推文稿</button><button type="button" id="lc-g01-pull-btn" class="lc-g01-pull-top" title="G01b｜goods_text pull→本機 goods/week（旁路｜非閘門）">G01 拉文稿</button><span class="hint">點格＝工序 I/O｜營運收據＝goods/…/upload/｜G01＝文稿｜<a href="#lc-toolbar-bottom">G02→頁底</a>｜<a href="#lc-app-guide">應用說明</a>｜發佈＝部件非空</span></div>
+<div class="toolbar"><label class="lc-sync-yt-limit" title="可選｜填日才過濾；空＝全部已知 video_id">可選日<input type="date" id="lc-sync-yt-day" class="lc-sync-yt-day" value="" aria-label="YT 同步可選日（空＝全部）"></label><label class="lc-sync-yt-limit" title="每輪最多處理幾筆 goods 已知 video_id（0＝全）">批次<input type="number" id="lc-sync-yt-max-videos" class="lc-sync-yt-max" min="0" max="500" value="0" aria-label="同步批次上限"></label><span class="lc-sync-pair" title="YT→goods｜goods→DB 同列"><button type="button" id="lc-sync-yt-goods-btn" class="lc-sync-yt-goods" title="人手 only｜候選 id＝goods/week/upload（禁用庫列舉）｜YT 回傳→寫收據｜禁掃 Shorts｜不下片檔">同步YT長片紀錄&gt;goods/week</button><button type="button" id="lc-sync-goods-db-btn" class="lc-sync-goods-db" title="單向 goods/week/* → 庫｜廢棄標記＋部件＋upload/ 營運收據">同步 goods→DB</button></span><button type="button" id="lc-open-product-btn" class="lc-open-product" title="K00｜完整產品樹（可發佈；覆寫自動備份）">開產品</button><button type="button" id="lc-open-product-ai-btn" class="lc-open-product-ai" title="K00｜外AI：打包 WEEK 全規範→Google AI 全流程">開產品·外AI</button><span class="lc-write-ai-wrap" id="lc-write-ai-wrap" title="寫作＋製圖 AI｜正本 write_ai.config.json｜總開關＝選題＋寫稿＋分鏡"><span>寫作AI</span><span id="lc-write-ai-btns"></span><span>製圖</span><span id="lc-write-ai-plates-btns"></span><span class="hint" id="lc-write-ai-plates-hint" title="stages 現況"></span><button type="button" id="lc-write-ai-open-cfg-btn" class="tbtn t-cmd" title="開 write_ai.config.json｜檢視／手改現況">開config</button><button type="button" id="lc-write-ai-help-btn" class="tbtn t-cmd" title="寫作／製圖 CLI｜何時用／如何用">AI·CLI說明</button></span><button type="button" id="lc-g01-push-btn" class="lc-g01-push-top" title="G01a｜goods_text 推 goods/week（旁路｜非閘門）">G01 推文稿</button><button type="button" id="lc-g01-pull-btn" class="lc-g01-pull-top" title="G01b｜goods_text pull→本機 goods/week（旁路｜非閘門）">G01 拉文稿</button><span class="hint">點格＝工序 I/O｜營運收據＝goods/…/upload/｜G01＝文稿｜<a href="#lc-toolbar-bottom">G02→頁底</a>｜<a href="#lc-app-guide">應用說明</a>｜發佈＝部件非空</span></div>
 <div class="toolbar toolbar-pager" role="navigation" aria-label="產品列表分頁"><button type="button" id="lc-pager-prev" class="lc-pager-btn" title="上一頁">上一頁</button><span id="lc-pager-meta" class="lc-pager-meta">分頁</span><button type="button" id="lc-pager-next" class="lc-pager-btn" title="下一頁">下一頁</button><span class="hint">每頁 10 筆｜點表頭排序</span></div>
 <div class="toolbar">
 <span>分組：</span>
@@ -5577,7 +5591,7 @@ document.querySelectorAll('button.cmd').forEach(btn=>{
           '人手 only：禁 cron／emit／Agent 自跑；本鈕＝確認人手',
           day
             ? ('可選日過濾：' + day + '｜僅產品 ID 前綴 ' + day + '_*')
-            : '同步範圍：ALL｜庫＋goods 全部已知 video_id',
+            : '同步範圍：ALL｜goods 樹全部已知 video_id',
           'duration≤180s 略過｜批次 ' + n + '（0＝全部）',
           'goods/week 無樹→K00 clone；只寫 URI／upload 收據（不下 mp4）',
         ];
