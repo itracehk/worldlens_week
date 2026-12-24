@@ -70,6 +70,7 @@ _ALLOWED_FLASH_PY = frozenset(
         "flash_storyboard_openart.py",
         "flash_storyboard_split.py",
         "flash_shot_pieces.py",
+        "flash_story_panorama.py",
         "week_plate_layout.py",
         "cron/flash_plates_run.py",
         "cron/flash_local_plates.py",
@@ -118,10 +119,11 @@ _L01_MULTI_CLI = (
 )
 _NARR_SHELL = "ops/cron/mbp_auto_narration_once.sh"
 _NARR_SHELL_WEEK = "ops/template/WEEK/cron/flash_auto_narration_once.sh"
+_PANORAMA_SHELL_WEEK = "ops/template/WEEK/cron/flash_auto_panorama_once.sh"
 _FULL_SHELL_WEEK = "ops/template/WEEK/cron/flash_auto_full_once.sh"
 _WEEK_NARR_SHELL = "ops/cron/mbp_auto_week_narration_once.sh"
 _WRITE_AI_RUN = "ops/template/WEEK/cron/flash_write_ai_run.py"
-_O25_EXEC_VERSION = "0.24"
+_O25_EXEC_VERSION = "0.25"
 _VERTEX_PLATES = "ops/template/WEEK/cron/flash_vertex_plates.py"
 _PLATES_RUN = "ops/template/WEEK/cron/flash_plates_run.py"
 _K01_SLUG_SENTINEL = "_k01_"
@@ -252,6 +254,8 @@ def _lifecycle_refresh_scripts(cli: str) -> list[Path]:
         "flash_vertex_topic.py" in n,
         "flash_vertex_narration.py" in n,
         "flash_vertex_storyboard.py" in n,
+        "flash_vertex_panorama.py" in n,
+        "flash_story_panorama.py" in n,
         "flash_vertex_plates.py" in n,
         "flash_local_plates.py" in n,
         "flash_plates_run.py" in n,
@@ -575,6 +579,15 @@ def _is_narr_write_cli(cli: str, slug: str) -> bool:
     return n in {_norm_cli(w) for w in wants}
 
 
+def _is_panorama_once_cli(cli: str, slug: str) -> bool:
+    if not _SLUG_RE.match(slug.strip()):
+        return False
+    sid = slug.strip()
+    n = _norm_cli(cli)
+    want = f'{_OUT_ROOT_PREFIX} WEEK_RUN_SLUG={sid} FLASH_STAGE=panorama /bin/bash {_PANORAMA_SHELL_WEEK}'
+    return n == _norm_cli(want)
+
+
 def _is_write_ai_run_cli(cli: str, slug: str) -> bool:
     """write_ai 分派｜選題／寫稿（Cursor／Vertex）。"""
     if not _SLUG_RE.match(slug.strip()):
@@ -589,6 +602,7 @@ def _is_write_ai_run_cli(cli: str, slug: str) -> bool:
         "--stage topic" not in n
         and "--stage narration" not in n
         and "--stage storyboard" not in n
+        and "--stage panorama" not in n
     ):
         return False
     if not (
@@ -783,6 +797,8 @@ def _cli_allowed(cli: str, slug: str) -> bool:
     if _is_manual_ai_bundle_cli(cli, slug):
         return True
     if _SLUG_RE.match(slug) and _is_narr_write_cli(cli, slug):
+        return True
+    if _SLUG_RE.match(slug) and _is_panorama_once_cli(cli, slug):
         return True
     if _SLUG_RE.match(slug) and _is_full_once_cli(cli, slug):
         return True
@@ -1397,6 +1413,66 @@ def _out_source_status(slug: str) -> dict[str, Any]:
     }
 
 
+def _goods_run_dir(slug: str) -> Path:
+    return (OUT / "goods" / "week" / slug.strip()).resolve()
+
+
+def _panorama_google_prompt(slug: str) -> dict[str, Any]:
+    if not _SLUG_RE.match(slug):
+        return {"ok": False, "error": "bad_slug"}
+    sys.path.insert(0, str(_WEEK_PKG))
+    from flash_shot_pieces import out_rel  # noqa: WPS433
+    from story_panorama import (  # noqa: WPS433
+        build_google_panorama_export,
+        list_outsource_prompt_files,
+        write_google_panorama_export,
+    )
+
+    run = _goods_run_dir(slug)
+    if not run.is_dir():
+        return {"ok": False, "error": "no_goods", "slug": slug}
+    text, narr_rel = build_google_panorama_export(run)
+    export_p = write_google_panorama_export(run)
+    prompt_files = [
+        {"rel": out_rel(p), "name": p.name}
+        for p in list_outsource_prompt_files(run)
+        if p.is_file()
+    ]
+    return {
+        "ok": True,
+        "slug": slug,
+        "text": text,
+        "narration_rel": narr_rel,
+        "export_rel": out_rel(export_p) if export_p.is_file() else "",
+        "prompt_files": prompt_files,
+    }
+
+
+def _panorama_google_upload(slug: str, fname: str, raw: bytes) -> dict[str, Any]:
+    if not _SLUG_RE.match(slug):
+        return {"ok": False, "error": "bad_slug"}
+    if not raw or len(raw) < 64:
+        return {"ok": False, "error": "empty_upload"}
+    sys.path.insert(0, str(_WEEK_PKG))
+    from flash_shot_pieces import out_rel  # noqa: WPS433
+    from story_panorama import save_google_panorama_upload  # noqa: WPS433
+
+    run = _goods_run_dir(slug)
+    if not run.is_dir():
+        return {"ok": False, "error": "no_goods", "slug": slug}
+    try:
+        dest = save_google_panorama_upload(run, raw, filename=fname)
+    except ValueError as exc:
+        return {"ok": False, "error": str(exc)}
+    _refresh_o25_after_success(blocking=True)
+    return {
+        "ok": True,
+        "slug": slug,
+        "saved_rel": out_rel(dest),
+        "saved_name": dest.name,
+    }
+
+
 def _storyboard_batches_live(slug: str) -> dict[str, Any]:
     """即時列 batches/ 內 .md（給 O25 JS；不必重跑 flash_lifecycle_print）。"""
     if not _SLUG_RE.match(slug):
@@ -1594,6 +1670,15 @@ class _ExecHandler(BaseHTTPRequestHandler):
                 self._json(400, {"ok": False, "error": "bad_slug", "batches": []})
                 return
             self._json(200, _storyboard_batches_live(slug))
+            return
+        if self.path.rstrip("/").startswith("/v1/panorama_google_prompt"):
+            from urllib.parse import parse_qs
+
+            qs = parse_qs(urlparse(self.path).query)
+            slug = (qs.get("slug") or [""])[0].strip()
+            payload = _panorama_google_prompt(slug)
+            code = 200 if payload.get("ok") else 400
+            self._json(code, payload)
             return
         if self.path.rstrip("/") == "/v1/write_ai_config":
             sys.path.insert(0, str(_WEEK_PKG))
@@ -1845,6 +1930,29 @@ class _ExecHandler(BaseHTTPRequestHandler):
                 slug=slug,
             )
             shutil.rmtree(staging, ignore_errors=True)
+            code = 200 if payload.get("ok") else 400
+            self._json(code, payload)
+            return
+        if path == "/v1/panorama_google_upload":
+            mp = _parse_multipart(self)
+            if mp.get("error"):
+                self._json(400, {"ok": False, "error": mp["error"]})
+                return
+            fields = mp.get("fields") or {}
+            if fields.get("confirm") not in ("true", "True", "1", True):
+                self._json(400, {"ok": False, "error": "confirm_required"})
+                return
+            slug = str(fields.get("slug") or "").strip()
+            uploads = mp.get("uploads") or []
+            if not uploads:
+                self._json(400, {"ok": False, "error": "file_required"})
+                return
+            fname, raw = uploads[0]
+            payload = _attach_post_ui(
+                _panorama_google_upload(slug, fname, raw),
+                cli="",
+                slug=slug,
+            )
             code = 200 if payload.get("ok") else 400
             self._json(code, payload)
             return
