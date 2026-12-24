@@ -75,10 +75,13 @@ def _title_line_is_placeholder(title_line: str) -> bool:
         return True
     if "（待填" in t:
         return True
-    if t.startswith("新集｜國際視野匯報"):
-        return True
-    from title_layout import is_internal_placeholder_title  # noqa: WPS433
+    from title_layout import (  # noqa: WPS433
+        is_internal_placeholder_title,
+        is_k00_default_studio_title,
+    )
 
+    if is_k00_default_studio_title(t):
+        return True
     return is_internal_placeholder_title(t)
 
 
@@ -152,11 +155,10 @@ def build_ready_text_from_topic_fields(
         tag_bits.extend(
             [x.strip() for x in re.split(r"[｜|]", industry_tags) if x.strip()]
         )
-    tag_bits.extend(["匯報", "國際視野"])
     hash_line = " ".join(
         "#" + re.sub(r"\s+", "", t) for t in tag_bits[:8] if t
     )
-    tag_csv = ", ".join(dict.fromkeys(tag_bits + ["國際視野匯報"]))
+    tag_csv = ", ".join(dict.fromkeys(tag_bits))
 
     return "\n".join(
         [
@@ -173,8 +175,7 @@ def build_ready_text_from_topic_fields(
             f"01｜{tw[0][:200]}",
             f"02｜{tw[1][:200]}",
             "",
-            "系列：國際視野｜匯報長片",
-            "想追同線大亨公開日程 → 訂閱頻道",
+            "想追同線豪門公開日程 → 訂閱",
             "",
             "本集整理公開報導中的說法，非指控、非判決、非投資或法律建議。",
             "",
@@ -316,15 +317,14 @@ def build_draft_text(
             "本集帶走兩件重點：",
             takeaway,
             "",
-            "系列：國際視野｜匯報長片",
-            "想追同線大亨公開日程 → 訂閱頻道",
+            "想追同線豪門公開日程 → 訂閱",
             "",
             "非投資建議｜非判決｜只整理公開報導與公開口徑",
             "",
-            f"# #{tag_name} #匯報 #國際視野",
+            f"# #{tag_name}",
             "",
             "【標籤】",
-            f"{name}, 國際視野匯報, 國際視野",
+            f"{name}",
             "",
             DRAFT_MARKER,
             "",

@@ -50,6 +50,14 @@
       "command": ""
     },
     {
+      "id": "story_panorama",
+      "file": "prompts/故事全景腦圖prompt.md",
+      "label": "P04 故事全景腦圖",
+      "lifecycle": "講稿後｜分鏡前｜本機必備",
+      "phase": "製片",
+      "command": "P04"
+    },
+    {
       "id": "storyboard",
       "file": "prompts/分鏡prompt.md",
       "label": "分鏡 P05b",
@@ -88,6 +96,14 @@
       "lifecycle": "storyboard_compose.v1.json",
       "phase": "製片",
       "command": ""
+    },
+    {
+      "id": "m11_keywords",
+      "file": "prompts/M11程式關鍵字prompt.md",
+      "label": "M11 程式關鍵字",
+      "lifecycle": "phase1_keywords_shots",
+      "phase": "製片",
+      "command": "M11"
     },
     {
       "id": "whitelist",

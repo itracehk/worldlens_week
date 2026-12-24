@@ -23,7 +23,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-# Studio 標題第三段發布日（見 shorts-cover／title_layout）
+# 舊稿標題末段發布日（相容重發閘門；新稿禁寫）
 _TITLE_DATE_SUFFIX = re.compile(r"20\d{2}年\d{1,2}月\d{1,2}日\s*$")
 # 線上 uploads 清單掃描已廢（2026-12-01）；重發閘門＝本機 INDEX ＋庫
 _ONLINE_MAX_PAGES = 0
@@ -66,13 +66,18 @@ def parse_duration(blob: str) -> float | None:
 
 
 def _run_title(run: Path) -> str:
-    path = run / "deliver" / "yt_title_desc.txt"
-    if not path.is_file():
-        return ""
-    lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
-    for i, line in enumerate(lines):
-        if "標題" in line and i + 1 < len(lines):
-            return lines[i + 1].strip()
+    deliver = run / "deliver"
+    for name in ("week_yt_title_desc.txt", "yt_title_desc.txt"):
+        path = deliver / name
+        if not path.is_file():
+            continue
+        lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
+        for i, line in enumerate(lines):
+            if line.strip() == "【標題】" and i + 1 < len(lines):
+                return lines[i + 1].strip()
+        for i, line in enumerate(lines):
+            if "標題" in line and i + 1 < len(lines):
+                return lines[i + 1].strip()
     return ""
 
 
@@ -267,6 +272,18 @@ def preflight(
             "檢查失敗［內容為空］（產線唯一硬閘｜M02）：" + "；".join(empty)
         )
     checks.append("內容：非空")
+
+    title_line = _run_title(run)
+    if title_line:
+        from title_layout import studio_title_weak_reason  # noqa: WPS433
+
+        weak = studio_title_weak_reason(title_line)
+        if weak:
+            raise SystemExit(
+                "檢查失敗［標題信息不足｜匯報］："
+                f"{weak}｜標題應信息密（誰+本階收束）｜見 發佈prompt"
+            )
+        checks.append(f"標題：信息 OK（{len(title_line)} 字）")
 
     # 0) 頭像可選（硬閘已廢）
     ports = require_portrait(run, context=f"preflight {run}")

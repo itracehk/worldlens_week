@@ -100,6 +100,8 @@ from flash_product_id import (  # noqa: E402
     cli_week_keywords_render,
     cli_week_video_remake,
     cli_week_shot_audio,
+    cli_story_panorama,
+    cli_p04_panorama_ai,
     cli_portrait_intake,
     cli_produce_pass,
     cli_w01,
@@ -819,6 +821,88 @@ def _build_produce_kit(
     if compose_p.is_file() and OUT in compose_p.parents:
         compose_rel = _out_rel(compose_p)
 
+    has_story_panorama = False
+    has_fancy_panorama = False
+    has_fancy_panorama_pending = False
+    story_panorama_logic_weight = "simple"
+    sp_json_rel = ""
+    sp_svg_rel = ""
+    sp_svg_html_rel = ""
+    sp_fancy_rel = ""
+    sp_prompt_rel = ""
+    sp_draw_prompt_rel = ""
+    sp_google_jpg_rel = ""
+    outsource_media_dir_rel = f"goods/week/{slug}/deliver/outsource_media"
+    outsource_media_files: list[dict[str, str]] = []
+    outsource_media_prompt_files: list[dict[str, str]] = []
+    outsource_media_primary_prompt_rel = ""
+    try:
+        from story_panorama import (  # noqa: WPS433
+            draw_prompt_path,
+            fancy_png_path,
+            fancy_prompt_path,
+            has_fancy_panorama as _has_fancy_pano,
+            has_fancy_png as _has_fancy_png,
+            has_local_panorama,
+            json_path as sp_json_path,
+            load_doc as sp_load_doc,
+            svg_html_path,
+            svg_path as sp_svg_path,
+        )
+
+        has_story_panorama = has_local_panorama(run)
+        has_fancy_panorama = _has_fancy_pano(run)
+        has_fancy_panorama_pending = _has_fancy_png(run) and not has_fancy_panorama
+        sp_doc = sp_load_doc(run) if has_story_panorama else None
+        if sp_doc:
+            story_panorama_logic_weight = str(sp_doc.get("logic_weight") or "simple")
+        sp_j = sp_json_path(run)
+        sp_s = sp_svg_path(run)
+        sp_sh = svg_html_path(run)
+        if has_story_panorama and sp_j.is_file():
+            sp_json_rel = _out_rel(sp_j)
+        if sp_s.is_file():
+            sp_svg_rel = _out_rel(sp_s)
+        sp_svg_html_rel = _out_rel(sp_sh) if sp_sh.is_file() else ""
+        fp = fancy_png_path(run)
+        if has_fancy_panorama and fp.is_file():
+            sp_fancy_rel = _out_rel(fp)
+        pp = fancy_prompt_path(run)
+        if pp.is_file():
+            sp_prompt_rel = _out_rel(pp)
+        dp = draw_prompt_path(run)
+        sp_draw_prompt_rel = _out_rel(dp) if dp.is_file() else ""
+        from story_panorama import (  # noqa: WPS433
+            list_outsource_panorama_media,
+            list_outsource_prompt_files,
+            outsource_media_dir,
+            resolve_google_panorama_image,
+            resolve_google_prompt_file,
+        )
+
+        om = outsource_media_dir(run)
+        if om.is_dir():
+            outsource_media_dir_rel = _out_rel(om)
+        for pp in list_outsource_prompt_files(run):
+            rel = _out_rel(pp)
+            outsource_media_prompt_files.append(
+                {"rel": rel, "href": _href(rel), "name": pp.name},
+            )
+        prim_p = resolve_google_prompt_file(run)
+        if prim_p:
+            outsource_media_primary_prompt_rel = _out_rel(prim_p)
+        for mp in list_outsource_panorama_media(run):
+            rel = _out_rel(mp)
+            outsource_media_files.append(
+                {"rel": rel, "href": _href(rel), "name": mp.name},
+            )
+        gj = resolve_google_panorama_image(run)
+        if gj:
+            sp_google_jpg_rel = _out_rel(gj)
+    except Exception:  # noqa: BLE001
+        has_fancy_panorama_pending = False
+        pass
+
     memo_path, memo_body = _memo_script_preview(run)
     memo_p = run / "deliver" / "storyboard_memo_v14.md"
     has_memo_script = memo_p.is_file() and memo_p.stat().st_size >= 80
@@ -866,6 +950,32 @@ def _build_produce_kit(
         "video_shots": _collect_video_shots(run, href_fn=_href),
         "audio_shots": _collect_audio_shots(run, href_fn=_href),
         "has_storyboard_compose": compose_p.is_file(),
+        "has_story_panorama": has_story_panorama,
+        "has_fancy_panorama": has_fancy_panorama,
+        "has_fancy_panorama_pending": has_fancy_panorama_pending,
+        "story_panorama_logic_weight": story_panorama_logic_weight,
+        "story_panorama_json_relpath": sp_json_rel,
+        "story_panorama_svg_relpath": sp_svg_rel,
+        "story_panorama_svg_href": _href(sp_svg_rel),
+        "story_panorama_svg_html_relpath": sp_svg_html_rel,
+        "story_panorama_svg_view_href": _href(sp_svg_html_rel or sp_svg_rel),
+        "story_panorama_draw_prompt_relpath": sp_draw_prompt_rel,
+        "story_panorama_fancy_relpath": sp_fancy_rel,
+        "story_panorama_fancy_href": _href(sp_fancy_rel),
+        "story_panorama_google_jpg_relpath": sp_google_jpg_rel,
+        "story_panorama_google_jpg_href": _href(sp_google_jpg_rel),
+        "outsource_media_dir_rel": outsource_media_dir_rel,
+        "outsource_media_files": outsource_media_files,
+        "outsource_media_prompt_files": outsource_media_prompt_files,
+        "outsource_media_primary_prompt_rel": outsource_media_primary_prompt_rel,
+        "story_panorama_google_prompt_doc": "ops/template/WEEK/prompts/故事全景Google講稿問法.md",
+        "story_panorama_prompt_relpath": sp_prompt_rel,
+        "cli_p04_panorama_ai": cli_p04_panorama_ai(slug),
+        "cli_panorama_bootstrap": cli_story_panorama(slug, "--bootstrap"),
+        "cli_panorama_render_svg": cli_story_panorama(slug, "--render-svg"),
+        "cli_panorama_fancy_prompt": cli_story_panorama(slug, "--export-fancy-prompt"),
+        "cli_panorama_draw_prompt": cli_story_panorama(slug, "--export-draw-prompt"),
+        "cli_panorama_google_export": cli_story_panorama(slug, "--export-google-prompt"),
         "compose_shot_ids": _compose_shot_ids(run),
         "piece_shot_ids": _piece_shot_ids(run),
         "ui_shot_ids": _ui_shot_ids(run),
@@ -906,10 +1016,9 @@ def _build_produce_kit(
         "narration_preview_path": narr_preview_path,
         "narration_hormone_rel": narr_hormone_rel,
         "pipeline_chain_note": (
-            "講稿→memo chunk→shot_N.mp3→shot_N.mp4（鏡內已含口播＋字幕）｜"
-            "YT成片＝串接各鏡 mp4｜ep_auto＝可選試聽整軌｜快訊＝單鏡同鏈｜"
-            "Plan B＝手替 topic／講稿／memo／layout／mp3／keywords_shot 後仍可①M01＋③M11；"
-            "亦可 CapCut 手剪蓋回 yt_upload.mp4 再發佈"
+            "能進 workshop＝P05＋L36 件齊（memo／compose／旁白／plate）｜"
+            "正鏈：①M01 → ②M11 程式關鍵字（mp3＋compose）→ 併 keywords｜"
+            "成片＝CapCut｜底軌＝M11 有聲 keywords_shot（或 M10 movie）｜滿幅可疊 Google 全景｜禁 plate_layout"
         ),
         "chat_memo_script": chat_cmd("影片造劇本", slug),
         "chat_custom": chat_cmd("影片備自製資源", slug),
@@ -2203,8 +2312,15 @@ def _read_yt_studio_meta(
     except Exception:
         ok = bool(desc or title)
     exp = (expected_title or "").strip()
-    if exp and title.startswith("新集｜國際視野匯報") and not ok:
-        title = exp
+    if exp and not ok:
+        try:
+            from title_layout import is_k00_default_studio_title  # noqa: WPS433
+
+            if is_k00_default_studio_title(title):
+                title = exp
+        except Exception:
+            if title.startswith("新集｜"):
+                title = exp
     return title, desc, ok
 
 
@@ -3614,6 +3730,7 @@ def _produce_shots_flow_html(kit: dict[str, Any], *, wip_locked: bool = False) -
                     "①口播｜M01",
                     f"鏡 {nn}｜代號 M01｜TTS→audio.mp3｜Plan B 可手丟 mp3",
                     disabled=wip_locked,
+                    wip_lock=wip_locked,
                     shot_id=sid,
                 ),
             ]
@@ -3628,10 +3745,14 @@ def _produce_shots_flow_html(kit: dict[str, Any], *, wip_locked: bool = False) -
             or oa_prev
             or ""
         ).strip()
-        if not oa_prev or oa_prev in ("（尚無 openart 句）", "（尚無）"):
+        if not oa_prev or oa_prev in (
+            "（尚無 openart 句）",
+            "（尚無）",
+            "（尚無 plate_layout｜按 L38 製圖）",
+        ):
             oa_prev = _memo_plate_preview(
                 str(kit.get("slug") or ""), sid
-            ) or "（尚無 layout｜按 L38 製圖）"
+            ) or "（視覺說明見 memo｜M11 用此｜L38 可跳）"
         oa_outcome = (
             '<p class="lc-exec-hint lc-openart-outcome">'
             "<strong>會發生：</strong>L38（stages.plates）本機 $0：memo→plate_layout→透明 PNG（Pillow）｜"
@@ -3647,6 +3768,7 @@ def _produce_shots_flow_html(kit: dict[str, Any], *, wip_locked: bool = False) -
                     "L38 製圖",
                     f"鏡 {nn}｜代號 L38｜Vertex／OpenArt→plate.png",
                     disabled=wip_locked,
+                    wip_lock=wip_locked,
                     shot_id=sid,
                 ),
                 _prod_tbtn(
@@ -3659,26 +3781,42 @@ def _produce_shots_flow_html(kit: dict[str, Any], *, wip_locked: bool = False) -
                 ),
             ]
         )
-        need_layout_for_kw = not bool(sh.get("has_plate_layout"))
-        kw_dis = wip_locked or need_mp3_for_video or need_layout_for_kw
-        kw_tip = (
-            f"鏡 {nn}｜先有 plate_layout.v1.json"
-            if need_layout_for_kw
+        need_plate_for_video = not bool(sh.get("has_frame"))
+        video_dis = wip_locked or need_mp3_for_video or need_plate_for_video
+        video_tip = (
+            f"鏡 {nn}｜先有 plate.png"
+            if need_plate_for_video
             else (
                 f"鏡 {nn}｜先有 audio.mp3"
                 if need_mp3_for_video
-                else f"鏡 {nn}｜layout→keywords_shot（不需 plate.png）"
+                else f"鏡 {nn}｜plate＋口播→movie.mp4（CapCut 底軌）"
             )
+        )
+        kw_dis = wip_locked or need_mp3_for_video
+        kw_tip = (
+            f"鏡 {nn}｜先有 audio.mp3"
+            if need_mp3_for_video
+            else f"鏡 {nn}｜audio.mp3＋compose.json→keywords"
+        )
+        video_btns = _prod_tbtn(
+            "video-shot",
+            "t-cmd",
+            "③錄像｜M10",
+            f"{video_tip}｜代號 M10｜$0 ffmpeg",
+            disabled=video_dis,
+            wip_lock=wip_locked,
+            shot_id=sid,
         )
         keywords_btns = _prod_tbtn(
             "keywords-shot",
             "t-cmd",
-            "③關鍵字｜M11",
+            "關鍵字｜M11",
             f"{kw_tip}｜代號 M11｜$0 ffmpeg",
             disabled=kw_dis,
+            wip_lock=wip_locked,
             shot_id=sid,
         )
-        movie_btns = keywords_btns
+        movie_btns = video_btns + keywords_btns
         compose_rel = str(sh.get("compose_piece_rel") or "").strip()
         if not compose_rel and goods:
             compose_rel = f"{goods}/deliver/shot_pieces/shot_{nn}/compose.json"
@@ -3775,11 +3913,12 @@ def _prod_tbtn(
     title: str,
     *,
     disabled: bool = False,
+    wip_lock: bool = False,
     narr_act: str = "",
     shot_id: int | None = None,
 ) -> str:
     tip = title
-    if disabled:
+    if disabled and wip_lock:
         tip = f"已 public 上片｜禁覆寫｜{title}"
     dis = " disabled" if disabled else ""
     aria = ' aria-disabled="true"' if disabled else ""
@@ -3815,6 +3954,19 @@ def _produce_buttons_html(
             has_compose or piece_ids or ui_ids or flow_n
         )
         bits: list[str] = [
+            _prod_grp("⓪故事全景｜P04（Google）"),
+            _prod_tbtn(
+                "panorama-google-export",
+                "t-manual-ai",
+                "導出 Google 問法",
+                "僅問法｜講稿另附 narration",
+            ),
+            _prod_tbtn(
+                "panorama-google-upload",
+                "t-cmd",
+                "上傳結果圖",
+                "→ deliver/outsource_media/（本輪一圖）",
+            ),
             _prod_grp("①劇本・分鏡"),
             _prod_tbtn(
                 "",
@@ -3829,6 +3981,7 @@ def _produce_buttons_html(
                 "L36 拆鏡",
                 "L36｜flash_shot_pieces --export→shot_NN/memo＋compose",
                 disabled=wip_locked,
+                wip_lock=wip_locked,
             ),
             _prod_tbtn(
                 "",
@@ -3843,6 +3996,7 @@ def _produce_buttons_html(
                 "L38 製全鏡插圖",
                 "flash_plates_run｜stages.plates＝vertex／openart（先 P05／L36）",
                 disabled=wip_locked,
+                wip_lock=wip_locked,
             ),
             _prod_tbtn(
                 "portrait-storyboard-frames",
@@ -3860,51 +4014,41 @@ def _produce_buttons_html(
         if use_shot_lane:
             bits.extend(
                 [
-                    _prod_grp("②逐鏡｜講稿→鏡旁白→mp3→mp4"),
+                    _prod_grp("②逐鏡｜旁白・口播・關鍵字"),
                     (
                         '<span class="prod-chain-hint" title="'
                         + html.escape(
-                            kit.get("pipeline_chain_note")
-                            or "快訊未來＝單鏡同鏈",
+                            kit.get("pipeline_chain_note") or "",
                             quote=True,
                         )
-                        + '">正鏈：mp3→keywords_shot（M11）｜Plan B＝手替 mp3／mp4 或 CapCut 蓋 yt_upload</span>'
-                    ),
-                    (
-                        '<span class="prod-chain-hint prod-chain-sub" title="'
-                        + html.escape(
-                            "列鏡＝shot_pieces 優先（非整檔 compose 鎖死）；"
-                            "錄像只吃本鏡 shot_NN.mp3；併片只吃各鏡 shot_NN.mp4（concat），"
-                            "不重掛 ep_auto、不重燒全軌字幕｜"
-                            "Plan B：手丟 plate／mp3／mp4 或 CapCut 蓋 yt_upload 後再發佈｜"
-                            "不依賴寫作 AI（H00）",
-                            quote=True,
-                        )
-                        + '">YT＝串接 shot mp4｜手替／手丟自由｜CapCut 可蓋 yt_upload</span>'
+                        + '">進 workshop＝件齊｜①M01｜②M11 程式關鍵字｜CapCut 手剪｜M10 底軌選配</span>'
                     ),
                     _produce_shots_flow_html(kit, wip_locked=wip_locked),
-                    _prod_grp("③批次捷徑｜TTS／ffmpeg（Plan B 可用）"),
+                    _prod_grp("③正鏈｜全鏡批次"),
                     _prod_tbtn(
                         "audio-all",
                         "t-audio",
-                        "錄·全鏡口播",
-                        "①M01 --render-shots｜TTS｜手丟 mp3 可跳過",
+                        "①錄·全鏡口播",
+                        "M01 --render-shots｜逐鏡 narration→audio.mp3",
                         disabled=wip_locked,
+                        wip_lock=wip_locked,
                     ),
                     _prod_tbtn(
                         "keywords-all",
                         "t-cmd",
-                        "渲·全鏡關鍵字",
-                        "M11 --all-shots｜→ deliver/phase1_keywords_shots/keywords_shot_NN",
+                        "②渲·全鏡關鍵字",
+                        "M11 --all-shots｜每鏡 mp3＋compose.json",
                         disabled=wip_locked,
+                        wip_lock=wip_locked,
                     ),
-                    _prod_grp("④併軌・審片・手剪"),
+                    _prod_grp("④併軌・試聽"),
                     _prod_tbtn(
                         "audio-merge",
                         "t-cmd",
                         "併成口播軌",
                         "可選｜shot mp3→ep_auto｜試聽用｜YT 不靠此",
                         disabled=wip_locked,
+                        wip_lock=wip_locked,
                     ),
                     _prod_tbtn(
                         "capcut-merge",
@@ -3912,6 +4056,16 @@ def _produce_buttons_html(
                         "併keywords_full_shots",
                         "deliver/phase1_keywords_shots/keywords_shot_* → keywords_full_shots.mp4（相容 output_phase1）",
                         disabled=wip_locked,
+                        wip_lock=wip_locked,
+                    ),
+                    _prod_grp("選配｜CapCut／底軌／L38"),
+                    _prod_tbtn(
+                        "capcut-all",
+                        "t-cmd",
+                        "渲·全鏡底軌",
+                        "M10 --render-shots｜plate＋口播→movie.mp4",
+                        disabled=wip_locked,
+                        wip_lock=wip_locked,
                     ),
                     _prod_tbtn(
                         "audio-listen",
@@ -3943,6 +4097,7 @@ def _produce_buttons_html(
                         "整集TTS口播",
                         "無 compose：run_episode --audio-only",
                         disabled=wip_locked,
+                        wip_lock=wip_locked,
                     ),
                     _prod_tbtn(
                         "produce-chain",
@@ -3950,6 +4105,7 @@ def _produce_buttons_html(
                         "整集一鍵出片",
                         "M00｜口播→影片一次（匯報｜無頭像鏈）",
                         disabled=wip_locked,
+                        wip_lock=wip_locked,
                     ),
                     _prod_tbtn(
                         "audio-listen",
@@ -3994,6 +4150,7 @@ def _produce_buttons_html(
                     "上傳YouTube",
                     "M02｜或交發佈 cron",
                     disabled=wip_locked,
+                    wip_lock=wip_locked,
                 ),
                 _prod_tbtn(
                     "force-publish",
@@ -4148,9 +4305,148 @@ def _workshop_head_title(kit: dict[str, Any]) -> str:
     yt = str(kit.get("yt_studio_title") or "").strip()
     if disp:
         return disp
-    if yt and not yt.startswith("新集｜國際視野匯報"):
-        return yt
+    if yt:
+        try:
+            from title_layout import is_k00_default_studio_title  # noqa: WPS433
+
+            if not is_k00_default_studio_title(yt):
+                return yt
+        except Exception:
+            if not yt.startswith("新集｜"):
+                return yt
     return yt or "—"
+
+
+def _workshop_chain_banner(kit: dict[str, Any]) -> str:
+    """進 workshop＝件齊；明示只剩 M01／M11／併。"""
+    n = len(kit.get("piece_shot_ids") or [])
+    if n < 1:
+        return (
+            '<p class="prod-chain-hint prod-workshop-miss" role="status">'
+            "件包未齊｜先 <strong>P05 分鏡</strong>＋<strong>L36 拆鏡</strong> 再進 workshop。</p>"
+        )
+    has_mp3 = bool(kit.get("has_tts"))
+    step = "①M01 全鏡口播" if not has_mp3 else "M11 關鍵字 → 併軌"
+    return (
+        '<p class="prod-chain-hint prod-workshop-ready" role="status">'
+        f"<strong>{n} 鏡件齊</strong>｜正鏈：<strong>P04 Google 全景圖</strong> → "
+        "<strong>①M01</strong> → <strong>②M11</strong> → <strong>CapCut</strong>｜"
+        f"下一步：<strong>{html.escape(step)}</strong>｜"
+        "試聽＝下方播放器或【試聽】｜M10 底軌可跳</p>"
+    )
+
+
+def _workshop_ep_listen_html(kit: dict[str, Any]) -> str:
+    """workshop 內嵌整軌試聽（ep_auto）；須 reports-http，禁 file:// fetch。"""
+    slug = str(kit.get("slug") or "").strip()
+    if not kit.get("has_tts"):
+        return (
+            '<div class="lc-ws-ep-listen lc-ws-ep-miss" data-ep-auto="0">'
+            '<p class="lc-ws-ep-h"><span class="lab">整軌試聽</span>'
+            '<span class="muted">（尚無 ep_auto｜④【併成口播軌】後此處可播）</span></p>'
+            "</div>"
+        )
+    href = str(kit.get("tts_href") or "").strip()
+    rel = str(kit.get("tts_relpath") or "").strip()
+    if not rel and slug:
+        rel = f"goods/week/{slug}/audio/ep_auto_1p2x.mp3"
+    if not href and rel:
+        p = rel.replace("\\", "/").lstrip("/")
+        href = "/" + p if p.startswith(("goods/", "ops/assets/")) else f"../{p}"
+    if not href:
+        return ""
+    return (
+        '<div class="lc-ws-ep-listen" data-ep-auto="1">'
+        '<p class="lc-ws-ep-h"><span class="lab">整軌試聽</span>'
+        f'<code class="lc-ws-ep-path">{html.escape(rel)}</code></p>'
+        f'<audio class="lc-ws-ep-audio prod-shot-audio" controls preload="metadata" '
+        f'src="{html.escape(href, quote=True)}"></audio>'
+        "</div>"
+    )
+
+
+def _pano_zoom_figure(
+    href: str, rel: str, alt: str, img_class: str, *, tab_href: str = ""
+) -> str:
+    if not href:
+        return ""
+    h = html.escape(href, quote=True)
+    tab = html.escape((tab_href or href), quote=True)
+    return (
+        '<div class="lc-pano-zoom-wrap">'
+        '<p class="lc-pano-zoom-hint muted">點圖放大｜'
+        f'<a href="{tab}" target="_blank" rel="noopener">新分頁原圖</a></p>'
+        f'<a class="lc-pano-zoom-link" href="{h}" data-pano-zoom="1">'
+        f'<img class="{html.escape(img_class)} lc-pano-zoom-img" src="{h}" '
+        f'alt="{html.escape(alt)}" loading="lazy"/></a>'
+        f'<button type="button" class="tbtn t-view lc-pano-fs-btn" data-pano-href="{h}">'
+        "全螢幕</button></div>"
+    )
+
+
+def _workshop_panorama_html(kit: dict[str, Any]) -> str:
+    """P04｜Google 問法／上傳｜outsource_media 檔案列表（禁單圖大預覽）。"""
+    slug = html.escape(str(kit.get("slug") or "").strip())
+    om_dir = str(kit.get("outsource_media_dir_rel") or "").strip()
+    if not om_dir and slug:
+        om_dir = f"goods/week/{slug}/deliver/outsource_media"
+    files = kit.get("outsource_media_files") or []
+    prompts = kit.get("outsource_media_prompt_files") or []
+    cap_hint = "上軌透明PNG→疊底軌M11（透出動態字）｜deliver/outsource_media"
+    parts = [
+        f'<div class="lc-ws-panorama" data-panorama="1" data-slug="{slug}">',
+        '<p class="lc-ws-ep-h"><span class="lab">P04 故事全景（Google）</span>',
+        f'<span class="muted">｜{html.escape(cap_hint)}</span></p>',
+        '<p class="lc-ws-pano-actions">'
+        '<button type="button" class="tbtn t-manual-ai" data-prod-act="panorama-google-export">'
+        "導出 Google 問法</button> "
+        '<button type="button" class="tbtn t-cmd" data-prod-act="panorama-google-upload">'
+        "上傳結果圖</button>"
+        '<input type="file" class="lc-pano-google-file hidden" '
+        'accept="image/jpeg,image/png,image/webp,.pdf,application/pdf" />'
+        "</p>",
+        '<p class="muted">workshop 不預覽單圖｜問法／圖檔名皆自訂 → 下方列表或 Finder 開檔</p>',
+    ]
+    if om_dir:
+        parts.append(
+            '<p class="lc-ws-ep-path">目錄：'
+            f'<a class="lc-io-link" href="#" data-rel="{html.escape(om_dir)}">'
+            f"{html.escape(om_dir)}</a></p>"
+        )
+
+    def _outsource_list(rows: list[Any], empty_note: str) -> None:
+        if not rows:
+            parts.append(f'<p class="muted">{html.escape(empty_note)}</p>')
+            return
+        parts.append('<ul class="lc-ws-outsource-media-list">')
+        for row in rows:
+            if not isinstance(row, dict):
+                continue
+            rel = str(row.get("rel") or "").strip()
+            name = html.escape(str(row.get("name") or rel.split("/")[-1] or "檔"))
+            if not rel:
+                continue
+            parts.append(
+                '<li><a class="lc-io-link" href="#" data-rel="'
+                + html.escape(rel)
+                + '">'
+                + name
+                + "</a></li>"
+            )
+        parts.append("</ul>")
+
+    parts.append('<p class="lab muted">問法（.txt／.md）</p>')
+    _outsource_list(
+        prompts,
+        "（尚無問法檔｜導出或手放 deliver/outsource_media/）",
+    )
+    parts.append('<p class="lab muted">圖／PDF</p>')
+    _outsource_list(
+        files,
+        "（尚無圖｜每輪一圖 → 手放 deliver/outsource_media/）",
+    )
+    parts.append("</div>")
+    return "".join(parts)
 
 
 def _produce_workshop_meta_html(kit: dict[str, Any]) -> str:
@@ -4207,6 +4503,9 @@ def _produce_workshop_inner_html(
         f'title="回 week Maker">← week Maker</a>'
         f"</div>"
         f"{meta_html}"
+        f"{_workshop_chain_banner(kit)}"
+        f"{_workshop_panorama_html(kit)}"
+        f"{_workshop_ep_listen_html(kit)}"
         f'<div class="prod-ctl" data-slug="{slug_attr}" '
         f'data-step-key="{html.escape(step_key)}"{wip_attr}{remake_attr}>'
         f'<div class="prod-btns prod-stack prod-flow">{btns_html}</div>'
@@ -4517,6 +4816,10 @@ _TOPIC_MODAL_HTML = """
     <a href="#lc-o25-sidecar">本機服務</a></p>
   </div>
 </div>
+<div id="lc-pano-lightbox" class="lc-pano-lightbox hidden" role="dialog" aria-label="全景放大">
+  <button type="button" class="lc-pano-lightbox-close" id="lc-pano-lightbox-close" title="關閉">×</button>
+  <img class="lc-pano-lightbox-img" id="lc-pano-lightbox-img" src="" alt=""/>
+</div>
 <div id="lc-confirm" class="lc-confirm hidden" role="alertdialog" aria-labelledby="lc-confirm-title">
   <div class="lc-panel-backdrop" id="lc-confirm-backdrop"></div>
   <div class="lc-confirm-card">
@@ -4582,11 +4885,11 @@ _TOPIC_UI_JS = r"""
     'portrait-public', 'audio-make', 'audio-all', 'audio-pick', 'audio-merge',
     'audio-shot', 'openart-shot', 'plates-shot', 'plates-all',
     'produce-chain',
-    'capcut-merge', 'keywords-all', 'keywords-shot', 'manual-publish',
+    'capcut-merge', 'capcut-all', 'keywords-all', 'keywords-shot', 'video-shot', 'manual-publish',
   ]);
   const REMAKE_UNLOCK_ACTS = new Set([
-    'audio-shot', 'keywords-shot',
-    'audio-all', 'keywords-all',
+    'audio-shot', 'keywords-shot', 'video-shot',
+    'audio-all', 'keywords-all', 'capcut-all',
     'capcut-merge', 'audio-merge',
   ]);
   function kitRemakeMode(slug, wrap) {
@@ -5329,6 +5632,42 @@ _TOPIC_UI_JS = r"""
       okLabel: '執行導入',
       onOk: () => doWeekFullImport(slug, file, btn),
     });
+  }
+  async function doPanoramaGoogleUpload(slug, file, btn) {
+    const cfg = getO25Exec();
+    const ping = await pingO25Exec();
+    if (!ping) {
+      if (btn) btn.textContent = '須先開 o25-exec';
+      return;
+    }
+    if (btn) { btn.disabled = true; btn.textContent = '上傳中…'; }
+    openExecLivePanel(null, slug, 'POST /v1/panorama_google_upload', '…', {
+      title: 'Google 全景圖｜' + slug,
+      cancelable: false,
+    });
+    const fd = new FormData();
+    fd.append('slug', slug);
+    fd.append('confirm', 'true');
+    fd.append('file', file, file.name);
+    try {
+      const r = await fetch(cfg.base + '/v1/panorama_google_upload', { method: 'POST', body: fd });
+      const data = await r.json().catch(() => ({}));
+      openO25ResponsePanel(
+        'Google 全景圖｜' + slug,
+        'POST /v1/panorama_google_upload',
+        Object.assign({ ok: r.ok && data.ok }, data),
+      );
+      if (data.ok && typeof window.__lcApplyPostData === 'function') {
+        window.__lcApplyPostData(data);
+      }
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = data.ok ? '上傳完成' : '上傳失敗';
+      }
+    } catch (e) {
+      if (btn) { btn.disabled = false; btn.textContent = '連線失敗'; }
+      openO25ResponsePanel('Google 全景圖｜' + slug, '', { ok: false, error: String(e) });
+    }
   }
   async function openImportPanel(slug, kit) {
     const k = kit || prodKits[slug] || { slug: slug || '' };
@@ -6120,6 +6459,19 @@ _TOPIC_UI_JS = r"""
         kit.video_view_href = m.href;
         kit.can_view_video = true;
       }
+      if (
+        data.ok && data.cli && slug && kit
+        && data.cli.indexOf('week_shot_audio_worker') >= 0
+        && data.cli.indexOf('--merge-shots') >= 0
+      ) {
+        const t = defaultTtsForSlug(slug);
+        kit.tts_relpath = t.relpath;
+        kit.tts_href = t.href;
+        kit.has_tts = true;
+        patchWorkshopEpAutoListen(slug);
+        tail += '\n整軌試聽 OK｜workshop 頂部播放器已更新（不必等重刷）。';
+        if (livePre) livePre.textContent = (outText || 'OK') + tail;
+      }
       return;
     }
     if (data.cli) {
@@ -6152,6 +6504,18 @@ _TOPIC_UI_JS = r"""
         kit.has_keywords_full = true;
         kit.can_view_video = true;
         tail += '\n併片 OK｜「試看」→ M11 併片長片（不必等重刷）。';
+      }
+      if (
+        data.ok && data.cli && slug && kit
+        && data.cli.indexOf('week_shot_audio_worker') >= 0
+        && data.cli.indexOf('--merge-shots') >= 0
+      ) {
+        const t = defaultTtsForSlug(slug);
+        kit.tts_relpath = t.relpath;
+        kit.tts_href = t.href;
+        kit.has_tts = true;
+        patchWorkshopEpAutoListen(slug);
+        tail += '\n整軌試聽 OK｜workshop 頂部播放器已更新（不必等重刷）。';
       }
       if (data.ok && data.cli && data.cli.indexOf('run_episode.sh') >= 0 && slug && kit
           && data.cli.indexOf('--audio-only') < 0 && data.cli.indexOf('--video-only') < 0
@@ -6875,13 +7239,13 @@ _TOPIC_UI_JS = r"""
       const kwOut = fs.keywords_video_relpath
         || ('goods/week/' + slug + '/deliver/phase1_keywords_shots/keywords_shot_' + nn + '.mp4');
       out.push('【輸入｜跑前須有' + freeHint + '】');
-      out.push('· ' + (piece + '/plate_layout.v1.json'));
-      out.push('· ' + (fs.audio_relpath || (piece + '/audio.mp3')));
+      out.push('· ' + (piece + '/audio.mp3'));
+      out.push('· ' + (piece + '/compose.json（鏡名→keywords；可手補 keywords[]）'));
       out.push('【輸出｜跑完應有】');
       out.push('· ' + kwOut);
       out.push('【現況】' + (fs.has_keywords_mp4
         ? '已有 keywords_shot（再跑＝覆寫前 archive）'
-        : ((fs.has_plate_layout && fs.has_mp3) ? '可渲' : '缺 layout 或 mp3')));
+        : (fs.has_mp3 ? '可渲（compose 鏡名）' : '缺 mp3｜先①口播')));
       out.push('全鏡審過 →【併keywords_full_shots】');
       return out;
     }
@@ -7096,9 +7460,50 @@ _TOPIC_UI_JS = r"""
     return { relpath: rel, href: outRelMediaHref(rel) };
   }
   function resolveTtsMedia(kit, slug) {
-    const rel = (kit && kit.tts_relpath) || (slug ? defaultTtsForSlug(slug).relpath : '');
-    const href = resolveMediaHref(kit, 'tts_relpath', 'tts_href') || outRelMediaHref(rel);
-    return { relpath: rel, href: href };
+    const def = slug ? defaultTtsForSlug(slug) : { relpath: '', href: '' };
+    const rel = (kit && kit.tts_relpath) || def.relpath;
+    const has = !!(kit && kit.has_tts);
+    let href = '';
+    if (has) {
+      href = resolveMediaHref(kit, 'tts_relpath', 'tts_href') || outRelMediaHref(rel);
+    }
+    return { relpath: rel, href: href, has: has };
+  }
+  function patchWorkshopEpAutoListen(slug) {
+    if (!slug) return;
+    const rel = 'goods/week/' + slug + '/audio/ep_auto_1p2x.mp3';
+    const href = outRelMediaHref(rel);
+    const roots = [];
+    const mount = document.getElementById('lc-workshop-page-mount');
+    if (mount) roots.push(mount);
+    document.querySelectorAll('.lc-prod-workshop[data-workshop-slug="' + slug + '"]').forEach(function (ws) {
+      roots.push(ws);
+    });
+    roots.forEach(function (root) {
+      const ws = root.classList && root.classList.contains('lc-prod-workshop')
+        ? root
+        : root.querySelector('.lc-prod-workshop');
+      if (!ws) return;
+      let box = ws.querySelector('.lc-ws-ep-listen');
+      if (!box) {
+        const chain = ws.querySelector('.prod-chain-hint');
+        box = document.createElement('div');
+        box.className = 'lc-ws-ep-listen';
+        box.setAttribute('data-ep-auto', '1');
+        if (chain && chain.parentNode) {
+          chain.parentNode.insertBefore(box, chain.nextSibling);
+        } else {
+          ws.appendChild(box);
+        }
+      }
+      box.classList.remove('lc-ws-ep-miss');
+      box.setAttribute('data-ep-auto', '1');
+      box.innerHTML =
+        '<p class="lc-ws-ep-h"><span class="lab">整軌試聽</span>'
+        + '<code class="lc-ws-ep-path">' + esc(rel) + '</code></p>'
+        + '<audio class="lc-ws-ep-audio prod-shot-audio" controls preload="metadata" src="'
+        + esc(href) + '"></audio>';
+    });
   }
   function defaultMp4ForSlug(slug) {
     if (!slug) return { relpath: '', href: '' };
@@ -7508,6 +7913,64 @@ _TOPIC_UI_JS = r"""
     html += '</div>';
     return html;
   }
+  function openPanoLightbox(href) {
+    if (!href) return;
+    const lb = document.getElementById('lc-pano-lightbox');
+    const img = document.getElementById('lc-pano-lightbox-img');
+    if (!lb || !img) {
+      window.open(href, '_blank', 'noopener');
+      return;
+    }
+    img.src = href;
+    lb.classList.remove('hidden');
+  }
+  function panoZoomHtml(href, alt, extraClass) {
+    if (!href) return '';
+    return '<div class="lc-pano-zoom-wrap"><p class="lc-pano-zoom-hint muted">點圖放大｜'
+      + '<a href="' + esc(href) + '" target="_blank" rel="noopener">新分頁原圖</a></p>'
+      + '<a class="lc-pano-zoom-link" href="' + esc(href) + '" data-pano-zoom="1">'
+      + '<img class="lc-pano-zoom-img ' + esc(extraClass || '') + '" src="' + esc(href) + '" alt="'
+      + esc(alt || '') + '"/></a>'
+      + '<button type="button" class="tbtn t-view lc-pano-fs-btn" data-pano-href="'
+      + esc(href) + '">全螢幕</button></div>';
+  }
+  document.addEventListener('click', function (panoEv) {
+    const fs = panoEv.target.closest('.lc-pano-fs-btn');
+    if (fs) {
+      panoEv.preventDefault();
+      openPanoLightbox(fs.getAttribute('data-pano-href') || '');
+      return;
+    }
+    const zimg = panoEv.target.closest('img.lc-pano-zoom-img');
+    if (zimg) {
+      panoEv.preventDefault();
+      openPanoLightbox(zimg.getAttribute('src') || '');
+    }
+  });
+  document.addEventListener('change', function (panoUpEv) {
+    const inp = panoUpEv.target.closest('.lc-pano-google-file');
+    if (!inp || !inp.files || !inp.files[0]) return;
+    const pano = inp.closest('.lc-ws-panorama');
+    const slug = pano && pano.dataset.slug;
+    const file = inp.files[0];
+    inp.value = '';
+    if (!slug) return;
+    const btn = pano.querySelector('[data-prod-act="panorama-google-upload"]');
+    doPanoramaGoogleUpload(slug, file, btn);
+  });
+  (function () {
+    const lb = document.getElementById('lc-pano-lightbox');
+    const x = document.getElementById('lc-pano-lightbox-close');
+    if (lb) {
+      lb.addEventListener('click', function (e) {
+        if (e.target === lb || e.target === x) lb.classList.add('hidden');
+      });
+    }
+    if (x) x.addEventListener('click', function () {
+      const el = document.getElementById('lc-pano-lightbox');
+      if (el) el.classList.add('hidden');
+    });
+  })();
   function mediaBlock(kind, href, relpath) {
     if (!href) return relpath ? ('路徑：' + relpath) : '（尚無檔）';
     if (kind === 'img') return '<img class="lc-media" src="' + esc(href) + '" alt="">';
@@ -8057,16 +8520,18 @@ _TOPIC_UI_JS = r"""
     const pbtn = ev.target.closest('[data-prod-act]');
     if (pbtn) {
       const wrap = pbtn.closest('.prod-ctl');
+      const panoWrap = pbtn.closest('.lc-ws-panorama');
       const act = pbtn.dataset.prodAct;
       const shotId = parseInt(pbtn.dataset.shotId || '0', 10);
       const viewOnlyShot = act === 'listen-shot' || act === 'watch-shot'
         || act === 'shot-desk' || act === 'view-shot-narr' || act === 'view-shot-frame'
         || act === 'gsearch-public-shot';
-      const slugEarly = wrap && wrap.dataset.slug;
+      const panoGoogle = act === 'panorama-google-export' || act === 'panorama-google-upload';
+      const slugEarly = (wrap && wrap.dataset.slug) || (panoWrap && panoWrap.dataset.slug);
       const forcePub = act === 'force-publish';
       if (
         pbtn.disabled
-        || (!viewOnlyShot && !forcePub && isProdWipLocked(wrap, slugEarly, act))
+        || (!viewOnlyShot && !panoGoogle && !forcePub && isProdWipLocked(wrap, slugEarly, act))
       ) {
         return;
       }
@@ -8112,25 +8577,35 @@ _TOPIC_UI_JS = r"""
         ));
         return;
       }
-      if (act === 'audio-shot' || act === 'keywords-shot') {
+      if (act === 'audio-shot' || act === 'keywords-shot' || act === 'video-shot') {
         if (!shotId) return;
         const nn = String(shotId).padStart(2, '0');
         const cli = act === 'keywords-shot'
           ? cliForShotKeywords(kit, shotId)
-          : cliForShotAudio(kit, shotId);
+          : (act === 'video-shot'
+            ? (flowShot(kit, shotId) && flowShot(kit, shotId).cli_video)
+              || (kit.cli_capcut_render_shots
+                ? kit.cli_capcut_render_shots.replace('--render-shots', '--render-shot ' + shotId)
+                : '')
+            : cliForShotAudio(kit, shotId));
         if (!cli) return;
         const fs = flowShot(kit, shotId);
         const extra = act === 'keywords-shot'
           ? [
-            (fs && fs.has_plate_layout)
-              ? '輸入：plate_layout.v1.json＋audio.mp3｜免 plate.png｜$0'
-              : '尚無 plate_layout.v1.json｜先 L38／手放 layout',
+            '輸入：audio.mp3＋compose.json（keywords[] 可手補）｜$0',
             (fs && fs.has_mp3) ? '' : '尚無 mp3｜先①口播或手丟 audio.mp3',
           ].filter(Boolean)
-          : [
-            '提示：下方【輸入／輸出】列全路徑｜可手備 narration／memo 後再 TTS｜$0',
-          ];
-        const actLab = act === 'keywords-shot' ? '關鍵字｜M11' : '口播｜M01';
+          : (act === 'video-shot'
+            ? [
+              '輸入：plate.png＋compose＋audio.mp3｜不燒字幕（CapCut／YT 另掛）',
+              (fs && fs.has_mp3) ? '' : '尚無 mp3',
+              (fs && fs.has_frame) ? '' : '尚無 plate.png',
+            ].filter(Boolean)
+            : [
+              '提示：下方【輸入／輸出】列全路徑｜可手備 narration／memo 後再 TTS｜$0',
+            ]);
+        const actLab = act === 'keywords-shot' ? '關鍵字｜M11'
+          : (act === 'video-shot' ? '錄像｜M10' : '口播｜M01');
         offerO25ExecConfirm(o25ExecOpts(
           slug,
           kit,
@@ -8139,7 +8614,9 @@ _TOPIC_UI_JS = r"""
           extra.concat([
             act === 'keywords-shot'
               ? '輸出 deliver/phase1_keywords_shots/keywords_shot_NN.mp4｜覆寫前 archive。'
-              : '覆寫前 archive｜全鏡審過再【併keywords_full_shots】。',
+              : (act === 'video-shot'
+                ? '輸出 shot_pieces/shot_NN/movie.mp4｜CapCut 底軌｜覆寫前 archive。'
+                : '覆寫前 archive｜全鏡審過再【併keywords_full_shots】。'),
           ])
         ));
         return;
@@ -8310,21 +8787,38 @@ _TOPIC_UI_JS = r"""
         if (vLinks.childNodes.length) vidBody.appendChild(vLinks);
         const vidActs = mkSrcActions();
         const cliKw = (desk.sh && desk.sh.cli_keywords) || cliForShotKeywords(kit, shotId);
-        if (!wipLock && cliKw && fs.has_plate_layout && fs.has_mp3) {
+        const cliVid = (fs && fs.cli_video) || (
+          kit.cli_capcut_render_shots
+            ? kit.cli_capcut_render_shots.replace('--render-shots', '--render-shot ' + shotId)
+            : ''
+        );
+        if (!wipLock && cliVid && fs.has_mp3 && fs.has_frame) {
           vidActs.appendChild(mkO25ExecRow(
-            '③｜M11',
-            '③關鍵字',
+            '③｜M10',
+            '③錄像',
             o25ExecOpts(
-              slug, kit, cliKw, '確認 鏡 ' + nn + '｜關鍵字', [
-                '代號：M11',
-                '輸出 deliver/phase1_keywords_shots/keywords_shot_NN.mp4（layout 動畫｜免 plate.png）。',
+              slug, kit, cliVid, '確認 鏡 ' + nn + '｜底軌', [
+                '代號：M10',
+                '輸出 shot_pieces/shot_NN/movie.mp4（plate＋口播｜不燒字幕）。',
               ]
             )
           ));
-        } else if (!wipLock && cliKw && (!fs.has_plate_layout || !fs.has_mp3)) {
+        }
+        if (!wipLock && cliKw && fs.has_mp3) {
+          vidActs.appendChild(mkO25ExecRow(
+            '｜M11',
+            '關鍵字',
+            o25ExecOpts(
+              slug, kit, cliKw, '確認 鏡 ' + nn + '｜關鍵字', [
+                '代號：M11（可選）',
+                'compose.json→keywords｜輸出 keywords_shot_NN.mp4。',
+              ]
+            )
+          ));
+        } else if (!wipLock && cliKw && !fs.has_mp3) {
           const missKw = document.createElement('p');
           missKw.className = 'lc-exec-hint';
-          missKw.textContent = 'M11 鎖：要 plate_layout.v1.json＋audio.mp3。';
+          missKw.textContent = 'M11 要先有 audio.mp3（①口播）。';
           vidBody.appendChild(missKw);
         }
         vidActs.appendChild(mkPreviewBtn('④看', function () {
@@ -8467,6 +8961,91 @@ _TOPIC_UI_JS = r"""
           + 'ops/template/WEEK/prompts/AI頭像製作prompt.md">AI頭像製作prompt.md</a>';
         cmdsEl.appendChild(k06Link);
         openPanel();
+        return;
+      } else if (act === 'panorama-google-export') {
+        titleEl.textContent = kitDisplayTitle(kit, slug) + '｜導出 Google 問法';
+        bodyEl.style.whiteSpace = 'pre-wrap';
+        const cliPg = String(kit.cli_panorama_google_export || '').trim();
+        const promptRows = kit.outsource_media_prompt_files || [];
+        const expRel = String(
+          kit.outsource_media_primary_prompt_rel
+          || (promptRows[0] && promptRows[0].rel)
+          || ('goods/week/' + slug + '/deliver/outsource_media/')
+        ).trim();
+        const expHint = expRel.endsWith('/')
+          ? '問法＝deliver/outsource_media/ 內 .txt／.md（檔名自訂）'
+          : ('問法檔（現況）：' + expRel.split('/').pop());
+        setPanelPlainText([
+          '【P04｜Google 全景問法｜$0】',
+          expHint,
+          '講稿＝單獨上傳 Gemini（禁與問法併貼、禁寫入同檔）',
+          '禁關係表｜暗色調錢權色',
+          'Gemini：一輪一圖｜序號 1～4（頭＋單條）｜4＝人錢法理。',
+          '導出＝整份選單 txt；實戰可只複製單序號；集內檔可手改。',
+          'CapCut：透明PNG 上軌疊 M11 底軌（才看得見底下動態字）｜頂部掏空160px｜例 家族-精簡-透明.png',
+        ].join('\n'));
+        cmdsEl.innerHTML = '';
+        cmdsEl.classList.remove('hidden');
+        const narrRel = String(kit.narration_hormone_rel || '').trim();
+        if (narrRel) {
+          const narrRow = document.createElement('p');
+          narrRow.className = 'lc-exec-hint';
+          narrRow.innerHTML = '講稿（另附）：<a class="lc-io-link" href="#" data-rel="'
+            + esc(narrRel) + '">' + esc(narrRel.split('/').pop() || 'narration') + '</a>';
+          cmdsEl.appendChild(narrRow);
+        }
+        if (cliPg) {
+          cmdsEl.appendChild(mkO25ExecRow('本機', '導出 Google 問法', o25ExecOpts(
+            slug, kit, cliPg, '確認導出 Google 問法', [
+              '只寫問法 → ' + expRel,
+              '講稿不併入｜stdout 僅問法',
+            ]
+          )));
+          cmdsEl.appendChild(mkCopy('CLI', cliPg));
+        }
+        if (promptRows.length) {
+          const pl = document.createElement('ul');
+          pl.className = 'lc-exec-hint';
+          promptRows.forEach(function (row) {
+            if (!row || !row.rel) return;
+            const li = document.createElement('li');
+            li.innerHTML = '問法：<a class="lc-io-link" href="#" data-rel="'
+              + esc(row.rel) + '">' + esc(row.name || row.rel.split('/').pop()) + '</a>';
+            pl.appendChild(li);
+          });
+          cmdsEl.appendChild(pl);
+        } else if (!expRel.endsWith('/')) {
+          const openExp = document.createElement('p');
+          openExp.className = 'lc-exec-hint';
+          openExp.innerHTML = '問法檔：<a class="lc-io-link" href="#" data-rel="'
+            + esc(expRel) + '">' + esc(expRel.split('/').pop()) + '</a>';
+          cmdsEl.appendChild(openExp);
+        }
+        (async function () {
+          const cfg = getO25Exec();
+          if (!(await pingO25Exec())) return;
+          try {
+            const r = await fetch(
+              cfg.base + '/v1/panorama_google_prompt?slug=' + encodeURIComponent(slug)
+            );
+            if (r.status === 404) return;
+            const data = await r.json().catch(() => ({}));
+            if (r.ok && data.ok && data.text) {
+              bodyEl.textContent = data.text;
+              await copyTextAsync(data.text);
+              const note = document.createElement('p');
+              note.className = 'lc-exec-hint';
+              note.textContent = '（已複製：僅問法｜講稿請用上連結另附）';
+              cmdsEl.insertBefore(note, cmdsEl.firstChild);
+            }
+          } catch (e) { /* API 選配 */ }
+        })();
+        openPanel();
+        return;
+      } else if (act === 'panorama-google-upload') {
+        const pano = pbtn.closest('.lc-ws-panorama');
+        const inp = pano && pano.querySelector('.lc-pano-google-file');
+        if (inp) inp.click();
         return;
       } else if (act === 'manual_ai_p05') {
         titleEl.textContent = kitDisplayTitle(kit, slug) + '｜L35 外AI分鏡包';
@@ -8686,14 +9265,33 @@ _TOPIC_UI_JS = r"""
         }
         openPanel();
         return;
+      } else if (act === 'capcut-all') {
+        titleEl.textContent = kitDisplayTitle(kit, slug) + '｜渲全鏡底軌（M10）';
+        setPanelPlainText([
+          '【渲·全鏡底軌｜M10｜CapCut 主軌｜$0 ffmpeg】',
+          '等同逐鏡按③錄像｜M10；本鈕＝week_capcut_worker --render-shots',
+          '每鏡輸入：plate.png＋compose.json＋audio.mp3',
+          '每鏡輸出：shot_pieces/shot_NN/movie.mp4（不燒字幕）',
+          '不要：plate_layout（L38 可跳）｜M11 關鍵字另選',
+          '工人：week_capcut_worker.py --render-shots',
+        ].join('\n'));
+        cmdsEl.classList.remove('hidden');
+        cmdsEl.appendChild(mkCopy('CLI｜--render-shots', kit.cli_capcut_render_shots));
+        cmdsEl.appendChild(mkO25ExecRow('本機', '渲全鏡底軌 M10', o25ExecOpts(
+          slug, kit, kit.cli_capcut_render_shots, '確認 M10 全鏡底軌', [
+            '7× movie.mp4｜CapCut 依序拖主軌｜覆寫前 archive',
+          ]
+        )));
+        openPanel();
+        return;
       } else if (act === 'keywords-all') {
         titleEl.textContent = kitDisplayTitle(kit, slug) + '｜渲全鏡關鍵字（M11）';
         setPanelPlainText([
-          '【渲·全鏡關鍵字｜M11｜$0 ffmpeg】',
-          '等同逐鏡按③關鍵字｜M11；本鈕＝--all-shots',
-          '每鏡輸入：plate_layout.v1.json＋audio.mp3（免 plate.png）',
+          '【渲·全鏡關鍵字｜M11｜可選上軌｜$0 ffmpeg】',
+          '等同逐鏡按關鍵字｜M11；本鈕＝--all-shots',
+          '每鏡輸入：audio.mp3＋compose.json',
           '每鏡輸出：deliver/phase1_keywords_shots/keywords_shot_NN.mp4',
-          '併片：【併keywords_full_shots】',
+          '併片：【併keywords_full_shots】（可選）',
           '工人：week_compose_keywords_render.py --all-shots',
         ].join('\n'));
         cmdsEl.classList.remove('hidden');
@@ -10558,6 +11156,32 @@ def render_html(data: dict[str, Any]) -> tuple[str, dict[str, Any], dict[str, st
         ".lc-prod-workshop .prod-grp{font-size:12px;font-weight:700;letter-spacing:.03em;"
         "color:#334155;margin-top:10px;padding-top:8px}",
         ".lc-prod-workshop .prod-chain-hint{font-size:12px;line-height:1.45;color:#64748b}",
+        ".lc-ws-ep-listen{margin:0 0 12px;padding:10px 12px;background:#f8fafc;"
+        "border:1px solid #e2e8f0;border-radius:8px}",
+        ".lc-ws-ep-listen.lc-ws-ep-miss{background:#fff;border-style:dashed}",
+        ".lc-ws-ep-h{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;"
+        "margin:0 0 8px;font-size:12px;line-height:1.4}",
+        ".lc-ws-ep-path{font-size:11px;color:#64748b;word-break:break-all}",
+        ".lc-ws-ep-audio,.lc-workshop-page-mount .lc-ws-ep-audio{width:100%}",
+        ".lc-ws-panorama{margin:0 0 12px;padding:10px 12px;background:#fff;"
+        "border:1px solid #e2e8f0;border-radius:8px}",
+        ".lc-ws-panorama-miss{border-style:dashed;background:#f8fafc}",
+        ".lc-ws-pano-weight{font-size:11px;font-weight:700;color:#0f766e}",
+        ".lc-ws-pano-svg{display:block;width:100%;max-height:min(70vh,640px);object-fit:contain;"
+        "background:#f1f5f9;border-radius:6px;margin:6px 0}",
+        ".lc-pano-zoom-wrap{margin:8px 0}",
+        ".lc-pano-zoom-hint{font-size:12px;margin:0 0 6px}",
+        ".lc-pano-zoom-img{cursor:zoom-in;display:block;width:100%;max-height:min(70vh,640px);"
+        "object-fit:contain;background:#f1f5f9;border-radius:6px}",
+        ".lc-pano-lightbox{position:fixed;inset:0;z-index:100050;display:flex;align-items:center;"
+        "justify-content:center;padding:20px;background:rgba(15,23,42,.93)}",
+        ".lc-pano-lightbox.hidden{display:none!important}",
+        ".lc-pano-lightbox-img{max-width:96vw;max-height:92vh;object-fit:contain}",
+        ".lc-pano-lightbox-close{position:absolute;top:12px;right:16px;font-size:28px;line-height:1;"
+        "border:0;background:transparent;color:#fff;cursor:pointer}",
+        ".lc-ws-pano-fancy{margin-top:10px;padding-top:8px;border-top:1px dashed #e2e8f0}",
+        ".lc-ws-pano-fancy-img{display:block;width:100%;max-height:280px;object-fit:contain;"
+        "background:#0f172a;border-radius:6px}",
         ".lc-prod-workshop .prod-shot-name{font-size:13px;font-weight:600}",
         ".lc-prod-workshop .prod-shot-st{font-size:11px}",
         ".lc-prod-workshop .tbtn{font-size:13px!important;padding:6px 8px!important;"

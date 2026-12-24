@@ -250,6 +250,45 @@ STEP_IO: dict[str, dict[str, Any]] = {
             "--slug <slug> --step K03 --write"
         ),
     },
+    "P04": {
+        "cmd": "P04",
+        "title": "故事全景腦圖（P04｜本機必備）",
+        "inputs": [
+            "goods/week/<slug>/topic/CURRENT.md",
+            "goods/week/<slug>/audio/narration_v2_hormone.txt（硬｜講稿定稿後）",
+        ],
+        "outputs": [
+            "goods/week/<slug>/deliver/story_panorama.v1.json（必）",
+            "goods/week/<slug>/deliver/story_panorama_preview.svg",
+            "goods/week/<slug>/deliver/story_panorama_fancy_prompt.md（外 AI 選配）",
+            "（選配）goods/week/<slug>/deliver/story_panorama_fancy.png",
+        ],
+        "deps": _DEPS_WRITE_AI
+        + [
+            "正路：flash_write_ai_run.py --stage panorama（cursor_sdk｜vertex）",
+            "選配：flash_story_panorama.py --bootstrap（$0 規則草稿）",
+        ],
+        "prompts_affecting": [
+            "ops/template/WEEK/prompts/故事全景腦圖prompt.md",
+            "ops/template/WEEK/prompts/故事全景華麗版外AIprompt.md",
+        ],
+        "when": [
+            "講稿已有、寫 P05 分鏡之前（新集：先全景後分鏡）",
+            "Maker workshop【P04 生本機腦圖】",
+        ],
+        "how": [
+            "bootstrap＝json＋svg＋fancy prompt 一次",
+            "改關係：手改 json 後 --render-svg",
+            "華麗圖：外 AI 依 prompt → 匯入 fancy.png（可無）",
+        ],
+        "cli": (
+            'OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/cron/flash_write_ai_run.py '
+            "--stage panorama --slug <slug>"
+        ),
+        "alt": (
+            "無 token：flash_story_panorama.py --run goods/week/<slug> --bootstrap"
+        ),
+    },
     "P05": {
         "cmd": "P05",
         "title": "匯報分鏡正文（P05｜整檔 memo＋compose）",
@@ -605,8 +644,9 @@ STEP_IO: dict[str, dict[str, Any]] = {
             "Plan B：CapCut／他軟手剪成片→覆蓋 deliver/yt_upload.mp4 後再 M02（上次用法）",
         ],
         "how": [
-            "Maker 逐鏡③錄像｜M10 → 併成YT成片",
-            "手剪：改完 yt_upload.mp4 直接發佈；禁被 AI／自動鏈無故覆寫（先 archive）",
+            "CapCut 底軌：③錄像｜M10 --render-shots → 各鏡 movie.mp4（plate＋口播；預設不燒字）",
+            "M11＝動態關鍵字上軌（選配）｜--merge-shots 僅要一鍵粗成片時才用",
+            "手剪：CapCut 匯出覆蓋 yt_upload.mp4；禁被自動鏈無故覆寫（先 archive）",
         ],
         "cli": (
             'OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/week_capcut_worker.py '
@@ -619,26 +659,29 @@ STEP_IO: dict[str, dict[str, Any]] = {
     },
     "M11": {
         "cmd": "M11",
-        "title": "關鍵字動畫錄像（layout｜不需 plate.png）",
+        "title": "程式關鍵字動畫（暗底霧金｜CapCut 底軌）",
         "inputs": [
-            "逐鏡：plate_layout.v1.json＋audio.mp3（＋compose 可選）",
-            "版面：ops/template/WEEK/plate_layout.config.json",
+            "逐鏡：shot_pieces/shot_NN/audio.mp3＋compose.json（L36）",
+            "關鍵字：memo.md 視覺①②③（優先）／keywords[]／plate_layout",
+            "色版：plate_layout.config.json（底 #141820｜禁奶油 #F6F3EC）",
         ],
         "outputs": [
-            "deliver/phase1_keywords_shots/keywords_shot_NN.mp4（含口播＋keywords 動畫）",
+            "deliver/phase1_keywords_shots/keywords_shot_NN.mp4（預設含音＋動態字）",
             "deliver/phase1_keywords_shots/keywords_full_shots.mp4（--merge-keywords-shots）",
         ],
         "deps": ["week_compose_keywords_render.py", "ffmpeg"],
         "prompts_affecting": [
+            "ops/template/WEEK/prompts/M11程式關鍵字prompt.md",
             "ops/template/WEEK/prompts/分鏡合成機械軸.md",
             "ops/template/WEEK/plate_layout.config.json",
         ],
         "when": [
-            "有 layout＋口播，要程式關鍵字動畫出片（旁路 M10／免 plate.png）",
+            "workshop 正鏈底軌｜全景滿幅另疊 Google 圖",
         ],
         "how": [
-            "Maker workshop ③關鍵字｜M11（鏡旁或全鏡）",
-            "與 M10 movie.mp4 並存；併keywords_full_shots＝--merge-keywords-shots",
+            "暗底霧金字｜字級偏小留全景｜鏡長內攤開 fade",
+            "CapCut：底軌＝M11 有聲 mp4｜滿幅＝story_panorama_google.jpg",
+            "併片＝--merge-keywords-shots",
         ],
         "cli": (
             'OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/week_compose_keywords_render.py '

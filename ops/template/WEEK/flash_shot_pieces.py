@@ -163,18 +163,17 @@ def build_shot_title_and_desc(
     person, ep_beat = ("", "")
     if run is not None:
         person, ep_beat = _episode_title_bits(run)
-    date_zh = _slug_publish_date_zh(slug)
     short = (shot_name or f"分鏡{shot_id}").strip()
     short = re.sub(r"^分鏡\s*\d+\s*｜\s*", "", short)
     if "｜" in short:
         short = short.split("｜")[-1].strip() or short
-    title_parts = [p for p in (person or "匯報", short, date_zh) if p]
+    title_parts = [p for p in (person or "匯報", short) if p]
     title = "｜".join(title_parts)
     body = re.sub(r"[〔〕]", "", (narration or "").strip())
     body = re.sub(r"\|\d+\s*$", "", body, flags=re.M)
     if _is_placeholder_narration(body):
         body = ""
-    tags = ["#國際視野", "#匯報"]
+    tags: list[str] = []
     if person:
         tags.insert(0, f"#{person}")
     if ep_beat:
