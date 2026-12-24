@@ -673,7 +673,7 @@ def main() -> None:
     ap.add_argument(
         "--channel",
         default="",
-        help="覆寫頻道：登錄鍵／A／B；多頻道＝逗號分隔（例 dahang_kuaixun,xiaomishu）；省略＝upload_config.targets",
+        help="覆寫頻道：登錄鍵；多頻道＝逗號分隔（例 dahang_kuaixun）；省略＝upload_config.targets",
     )
     ap.add_argument(
         "--thumb-only",

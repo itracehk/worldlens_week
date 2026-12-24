@@ -669,18 +669,44 @@ def run_import(
             )
 
         if saved_week_yt:
-            from goods_write_archive import write_text as _restore_yt  # noqa: WPS433
+            from flash_week_title_desc import (  # noqa: WPS433
+                mark_title_desc_imported,
+                studio_copy_ready,
+            )
+            from flash_manifest import studio_title_from_run  # noqa: WPS433
 
-            wyd = run / "deliver" / "week_yt_title_desc.txt"
-            _restore_yt(wyd, saved_week_yt, note="restore week_yt post-emit")
-            ytd = run / "deliver" / "yt_title_desc.txt"
-            ytd.write_text(saved_week_yt, encoding="utf-8")
+            exp = studio_title_from_run(run)
+            if studio_copy_ready(saved_week_yt, expected_title=exp):
+                from goods_write_archive import write_text as _restore_yt  # noqa: WPS433
+
+                wyd = run / "deliver" / "week_yt_title_desc.txt"
+                _restore_yt(wyd, saved_week_yt, note="restore week_yt post-emit")
+                ytd = run / "deliver" / "yt_title_desc.txt"
+                ytd.write_text(saved_week_yt, encoding="utf-8")
+                try:
+                    mark_title_desc_imported(slug, path=ytd)
+                except Exception as exc:  # noqa: BLE001
+                    print(f"WARN title_desc restore mark: {exc}", flush=True)
+            else:
+                print(
+                    "SKIP week_yt restore post-emit (placeholder｜topic hydrate wins)",
+                    flush=True,
+                )
+
+        if (run / "topic" / "CURRENT.md").is_file():
             try:
-                from flash_week_title_desc import mark_title_desc_imported  # noqa: WPS433
+                from flash_week_title_desc import ensure_title_desc_from_topic  # noqa: WPS433
 
-                mark_title_desc_imported(slug, path=ytd)
+                ensure_title_desc_from_topic(slug, reason="external_ai_import")
             except Exception as exc:  # noqa: BLE001
-                print(f"WARN title_desc restore mark: {exc}", flush=True)
+                print(f"WARN title_desc hydrate: {exc}", flush=True)
+            else:
+                try:
+                    from flash_week_title_desc import mark_title_desc_imported  # noqa: WPS433
+
+                    mark_title_desc_imported(slug)
+                except Exception as exc:  # noqa: BLE001
+                    print(f"WARN title_desc hydrate mark: {exc}", flush=True)
 
         subprocess.run(
             [sys.executable, str(PKG / "flash_lifecycle_print.py")],

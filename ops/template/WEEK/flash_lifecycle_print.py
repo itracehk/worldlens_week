@@ -922,16 +922,11 @@ def _build_produce_kit(
         "chat_publish_pass": chat_cmd("影片成片過", slug),
         "cli_publish_pass": cli_k07_publish_pass(slug),
         "chat_publish": chat_cmd("影片發佈", slug),
-        "publish_channel_key": m02_default_channel_key(slug, item),
-        "cli_publish": cli_m02_publish(slug, m02_default_channel_key(slug, item)),
-        "cli_publish_force": cli_m02_publish_force(
-            slug, m02_default_channel_key(slug, item)
-        ),
+        "publish_channel_key": (pub_key := m02_default_channel_key(slug, item)),
+        "publish_ch": publish_channel_preview(pub_key),
+        "cli_publish": cli_m02_publish(slug, pub_key),
+        "cli_publish_force": cli_m02_publish_force(slug, pub_key),
         "cli_publish_config": cli_m02_publish_config_targets(slug),
-        "cli_publish_a": cli_m02_publish(slug, "A"),
-        "cli_publish_b": cli_m02_publish(slug, "B"),
-        "publish_ch_a": publish_channel_preview("A"),
-        "publish_ch_b": publish_channel_preview("B"),
         "chat_produce": chat_cmd("影片製片", slug),
         "cli_produce": cli_m00_produce(slug),
         "video_id": vid,
@@ -8822,42 +8817,21 @@ _TOPIC_UI_JS = r"""
           cmdsEl.appendChild(mkCopy('本 chat｜影片發佈', kit.chat_publish));
         }
         const cliPub = isForce ? kit.cli_publish_force : kit.cli_publish;
-        const pubLab = isForce ? '⑥ 重傳（force）' : '⑥ 大亨快訊上載';
+        const pubLab = isForce ? '⑥ 重傳（force）' : '⑥ 發佈上載';
         if (cliPub) {
           cmdsEl.appendChild(mkCopy('CLI｜' + (isForce ? '重傳' : '預設'), cliPub));
           cmdsEl.appendChild(mkO25ExecRow('本機', pubLab, o25ExecOpts(
             slug, kit, cliPub,
-            isForce ? '確認⑥重傳（--force-reupload）' : '確認⑥影片發佈（dahang_kuaixun）',
+            isForce ? '確認⑥重傳（--force-reupload）' : '確認⑥影片發佈',
             [
               isForce
                 ? '覆蓋本機收據／上載索引；須有成片 deliver。'
                 : '單集 YouTube 上載；須有成片 deliver。',
-            ].concat(channelVerifyBrief(kit.publish_ch_b || {}))
+            ].concat(channelVerifyBrief(kit.publish_ch || {}))
           )));
         }
         if (kit.cli_publish_config) {
           cmdsEl.appendChild(mkCopy('CLI｜upload_config 全目標', kit.cli_publish_config));
-        }
-        const resolveCli =
-          'python3 ops/system/channel_registry.py --resolve --product 快訊 --slug '
-          + slug + ' --channel ';
-        cmdsEl.appendChild(mkCopy('終端對帳｜--channel A', resolveCli + 'A'));
-        cmdsEl.appendChild(mkCopy('終端對帳｜--channel B', resolveCli + 'B'));
-        if (kit.cli_publish_b && kit.cli_publish_b !== kit.cli_publish) {
-          cmdsEl.appendChild(mkCopy('CLI｜B legacy', kit.cli_publish_b));
-          cmdsEl.appendChild(mkO25ExecRow('本機', '⑦ B legacy', o25ExecOpts(
-            slug, kit, kit.cli_publish_b, '確認⑦發佈（B legacy）', [
-              '單集 YouTube 上載；須有成片 deliver。',
-            ].concat(channelVerifyBrief(kit.publish_ch_b))
-          )));
-        }
-        if (kit.cli_publish_a) {
-          cmdsEl.appendChild(mkCopy('CLI｜A 小秘書', kit.cli_publish_a));
-          cmdsEl.appendChild(mkO25ExecRow('本機', '⑦ A legacy', o25ExecOpts(
-            slug, kit, kit.cli_publish_a, '確認⑦發佈（A legacy）', [
-              '單集 YouTube 上載；須有成片。',
-            ].concat(channelVerifyBrief(kit.publish_ch_a))
-          )));
         }
       } else if (act === 'thumb-view') {
         const blocks = [];

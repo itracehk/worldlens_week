@@ -15,8 +15,6 @@ import sys
 from pathlib import Path
 
 from _paths import OPS  # noqa: E402
-from host_env import normalize_slot  # noqa: E402
-
 _CLI_CHANNEL: str | None = None
 
 
@@ -31,20 +29,13 @@ def secrets_root(
     slot: str | None = None,
 ) -> Path:
     from channel_registry import (  # noqa: WPS433
-        channel_for_slot,
         default_channel_key_for_secrets,
         secrets_dir_for_channel,
     )
 
-    ck = (channel_key or _CLI_CHANNEL or "").strip()
+    ck = (channel_key or _CLI_CHANNEL or slot or "").strip()
     if ck:
         return secrets_dir_for_channel(ck, ops)
-    if slot:
-        s = normalize_slot(slot)
-        if s:
-            ch = channel_for_slot(s)
-            if ch:
-                return secrets_dir_for_channel(str(ch["id"]), ops)
     return secrets_dir_for_channel(default_channel_key_for_secrets(), ops)
 
 
@@ -55,7 +46,7 @@ def resolve_secret_file(
     channel_key: str | None = None,
     slot: str | None = None,
 ) -> Path:
-    """channels/<channel_key>/{name}；slot 僅 A|B 鍵別名。"""
+    """channels/<channel_key>/{name}；slot 參數＝與 channel_key 同義（相容舊 CLI）。"""
     root = secrets_root(ops, channel_key=channel_key, slot=slot)
     return root / name
 

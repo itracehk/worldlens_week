@@ -112,7 +112,7 @@ def _build_jobs_from_legacy(host_dir: Path, dst: Path) -> None:
         "worker=product_upload",
         "enabled=0",
         "product=P007",
-        "channel=A",
+        "channel=dahang_kuaixun",
         "interval_minutes=30",
         "",
     ]

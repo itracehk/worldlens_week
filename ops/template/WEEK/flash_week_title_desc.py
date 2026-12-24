@@ -69,6 +69,184 @@ def studio_copy_ready(text: str, *, expected_title: str = "") -> bool:
     return True
 
 
+def _title_line_is_placeholder(title_line: str) -> bool:
+    t = (title_line or "").strip()
+    if not t or "{{STUDIO_TITLE}}" in t:
+        return True
+    if "（待填" in t:
+        return True
+    if t.startswith("新集｜國際視野匯報"):
+        return True
+    from title_layout import is_internal_placeholder_title  # noqa: WPS433
+
+    return is_internal_placeholder_title(t)
+
+
+def _extract_bullets_after_marker(text: str, marker: str) -> list[str]:
+    """`CURRENT.md` 條列段：`- **階段要點清單:**` 下一行起 `- …`。"""
+    lines = text.splitlines()
+    collecting = False
+    out: list[str] = []
+    for line in lines:
+        s = line.strip()
+        if marker in s and ("：" in s or ":" in s):
+            collecting = True
+            continue
+        if not collecting:
+            continue
+        if re.match(r"^-\s*\*\*[^*]+\*\*", s) and marker not in s:
+            break
+        if s.startswith("##"):
+            break
+        m = re.match(r"^[-•*]\s*(.+)", s)
+        if m:
+            out.append(m.group(1).strip())
+    return out
+
+
+def _strip_takeaway_prefix(s: str) -> str:
+    t = (s or "").strip()
+    t = re.sub(r"^[一二三四五六七八九十]+[、．.]\s*", "", t)
+    t = re.sub(r"^\d+[｜|]\s*", "", t)
+    return t.strip()
+
+
+def build_ready_text_from_topic_fields(
+    *,
+    studio_title: str,
+    knife_summary: str,
+    stage_bullets: list[str],
+    takeaways: list[str],
+    industry_tags: str = "",
+) -> str | None:
+    st = (studio_title or "").strip()
+    if not st or _title_line_is_placeholder(st):
+        return None
+    hook = (knife_summary or "").strip()
+    if not hook or "（待填" in hook:
+        return None
+
+    bullets: list[str] = []
+    for raw in stage_bullets:
+        s = re.sub(r"^[-•*]\s*", "", (raw or "").strip())
+        if len(s) < 8 or "（待填" in s:
+            continue
+        bullets.append(f"• {s}")
+        if len(bullets) >= 5:
+            break
+    if len(bullets) < 3:
+        return None
+
+    tw: list[str] = []
+    for raw in takeaways[:2]:
+        s = _strip_takeaway_prefix(raw)
+        if len(s) < 12 or "（待填" in s:
+            continue
+        tw.append(s)
+    if len(tw) < 2:
+        return None
+
+    name = _subject_from_title(st)
+    tag_bits = [name] if name else []
+    if industry_tags:
+        tag_bits.extend(
+            [x.strip() for x in re.split(r"[｜|]", industry_tags) if x.strip()]
+        )
+    tag_bits.extend(["匯報", "國際視野"])
+    hash_line = " ".join(
+        "#" + re.sub(r"\s+", "", t) for t in tag_bits[:8] if t
+    )
+    tag_csv = ", ".join(dict.fromkeys(tag_bits + ["國際視野匯報"]))
+
+    return "\n".join(
+        [
+            "【標題】",
+            st,
+            "",
+            "【說明】",
+            hook,
+            "",
+            "近期公開關鍵進展整理：",
+            *bullets,
+            "",
+            "本集帶走兩件重點：",
+            f"01｜{tw[0][:200]}",
+            f"02｜{tw[1][:200]}",
+            "",
+            "系列：國際視野｜匯報長片",
+            "想追同線大亨公開日程 → 訂閱頻道",
+            "",
+            "本集整理公開報導中的說法，非指控、非判決、非投資或法律建議。",
+            "",
+            hash_line,
+            "",
+            "【標籤】",
+            tag_csv,
+            "",
+        ]
+    )
+
+
+def ensure_title_desc_from_topic(slug: str, *, reason: str = "import") -> Path | None:
+    """導入／K01 後：依 topic/CURRENT.md 寫正式 deliver 標題說明；清 stale。"""
+    slug = (slug or "").strip()
+    if not slug:
+        return None
+    run = _run_dir(slug)
+    topic_p = run / "topic" / "CURRENT.md"
+    if not topic_p.is_file():
+        return None
+    try:
+        text = topic_p.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return None
+    from flash_manifest import (  # noqa: WPS433
+        topic_fields_from_current_text,
+        studio_title_from_run,
+        _studio_title_from_topic_text,
+    )
+
+    studio_title = _studio_title_from_topic_text(text) or studio_title_from_run(run)
+    fields = topic_fields_from_current_text(text)
+    knife = str(fields.get("knife_summary") or "").strip()
+    stage = _extract_bullets_after_marker(text, "階段要點清單")
+    if not stage:
+        stage = _extract_bullets_after_marker(text, "階段要點")
+    if not stage and fields.get("topic_brief"):
+        stage = [
+            re.sub(r"^[-•*]\s*", "", ln.strip())
+            for ln in fields["topic_brief"].splitlines()
+            if ln.strip()
+        ]
+    takeaways = _extract_bullets_after_marker(text, "帶走候選")
+    industry = ""
+    for line in text.splitlines():
+        if "行業標籤" in line and ("：" in line or ":" in line):
+            industry = line.split("：" if "：" in line else ":", 1)[-1].strip()
+            industry = re.sub(r"^\*\*|\*\*$", "", industry)
+            break
+
+    body = build_ready_text_from_topic_fields(
+        studio_title=studio_title,
+        knife_summary=knife,
+        stage_bullets=stage,
+        takeaways=takeaways,
+        industry_tags=industry,
+    )
+    if not body:
+        return None
+    note = f"title_desc_topic_ready:{reason}"
+    _write_deliver_pair(run, body, note=note)
+    clear_title_desc_stale(run)
+    _patch_catalog_stale(slug, stale=False, reason=f"topic_ready_{reason}")
+    print(
+        f"OK title_desc_topic_ready slug={slug} reason={reason} "
+        f"title={studio_title[:56]!r}",
+        flush=True,
+    )
+    return run / "deliver" / YT_NAME
+
+
 def _brief_bullets(topic_brief: str, *, max_items: int = 5) -> list[str]:
     out: list[str] = []
     for line in (topic_brief or "").splitlines():
@@ -128,7 +306,6 @@ def build_draft_text(
         [
             "【標題】",
             st,
-            f"{name}｜國際視野匯報",
             "",
             "【說明】",
             hook,
@@ -221,7 +398,7 @@ def _title_desc_looks_imported(text: str) -> bool:
             break
     if not title_line:
         return False
-    if title_line.startswith("新集｜國際視野匯報") and "（待填" in raw:
+    if _title_line_is_placeholder(title_line):
         return False
     return len(title_line) > 12
 
@@ -234,6 +411,10 @@ def refresh_title_desc_draft(slug: str, *, reason: str = "k01") -> Path | None:
     run = _run_dir(slug)
     if not run.is_dir():
         return None
+
+    hydrated = ensure_title_desc_from_topic(slug, reason=reason)
+    if hydrated:
+        return hydrated
 
     for fname in (*WEEK_NAMES, YT_NAME):
         ex = run / "deliver" / fname
@@ -293,7 +474,11 @@ def mark_title_desc_imported(slug: str, *, path: Path | None = None) -> None:
 
     item = get_item(slug) or {}
     pl = (item.get("lifecycle") or {}).get("topic_payload") or {}
-    exp = str(pl.get("studio_title") or item.get("title") or "")
+    from flash_manifest import studio_title_from_run  # noqa: WPS433
+
+    exp = str(
+        pl.get("studio_title") or item.get("title") or studio_title_from_run(run) or ""
+    )
     if studio_copy_ready(text, expected_title=exp):
         clear_title_desc_stale(run)
         _patch_catalog_stale(slug, stale=False, reason="import_ready")

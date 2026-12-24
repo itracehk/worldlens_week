@@ -204,13 +204,9 @@ LOCAL_CLI_BY_CMD.update(
         "依賴環境": "python3 ops/system/channel_registry.py --check",
         "頻道OAuth對帳": "python3 ops/system/youtube_channel_oauth.py --audit",
         "OAuth對帳": "python3 ops/system/youtube_channel_oauth.py --audit",
-        "頻道OAuth重授權A": (
+        "頻道OAuth重授權": (
             'OUT_ROOT="$(pwd -L)" python3 ops/system/youtube_channel_oauth.py '
-            "--auth --channel A"
-        ),
-        "頻道OAuth重授權B": (
-            'OUT_ROOT="$(pwd -L)" python3 ops/system/youtube_channel_oauth.py '
-            "--auth --channel B"
+            "--auth --channel dahang_kuaixun"
         ),
         "本機主機對帳": "python3 ops/system/host_env.py --parallel",
         "本機並行": "python3 ops/system/host_env.py --parallel",

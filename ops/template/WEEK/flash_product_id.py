@@ -430,7 +430,7 @@ def cli_studio_reupload_prepare(
 
 
 def cli_m02_publish_multi(slug: str, channel_refs: str) -> str:
-    """M02 多頻道（逗號分隔鍵／A／B，例 dahang_kuaixun,xiaomishu）。"""
+    """M02 多頻道（逗號分隔 channel_key，例 dahang_kuaixun）。"""
     s = slug.strip()
     rel = run_rel(s)
     refs = ",".join(x.strip() for x in (channel_refs or "").split(",") if x.strip())

@@ -41,8 +41,8 @@ ENV_CARD: list[dict[str, str]] = [
     {
         "id": "A",
         "role": "完整產線（代號）",
-        "root": "同 OUT 樹；槽 A↔xiaomishu（頻道 plugin）",
-        "do": "入庫／出庫；上載看 upload_config；secrets `channels/xiaomishu`",
+        "root": "同 OUT 樹；頻道 plugin＝dahang_kuaixun（國際視野）",
+        "do": "入庫／出庫；上載看 upload_config；secrets `國際視野-大亨`",
     },
     {
         "id": "B",

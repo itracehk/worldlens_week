@@ -198,7 +198,7 @@
 ### 頻道線上（同步線上數據）
 
 - **同步**：`2026-11-30T14:56:45Z` ｜ token：`token_analytics.json`
-- **頻道**：小秘書（`@小秘書007`）
+- **頻道**：國際視野（`@大亨快訊`）
 - **訂閱**：0 ｜ **總觀看**：0 ｜ **上架片數**：0
 
 ### YPP／收益試探（給 PM）
@@ -229,9 +229,9 @@
   "channel": {
     "ok": true,
     "token": "token_analytics.json",
-    "channel_id": "UCGWClg2WRO_UBmcy5D4fR3A",
-    "title": "小秘書",
-    "custom_url": "@小秘書007",
+    "channel_id": "UCk5HsRpgBAfxgthEmhzJM3g",
+    "title": "國際視野",
+    "custom_url": "@大亨快訊",
     "published_at": "2026-11-25T13:34:57.778674Z",
     "subscriber_count": 0,
     "hidden_subscriber_count": false,

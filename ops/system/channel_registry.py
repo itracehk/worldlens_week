@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """頻道原子：登錄與發布解析（正本＝runs/CHANNEL_CATALOG.json）。
 
-只管 channel_key／OAuth／upload_config；**不讀 host**。legacy A|B＝鍵別名，非環境切換。
+只管 channel_key／OAuth／upload_config；**不讀 host**。上載只認 channel_key／UC（廢 A|B 槽別名）。
 
 用法（OUT 根）：
   python3 ops/system/channel_registry.py
@@ -18,8 +18,6 @@ from pathlib import Path
 from typing import Any
 
 from _paths import OPS, OUT  # noqa: E402
-from host_env import normalize_slot  # noqa: E402
-
 CHANNEL_DB = OUT / "runs" / "CHANNEL_CATALOG.json"
 FLASH_DB = OPS / "template" / "FLASH" / "WEEK_CATALOG.json"
 WEEK_DB = OPS / "template" / "WEEK" / "WEEK_CATALOG.json"
@@ -70,7 +68,7 @@ def _channels(data: dict[str, Any]) -> dict[str, Any]:
 
 
 def channel_ref_to_key(ref: str, *, data: dict[str, Any] | None = None) -> str:
-    """上載指定頻道：A｜B｜登錄鍵｜YouTube UC（UC…）。"""
+    """上載指定頻道：登錄鍵｜YouTube UC（UC…）。"""
     raw = (ref or "").strip()
     if not raw:
         raise SystemExit("channel 不可為空")
@@ -82,12 +80,6 @@ def channel_ref_to_key(ref: str, *, data: dict[str, Any] | None = None) -> str:
             if str(ch.get("youtube_channel_id") or "").strip() == raw:
                 return key
         raise SystemExit(f"未知 YouTube channel_id={raw!r}（CHANNEL_CATALOG 尚無此 UC）")
-    slot = normalize_slot(raw)
-    if slot:
-        ch = channel_for_slot(slot, data=data or load_catalog())
-        if not ch:
-            raise SystemExit(f"槽 {slot} 無對應頻道（CHANNEL_CATALOG）")
-        return str(ch["id"])
     cat = data if data is not None else load_catalog()
     if raw in _channels(cat):
         return raw
@@ -101,9 +93,7 @@ def channel_ref_to_key(ref: str, *, data: dict[str, Any] | None = None) -> str:
             str(ch.get("handle") or ""),
         ):
             return key
-    raise SystemExit(
-        f"未知 channel={raw!r}（可用 A｜B｜xiaomishu｜dahang_kuaixun）"
-    )
+    raise SystemExit(f"未知 channel={raw!r}（請用 CHANNEL_CATALOG 的 channel_key 或 UC）")
 
 
 def youtube_channel_page_url(youtube_channel_id: str | None) -> str | None:
@@ -184,13 +174,11 @@ def get_channel(channel_id: str, *, data: dict[str, Any] | None = None) -> dict[
         from production_survive import channel_keys_on_disk, db_optional  # noqa: WPS433
 
         if db_optional() and key in channel_keys_on_disk():
-            ch = {"label": key, "youtube_channel_id": None, "slot": None}
+            ch = {"label": key, "youtube_channel_id": None}
         else:
             raise SystemExit(f"未知頻道鍵：{key!r}（見 CHANNEL_CATALOG.channels）")
-    slot_raw = normalize_slot(str(ch.get("slot") or ""))
     rec = dict(ch)
     rec["id"] = key
-    rec["slot"] = slot_raw
     rec["secrets_dir"] = str(secrets_dir_for_channel(key, OPS).relative_to(OUT))
     uc = str(rec.get("youtube_channel_id") or "").strip()
     rec["youtube_channel_url"] = youtube_channel_page_url(uc)
@@ -219,11 +207,6 @@ def secrets_dir_for_channel(channel_key: str, ops: Path | None = None) -> Path:
             from_uri = OUT / suri
             if from_uri.is_dir():
                 return from_uri
-        slot = normalize_slot(str(ch.get("slot") or ""))
-        if slot:
-            legacy = ops_p / "secrets" / slot
-            if legacy.is_dir():
-                return legacy
     return primary
 
 
@@ -466,24 +449,8 @@ def format_publish_banner(rec: dict[str, Any]) -> str:
     yt = rec.get("youtube_channel_id") or "（未登錄 UC）"
     return (
         f"發布頻道＝{rec.get('id')}｜{rec.get('label')}｜"
-        f"slot={rec.get('slot')}｜yt={yt}｜來源＝{rec.get('resolved_from')}"
+        f"yt={yt}｜來源＝{rec.get('resolved_from')}"
     )
-
-
-def channel_for_slot(slot: str, *, data: dict[str, Any] | None = None) -> dict[str, Any] | None:
-    s = normalize_slot(slot)
-    if not s:
-        return None
-    cat = data if data is not None else load_catalog()
-    for key, ch in _channels(cat).items():
-        if not isinstance(ch, dict):
-            continue
-        if normalize_slot(str(ch.get("slot") or "")) == s:
-            rec = dict(ch)
-            rec["id"] = key
-            rec["slot"] = s
-            return rec
-    return None
 
 
 def validate_bindings() -> list[str]:
@@ -495,7 +462,6 @@ def validate_bindings() -> list[str]:
     channel_keys = _channels(cat)
     if not channel_keys:
         issues.append("channels 為空（至少登錄一個頻道）")
-    slot_to_key: dict[str, str] = {}
     for key, ch in _channels(cat).items():
         if not isinstance(ch, dict):
             issues.append(f"channels.{key} 非 object")
@@ -503,12 +469,8 @@ def validate_bindings() -> list[str]:
         for field in required:
             if not str(ch.get(field) or "").strip():
                 issues.append(f"channels.{key} 缺 {field}")
-        slot = normalize_slot(str(ch.get("slot") or ""))
-        if slot:
-            if slot in slot_to_key:
-                issues.append(f"legacy slot {slot} 重複：{slot_to_key[slot]} 與 {key}")
-            else:
-                slot_to_key[slot] = key
+        if str(ch.get("slot") or "").strip():
+            issues.append(f"channels.{key} 含廢欄 slot（請自 CHANNEL_CATALOG 刪除）")
     cfg = cat.get("upload_config") if isinstance(cat.get("upload_config"), dict) else {}
     products = cfg.get("products") if isinstance(cfg.get("products"), dict) else {}
     for prod, block in products.items():
@@ -538,7 +500,6 @@ def render_channel_self_check() -> str:
         if not isinstance(ch, dict):
             continue
         yt = ch.get("youtube_channel_id") or "（待 OAuth／sync）"
-        leg = ch.get("slot") or "—"
         sdir = secrets_dir_for_channel(key, OPS)
         try:
             srel = sdir.relative_to(OUT)
@@ -546,7 +507,7 @@ def render_channel_self_check() -> str:
             srel = sdir
         ok = "OK" if sdir.is_dir() else "MISS"
         lines.append(
-            f"- `{key}`｜{ch.get('label') or key}｜legacy_slot={leg}｜UC={yt}｜secrets={ok} `{srel}/`"
+            f"- `{key}`｜{ch.get('label') or key}｜UC={yt}｜secrets={ok} `{srel}/`"
         )
     cfg = cat.get("upload_config") if isinstance(cat.get("upload_config"), dict) else {}
     products = cfg.get("products") if isinstance(cfg.get("products"), dict) else {}

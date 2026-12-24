@@ -1222,10 +1222,9 @@
         "cmd": "頻道OAuth對帳",
         "aliases": [
           "OAuth對帳",
-          "頻道OAuth重授權A",
-          "頻道OAuth重授權B"
+          "頻道OAuth重授權"
         ],
-        "do": "**頻道 OAuth 對帳**｜`youtube_channel_oauth.py --audit`：token 實登入 Gmail vs 登錄表、secrets 路徑；**不傳片**。**重授權**｜`--auth --channel A|B`（先無痕登入正確 Gmail）。",
+        "do": "**頻道 OAuth 對帳**｜`youtube_channel_oauth.py --audit`：token 實登入 Gmail vs 登錄表、secrets 路徑；**不傳片**。**重授權**｜`--auth --channel dahang_kuaixun`（國際視野｜先無痕登入正確 Gmail）。",
         "do_card": "跨產品｜頻道 OAuth｜audit＋auth",
         "tools": [
           "ops/system/youtube_channel_oauth.py",

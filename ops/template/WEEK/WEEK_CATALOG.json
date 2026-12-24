@@ -1,6 +1,6 @@
 {
   "schema": "worldlens.flash_catalog/v1",
-  "updated_at": "2026-12-24T07:44:30Z",
+  "updated_at": "2026-12-24T08:19:25Z",
   "product_sheet": "docs/PRODUCT_SHEET.md",
   "human_panorama": "reports/PROJECT_RESOURCES.md",
   "produce_queue": [],
@@ -1156,7 +1156,7 @@
     "2026-12-18_celeb-slot-host-03a57a": {
       "run": "2026-12-18_celeb-slot-host-03a57a",
       "stage": "uploaded",
-      "updated_at": "2026-12-24T07:44:30Z",
+      "updated_at": "2026-12-24T08:19:25Z",
       "narration_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-18_celeb-slot-host-03a57a/audio/narration_v2_hormone.txt",
       "portrait": {
         "library_slug": "koo-kwang-mo",
@@ -1182,8 +1182,8 @@
         "privacy": "private",
         "upload_status": "uploaded",
         "thumb_status": "deferred",
-        "title": "新集｜國際視野匯報｜2026年12月18日",
-        "studio_synced_at": "2026-12-24T07:44:30Z"
+        "title": "具光謨 Koo Kwang-mo｜過繼長子與養母訴訟｜國際視野匯報",
+        "studio_synced_at": "2026-12-24T08:14:58Z"
       },
       "channel_key": "dahang_kuaixun",
       "channel_keys": [
@@ -1198,11 +1198,11 @@
           "video_id": "ZgiZ79u2A8w",
           "watch_uri": "https://youtu.be/ZgiZ79u2A8w",
           "studio_uri": "https://studio.youtube.com/video/ZgiZ79u2A8w/edit",
-          "privacy": "private",
+          "privacy": null,
           "upload_status": "uploaded",
-          "thumb_status": "deferred",
-          "title": "新集｜國際視野匯報｜2026年12月18日",
-          "studio_synced_at": "2026-12-24T07:44:30Z"
+          "thumb_status": null,
+          "title": "具光謨 Koo Kwang-mo｜過繼長子與養母訴訟｜國際視野匯報",
+          "studio_synced_at": "2026-12-24T08:14:58Z"
         }
       },
       "upload_history": [
@@ -1210,20 +1210,20 @@
           "video_id": "ZgiZ79u2A8w",
           "privacy": "private",
           "upload_status": "uploaded",
-          "title": "新集｜國際視野匯報｜2026年12月18日",
+          "title": "具光謨 Koo Kwang-mo｜過繼長子與養母訴訟｜國際視野匯報",
           "watch_uri": "https://youtu.be/ZgiZ79u2A8w",
           "studio_uri": "https://studio.youtube.com/video/ZgiZ79u2A8w/edit",
           "recorded_at": "2026-12-24T07:44:30Z",
-          "updated_at": "2026-12-24T07:44:30Z",
+          "updated_at": "2026-12-24T08:14:58Z",
           "receipt": {
             "video_id": "ZgiZ79u2A8w",
-            "privacy": "private",
+            "privacy": null,
             "studio": "https://studio.youtube.com/video/ZgiZ79u2A8w/edit",
             "watch": "https://youtu.be/ZgiZ79u2A8w",
-            "thumb": "deferred",
+            "thumb": null,
             "uploaded_at": "2026-12-24T07:44:30Z",
             "upload_status": "uploaded",
-            "title": "新集｜國際視野匯報｜2026年12月18日"
+            "title": "具光謨 Koo Kwang-mo｜過繼長子與養母訴訟｜國際視野匯報"
           },
           "product_code": "匯報",
           "channel_key": "dahang_kuaixun",
@@ -1310,8 +1310,8 @@
           "k02_at": null,
           "slot_reserved_at": "2026-12-18T18:19:56.278430+08:00",
           "slot_note": "flash_open_product",
-          "title_desc_stale": true,
-          "title_desc_refresh_reason": "k03",
+          "title_desc_stale": false,
+          "title_desc_refresh_reason": "topic_ready_test",
           "title_desc_refreshed_at": "2026-12-18T10:35:24Z",
           "knife_summary": "韓國第四大財閥掌門人具光謨因家族傳男不傳女長子家法被過繼接班，面對養母與親生妹妹聯手提起遺產重分與解除收養訴訟，最終獲首爾法院判決勝訴，徹底坐穩集團控股大位。",
           "topic_brief": "長子家法過繼接班與母女訴訟雙法院落槌",
@@ -1611,10 +1611,9 @@
       "synced_at": "2026-11-30T14:56:45Z",
       "channel": {
         "ok": true,
-        "token": "token_analytics.json",
-        "channel_id": "UCGWClg2WRO_UBmcy5D4fR3A",
-        "title": "小秘書",
-        "custom_url": "@小秘書007",
+        "channel_id": "UCk5HsRpgBAfxgthEmhzJM3g",
+        "title": "國際視野",
+        "custom_url": "@大亨快訊",
         "published_at": "2026-11-25T13:34:57.778674Z",
         "subscriber_count": 0,
         "hidden_subscriber_count": false,

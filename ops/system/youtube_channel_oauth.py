@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
-"""頻道 OAuth 對帳／重授權（A 小秘書｜B 國際視野）。
+"""頻道 OAuth 對帳／重授權（channel_key｜例 dahang_kuaixun）。
 
 只讀對帳（不傳片、不貼 token）：
   python3 ops/system/youtube_channel_oauth.py --audit
-  python3 ops/system/youtube_channel_oauth.py --audit --channel A
+  python3 ops/system/youtube_channel_oauth.py --audit --channel dahang_kuaixun
 
 重授權上載 token（會開瀏覽器；先登入正確 Gmail）：
-  python3 ops/system/youtube_channel_oauth.py --auth --channel A
-  python3 ops/system/youtube_channel_oauth.py --auth --channel B
+  python3 ops/system/youtube_channel_oauth.py --auth --channel dahang_kuaixun
 
 正本 Gmail／UC：runs/CHANNEL_CATALOG.json｜目錄 channel_registry.secrets_dir_for_channel
 """
@@ -283,7 +282,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="頻道 OAuth 對帳／重授權（不傳片）")
     ap.add_argument("--audit", action="store_true", help="對帳 token 帳號 vs 登錄 Gmail")
     ap.add_argument("--auth", action="store_true", help="重做上載 OAuth（開瀏覽器）")
-    ap.add_argument("--channel", default="", help="A｜B｜xiaomishu｜dahang_kuaixun")
+    ap.add_argument("--channel", default="", help="B｜dahang_kuaixun")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
 

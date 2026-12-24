@@ -25,7 +25,7 @@ usage() {
   ops/run_episode.sh goods/week/<slug> --upload-only --channel dahang_kuaixun
   ops/run_episode.sh goods/week/<slug> --upload-only   # upload_config 全部目標（可多頻道）
   PRIVACY=private ops/run_episode.sh goods/week/<slug> --upload
-  ops/run_episode.sh goods/week/<slug> --upload-only --channel dahang_kuaixun,xiaomishu
+  ops/run_episode.sh goods/week/<slug> --upload-only --channel dahang_kuaixun
 EOF
   exit "${1:-0}"
 }
