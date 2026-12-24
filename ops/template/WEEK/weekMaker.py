@@ -133,7 +133,7 @@ def _merge_launch_from_config(args: argparse.Namespace, cfg: dict[str, Any]) -> 
     if not _flag_in_argv("--http"):
         args.http = bool(cfg.get("http", False))
     if not _flag_in_argv("--lan"):
-        args.lan = bool(cfg.get("lan", False))
+        args.lan = bool(cfg.get("lan", True))
     if not _flag_in_argv("--no-sidecar"):
         args.no_sidecar = bool(cfg.get("no_sidecar", False))
     if not getattr(args, "browser", None):
@@ -247,7 +247,7 @@ def main() -> int:
             open_ops_console_in_browser(
                 browser=str(cfg.get("browser") or "Opera"),
                 http=http_cfg,
-                lan=bool(cfg.get("lan", False)),
+                lan=bool(cfg.get("lan", True)),
             )
         except Exception as exc:
             print(f"[ops] 外開失敗: {exc}", file=sys.stderr)
