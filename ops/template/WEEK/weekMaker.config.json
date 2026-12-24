@@ -4,7 +4,7 @@
   "browser": "Opera",
   "open_browser": false,
   "http": true,
-  "lan": false,
+  "lan": true,
   "no_sidecar": false,
   "o25_port": 9037,
   "reports_http_port": 9038
