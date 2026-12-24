@@ -188,6 +188,21 @@ def check_compute_not_daily_primary(pl: dict) -> tuple[bool, str]:
     return False, "AI算力非每日必報｜禁當主刀｜見 TOPIC_PERSON_DEPRIORITIZE topic_axes_not_daily"
 
 
+def check_studio_title_info(pl: dict) -> tuple[bool, str]:
+    """匯報【標題】禁空標；長信息標題放行。"""
+    try:
+        from title_layout import studio_title_weak_reason  # noqa: WPS433
+    except Exception:
+        return True, "title_layout 略過"
+    st = str(pl.get("studio_title") or "").strip()
+    if not st:
+        return False, "缺 studio_title｜須信息密一行（誰+本階收束）"
+    why = studio_title_weak_reason(st)
+    if why:
+        return False, f"標題信息不足｜{why}｜見 發佈prompt（信息越多越好）"
+    return True, "標題信息 OK"
+
+
 def check_speculative_primary_hook(pl: dict) -> tuple[bool, str]:
     blob = _topic_hook_blob(pl)
     if not blob.strip():
@@ -215,6 +230,9 @@ def check_item(slug: str) -> tuple[bool, str]:
     if not ok and not raw:
         return False, "catalog 缺 lifecycle.topic_payload.gate_check"
     if ok:
+        ok1a, detail1a = check_studio_title_info(pl)
+        if not ok1a:
+            return False, detail1a
         ok1b, detail1b = check_compute_not_daily_primary(pl)
         if not ok1b:
             return False, detail1b

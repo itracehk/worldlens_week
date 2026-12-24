@@ -2203,8 +2203,15 @@ def _read_yt_studio_meta(
     except Exception:
         ok = bool(desc or title)
     exp = (expected_title or "").strip()
-    if exp and title.startswith("新集｜國際視野匯報") and not ok:
-        title = exp
+    if exp and not ok:
+        try:
+            from title_layout import is_k00_default_studio_title  # noqa: WPS433
+
+            if is_k00_default_studio_title(title):
+                title = exp
+        except Exception:
+            if title.startswith("新集｜"):
+                title = exp
     return title, desc, ok
 
 
@@ -4148,8 +4155,15 @@ def _workshop_head_title(kit: dict[str, Any]) -> str:
     yt = str(kit.get("yt_studio_title") or "").strip()
     if disp:
         return disp
-    if yt and not yt.startswith("新集｜國際視野匯報"):
-        return yt
+    if yt:
+        try:
+            from title_layout import is_k00_default_studio_title  # noqa: WPS433
+
+            if not is_k00_default_studio_title(yt):
+                return yt
+        except Exception:
+            if not yt.startswith("新集｜"):
+                return yt
     return yt or "—"
 
 

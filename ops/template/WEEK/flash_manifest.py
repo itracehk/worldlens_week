@@ -660,15 +660,9 @@ def apply_topic_k01(
             pl["k01_at"] = _now()
         lc["cur_no"] = 2
         lc["cur_key"] = "narration"
-    day = slug[:10]
-    title_full = studio_title if "年" in studio_title and "月" in studio_title else None
-    if not title_full:
-        parts = [p.strip() for p in studio_title.split("｜") if p.strip()]
-        if len(parts) >= 2 and day[:4].isdigit():
-            y, mo, d = day.split("-")
-            title_full = f"{parts[0]}｜{parts[1]}｜{int(y)}年{int(mo)}月{int(d)}日"
-        else:
-            title_full = studio_title
+    from title_layout import strip_trailing_date_segment  # noqa: WPS433
+
+    title_full = strip_trailing_date_segment(studio_title)
     yt = item.setdefault("youtube", {})
     if isinstance(yt, dict):
         yt["title"] = title_full

@@ -39,7 +39,7 @@ TOPICS_CHAR_MAX = 48000
 JSON_SCHEMA_HINT = """{
   "skip": false,
   "skip_reason": "",
-  "studio_title": "中文名｜體面雙拍｜YYYY年M月D日",
+  "studio_title": "信息密一行：誰+本階已落槌結果+可選數字/法院/表決（禁頻道名、禁日期、禁空雙拍）",
   "library_slug": "",
   "gate_check": "門檻自檢｜①過｜②過｜③過｜④過｜⑥過（階段收束一句）",
   "vs_public": "近窗比刀一句｜可過／換皮硬排除／擦邊",
@@ -170,8 +170,6 @@ def load_context() -> dict[str, Any]:
 def build_prompt(ctx: dict[str, Any], *, force_person: str = "") -> str:
     now = datetime.now()
     today = now.strftime("%Y-%m-%d")
-    today_title = f"{now.year}年{now.month}月{now.day}日"
-
     slugs = ctx["top10"].get("library_slugs") or []
     display = ctx["top10"].get("display_zh") or []
     pool_lines = []
@@ -188,13 +186,13 @@ def build_prompt(ctx: dict[str, Any], *, force_person: str = "") -> str:
         )
 
     return f"""你是華語「國際視野匯報」（橫板長片｜口播**＞180s**｜聽眾＝八卦中產）的自動選題工人。
-今天日期＝{today}（標題日＝{today_title}）。請用 Google Search 核對最近公開新聞，選剛好 1 題（或 skip）。
+今天日期＝{today}（僅核對新聞時效；**禁**把日期寫進 `studio_title`）。請用 Google Search 核對最近公開新聞，選剛好 1 題（或 skip）。
 
 【輸出硬】只輸出一個 JSON 物件。禁 markdown 圍欄、禁解說、禁前言。
 JSON 形狀：
 {JSON_SCHEMA_HINT}
 
-【studio_title 硬】格式＝`中文名｜體面雙拍｜{today_title}`；名＝華語大眾叫法一枚；禁「黃仁勳 Huang」中英疊。
+【studio_title 硬】長片標題＝信息密＋興奮想點；禁欄目字、**絕對禁新聞腔**（市場關注/據了解/引發熱議/將持續關注等）。誰＋收束＋反差或賭局或問句或數字；可長句。禁日期、禁中英疊、禁空標。
 【gate_check 硬】必須整行＝`門檻自檢｜①過｜②過｜③過｜④過｜⑥過（…）`（或某格「不過／降權」）；禁只寫「是」。任格不過 → skip:true。
 ④＝**公開事實可核**（**廢**必掛肖像）。
 

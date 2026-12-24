@@ -420,9 +420,6 @@ def _sanitize_template_texts(
     subject: str,
 ) -> None:
     """模板禁真人名：整樹文本換占位符。"""
-    display_strip = ""
-    if "｜" in studio_title:
-        display_strip = f"{studio_title.split('｜', 1)[0]}｜國際視野匯報"
     reps: list[tuple[str, str]] = [
         (product_id, "{{PRODUCT_ID}}"),
         (f"goods/week/{product_id}", "goods/week/{{PRODUCT_ID}}"),
@@ -431,7 +428,6 @@ def _sanitize_template_texts(
         (work_order, "{{WORK_ORDER}}"),
         (subject, "{{SUBJECT}}"),
         ("Jensen Huang", "{{SUBJECT_EN}}"),
-        (display_strip, "{{SUBJECT}}｜國際視野匯報"),
     ]
     if work_order and subject:
         reps.append((f"匯報-{subject}", "{{WORK_ORDER}}"))

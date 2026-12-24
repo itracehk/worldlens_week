@@ -423,7 +423,11 @@ def _normalize_topic_current(body: str, slug: str) -> str:
             if "主線一句" in line:
                 knife = re.sub(r"^-\s*\*\*主線一句\*\*[:：]?", "", line).strip()
                 break
-        studio = "黃仁勳｜全票復職與合規定錨" if "黃仁勳" in body else "（匯入）｜國際視野匯報"
+        studio = (
+            "黃仁勳｜全票復職與合規定錨"
+            if "黃仁勳" in body
+            else "（匯入待改標題）"
+        )
         if knife and "｜" in knife:
             studio = knife.split("，")[0][:48] or studio
         header = [
