@@ -362,6 +362,30 @@ def _ui_patch_from_cli(cli: str, slug: str) -> dict[str, Any] | None:
         if m2:
             shot = int(m2.group(1))
             kind = "plate"
+    elif "week_gsearch_public_prompt" in cli:
+        m_gs = re.search(r"--shot\s+(\d+)", cli)
+        if m_gs:
+            shot = int(m_gs.group(1))
+            kind = "gsearch"
+            run = OUT / "goods" / "week" / slug
+            if run.is_dir():
+                try:
+                    sys.path.insert(0, str(_WEEK_PKG))
+                    from week_gsearch_public_prompt import (  # noqa: WPS433
+                        resolve_google_search_ai_prompt_file,
+                    )
+
+                    disk = resolve_google_search_ai_prompt_file(run, shot)
+                    rel = str(disk.get("rel") or "").strip()
+                    if rel and disk.get("has_file"):
+                        return {
+                            "slug": slug,
+                            "shot_id": shot,
+                            "kind": kind,
+                            "rel": rel,
+                        }
+                except Exception:
+                    pass
     elif (
         "flash_plates_run" in cli
         or "flash_vertex_plates" in cli

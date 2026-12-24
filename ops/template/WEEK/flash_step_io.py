@@ -432,7 +432,7 @@ STEP_IO: dict[str, dict[str, Any]] = {
             ".cursor/rules/shorts-cover.mdc｜圓框 icon 取材",
         ],
         "how": [
-            "Maker workshop【②Google圖搜】→ google_search_ai_prompt.md → Google Search AI 模式",
+            "Maker workshop【②Google圖搜】→ google_search_ai_prompt_shot_NN.md → Google Search AI 模式",
             "week_gsearch_public_prompt.py --run … --shot N [--write]",
         ],
         "cli": (

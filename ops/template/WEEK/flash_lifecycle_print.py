@@ -3055,7 +3055,11 @@ def _enrich_flow_shots(run: Path, slug: str, kit: dict[str, Any]) -> list[dict[s
         piece_video_inputs,
     )
     from week_compose_keywords_render import resolve_keywords_shot_mp4  # noqa: WPS433
-    from week_gsearch_public_prompt import build_google_search_ai_prompt  # noqa: WPS433
+    from week_gsearch_public_prompt import (  # noqa: WPS433
+        build_google_search_ai_prompt,
+        google_search_ai_prompt_basename,
+        resolve_google_search_ai_prompt_file,
+    )
 
     product_title = str(kit.get("title") or kit.get("studio_title") or "").strip()
     audio_by: dict[int, dict[str, Any]] = {}
@@ -3207,18 +3211,48 @@ def _enrich_flow_shots(run: Path, slug: str, kit: dict[str, Any]) -> list[dict[s
                     }
                 )(_plate_cli_for_shot(slug, sid)),
                 **(
-                    lambda g: {
-                        "google_search_ai_rel": g.get("rel")
-                        or f"{goods_rel}/deliver/shot_pieces/shot_{nn}/google_search_ai_prompt.md",
+                    lambda g, disk: {
+                        "google_search_ai_rel": (
+                            str(disk.get("rel") or "").strip()
+                            if disk.get("has_file")
+                            else (
+                                g.get("rel")
+                                or (
+                                    f"{goods_rel}/deliver/shot_pieces/shot_{nn}/"
+                                    f"{google_search_ai_prompt_basename(sid)}"
+                                )
+                            )
+                        ),
+                        "google_search_ai_basename": (
+                            str(disk.get("basename") or "").strip()
+                            if disk.get("has_file")
+                            else (
+                                g.get("basename")
+                                or google_search_ai_prompt_basename(sid)
+                            )
+                        ),
+                        "has_google_search_ai_prompt": bool(disk.get("has_file")),
+                        "google_search_ai_mtime": _mtime_short_from_canon(
+                            str(disk.get("rel") or "")
+                        )
+                        if disk.get("has_file")
+                        else "",
                         "cli_gsearch_public": (
                             f'OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/week_gsearch_public_prompt.py '
                             f'--run goods/week/{slug} --shot {sid} --write'
                         ),
                     }
                 )(
-                    build_google_search_ai_prompt(run, sid, product_title=product_title)
+                    (
+                        build_google_search_ai_prompt(
+                            run, sid, product_title=product_title
+                        )
+                        if run.is_dir()
+                        else {}
+                    ),
+                    resolve_google_search_ai_prompt_file(run, sid)
                     if run.is_dir()
-                    else {}
+                    else {},
                 ),
             }
         )
@@ -5537,6 +5571,53 @@ _TOPIC_UI_JS = r"""
     }
     return 'ops/template/WEEK/export/manual_ai/' + slug + '/' + st + '_bundle.md';
   }
+  async function workfileOk(rel) {
+    if (!rel) return false;
+    const cfg = getO25Exec();
+    try {
+      const r = await fetch(cfg.base + '/v1/workfile?rel=' + encodeURIComponent(rel));
+      const data = await r.json().catch(() => ({}));
+      return !!data.ok;
+    } catch (e) {
+      return false;
+    }
+  }
+  function gsearchPublicRelCandidates(slug, shotId) {
+    const nn = String(shotId).padStart(2, '0');
+    const base = 'goods/week/' + slug + '/deliver/shot_pieces/shot_' + nn + '/';
+    const fs = flowShot(prodKits[slug] || {}, shotId) || {};
+    const kitRel = String(fs.google_search_ai_rel || '').trim();
+    const out = [
+      base + 'google_search_ai_prompt_shot_' + nn + '.md',
+      base + 'google_search_ai_prompt.md',
+    ];
+    if (kitRel && out.indexOf(kitRel) < 0) out.push(kitRel);
+    return out;
+  }
+  async function resolveGsearchPublicRel(slug, shotId) {
+    const cands = gsearchPublicRelCandidates(slug, shotId);
+    for (let i = 0; i < cands.length; i++) {
+      if (await workfileOk(cands[i])) return cands[i];
+    }
+    return cands[0];
+  }
+  function patchGsearchFlowShot(slug, shotId, rel) {
+    const sid = Number(shotId) || 0;
+    if (!slug || sid < 1 || !rel) return;
+    const kit = prodKits[slug];
+    if (!kit || !Array.isArray(kit.flow_shots)) return;
+    const fs = kit.flow_shots.find((s) => Number(s.id) === sid);
+    if (!fs) return;
+    fs.google_search_ai_rel = rel;
+    fs.google_search_ai_basename = rel.split('/').pop() || fs.google_search_ai_basename;
+    fs.has_google_search_ai_prompt = true;
+  }
+  function gsearchRelFromJobLog(text) {
+    const m = String(text || '').match(
+      /goods\/week\/[^\s]+\/google_search_ai_prompt(?:_shot_\d+)?\.md/
+    );
+    return m ? m[0].trim() : '';
+  }
   async function revealWorkfile(rel, btn) {
     const cfg = getO25Exec();
     try {
@@ -5572,7 +5653,14 @@ _TOPIC_UI_JS = r"""
     const fs = flowShot(prodKits[slug] || {}, shotId) || {};
     const rel = String(fs.google_search_ai_rel || '').trim();
     if (rel) return rel;
-    return 'goods/week/' + slug + '/deliver/shot_pieces/shot_' + nn + '/google_search_ai_prompt.md';
+    const base = String(fs.google_search_ai_basename || '').trim();
+    if (base) {
+      return 'goods/week/' + slug + '/deliver/shot_pieces/shot_' + nn + '/' + base;
+    }
+    return (
+      'goods/week/' + slug + '/deliver/shot_pieces/shot_' + nn
+      + '/google_search_ai_prompt_shot_' + nn + '.md'
+    );
   }
   function gsearchAiHowTo(slug, shotId) {
     const rel = gsearchPublicRel(slug, shotId);
@@ -5595,8 +5683,10 @@ _TOPIC_UI_JS = r"""
       + '--run goods/week/' + slug + ' --shot ' + shotId + ' --write'
     );
   }
-  function appendGsearchPublicLocate(slug, shotId) {
-    const rel = gsearchPublicRel(slug, shotId);
+  async function appendGsearchPublicLocate(slug, shotId, relHint) {
+    const rel = (relHint && String(relHint).trim())
+      || (await resolveGsearchPublicRel(slug, shotId));
+    patchGsearchFlowShot(slug, shotId, rel);
     const block = document.createElement('div');
     block.className = 'lc-manual-ai-locate';
     const p = document.createElement('p');
@@ -5618,12 +5708,19 @@ _TOPIC_UI_JS = r"""
     bf.type = 'button';
     bf.className = 'lc-copy-btn';
     bf.textContent = '在 Finder 顯示';
-    bf.addEventListener('click', () => revealWorkfile(rel, bf));
+    bf.addEventListener('click', async () => {
+      const r2 = await resolveGsearchPublicRel(slug, shotId);
+      patchGsearchFlowShot(slug, shotId, r2);
+      revealWorkfile(r2, bf);
+    });
     const bv = document.createElement('button');
     bv.type = 'button';
     bv.className = 'lc-copy-btn';
     bv.textContent = '瀏覽器開檔預覽';
-    bv.addEventListener('click', () => window.open(relOutHref(rel), '_blank', 'noopener'));
+    bv.addEventListener('click', async () => {
+      const r2 = await resolveGsearchPublicRel(slug, shotId);
+      window.open(relOutHref(r2), '_blank', 'noopener');
+    });
     row.appendChild(bf);
     row.appendChild(bv);
     block.appendChild(p);
@@ -5633,21 +5730,31 @@ _TOPIC_UI_JS = r"""
     revealWorkfile(rel, bf);
   }
   function mkGsearchLocateRow(slug, shotId) {
-    const rel = gsearchPublicRel(slug, shotId);
+    const nn = String(shotId).padStart(2, '0');
+    const fs = flowShot(prodKits[slug] || {}, shotId) || {};
     const row = document.createElement('div');
     row.className = 'lc-copy-row';
     const lab = document.createElement('strong');
-    lab.textContent = 'google_search_ai_prompt.md';
+    lab.textContent = String(fs.google_search_ai_basename || '').trim()
+      || ('google_search_ai_prompt_shot_' + nn + '.md');
     const bf = document.createElement('button');
     bf.type = 'button';
     bf.className = 'lc-copy-btn';
     bf.textContent = '在 Finder 顯示';
-    bf.addEventListener('click', () => revealWorkfile(rel, bf));
+    bf.addEventListener('click', async () => {
+      const rel = await resolveGsearchPublicRel(slug, shotId);
+      patchGsearchFlowShot(slug, shotId, rel);
+      lab.textContent = rel.split('/').pop() || lab.textContent;
+      revealWorkfile(rel, bf);
+    });
     const bv = document.createElement('button');
     bv.type = 'button';
     bv.className = 'lc-copy-btn';
     bv.textContent = '瀏覽器開檔';
-    bv.addEventListener('click', () => window.open(relOutHref(rel), '_blank', 'noopener'));
+    bv.addEventListener('click', async () => {
+      const rel = await resolveGsearchPublicRel(slug, shotId);
+      window.open(relOutHref(rel), '_blank', 'noopener');
+    });
     row.appendChild(lab);
     row.appendChild(bf);
     row.appendChild(bv);
@@ -5790,8 +5897,17 @@ _TOPIC_UI_JS = r"""
     cmdsEl.classList.add('hidden');
     openPanel();
   }
-  window.__lcPatchShot = function(slug, shotId, kind) {
+  window.__lcPatchShot = function(slug, shotId, kind, extra) {
     const k = String(kind || '');
+    if (k === 'gsearch') {
+      const rel = extra && extra.rel ? String(extra.rel).trim() : '';
+      if (rel) {
+        patchGsearchFlowShot(slug, shotId, rel);
+      } else {
+        resolveGsearchPublicRel(slug, shotId).then((r) => patchGsearchFlowShot(slug, shotId, r));
+      }
+      return;
+    }
     if (k === 'video_all' || k === 'audio_all' || k === 'plate_all' || k === 'keywords_all') {
       const baseKind = k === 'keywords_all' ? 'keywords' : k.replace(/_all$/, '');
       patchWorkshopAllShotPieces(slug, baseKind);
@@ -5989,7 +6105,11 @@ _TOPIC_UI_JS = r"""
       if (data.ok && data.cli && data.cli.indexOf('week_gsearch_public_prompt') >= 0 && slug) {
         const mG = data.cli.match(/--shot\s+(\d+)/);
         const snG = mG ? parseInt(mG[1], 10) : 0;
-        if (snG > 0) appendGsearchPublicLocate(slug, snG);
+        if (snG > 0) {
+          const relG = gsearchRelFromJobLog(outText) || '';
+          if (relG) patchGsearchFlowShot(slug, snG, relG);
+          appendGsearchPublicLocate(slug, snG, relG || '');
+        }
       }
       if (data.ok && data.cli && data.cli.indexOf('--audio-only') >= 0 && slug && kit) {
         const tt = defaultTtsForSlug(slug);
@@ -6071,7 +6191,11 @@ _TOPIC_UI_JS = r"""
     if (data.ok && data.cli && data.cli.indexOf('week_gsearch_public_prompt') >= 0 && slug) {
       const mG = data.cli.match(/--shot\s+(\d+)/);
       const snG = mG ? parseInt(mG[1], 10) : 0;
-      if (snG > 0) appendGsearchPublicLocate(slug, snG);
+      if (snG > 0) {
+        const relG = gsearchRelFromJobLog(outText) || '';
+        if (relG) patchGsearchFlowShot(slug, snG, relG);
+        appendGsearchPublicLocate(slug, snG, relG || '');
+      }
     }
   }
   function mkManualAiLocateRow(slug, step) {
@@ -9659,7 +9783,7 @@ _LIFECYCLE_LIVE_JS = r"""
     const p = data.ui_patch;
     if (p && p.slug && p.kind && typeof window.__lcPatchShot === 'function') {
       // shot_id=0＝全鏡 video_all／audio_all／plate_all
-      window.__lcPatchShot(p.slug, p.shot_id || 0, p.kind);
+      window.__lcPatchShot(p.slug, p.shot_id || 0, p.kind, p);
     }
   };
   window.__lcPullSnapshot = function (force) {

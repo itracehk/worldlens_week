@@ -14,7 +14,34 @@ sys.path.insert(0, str(PKG))
 from flash_shot_pieces import piece_dir, piece_narration_excerpt  # noqa: E402
 from goods_write_archive import write_text as goods_write_text  # noqa: E402
 
-_OUT_NAME = "google_search_ai_prompt.md"
+def google_search_ai_prompt_basename(shot_id: int) -> str:
+    """上傳 Google AI 時檔名須帶鏡號（多鏡勿都叫 google_search_ai_prompt.md）。"""
+    return f"google_search_ai_prompt_shot_{int(shot_id):02d}.md"
+
+
+_LEGACY_OUT_NAME = "google_search_ai_prompt.md"
+
+
+def resolve_google_search_ai_prompt_file(run: Path, shot_id: int) -> dict[str, object]:
+    """磁碟上實際檔（新檔名優先；舊檔相容）→ Maker／Finder 用。"""
+    run = run.resolve()
+    slug = run.name
+    nn = f"{int(shot_id):02d}"
+    d = piece_dir(run, shot_id)
+    new_p = d / google_search_ai_prompt_basename(shot_id)
+    leg_p = d / _LEGACY_OUT_NAME
+    if new_p.is_file():
+        chosen = new_p
+    elif leg_p.is_file():
+        chosen = leg_p
+    else:
+        chosen = new_p
+    rel = f"goods/week/{slug}/deliver/shot_pieces/shot_{nn}/{chosen.name}"
+    return {
+        "rel": rel,
+        "basename": chosen.name,
+        "has_file": chosen.is_file(),
+    }
 SHELL_PATH = PKG / "prompts" / "GoogleSearch公開資源鏡prompt.md"
 _SHELL_BLOCK_RE = re.compile(
     r"```\s*\n你是 Worldlens「匯報」單鏡公開素材編制員.*?\n```",
@@ -118,12 +145,18 @@ def build_google_search_ai_prompt(
     body = shell
     for k, v in repl.items():
         body = body.replace(k, v)
-    markdown = body.strip() + "\n"
-    rel = f"goods/week/{slug}/deliver/shot_pieces/shot_{nn}/{_OUT_NAME}"
+    resolved = resolve_google_search_ai_prompt_file(run, shot_id)
+    out_name = google_search_ai_prompt_basename(shot_id)
+    header = f"# 鏡 {nn}｜{shot_name}｜Google Search AI 外 AI prompt\n\n"
+    markdown = header + body.strip() + "\n"
+    target_rel = f"goods/week/{slug}/deliver/shot_pieces/shot_{nn}/{out_name}"
     return {
         "markdown": markdown,
-        "rel": rel,
+        "rel": target_rel,
+        "basename": out_name,
         "shot_name": shot_name,
+        "on_disk_rel": resolved["rel"],
+        "has_on_disk": resolved["has_file"],
     }
 
 
@@ -143,7 +176,11 @@ def main() -> int:
     ap.add_argument("--run", type=Path, required=True, help="goods/week/<slug>")
     ap.add_argument("--shot", type=int, required=True, help="鏡號 1…")
     ap.add_argument("--title", default="", help="片名（可選）")
-    ap.add_argument("--write", action="store_true", help=f"寫入 shot_NN/{_OUT_NAME}")
+    ap.add_argument(
+        "--write",
+        action="store_true",
+        help="寫入 shot_NN/google_search_ai_prompt_shot_NN.md",
+    )
     args = ap.parse_args()
     run = args.run.resolve()
     if not run.is_dir():
@@ -152,7 +189,7 @@ def main() -> int:
     kit = build_google_search_ai_prompt(run, args.shot, product_title=args.title)
     text = str(kit["markdown"])
     if args.write:
-        out_p = piece_dir(run, args.shot) / _OUT_NAME
+        out_p = piece_dir(run, args.shot) / google_search_ai_prompt_basename(args.shot)
         goods_write_text(out_p, text, note="google_search_ai_prompt")
         print(str(out_p.relative_to(OUT) if OUT in out_p.parents else out_p))
     else:

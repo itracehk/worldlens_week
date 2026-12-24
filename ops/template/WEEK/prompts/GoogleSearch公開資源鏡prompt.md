@@ -2,7 +2,7 @@
 # 單鏡公開素材｜Google Search **AI 模式**（外 AI prompt）
 
 **工序（硬）：**
-1. Workshop **【②Google圖搜】** → 只寫 **`google_search_ai_prompt.md`**（外 AI 用；**禁**自動開瀏覽器、禁直接跳 Google 圖搜）。
+1. Workshop **【②Google圖搜】** → 只寫 **`google_search_ai_prompt_shot_NN.md`**（檔名必帶鏡號；外 AI 用；**禁**自動開瀏覽器、禁直接跳 Google 圖搜）。
 2. 人上傳該檔到 **Google Search → AI 模式** → 取得 **RES｜說明** 清單。
 3. 人對說明裡的關鍵句 **Look Up／Search Google** → 下載 → CapCut；入產線再 `res.md` → **K05**。
 
@@ -19,6 +19,7 @@
 ## 產品脈絡
 - 產品ID：{{PRODUCT_ID}}
 - 片名：{{PRODUCT_TITLE}}
+- 鏡號：**{{SHOT_NN}}**（交件表與 CapCut 建議須標同一鏡號）
 - 本鏡旁白（節錄）：
 {{NARRATION_BLOCK}}
 
@@ -55,4 +56,4 @@ OUT_ROOT="$(pwd -L)" python3 ops/template/WEEK/week_gsearch_public_prompt.py \
   --run goods/week/<slug> --shot <N> --write
 ```
 
-`--write` → `deliver/shot_pieces/shot_NN/google_search_ai_prompt.md`
+`--write` → `deliver/shot_pieces/shot_NN/google_search_ai_prompt_shot_NN.md`

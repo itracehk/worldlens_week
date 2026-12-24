@@ -2,8 +2,8 @@
 """Compose keywords 動畫旁路｜不依 plate.png，吃 shot compose 內 keywords[]（$0｜ffmpeg）。
 
 產物（每鏡）：
-  keywords_shot_NN.mp4 — 實底＋字＋口播（預覽／對軌）
-  keywords_overlay_NN.webm — 透明底＋字（VP9 yuva｜預設；無音軌；CapCut 中層）
+  keywords_shot_NN.mp4 — 實底＋字＋口播（CapCut／併片正路）
+  （廢）keywords_overlay_NN.webm — 透明字軌；預設不再產；CapCut 用 mp4 即可
   口播對軌用 keywords_shot_NN.mp4 或 shot_pieces/audio.mp3
 併片＝keywords_full_shots.mp4（只吃 mp4；不覆寫 movie.mp4）
 
@@ -847,7 +847,7 @@ def render_compose_shot_keywords(
     *,
     with_review_audio: bool = True,
     out_mp4: Path | None = None,
-    with_overlay: bool = True,
+    with_overlay: bool = False,
     overlay_codec: str = DEFAULT_OVERLAY_CODEC,
 ) -> Path:
     from flash_shot_pieces import (  # noqa: WPS433
@@ -1099,15 +1099,20 @@ def main() -> int:
         help="僅畫面預覽（不嵌 shot audio.mp3／不燒 review 字幕）",
     )
     ap.add_argument(
+        "--with-overlay",
+        action="store_true",
+        help="（選配）另產 keywords_overlay_NN.webm 透明字軌；正路＝僅 mp4",
+    )
+    ap.add_argument(
         "--no-overlay",
         action="store_true",
-        help="不產 keywords_overlay（僅 mp4 預覽）",
+        help=argparse.SUPPRESS,
     )
     ap.add_argument(
         "--overlay-codec",
         choices=("vp9", "hevc", "prores"),
         default=DEFAULT_OVERLAY_CODEC,
-        help="透明字軌編碼（預設 vp9/webm；prores 體積大）",
+        help="--with-overlay 時透明字軌編碼（預設 vp9/webm）",
     )
     args = ap.parse_args()
     run = args.run
@@ -1123,6 +1128,7 @@ def main() -> int:
     elif args.sync_keywords:
         sid = args.shot if args.shot > 0 else 1
         sync_shot_compose_keywords(run, sid)
+    with_overlay = bool(args.with_overlay) and not bool(args.no_overlay)
     if args.all_shots:
         from flash_shot_pieces import list_piece_shot_ids  # noqa: WPS433
 
@@ -1136,7 +1142,7 @@ def main() -> int:
                     run,
                     sid,
                     with_review_audio=not args.no_audio,
-                    with_overlay=not args.no_overlay,
+                    with_overlay=with_overlay,
                     overlay_codec=args.overlay_codec,
                 )
             except (SystemExit, subprocess.CalledProcessError) as exc:
@@ -1164,7 +1170,7 @@ def main() -> int:
         run,
         args.shot,
         with_review_audio=not args.no_audio,
-        with_overlay=not args.no_overlay,
+        with_overlay=with_overlay,
         overlay_codec=args.overlay_codec,
     )
     if merge_after:

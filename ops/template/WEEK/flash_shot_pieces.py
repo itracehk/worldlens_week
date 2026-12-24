@@ -11,7 +11,7 @@
     desc.txt           本鏡電影說明（手傳 Studio 說明欄｜與標題分開）
     openart.md         本鏡 OpenArt 生圖句（split 寫）
     plate.png|.jpg     本鏡 OpenArt 成品
-    （M11｜phase1_keywords_shots/）keywords_shot_NN.mp4 預覽+音｜keywords_overlay_NN.webm 透明字（無音）
+    （M11｜phase1_keywords_shots/）keywords_shot_NN.mp4（CapCut 正路；廢預設產 keywords_overlay webm）
     audio.mp3          本鏡口播
     movie.mp4          本鏡成片＝可單獨審的完整電影
     review.ass         本鏡歌詞（選）
