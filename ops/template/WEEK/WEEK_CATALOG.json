@@ -1,6 +1,6 @@
 {
   "schema": "worldlens.flash_catalog/v1",
-  "updated_at": "2026-12-18T10:39:06Z",
+  "updated_at": "2026-12-24T07:44:30Z",
   "product_sheet": "docs/PRODUCT_SHEET.md",
   "human_panorama": "reports/PROJECT_RESOURCES.md",
   "produce_queue": [],
@@ -1155,8 +1155,8 @@
     },
     "2026-12-18_celeb-slot-host-03a57a": {
       "run": "2026-12-18_celeb-slot-host-03a57a",
-      "stage": "draft",
-      "updated_at": "2026-12-18T10:39:06Z",
+      "stage": "uploaded",
+      "updated_at": "2026-12-24T07:44:30Z",
       "narration_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-18_celeb-slot-host-03a57a/audio/narration_v2_hormone.txt",
       "portrait": {
         "library_slug": "koo-kwang-mo",
@@ -1169,27 +1169,67 @@
         "openart_resource_id": null
       },
       "deliver": {
-        "vertical_uri": null,
+        "vertical_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-18_celeb-slot-host-03a57a/deliver/yt_upload.mp4",
         "thumb_uri": null,
         "title_desc_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-18_celeb-slot-host-03a57a/deliver/week_yt_title_desc.txt",
         "cover_preview_uri": null,
-        "video_uri": null
+        "video_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-18_celeb-slot-host-03a57a/deliver/yt_upload.mp4"
       },
       "youtube": {
-        "video_id": null,
-        "watch_uri": null,
-        "studio_uri": null,
-        "privacy": null,
-        "upload_status": null,
-        "thumb_status": null,
-        "title": null,
-        "studio_synced_at": null
+        "video_id": "ZgiZ79u2A8w",
+        "watch_uri": "https://youtu.be/ZgiZ79u2A8w",
+        "studio_uri": "https://studio.youtube.com/video/ZgiZ79u2A8w/edit",
+        "privacy": "private",
+        "upload_status": "uploaded",
+        "thumb_status": "deferred",
+        "title": "新集｜國際視野匯報｜2026年12月18日",
+        "studio_synced_at": "2026-12-24T07:44:30Z"
       },
-      "channel_key": null,
-      "channel_keys": [],
-      "channel_id": null,
-      "youtube_by_channel": {},
-      "upload_history": [],
+      "channel_key": "dahang_kuaixun",
+      "channel_keys": [
+        "dahang_kuaixun"
+      ],
+      "channel_id": "UCk5HsRpgBAfxgthEmhzJM3g",
+      "youtube_by_channel": {
+        "dahang_kuaixun": {
+          "product_code": "匯報",
+          "channel_key": "dahang_kuaixun",
+          "channel_id": "UCk5HsRpgBAfxgthEmhzJM3g",
+          "video_id": "ZgiZ79u2A8w",
+          "watch_uri": "https://youtu.be/ZgiZ79u2A8w",
+          "studio_uri": "https://studio.youtube.com/video/ZgiZ79u2A8w/edit",
+          "privacy": "private",
+          "upload_status": "uploaded",
+          "thumb_status": "deferred",
+          "title": "新集｜國際視野匯報｜2026年12月18日",
+          "studio_synced_at": "2026-12-24T07:44:30Z"
+        }
+      },
+      "upload_history": [
+        {
+          "video_id": "ZgiZ79u2A8w",
+          "privacy": "private",
+          "upload_status": "uploaded",
+          "title": "新集｜國際視野匯報｜2026年12月18日",
+          "watch_uri": "https://youtu.be/ZgiZ79u2A8w",
+          "studio_uri": "https://studio.youtube.com/video/ZgiZ79u2A8w/edit",
+          "recorded_at": "2026-12-24T07:44:30Z",
+          "updated_at": "2026-12-24T07:44:30Z",
+          "receipt": {
+            "video_id": "ZgiZ79u2A8w",
+            "privacy": "private",
+            "studio": "https://studio.youtube.com/video/ZgiZ79u2A8w/edit",
+            "watch": "https://youtu.be/ZgiZ79u2A8w",
+            "thumb": "deferred",
+            "uploaded_at": "2026-12-24T07:44:30Z",
+            "upload_status": "uploaded",
+            "title": "新集｜國際視野匯報｜2026年12月18日"
+          },
+          "product_code": "匯報",
+          "channel_key": "dahang_kuaixun",
+          "channel_id": "UCk5HsRpgBAfxgthEmhzJM3g"
+        }
+      ],
       "narration_archive": [
         {
           "uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-18_celeb-slot-host-03a57a/audio/archive/narration_v2_hormone_REV_20261218T102810Z.txt",
@@ -1280,7 +1320,10 @@
       },
       "product_code": "匯報",
       "topic_note": "O25 WEEK_FULL 導入",
-      "title": "具光謨 Koo Kwang-mo｜過繼長子與養母訴訟｜國際視野匯報"
+      "title": "具光謨 Koo Kwang-mo｜過繼長子與養母訴訟｜國際視野匯報",
+      "publish_channel_id": "dahang_kuaixun",
+      "publish_youtube_channel_id": "UCk5HsRpgBAfxgthEmhzJM3g",
+      "publish_secrets_slot": "B"
     }
   },
   "portraits": {

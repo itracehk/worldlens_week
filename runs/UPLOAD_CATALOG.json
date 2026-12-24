@@ -1,6 +1,6 @@
 {
   "schema": "worldlens.upload_catalog.v3.2",
-  "updated_at": "2026-12-13T14:10:28Z",
+  "updated_at": "2026-12-24T07:44:31Z",
   "purpose": "上載紀錄庫（與產品庫、頻道庫無關）",
   "canon": "鍵＝product_uid/slug｜欄＝host_id,host_nickname,host_mac,channel_id,channel_url,channel_label,video_id,uploaded_at",
   "records": {
@@ -8473,6 +8473,28 @@
         }
       },
       "updated_at": "2026-12-10T08:53:55Z"
+    },
+    "week/2026-12-18_celeb-slot-host-03a57a": {
+      "product_uid": "week",
+      "product_label": "week",
+      "slug": "2026-12-18_celeb-slot-host-03a57a",
+      "by_channel": {
+        "dahang_kuaixun": {
+          "channel_key": "dahang_kuaixun",
+          "channel_id": "UCk5HsRpgBAfxgthEmhzJM3g",
+          "video_id": "ZgiZ79u2A8w",
+          "host_id": "ae63b8d1-340c-4d4f-a172-d888525bc89d",
+          "host_nickname": "小秘书 MBP",
+          "uploaded_at": "2026-12-24T07:44:30Z",
+          "privacy": "private",
+          "title": "新集｜國際視野匯報｜2026年12月18日",
+          "recorded_at": "2026-12-24T07:44:31Z",
+          "host_mac": "78:4f:43:4e:9e:57",
+          "channel_label": "國際視野",
+          "channel_url": "https://www.youtube.com/channel/UCk5HsRpgBAfxgthEmhzJM3g"
+        }
+      },
+      "updated_at": "2026-12-24T07:44:31Z"
     }
   }
 }
