@@ -11,4 +11,9 @@ export OUT_ROOT="$_SCRIPT_DIR"
 _CFG_DEFAULT="$_SCRIPT_DIR/ops/template/WEEK/weekMaker.config.json"
 export WEEKMAKER_CONFIG="${WEEKMAKER_CONFIG:-$_CFG_DEFAULT}"
 
-exec python3 "$_SCRIPT_DIR/ops/template/WEEK/weekMaker.py" --launch "$@"
+_WEEK_PY="python3"
+if [ -x "$_SCRIPT_DIR/.venv/bin/python3" ]; then
+  _WEEK_PY="$_SCRIPT_DIR/.venv/bin/python3"
+fi
+
+exec "$_WEEK_PY" "$_SCRIPT_DIR/ops/template/WEEK/weekMaker.py" --launch "$@"

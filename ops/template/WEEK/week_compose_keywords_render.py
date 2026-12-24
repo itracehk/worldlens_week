@@ -22,9 +22,10 @@ import os
 import subprocess
 import sys
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
-from PIL import Image, ImageDraw
+if TYPE_CHECKING:
+    from PIL import Image
 
 PKG = Path(__file__).resolve().parent
 OUT = PKG.parents[2]
@@ -261,8 +262,10 @@ def _text_overlay_png(
     *,
     style: str,
     max_w: int,
-) -> Image.Image:
+) -> "Image.Image":
     """只繪字（透明底）；進場由 compose effect=cut／slide，禁整條底色 fade。"""
+    from PIL import Image, ImageDraw  # noqa: WPS433
+
     from week_plate_layout import _cfg_colors, _cfg_layout, _cfg_sizes, _font, _wrap  # noqa: WPS433
 
     colors = _cfg_colors()
@@ -308,7 +311,9 @@ def _color_rgb(hex_color: str, fallback: tuple[int, int, int]) -> tuple[int, int
     return _hex_rgb(str(hex_color or ""), fallback)
 
 
-def _chart_card_png(w: int, h: int) -> Image.Image:
+def _chart_card_png(w: int, h: int) -> "Image.Image":
+    from PIL import Image, ImageDraw  # noqa: WPS433
+
     from week_plate_layout import _cfg_colors, _cfg_layout  # noqa: WPS433
 
     colors = _cfg_colors()
@@ -335,8 +340,10 @@ def _bar_row_pngs(
     value: float,
     *,
     inner_w: int,
-) -> tuple[Image.Image, Image.Image, int, int, int]:
+) -> tuple["Image.Image", "Image.Image", int, int, int]:
     """回傳 (列底圖含標籤軌道, 色條 fill, fill_x, fill_y, fill_full_w)。"""
+    from PIL import Image, ImageDraw  # noqa: WPS433
+
     from week_plate_layout import (  # noqa: WPS433
         _cfg_colors,
         _cfg_layout,
