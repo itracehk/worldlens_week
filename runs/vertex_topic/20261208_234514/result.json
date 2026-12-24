@@ -1,0 +1,55 @@
+{
+  "run_id": "vertex-20261208_234514",
+  "created_at": "2026-12-08T23:45:14",
+  "model": "gemini-3.5-flash",
+  "project": "vertexapi-517112",
+  "out_root": "/Users/dev1012/Projects/worldlens_week",
+  "context_paths": {
+    "topic": "/Users/dev1012/Projects/worldlens_week/ops/template/WEEK/prompts/選題prompt.md",
+    "whitelist": "/Users/dev1012/Projects/worldlens_week/ops/template/WEEK/prompts/白名單prompt.md",
+    "top10": "/Users/dev1012/Projects/worldlens_week/ops/template/WEEK/TOP10_PERSON_ALLOW.json"
+  },
+  "topic": {
+    "skip": false,
+    "skip_reason": "",
+    "studio_title": "巴黎·傑克森｜百萬訴訟與六億信託案｜2026年12月8日",
+    "library_slug": "paris-jackson",
+    "gate_check": "門檻自檢｜①過｜②過｜③過｜④過｜⑥過（洛杉磯法院裁定遺產執行人須支付巴黎·傑克森百萬美元律師費，階段性確認其對抗執行人、保護遺產信託的法律勝利）",
+    "vs_public": "近窗無同人同軸，傑克森家族信託案為首次選題｜可過",
+    "knife_summary": "洛杉磯法院於2026年11月30日（12月4日公開）裁定，邁克爾·傑克森遺產委員會必須在30天內向其女兒巴黎·傑克森支付104萬美元律師費，正式確認她為保護信託基金免受執行人濫用而進行的抗爭取得階段性勝利。",
+    "topic_brief": "邁克爾·傑克森逝世17年後，其高達20億美元的遺產信託仍未足額撥付，導致三名子女（巴黎、普林斯、比吉）與遺產執行人約翰·布蘭卡爆發激烈內鬥。\n巴黎·傑克森指控執行人布蘭卡利用遺產資金過著奢華生活（如用私人飛機進行個人旅行），並支付律師巨額未授權獎金，涉嫌財務管理不善與濫用職權。\n本次裁決中，法官認定巴黎的訴訟成功為遺產受益人收回並保護了至少175萬美元資產，因此判令遺產委員會全額報銷其百萬美元訴訟費，為這場涉及6億美元信託撥付的豪門宮鬥落槌了關鍵的階段性成果。",
+    "hooks": [
+      "20億美元帝國的『攝政王』與真公主對撞，體面底下是私人飛機與未授權獎金的算計",
+      "17年未足額撥付的信託基金，是執行人的合理避稅還是對繼承人的權力鉗制？"
+    ],
+    "risks": "涉及未最終完結的遺產信託撥付訴訟，需強調此判決僅為律師費與部分資產追回的階段性裁定。",
+    "sources": [
+      {
+        "title": "Paris Jackson Scores $1 Million Legal Victory Against Michael Jackson's Estate",
+        "uri": "https://www.vice.com/"
+      },
+      {
+        "title": "Paris Jackson wins $1M ruling in legal battle against father's estate",
+        "uri": "https://globalnews.ca/"
+      }
+    ]
+  },
+  "citations": [
+    {
+      "title": "vice.com",
+      "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFI5TVEDXnQifdhfZv9bZAYw6krAg4dPJGz1SrPCyWmJzcKARdOUp7EdljO2X_ZCo4ejeoVRaS5W6dfneVjkh5aLFhi5lKYavMFv3jJzdGgJZYC8XBfRqIypjS_7QO_D3PamcNDBsjbqbUlsIqMCImjsYumfZoXhw4DvoOUQvwuw2a6fo3MqMYONEZ8-gaUL7ZnQj9lFp7zw6m5g4ZxX9cGfeo82Ds7LyA="
+    },
+    {
+      "title": "mlq.ai",
+      "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGGnOEEnyrNwu2c3T_raw7FtaYKBxEgPQmK7wLfsjVMjpAYVe4SCu_Qx8s3zYaELtlGBEfZI-QKLuDMz_ZhfTm5YSY22X0psqQki8ljAZgkkC7c9MCaTuNhn6HohVhngtInUvZB1qYkF_K62yNmA2OyE0T-7QwHnL8AESl1VadmnCqS6JDKxRrVG1h3noY="
+    },
+    {
+      "title": "dallaselderlawyer.com",
+      "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEF-gDAoQgsxfLhVFByrhLBqwM5bb_NKJh9Ash3riV3KdtO62RuZ5BvPiWbEiftpuwwH00UBKc1tPuIs7Hbl0WRsXBS3AEFdqItBk4I-lTeiG_MgUQ4mrlismpsQU5DALWaIQdPVWueebICBfGm1GEUqJtY72US_Lz7drXyVoqBoGxZZXooXw=="
+    },
+    {
+      "title": "mjvibe.com",
+      "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEAoD_7TXgS3G_ZSDVP0_wEK2Aabh-wKWkISJpz5JEIyInr_y6uqV6c5fYov1sw20STcwpQSbc8ITKsdP9lmtmUni8XrtXz3jIg4S45_2SVCvtKe_eOA_4ioqftKZVF-jwyz835dgRdAd8_JdWw9bNAIKu6YssU5vR1c81jOCG6mfvzR2OluH2nUEY4AY-L3TZ-sL9cU222546SVHfW8GkiPIVB"
+    }
+  ]
+}

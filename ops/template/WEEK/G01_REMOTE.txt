@@ -1,0 +1,5 @@
+# G01 文稿倉遠端（goods/week + goods/flash 文字｜≠ G02 工作區）
+# 網頁：https://github.com/itracehk/worldlens_flash_goods_text
+# SSH Host＝github.worldlens_flash_goods_text
+# OUT/goods → 本倉 goods/ symlink｜媒體／secrets 永不進庫
+git@github.worldlens_flash_goods_text:itracehk/worldlens_flash_goods_text.git

@@ -1,0 +1,26 @@
+# 禁 DB→goods 自動｜DB≠閘門（硬｜2026-12-01）
+
+## 記牢
+
+- **DB 只是紀錄，不是閘門。** 庫有無／stage／孤兒 **不擋** 選題／寫稿／製片／發佈。
+- 閘門＝**goods 部件檔**＋人點名口令；缺庫＝WARN 續跑。
+
+## 禁
+
+- **禁** Agent／cron／emit／無頭工人把 `WEEK_CATALOG`／YT 庫內紀錄**自動抄進** `goods/week/`（含缺樹 K00 clone、收據回填建樹）。
+- **禁**未帶 `--human` 呼叫 `flash_yt_records_to_goods.py`。
+- **禁**「順便同步」「補齊庫孤兒樹」「刷新就建夾」「沒庫就不准做」。
+- **禁** `flash_lifecycle_print`（含 `--open`）對庫列 `mkdir`／`ensure_out_source`／materialize 分鏡；刷表＝只讀。
+- **O25 表列只認 goods 樹**；庫有無樹＝孤兒計數，**禁**當產品列（近線／下架同）。
+
+## 必須（人手）
+
+- 人點 O25「同步YT紀錄>goods」並確認，**或**人明示口令／貼 CLI 且含 `--human`。
+- Agent **僅**在本則點名該口令時才可代跑；否則拒並指向 O25 鈕。
+
+## 不禁
+
+- **goods→DB** 鏡像（`flash_goods_to_catalog_sync`／廢棄同步）。
+- 新選題／開產品／寫作等**產線落盤**（非「從庫抄回 goods」）。
+
+正本：`docs/PRODUCT_SHEET.md`｜工人閘：`ops/template/WEEK/flash_yt_records_to_goods.py --human`。

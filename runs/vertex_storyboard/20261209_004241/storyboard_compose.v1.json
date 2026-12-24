@@ -1,0 +1,278 @@
+{
+  "schema": "worldlens.storyboard_compose/v1",
+  "slug": "2026-12-08_celeb-slot-host-7000a2",
+  "canvas": {
+    "w": 1920,
+    "h": 1080,
+    "bg": "#F6F3EC",
+    "fps": 25
+  },
+  "resources": {
+    "SHOT-01-PLATE": {
+      "reuse_key": "openart-2026-12-08_celeb-slot-host-7000a2-shot-01",
+      "kind": "openart_plate",
+      "uri": "deliver/shot_pieces/shot_01/plate.png",
+      "title": "鏡1 OpenArt 滿幅資訊圖",
+      "local_ref": "deliver/shot_pieces/shot_01/plate.png"
+    },
+    "SHOT-02-PLATE": {
+      "reuse_key": "openart-2026-12-08_celeb-slot-host-7000a2-shot-02",
+      "kind": "openart_plate",
+      "uri": "deliver/shot_pieces/shot_02/plate.png",
+      "title": "鏡2 OpenArt 滿幅資訊圖",
+      "local_ref": "deliver/shot_pieces/shot_02/plate.png"
+    },
+    "SHOT-03-PLATE": {
+      "reuse_key": "openart-2026-12-08_celeb-slot-host-7000a2-shot-03",
+      "kind": "openart_plate",
+      "uri": "deliver/shot_pieces/shot_03/plate.png",
+      "title": "鏡3 OpenArt 滿幅資訊圖",
+      "local_ref": "deliver/shot_pieces/shot_03/plate.png"
+    },
+    "SHOT-04-PLATE": {
+      "reuse_key": "openart-2026-12-08_celeb-slot-host-7000a2-shot-04",
+      "kind": "openart_plate",
+      "uri": "deliver/shot_pieces/shot_04/plate.png",
+      "title": "鏡4 OpenArt 滿幅資訊圖",
+      "local_ref": "deliver/shot_pieces/shot_04/plate.png"
+    },
+    "SHOT-05-PLATE": {
+      "reuse_key": "openart-2026-12-08_celeb-slot-host-7000a2-shot-05",
+      "kind": "openart_plate",
+      "uri": "deliver/shot_pieces/shot_05/plate.png",
+      "title": "鏡5 OpenArt 滿幅資訊圖",
+      "local_ref": "deliver/shot_pieces/shot_05/plate.png"
+    },
+    "SHOT-06-PLATE": {
+      "reuse_key": "openart-2026-12-08_celeb-slot-host-7000a2-shot-06",
+      "kind": "openart_plate",
+      "uri": "deliver/shot_pieces/shot_06/plate.png",
+      "title": "鏡6 OpenArt 滿幅資訊圖",
+      "local_ref": "deliver/shot_pieces/shot_06/plate.png"
+    },
+    "SHOT-07-PLATE": {
+      "reuse_key": "openart-2026-12-08_celeb-slot-host-7000a2-shot-07",
+      "kind": "openart_plate",
+      "uri": "deliver/shot_pieces/shot_07/plate.png",
+      "title": "鏡7 OpenArt 滿幅資訊圖",
+      "local_ref": "deliver/shot_pieces/shot_07/plate.png"
+    },
+    "SHOT-08-PLATE": {
+      "reuse_key": "openart-2026-12-08_celeb-slot-host-7000a2-shot-08",
+      "kind": "openart_plate",
+      "uri": "deliver/shot_pieces/shot_08/plate.png",
+      "title": "鏡8 OpenArt 滿幅資訊圖",
+      "local_ref": "deliver/shot_pieces/shot_08/plate.png"
+    }
+  },
+  "shots": [
+    {
+      "id": 1,
+      "name": "開場｜百萬訴訟與六億信託案",
+      "t0": "00:00.000",
+      "t1": "00:49.000",
+      "layers": [
+        {
+          "rid": "SHOT-01-PLATE",
+          "z": 10,
+          "x": 0,
+          "y": 0,
+          "w": 1920,
+          "h": 1080,
+          "in": {
+            "at": "00:00.000",
+            "effect": "fade",
+            "dur_sec": 0.3
+          },
+          "out": {
+            "at": "00:49.000",
+            "effect": "cut",
+            "dur_sec": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "背景｜二十億美元的龐大帝國",
+      "t0": "00:00.000",
+      "t1": "01:02.000",
+      "layers": [
+        {
+          "rid": "SHOT-02-PLATE",
+          "z": 10,
+          "x": 0,
+          "y": 0,
+          "w": 1920,
+          "h": 1080,
+          "in": {
+            "at": "00:00.000",
+            "effect": "slide_left",
+            "dur_sec": 0.5
+          },
+          "out": {
+            "at": "01:02.000",
+            "effect": "cut",
+            "dur_sec": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "內鬥｜帝國攝政王與繼承人",
+      "t0": "00:00.000",
+      "t1": "00:42.000",
+      "layers": [
+        {
+          "rid": "SHOT-03-PLATE",
+          "z": 10,
+          "x": 0,
+          "y": 0,
+          "w": 1920,
+          "h": 1080,
+          "in": {
+            "at": "00:00.000",
+            "effect": "slide_up",
+            "dur_sec": 0.5
+          },
+          "out": {
+            "at": "00:42.000",
+            "effect": "cut",
+            "dur_sec": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "裁決｜百萬訴訟費與資產保護",
+      "t0": "00:00.000",
+      "t1": "01:13.000",
+      "layers": [
+        {
+          "rid": "SHOT-04-PLATE",
+          "z": 10,
+          "x": 0,
+          "y": 0,
+          "w": 1920,
+          "h": 1080,
+          "in": {
+            "at": "00:00.000",
+            "effect": "scale_in",
+            "dur_sec": 0.5
+          },
+          "out": {
+            "at": "01:13.000",
+            "effect": "cut",
+            "dur_sec": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "指控｜奢華生活與未授權獎金",
+      "t0": "00:00.000",
+      "t1": "01:00.000",
+      "layers": [
+        {
+          "rid": "SHOT-05-PLATE",
+          "z": 10,
+          "x": 0,
+          "y": 0,
+          "w": 1920,
+          "h": 1080,
+          "in": {
+            "at": "00:00.000",
+            "effect": "fade",
+            "dur_sec": 0.3
+          },
+          "out": {
+            "at": "01:00.000",
+            "effect": "cut",
+            "dur_sec": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "警鐘｜權力鉗制與權益維護",
+      "t0": "00:00.000",
+      "t1": "00:42.000",
+      "layers": [
+        {
+          "rid": "SHOT-06-PLATE",
+          "z": 10,
+          "x": 0,
+          "y": 0,
+          "w": 1920,
+          "h": 1080,
+          "in": {
+            "at": "00:00.000",
+            "effect": "slide_left",
+            "dur_sec": 0.5
+          },
+          "out": {
+            "at": "00:42.000",
+            "effect": "cut",
+            "dur_sec": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "終局｜六億信託的法律泥潭",
+      "t0": "00:00.000",
+      "t1": "00:57.000",
+      "layers": [
+        {
+          "rid": "SHOT-07-PLATE",
+          "z": 10,
+          "x": 0,
+          "y": 0,
+          "w": 1920,
+          "h": 1080,
+          "in": {
+            "at": "00:00.000",
+            "effect": "slide_up",
+            "dur_sec": 0.5
+          },
+          "out": {
+            "at": "00:57.000",
+            "effect": "cut",
+            "dur_sec": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "結尾｜帶走這兩件核心事實",
+      "t0": "00:00.000",
+      "t1": "01:03.000",
+      "layers": [
+        {
+          "rid": "SHOT-08-PLATE",
+          "z": 10,
+          "x": 0,
+          "y": 0,
+          "w": 1920,
+          "h": 1080,
+          "in": {
+            "at": "00:00.000",
+            "effect": "fade",
+            "dur_sec": 0.3
+          },
+          "out": {
+            "at": "01:03.000",
+            "effect": "cut",
+            "dur_sec": 0
+          }
+        }
+      ]
+    }
+  ]
+}

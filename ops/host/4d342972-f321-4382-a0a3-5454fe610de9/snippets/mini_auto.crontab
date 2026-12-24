@@ -1,0 +1,6 @@
+# Worldlens 快訊寫作｜host=4d342972…｜profile=mini
+# 正本時窗：ops/host/4d342972-f321-4382-a0a3-5454fe610de9/HOST_JOBS.conf｜槽｜10:00｜19:00
+# 開關：ops/host/4d342972-f321-4382-a0a3-5454fe610de9/write.on
+
+0 10 * * * /bin/bash -lc 'OUT_ROOT="__OUT_LINK__"; /bin/bash "$OUT_ROOT/ops/cron/mini_auto_full_cron.sh" >>"$OUT_ROOT/cronlogs/worldlens_auto_topic.log" 2>&1'
+0 19 * * * /bin/bash -lc 'OUT_ROOT="__OUT_LINK__"; /bin/bash "$OUT_ROOT/ops/cron/mini_auto_full_cron.sh" >>"$OUT_ROOT/cronlogs/worldlens_auto_topic.log" 2>&1'

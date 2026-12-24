@@ -1,0 +1,65 @@
+# Worldlens 上載日誌
+
+> Mini／本機 `notify_upload` 自動 append；勿放 secrets。
+
+- `2026-11-19 10:48:27 +0800`｜**ok**｜切斯基 Chesky｜旅伴與房源｜`rR752hUutEM`｜private｜https://youtu.be/rR752hUutEM
+- `2026-11-19 10:54:35 +0800`｜**ok**｜切斯基 Chesky｜旅伴與房源｜`rR752hUutEM`｜private｜https://youtu.be/rR752hUutEM
+- `2026-11-19 11:26:02 +0800`｜**ok**｜切斯基 Chesky｜旅伴與房源｜`rR752hUutEM`｜private｜https://youtu.be/rR752hUutEM
+- `2026-11-19 11:26:44 +0800`｜**ok**｜切斯基 Chesky｜旅伴與房源｜`rR752hUutEM`｜private｜https://youtu.be/rR752hUutEM
+- `2026-11-19 11:47:49 +0800`｜**ok**｜切斯基 Chesky｜旅伴與房源｜`rR752hUutEM`｜private｜https://youtu.be/rR752hUutEM｜TG revoke smoke 11:47
+- `2026-11-19 20:09:28 +0800`｜**fail**｜凱楚姆 Ketchum｜併購與電費｜`n/a`｜n/a｜queue_worker rc=1 upload=1｜**假FAIL**＝launchd+手動雙跑
+- `2026-11-19 20:10 +0800`｜**ok**｜凱楚姆 Ketchum｜併購與電費｜`9niqCXRPbIY`｜public｜https://youtu.be/9niqCXRPbIY｜heal 出隊
+- `2026-11-19 20:12:11 +0800`｜**ok**｜凱楚姆 Ketchum｜併購與電費｜`9niqCXRPbIY`｜public｜https://youtu.be/9niqCXRPbIY
+- `2026-11-19 21:02:58 +0800`｜**ok**｜孫正義 Son｜單押與上市｜`2r3jCTVUitw`｜public｜https://youtu.be/2r3jCTVUitw
+- `2026-11-19 22:32:57 +0800`｜**ok**｜庫克 Cook｜接班與董事長｜`maBaO8zcCsM`｜public｜https://youtu.be/maBaO8zcCsM
+- `2026-11-19 22:43:16 +0800`｜**ok**｜肖特威爾 Shotwell｜五百次與登月帳｜`-tA9l3EJVsA`｜public｜https://youtu.be/-tA9l3EJVsA
+- `2026-11-19 22:58 +0800`｜**deleted**｜庫克 Cook｜接班與董事長｜`maBaO8zcCsM`｜was public｜https://youtu.be/maBaO8zcCsM｜原因：講稿 iPhone 同詞雙括；重做入隊
+- `2026-11-19 23:06:40 +0800`｜**ok**｜庫克 Cook｜接班與董事長｜`oiMrZ2S2G9A`｜public｜https://youtu.be/oiMrZ2S2G9A
+- `2026-11-19 23:05 +0800`｜**reassign**｜庫克 Cook｜接班與董事長｜`oiMrZ2S2G9A`｜public｜https://youtu.be/oiMrZ2S2G9A｜產品歸屬 2026-11-19_celeb-cook-succession-chair→2026-11-19_celeb-cook-succession-chair-r2（重做＝新 slug）
+- `2026-11-19 23:11:52 +0800`｜**ok**｜戴蒙 Dimon｜蟑螂與私貸帳｜`pSYnnhCYmYk`｜public｜https://youtu.be/pSYnnhCYmYk
+- `2026-11-19 23:17 +0800`｜**deleted**｜戴蒙 Dimon｜蟑螂與私貸帳｜`pSYnnhCYmYk`｜was public｜https://youtu.be/pSYnnhCYmYk｜英英雙括 Blue Owl／Apollo；重做→2026-11-19_celeb-dimon-credit-cockroaches-r2
+- `2026-11-19 23:21:12 +0800`｜**fail**｜戴蒙 Dimon｜蟑螂與私貸帳｜`n/a`｜n/a｜queue_worker rc=1 upload=1
+- `2026-11-19 23:41:09 +0800`｜**ok**｜戴蒙 Dimon｜蟑螂與私貸帳｜`DhIZObJrPxU`｜public｜https://youtu.be/DhIZObJrPxU
+- `2026-11-20 09:48:33 +0800`｜**ok**｜祖克柏 Zuckerberg｜護盤與釋股｜`GJTiW9jHxiI`｜public｜https://youtu.be/GJTiW9jHxiI
+- `2026-11-20 09:52:00 +0800`｜**ok**｜馬斯克 Musk｜合併與身價｜`pQKOMmjyrtU`｜public｜https://youtu.be/pQKOMmjyrtU
+- `2026-11-20 09:55:33 +0800`｜**ok**｜黃仁勳 Huang｜復出與拒收｜`k3Emv47BRkM`｜public｜https://youtu.be/k3Emv47BRkM
+- `2026-11-20 09:58:37 +0800`｜**ok**｜貝佐斯 Bezos｜星網與炸星｜`the4rz3fY70`｜public｜https://youtu.be/the4rz3fY70
+- `2026-11-20 10:02:20 +0800`｜**ok**｜皮查 Pichai｜搜尋與眼鏡｜`OOCflCNphxE`｜public｜https://youtu.be/OOCflCNphxE
+- `2026-11-20 10:09:19 +0800`｜**ok**｜納德拉 Nadella｜買斷與管座｜`P2bAnLO2ytU`｜public｜https://youtu.be/P2bAnLO2ytU
+- `2026-11-20 10:12:58 +0800`｜**ok**｜肖特威爾 Shotwell｜爆裂與時程｜`vbYv_uCG1vY`｜public｜https://youtu.be/vbYv_uCG1vY
+- `2026-11-20 10:16:41 +0800`｜**ok**｜庫克 Cook｜地圖與廣告門｜`9CIy_pP1Uxg`｜public｜https://youtu.be/9CIy_pP1Uxg
+- `2026-11-20 10:20:40 +0800`｜**ok**｜奧特曼 Altman｜上市與對照｜`KGrbRmzRQJI`｜public｜https://youtu.be/KGrbRmzRQJI
+- `2026-11-20 10:24:06 +0800`｜**ok**｜埃里森 Ellison｜債務與星門帳｜`TEpYl7sGddI`｜public｜https://youtu.be/TEpYl7sGddI
+- `2026-11-20 10:51:11 +0800`｜**ok**｜納德拉 Nadella｜買斷與管座｜`DRre3W-qJ18`｜public｜https://youtu.be/DRre3W-qJ18
+- `2026-11-20 10:55:45 +0800`｜**ok**｜庫克 Cook｜地圖與廣告門｜`KFtKUfb5cEI`｜public｜https://youtu.be/KFtKUfb5cEI
+- `2026-11-20 10:58:43 +0800`｜**ok**｜奧特曼 Altman｜上市與對照｜`0C_xhWs3J8s`｜public｜https://youtu.be/0C_xhWs3J8s
+- `2026-11-20 11:11:52 +0800`｜**ok**｜納德拉 Nadella｜買斷與管座｜`EmqzT-XVLSo`｜public｜https://youtu.be/EmqzT-XVLSo
+- `2026-11-20 11:15:09 +0800`｜**ok**｜肖特威爾 Shotwell｜爆裂與時程｜`8lrbodtbN00`｜public｜https://youtu.be/8lrbodtbN00
+- `2026-11-20 11:18:23 +0800`｜**ok**｜庫克 Cook｜地圖與廣告門｜`oxLg5QUNObA`｜public｜https://youtu.be/oxLg5QUNObA
+- `2026-11-20 11:21:41 +0800`｜**ok**｜奧特曼 Altman｜上市與對照｜`kqG-PW2kZzQ`｜public｜https://youtu.be/kqG-PW2kZzQ
+- `2026-11-20 11:24:55 +0800`｜**ok**｜埃里森 Ellison｜債務與星門帳｜`gBdpS4GnveA`｜public｜https://youtu.be/gBdpS4GnveA
+- `2026-11-20 11:38:07 +0800`｜**ok**｜皮查 Pichai｜搜尋與眼鏡｜`UCf6ka_35lI`｜public｜https://youtu.be/UCf6ka_35lI
+- `2026-11-20 12:09:50 +0800`｜**ok**｜納德拉 Nadella｜買斷與管座｜`EmqzT-XVLSo`｜public｜https://youtu.be/EmqzT-XVLSo
+- `2026-11-20 14:21:51 +0800`｜**ok**｜庫克 Cook｜代理人與權限｜`n5VOIp_iglw`｜public｜https://youtu.be/n5VOIp_iglw
+- `2026-11-20 14:25:14 +0800`｜**ok**｜馬斯克 Musk｜死角與屋頂｜`KkVfEWYTByw`｜public｜https://youtu.be/KkVfEWYTByw
+- `2026-11-20 14:29:03 +0800`｜**ok**｜納德拉 Nadella｜客群與租電｜`y9k4w7IutP4`｜public｜https://youtu.be/y9k4w7IutP4
+- `2026-11-20 14:32:39 +0800`｜**ok**｜皮查 Pichai｜軌道與機架｜`OuA5LpLtO_k`｜public｜https://youtu.be/OuA5LpLtO_k
+- `2026-11-20 14:35:33 +0800`｜**ok**｜孫正義 Son｜急殺與敞口｜`Z4W6i2mx1Cc`｜public｜https://youtu.be/Z4W6i2mx1Cc
+- `2026-11-20 14:39:01 +0800`｜**ok**｜納德拉 Nadella｜客群與租電｜`y9k4w7IutP4`｜public｜https://youtu.be/y9k4w7IutP4
+- `2026-11-20 14:42:18 +0800`｜**ok**｜納德拉 Nadella｜客群與租電｜`y9k4w7IutP4`｜public｜https://youtu.be/y9k4w7IutP4
+- `2026-11-20 18:04:54 +0800`｜**ok**｜祖克柏 Zuckerberg｜暫停與爬蟲｜`_ZR21voLDk0`｜public｜https://youtu.be/_ZR21voLDk0
+- `2026-11-20 18:43:13 +0800`｜**ok**｜奧特曼 Altman｜圓點與月租｜`2TmnvPgK2KU`｜public｜https://youtu.be/2TmnvPgK2KU
+- `2026-11-20 19:43:15 +0800`｜**ok**｜貝佐斯 Bezos｜超重與梯隊｜`cPtC7o9ixEY`｜public｜https://youtu.be/cPtC7o9ixEY
+- `2026-11-20 22:12:36 +0800`｜**ok**｜蘇姿丰 Su｜協會與沙烏算力｜`JlH9epfTzKs`｜public｜https://youtu.be/JlH9epfTzKs
+- `2026-11-20 22:43:26 +0800`｜**ok**｜克蕾絲 Kress｜中國席與四大客｜`hfa8jDFIRFk`｜public｜https://youtu.be/hfa8jDFIRFk
+- `2026-11-20 23:00:30 +0800`｜**ok**｜克蕾絲 Kress｜中國席與四大客｜`yMMoya7N_rA`｜public｜https://youtu.be/yMMoya7N_rA
+- `2026-11-20 23:12:27 +0800`｜**ok**｜巴拉 Barra｜帕馬與脫鉤｜`ouwdEWqruYA`｜public｜https://youtu.be/ouwdEWqruYA
+- `2026-11-20 23:43:31 +0800`｜**ok**｜孫正義 Son｜俄亥俄與模組廠｜`Kb6ZuiAYITQ`｜public｜https://youtu.be/Kb6ZuiAYITQ
+- `2026-11-21 00:12:45 +0800`｜**ok**｜黃仁勳 Huang｜創高與不信｜`zkKelhxTjiQ`｜public｜https://youtu.be/zkKelhxTjiQ
+- `2026-11-21 01:02:36 +0800`｜**ok**｜戴蒙 Dimon｜阿根廷與擱置｜`Af4D5xFK4C0`｜public｜https://youtu.be/Af4D5xFK4C0
+- `2026-11-21 03:13:26 +0800`｜**ok**｜弗雷澤 Fraser｜帳本與注資｜`aqJdpG14xhU`｜public｜https://youtu.be/aqJdpG14xhU
+- `2026-11-21 04:13:06 +0800`｜**ok**｜埃里森 Ellison｜身價與回撤｜`0R0oDciVdmc`｜public｜https://youtu.be/0R0oDciVdmc
+- `2026-11-21 05:12:04 +0800`｜**ok**｜科里森 Collison｜穩定幣與兩小時｜`qYayygDx0S8`｜public｜https://youtu.be/qYayygDx0S8
+- `2026-11-21 06:12:51 +0800`｜**ok**｜蘇姿丰 Su｜收購與世界實驗室｜`7w8Jz05jJUk`｜public｜https://youtu.be/7w8Jz05jJUk
+- `2026-11-21 07:13:22 +0800`｜**ok**｜麥克米倫 McMillon｜納指與展望｜`iiNGXEACgNY`｜public｜https://youtu.be/iiNGXEACgNY
+- `2026-11-21 08:12:49 +0800`｜**ok**｜巴拉 Barra｜晚宴與車規｜`4mEUUQIwgYM`｜public｜https://youtu.be/4mEUUQIwgYM

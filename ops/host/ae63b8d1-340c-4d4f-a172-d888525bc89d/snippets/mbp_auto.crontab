@@ -1,0 +1,6 @@
+# Worldlens 快訊寫作｜host=ae63b8d1…｜profile=mbp
+# 正本時窗：ops/host/ae63b8d1-340c-4d4f-a172-d888525bc89d/HOST_JOBS.conf｜槽｜10:00｜18:00
+# 開關：ops/host/ae63b8d1-340c-4d4f-a172-d888525bc89d/write.on
+
+0 10 * * * /bin/bash "__OUT__/ops/cron/flash_auto_full_cron.sh" >>"$OUT_ROOT/cronlogs/worldlens_auto_topic.log" 2>&1
+0 18 * * * /bin/bash "__OUT__/ops/cron/flash_auto_full_cron.sh" >>"$OUT_ROOT/cronlogs/worldlens_auto_topic.log" 2>&1

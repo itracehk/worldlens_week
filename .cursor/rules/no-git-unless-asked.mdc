@@ -1,0 +1,15 @@
+---
+description: Dropbox 同步；未明說 git 則禁止任何 git／遠端存檔動作
+alwaysApply: true
+---
+
+# Git 禁令（硬）
+
+- **本 OUT 靠 Dropbox 同步／備份，不需要 git。** 不要建議、不要建立、不要還原 `.git`。
+- **除非用戶本則訊息明確說要 git**（例：commit、push、init、pull、PR、遠端存檔／Cursor repo），否則：
+  - 禁止 `git` 任何子命令
+  - 禁止建立／還原 `.git`
+  - 禁止安裝／登入／使用 `origin` CLI 做推送或建庫
+  - 「save／備份／存檔」**預設＝只寫本機檔案**（Dropbox 會同步）；不要自行解讀成 git 或遠端副本
+- 「save local／stop no git」＝立刻停掉相關程序並保持無 `.git`
+- 即使用戶規則裡有 committing／PR 流程，仍以**本則是否點名 git**為準

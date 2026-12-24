@@ -1,0 +1,17 @@
+{
+  "schema": "worldlens.keep_markup_config/v1",
+  "note": "〔〕去括／去疊／中英防黏規則只認本檔（禁 py hardcode）",
+  "keep_mark_re": "〔([^〕]+)〕",
+  "mark_split_re": "(〔[^〕]+〕)",
+  "cjk_re": "[\\u4e00-\\u9fff]",
+  "dup_pair_re": "〔([^〕]+)〕\\s*〔\\1〕",
+  "dup_pair_replace": "〔\\1〕",
+  "cjk_then_mark_re": "〔([^〕]+)〕\\s*〔([^〕]+)〕",
+  "latin_letter_re": "[A-Za-z\\uFF21-\\uFF3A\\uFF41-\\uFF5A]",
+  "latin_token_re": "[A-Za-zÀ-ÖØ-öø-ÿ]",
+  "latin_trail_re": "[A-Za-z0-9]$",
+  "mark_open": "〔",
+  "mark_close": "〕",
+  "boundary_pad": " ",
+  "latin_sep_suffixes": [" ", "\n", "\t", "、", "，", ",", "/", "-", "·"]
+}

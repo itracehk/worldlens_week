@@ -1,0 +1,4 @@
+yt_upload.mp4 已移出 active 路徑（舊成片｜改題前 slot 試片，非現行{{SUBJECT}} narration_v2 + 分鏡）。
+歸檔：deliver/archive/yt_upload_REV_20261203T130346Z.mp4
+請用 storyboard_capcut_preview.mp4 或重跑匯報製片後再產生新 yt_upload.mp4。
+slug={{PRODUCT_ID}}

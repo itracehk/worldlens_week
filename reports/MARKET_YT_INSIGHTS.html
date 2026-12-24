@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>市場研究｜YouTube 頻道洞察</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:16px;max-width:980px;color:#142;line-height:1.45}
+h1{font-size:1.3rem} h2{font-size:1.05rem;margin:1.2rem 0 .4rem}
+.meta{color:#5a6672;font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+.note{font-size:13px;background:#f4f7fa;border:1px solid #dde4ec;border-radius:8px;padding:10px;margin:12px 0}
+.bar{display:grid;grid-template-columns:5.5em 1fr 3em;gap:6px;align-items:center;font-size:13px;margin:4px 0}
+.bar .tr{background:#e8edf2;height:8px;border-radius:4px;overflow:hidden}
+.bar .tr i{display:block;height:100%;background:#4a8fd4}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid #e6ecf2;padding:6px;text-align:left;vertical-align:top}
+td.t .vt{font-weight:600;color:#143}
+td.t .vid-meta{display:block;font-size:11px;color:#5a6672;margin-top:4px}
+td.t .mono{font-family:ui-monospace,Menlo,monospace}
+td.n{width:2em;color:#5a6672} td.v{width:4em} td.m{white-space:nowrap;color:#3a4654}
+td.sch{font-size:12px;line-height:1.35;max-width:14em}
+table.search-map{margin:8px 0 16px} td.sch-vids a{font-weight:600;color:#143}
+</style>
+</head>
+<body>
+<h1>市場研究｜YouTube 頻道洞察（Analytics API）</h1>
+<p class="meta">專庫 <code>runs/MARKET_YT_INSIGHTS.json</code>｜更新 2026-12-11T05:43:53Z｜
+逐片累計成效另見 <a href="MARKET_YT_PERFORMANCE.html">MARKET_YT_PERFORMANCE</a></p>
+<p class="note">API≠Studio 全量：留存曲線、封面 A/B、部分 Shorts 專欄、版權主张等可能僅 Studio。本庫＝Analytics API reports.query 可拉取之維度。</p>
+<p class='meta'>逐片／搜尋詞口徑：<b>匯報長片 only</b>（與 MARKET_YT_PERFORMANCE 同 5 支｜&gt;180s）｜受眾區塊仍為全頻道 Analytics。</p>
+<h2>受眾（2026-11-13～2026-12-11）</h2>
+<div class="grid">
+<section><h3>地區</h3><div class='bar'><span class='lb'>台灣</span><span class='tr'><i style='width:51.9%'></i></span><span class='nm'>51.9%</span></div><div class='bar'><span class='lb'>美國</span><span class='tr'><i style='width:16.1%'></i></span><span class='nm'>16.1%</span></div><div class='bar'><span class='lb'>香港</span><span class='tr'><i style='width:10.2%'></i></span><span class='nm'>10.2%</span></div><div class='bar'><span class='lb'>馬來西亞</span><span class='tr'><i style='width:3.2%'></i></span><span class='nm'>3.2%</span></div><div class='bar'><span class='lb'>新加坡</span><span class='tr'><i style='width:3.1%'></i></span><span class='nm'>3.1%</span></div></section>
+<section><h3>流量來源</h3><div class='bar'><span class='lb'>Shorts 餵</span><span class='tr'><i style='width:94.1%'></i></span><span class='nm'>94.1%</span></div><div class='bar'><span class='lb'>搜尋</span><span class='tr'><i style='width:4.2%'></i></span><span class='nm'>4.2%</span></div><div class='bar'><span class='lb'>頻道頁</span><span class='tr'><i style='width:0.5%'></i></span><span class='nm'>0.5%</span></div><div class='bar'><span class='lb'>站內其他</span><span class='tr'><i style='width:0.3%'></i></span><span class='nm'>0.3%</span></div><div class='bar'><span class='lb'>無連結／其他</span><span class='tr'><i style='width:0.3%'></i></span><span class='nm'>0.3%</span></div></section>
+<section><h3>裝置</h3><div class='bar'><span class='lb'>手機</span><span class='tr'><i style='width:87.9%'></i></span><span class='nm'>87.9%</span></div><div class='bar'><span class='lb'>平板</span><span class='tr'><i style='width:6.1%'></i></span><span class='nm'>6.1%</span></div><div class='bar'><span class='lb'>桌面</span><span class='tr'><i style='width:5.2%'></i></span><span class='nm'>5.2%</span></div><div class='bar'><span class='lb'>電視</span><span class='tr'><i style='width:0.8%'></i></span><span class='nm'>0.8%</span></div></section>
+<section><h3>年齡</h3><div class='bar'><span class='lb'>13–17 歲</span><span class='tr'><i style='width:0.0%'></i></span><span class='nm'>0.0%</span></div><div class='bar'><span class='lb'>18–24 歲</span><span class='tr'><i style='width:0.0%'></i></span><span class='nm'>0.0%</span></div><div class='bar'><span class='lb'>25–34 歲</span><span class='tr'><i style='width:1.8%'></i></span><span class='nm'>1.8%</span></div><div class='bar'><span class='lb'>35–44 歲</span><span class='tr'><i style='width:1.8%'></i></span><span class='nm'>1.8%</span></div><div class='bar'><span class='lb'>45–54 歲</span><span class='tr'><i style='width:6.9%'></i></span><span class='nm'>6.9%</span></div><div class='bar'><span class='lb'>55–64 歲</span><span class='tr'><i style='width:21.5%'></i></span><span class='nm'>21.5%</span></div><div class='bar'><span class='lb'>65 歲以上</span><span class='tr'><i style='width:67.9%'></i></span><span class='nm'>67.9%</span></div></section>
+</div>
+<h2>搜尋詞 ↔ 匯報長片（YouTube 搜尋流量）</h2>
+<p class="meta">同一搜尋詞可能對多支片帶量；各片主要搜尋詞見下表。</p>
+<p class='meta'>逐片無列（樣本／隱私）；僅頻道層</p><table class='search-map'><thead><tr><th>搜尋詞</th><th>觀看</th><th>帶量短片</th></tr></thead><tbody><tr><td colspan='3' class='meta'>無列（樣本不足或未同步）</td></tr></tbody></table>
+<h2>逐片（視窗內 Analytics｜匯報長片｜前 40）</h2>
+<table><thead><tr><th>#</th><th>觀看</th><th>標題</th><th>主要搜尋詞</th><th>分鐘</th><th>+訂</th></tr></thead>
+<tbody><tr><td class='n'>1</td><td class='v'><b>8</b></td><td class='t'><a class="vt" href="https://youtu.be/jStH7_584dc" target="_blank" rel="noopener">拆掉鏡頭反而漲價20%？祖克柏用百款鏡框打開智慧眼鏡新局</a><span class="vid-meta"><a href="https://studio.youtube.com/video/jStH7_584dc/analytics/tab-overview/period-default" target="_blank" rel="noopener">洞察</a> · <span class="mono" title="jStH7_584dc">jStH7_584dc…</span></span></td><td class='sch'><span class='meta'>—</span></td><td class='m'>5</td><td class='m'>0</td></tr><tr><td class='n'>2</td><td class='v'><b>7</b></td><td class='t'><a class="vt" href="https://youtu.be/1OhyuGGjOXI" target="_blank" rel="noopener">黃仁勳11天閃辭又復職！1400億信託風波背後，輝達董事會真正盤算曝光</a><span class="vid-meta"><a href="https://studio.youtube.com/video/1OhyuGGjOXI/analytics/tab-overview/period-default" target="_blank" rel="noopener">洞察</a> · <span class="mono" title="1OhyuGGjOXI">1OhyuGGjOXI…</span></span></td><td class='sch'><span class='meta'>—</span></td><td class='m'>5</td><td class='m'>0</td></tr><tr><td class='n'>3</td><td class='v'><b>3</b></td><td class='t'><a class="vt" href="https://youtu.be/PdD1DGPYe7g" target="_blank" rel="noopener">地面限電無解？馬斯克獲批發射100萬顆AI算力衛星，搶佔太空電網</a><span class="vid-meta"><a href="https://studio.youtube.com/video/PdD1DGPYe7g/analytics/tab-overview/period-default" target="_blank" rel="noopener">洞察</a> · <span class="mono" title="PdD1DGPYe7g">PdD1DGPYe7g…</span></span></td><td class='sch'><span class='meta'>—</span></td><td class='m'>0</td><td class='m'>0</td></tr><tr><td class='n'>4</td><td class='v'><b>0</b></td><td class='t'><a class="vt" href="https://youtu.be/VVzp4mp__oQ" target="_blank" rel="noopener">近兆美元主權基金大轉向！薩勒曼為何急踩170公里未來城煞車？</a><span class="vid-meta"><a href="https://studio.youtube.com/video/VVzp4mp__oQ/analytics/tab-overview/period-default" target="_blank" rel="noopener">洞察</a> · <span class="mono" title="VVzp4mp__oQ">VVzp4mp__oQ…</span></span></td><td class='sch'><span class='meta'>—</span></td><td class='m'>0</td><td class='m'></td></tr><tr><td class='n'>5</td><td class='v'><b>0</b></td><td class='t'><a class="vt" href="https://youtu.be/VfD57DSwfT8" target="_blank" rel="noopener">五個孩子都進了LVMH核心，77歲阿爾諾為何突然把退休線拉到95歲？</a><span class="vid-meta"><a href="https://studio.youtube.com/video/VfD57DSwfT8/analytics/tab-overview/period-default" target="_blank" rel="noopener">洞察</a> · <span class="mono" title="VfD57DSwfT8">VfD57DSwfT8…</span></span></td><td class='sch'><span class='meta'>—</span></td><td class='m'>0</td><td class='m'></td></tr></tbody></table>
+<script>
+(function(){
+  if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
+  function fix(h){
+    if(!h||h.indexOf(':')>=0) return h;
+    var frag='';
+    if(h.indexOf('#')>=0){ frag=h.slice(h.indexOf('#')); h=h.slice(0,h.indexOf('#')); }
+    var p=h.replace(/^\.\//,'');
+    if(p.charAt(0)==='/') p=p.slice(1);
+    while(p.indexOf('../')===0) p=p.replace(/^\.\.\//,'');
+    if(p.indexOf('reports/')===0) p=p.slice(8);
+    if(p.indexOf('ops/template/WEEK/reports/')===0)
+      p='week/'+p.slice(28);
+    else if(p.indexOf('ops/template/FLASH/reports/')===0)
+      p='flash/'+p.slice(28);
+    if(p.indexOf('LIFECYCLE')>=0 && p.indexOf('week/')<0 && p.indexOf('flash/')<0)
+      p='week/LIFECYCLE.html';
+    if(p.indexOf('OPS_CONSOLE')>=0){
+      var q=p.indexOf('#');
+      p='OPS_CONSOLE.html'+(q>=0?p.slice(q):'');
+    }
+    if(!p) return h+frag;
+    return '/'+p+frag;
+  }
+  document.querySelectorAll('a[href]').forEach(function(a){
+    var h=a.getAttribute('href')||'';
+    if(!h||h.indexOf(':')>=0) return;
+    if(h.charAt(0)==='#') return;
+    var n=fix(h);
+    if(n!==h) a.setAttribute('href',n);
+  });
+})();
+</script>
+</body>
+</html>

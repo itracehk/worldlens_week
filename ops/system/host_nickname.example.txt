@@ -1,0 +1,2 @@
+小秘書 MBP
+# 拷貝到 ~/.worldlens/host_nickname（單行暱稱；或 export WORLDLENS_HOST_NICKNAME=…）

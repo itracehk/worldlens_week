@@ -1,0 +1,10 @@
+{
+  "schema": "worldlens.week_maker.config/v1",
+  "browser": "Opera",
+  "open_browser": false,
+  "http": true,
+  "lan": false,
+  "no_sidecar": false,
+  "o25_port": 9037,
+  "reports_http_port": 9038
+}

@@ -1,0 +1,299 @@
+{
+  "schema": "worldlens.rd_catalog.v4",
+  "updated_at": "2026-11-24T05:38:00Z",
+  "purpose": "現實：idea → 產品／系統｜本庫＝靈感孵化（題材＝產品開發／系統架構／產線運維／市場／內容敘事／其他）＋不發布试寫｜產品落地→PRODUCT｜系統落地→OPS／架構｜禁入隊 queue[]｜口令 待辦事項（舊 R&D）",
+  "product_codes": [],
+  "ban": [
+    "R&D 条目寫入 PRODUCT_CATALOG.queue",
+    "Mini 製片／上載當成快訊出庫",
+    "管家把 RD 条目當產線 draft 回寫舊庫",
+    "AI 手排 R&D 表（必跑 rd_list_print）",
+    "靈感只寫 HANDOFF 不入 RD_CATALOG.ideas（易忘）",
+    "市場／架構／產品 idea 混進 PRODUCT_CATALOG",
+    "把 idea 當終點（應→產品／系統）",
+    "未落地 idea 直接寫進 PRODUCT.queue",
+    "试寫／產品条目勿再寫入 RD.items（週報→WEEK_CATALOG；靈感只用 ideas）",
+    "RD_CATALOG 當週報正本（已改 WEEK_CATALOG｜RD＝靈感臨時）"
+  ],
+  "items": {},
+  "ideas": {
+    "本機mini-出版互斥": {
+      "id": "本機mini-出版互斥",
+      "title": "本機↔Mini 出版互斥",
+      "body": "真 DB 共享鎖／狀態；每機獨立不感知對方；勿交叉寫對方 .off；開口令軟停對方＝錯設計已否決｜來源 HANDOFF 待決",
+      "status": "靈感｜待決",
+      "kind": "系統架構",
+      "source": "chat",
+      "created_at": "2026-11-21T06:37:37Z",
+      "updated_at": "2026-11-21T06:45:47Z",
+      "stage": "靈感",
+      "lands_as": "系統"
+    },
+    "週報-產品開發": {
+      "id": "週報-產品開發",
+      "title": "週報（產品開發中）",
+      "body": "長片日程＞180s｜產品開發中｜硬：製作鏈（選題／寫稿／製片／上載）與快訊完全分開｜禁 queue[]／禁快訊*口令／禁出版 cron／禁 run_episode｜试寫：黃｜跨 chat：週報-xxx｜正本 PRODUCT_SHEET 產品分軌｜已落地→WEEK_CATALOG（2026-11-21）｜RD 不再當週報正本",
+      "status": "已落地｜產品",
+      "kind": "產品開發",
+      "source": "chat｜2026-11-21夜",
+      "related_runs": [
+        "2026-11-21_long-huang-week-xiaoyi"
+      ],
+      "created_at": "2026-11-21T06:41:18Z",
+      "updated_at": "2026-11-21T12:50:23Z",
+      "stage": "已落地",
+      "lands_as": "產品",
+      "landed_db": "ops/template/WEEK/WEEK_CATALOG.json"
+    },
+    "產品線插件化": {
+      "id": "產品線插件化",
+      "title": "產品線插件化",
+      "body": "分離系統管理(OPS)與產品線｜OPS＝口令/角色/通知/管家/token閘｜產品線＝自有庫+前綴口令+工人+出庫鏈｜現有：快訊FLASH／週報WEEK｜目標可掛 Shopify：catalog+shop_*口令+工人｜禁混 queue／禁裸動詞默認產品｜新線＝複製產品線骨架不改 OPS 正本｜落地→OPS架構＋產品單「產品分軌」泛化",
+      "status": "已落地｜系統",
+      "kind": "系統架構",
+      "stage": "已落地",
+      "lands_as": "系統",
+      "source": "chat",
+      "created_at": "2026-11-22T06:19:08Z",
+      "updated_at": "2026-11-22T06:40:42Z"
+    },
+    "產品prompt門牌": {
+      "id": "產品prompt門牌",
+      "title": "產品prompt門牌",
+      "body": "已落地｜全包 products/＋系統 ops/system/｜已刪產品薄轉發｜crontab／口令改指包／system｜舊渣已清｜2026-11-22",
+      "status": "已落地｜系統｜全包",
+      "kind": "系統架構",
+      "stage": "已落地",
+      "lands_as": "系統",
+      "source": "chat",
+      "created_at": "2026-11-22T06:57:11Z",
+      "updated_at": "2026-11-22T16:04:16Z"
+    },
+    "商業驗證mvp": {
+      "id": "商業驗證mvp",
+      "title": "商業驗證MVP",
+      "body": "產品MVP已落地（YT Shorts＋自動化）。商業驗證尚未＝無陌生人付費。策略4–8週：針尖客群低摩擦試訂；YT當漏斗看留資＋付錢；過關≈10陌生人付費否則改客群／交付；產線夠用錢花獲客；YT＝信號付費＝過關。募資額待定。待辦／數字正本＝本條 validation→INVESTOR。來源chat-2026-11-23",
+      "status": "進行中｜MVP儀表已接",
+      "kind": "市場",
+      "stage": "進行中",
+      "lands_as": "產品",
+      "source": "chat",
+      "created_at": "2026-11-23T05:40:13Z",
+      "updated_at": "2026-11-23T06:12:00Z",
+      "progress": [
+        {
+          "at": "2026-11-23T05:40:00Z",
+          "note": "靈感入庫｜商業驗證策略＋過關＝10陌生人付費"
+        },
+        {
+          "at": "2026-11-23T05:53:00Z",
+          "note": "MVP進度｜validation 欄＋待辦掛上 INVESTOR；砍募資長文"
+        },
+        {
+          "at": "2026-11-23T06:08:00Z",
+          "note": "MVP進度｜投資人寄前即時 API（各集＋訂閱）；禁靠 Dropbox 舊庫；已寄 event 20261123T060816328；訂閱＝5"
+        }
+      ],
+      "validation": {
+        "paid": 0,
+        "paid_target": 10,
+        "leads": 0,
+        "started_at": "2026-11-23",
+        "weeks_total": 8,
+        "audience": "",
+        "offer": "",
+        "notes": "儀表／即時寄報＝本輪 MVP 進度；商業過關仍待付費實驗",
+        "todos": [
+          {
+            "id": "audience_offer",
+            "label": "定針尖客群＋低摩擦試訂交付",
+            "done": false
+          },
+          {
+            "id": "leads_pipe",
+            "label": "架留資管道並開始記數（填 leads）",
+            "done": false
+          },
+          {
+            "id": "pay_experiment",
+            "label": "開付錢實驗（目標 10 陌生人｜填 paid）",
+            "done": false
+          },
+          {
+            "id": "investor_live",
+            "label": "投資人快覽寄前即時 API＋validation 儀表",
+            "done": true
+          },
+          {
+            "id": "sync_yt",
+            "label": "口令「同步線上數據」刷新訂閱／近窗上架",
+            "done": true
+          },
+          {
+            "id": "review_gate",
+            "label": "第4／8週檢：過關或改客群／交付",
+            "done": false
+          }
+        ]
+      }
+    },
+    "產品管理畫面": {
+      "id": "產品管理畫面",
+      "title": "產品管理畫面",
+      "body": "HTML對齊產線｜24h/48h全列含0觀看｜7/14日按人名｜剔刪除下架｜ops/PRODUCT_STATUS.html",
+      "status": "已落地｜產品",
+      "kind": "產品開發",
+      "stage": "已落地",
+      "lands_as": "產品",
+      "source": "chat",
+      "created_at": "2026-11-23T12:38:44Z",
+      "updated_at": "2026-11-23T12:38:49Z"
+    },
+    "日2槽糾錯": {
+      "id": "日2槽糾錯",
+      "title": "日2槽糾錯",
+      "body": "同人當日≤2≠頻道日產2｜PROMPT+GROWTH+agent+MINI還原0-24/1h",
+      "status": "已落地｜產品",
+      "kind": "內容敘事",
+      "stage": "已落地",
+      "lands_as": "產品",
+      "source": "chat",
+      "created_at": "2026-11-23T12:38:45Z",
+      "updated_at": "2026-11-23T12:38:50Z"
+    },
+    "自動選題禁冷門": {
+      "id": "自動選題禁冷門",
+      "title": "自動選題禁冷門",
+      "body": "否則白燒錢｜記快訊選題開段+OPS口令卡",
+      "status": "已落地｜產品",
+      "kind": "內容敘事",
+      "stage": "已落地",
+      "lands_as": "產品",
+      "source": "chat",
+      "created_at": "2026-11-23T12:38:46Z",
+      "updated_at": "2026-11-23T12:38:51Z"
+    },
+    "熱搜突發庫外": {
+      "id": "熱搜突發庫外",
+      "title": "熱搜突發庫外",
+      "body": "人工點名≤1/日｜auto禁｜FORCE_PERSON可破",
+      "status": "已落地｜產品",
+      "kind": "內容敘事",
+      "stage": "已落地",
+      "lands_as": "產品",
+      "source": "chat",
+      "created_at": "2026-11-23T12:38:47Z",
+      "updated_at": "2026-11-23T12:38:52Z"
+    },
+    "0觀看判讀": {
+      "id": "0觀看判讀",
+      "title": "0觀看判讀",
+      "body": "&lt;6h冷啓｜過密=同人連砸+冷門硬塞｜題vs人看同人方差",
+      "status": "已落地｜系統",
+      "kind": "產線運維",
+      "stage": "已落地",
+      "lands_as": "系統",
+      "source": "chat",
+      "created_at": "2026-11-23T12:38:48Z",
+      "updated_at": "2026-11-23T12:38:52Z"
+    },
+    "按人名播放清單": {
+      "id": "按人名播放清單",
+      "title": "按人名播放清單",
+      "body": "YT 每人兩支公開播放清單：快訊（Shorts）與週報（長片）分開；標題｜國際視野快訊／週報；片序 published_at 舊→新。工人 flash_playlist_sync.py｜by_slot 登記 PERSON_PLAYLISTS.json｜--product 快訊|週報",
+      "status": "進行中｜工人已掛",
+      "kind": "產品開發",
+      "stage": "進行中",
+      "lands_as": "產品",
+      "source": "chat",
+      "created_at": "2026-11-23T18:46:20Z",
+      "updated_at": "2026-11-23T18:46:20Z",
+      "todos": [
+        {
+          "id": "auth",
+          "label": "確認 token_comments（force-ssl）可用",
+          "done": false
+        },
+        {
+          "id": "dry_run",
+          "label": "跑 flash_playlist_sync --dry-run 對人數",
+          "done": false
+        },
+        {
+          "id": "first_sync",
+          "label": "首次全量建清單＋掛 public 片",
+          "done": false
+        },
+        {
+          "id": "hook_upload",
+          "label": "快訊／週報上載後可選自動掛清單",
+          "done": false
+        },
+        {
+          "id": "studio_pin",
+          "label": "頻道版面釘選熱門人物清單（可選）",
+          "done": false
+        }
+      ]
+    },
+    "android-yt-訪客頻道": {
+      "id": "android-yt-訪客頻道",
+      "title": "Android YT 訪客頻道",
+      "body": "@worldlens007｜症狀：App／Chrome 無痕僅 Shorts、Podcast 轉圈無 playlist；桌機無痕+iPhone 正常（首頁播放清單 36+Shorts 133）｜假設：Google Family Link 導致｜Galaxy A05s 驗證：Google Family 測試失敗（假設未證實／非根因）｜測試機：SM-A057F/DS｜One UI 7.0｜Android 15｜韌體 XSG（UAE）｜雙卡 HK CMHK +86 SmarTone/電信｜根因待查：Android 客戶端／Podcast+Shorts 清單｜2026-11-24 chat",
+      "status": "進行中｜Family Link 假設否決",
+      "kind": "產線運維",
+      "stage": "進行中",
+      "lands_as": "系統",
+      "source": "chat",
+      "created_at": "2026-11-24T05:37:35Z",
+      "updated_at": "2026-11-24T05:43:00Z"
+    }
+  },
+  "idea_kinds": [
+    {
+      "id": "產品開發",
+      "summary": "→產品｜新產品／试寫線／未上線規格",
+      "default_lands": "產品"
+    },
+    {
+      "id": "系統架構",
+      "summary": "→系統｜庫拆分／鎖／主從／互斥／路徑",
+      "default_lands": "系統"
+    },
+    {
+      "id": "產線運維",
+      "summary": "→系統｜cron／queue／通知／開關",
+      "default_lands": "系統"
+    },
+    {
+      "id": "市場",
+      "summary": "→產品｜定位／渠道／包裝／增長／競品",
+      "default_lands": "產品"
+    },
+    {
+      "id": "內容敘事",
+      "summary": "→產品｜口播／版式／調性／封面",
+      "default_lands": "產品"
+    },
+    {
+      "id": "其他",
+      "summary": "未定去向｜未分類靈光",
+      "default_lands": ""
+    }
+  ],
+  "idea_stages": [
+    {
+      "id": "靈感",
+      "summary": "剛進庫／待決"
+    },
+    {
+      "id": "進行中",
+      "summary": "试寫／設計／驗中"
+    },
+    {
+      "id": "已落地",
+      "summary": "已變成產品或系統"
+    }
+  ],
+  "pipeline": "idea → 產品／系統"
+}

@@ -1,0 +1,6 @@
+# Worldlens｜產線管理定時（當前 OUT）｜15 * * * *
+# 正本時刻：ops/cron/MINI_PIPELINE_STATUS_SCHEDULE.conf
+# 入口：ops/cron/mini_pipeline_status_cron.sh
+# 軟停：ops/cron/MINI_PIPELINE_STATUS.off；開＝cron_mini_pipeline_on.sh
+#
+15 * * * * /bin/bash -lc '__OUT_LINK__/ops/cron/mini_pipeline_status_cron.sh'

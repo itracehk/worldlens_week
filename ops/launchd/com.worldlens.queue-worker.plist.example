@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- 例：改 YOU；Mini 正本＝com.worldlens.queue-worker.plist.mini（Dropbox symlink） -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.worldlens.queue-worker</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/Users/YOU/worldlens_jobs/ops/launchd/worldlens_queue_once.sh</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>/Users/YOU</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>OUT_ROOT</key>
+    <string>/Users/YOU/worldlens_jobs</string>
+    <key>PATH</key>
+    <string>/usr/local/bin:/opt/local/bin:/Users/YOU/Library/Python/3.11/bin:/Users/YOU/.local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+  </dict>
+  <key>StartInterval</key>
+  <integer>600</integer>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>StandardOutPath</key>
+  <string>/tmp/worldlens_queue_worker.log</string>
+  <key>StandardErrorPath</key>
+  <string>/tmp/worldlens_queue_worker.err</string>
+</dict>
+</plist>

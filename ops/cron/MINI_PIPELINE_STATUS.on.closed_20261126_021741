@@ -1,0 +1,5 @@
+on
+enabled_at=2026-11-26 02:17 +0800
+reason=開 cron 產線管理｜profile=mini
+host=ITRACE-MM
+script=ops/cron/mini_pipeline_status_cron.sh

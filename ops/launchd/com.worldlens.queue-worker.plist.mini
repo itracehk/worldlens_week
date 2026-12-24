@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- 棄用｜2026-11-20：改用 ops/cron/MINI_CRONTAB.snippet（舊 once 硬叫 /usr/bin/flock 每次失敗）。保留僅供對照；勿 launchctl load -->
+
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.worldlens.queue-worker</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/Users/llm/worldlens_jobs/ops/launchd/worldlens_queue_once.sh</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>/Users/llm</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>OUT_ROOT</key>
+    <string>/Users/llm/worldlens_jobs</string>
+    <key>PATH</key>
+    <string>/usr/local/bin:/opt/local/bin:/Users/llm/Library/Python/3.11/bin:/Users/llm/.local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+  </dict>
+  <key>StartInterval</key>
+  <integer>600</integer>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>StandardOutPath</key>
+  <string>/tmp/worldlens_queue_worker.log</string>
+  <key>StandardErrorPath</key>
+  <string>/tmp/worldlens_queue_worker.err</string>
+</dict>
+</plist>

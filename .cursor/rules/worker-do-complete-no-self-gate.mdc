@@ -1,0 +1,54 @@
+---
+description: 工人做成事｜禁0輸入亂做｜禁自作主張多做｜禁自造卡門
+alwaysApply: true
+---
+
+# 工人做成事｜禁自作主張｜禁自造卡門（硬｜2026-12-01）
+
+**目的：** 人要**絕對自由**——系統是工具，**禁**被自造審核閘卡死；同時**禁**工人／Agent **自作主張多做事**。
+
+## 必須
+
+- **做成事：** 人點名的那一步 → 工人把**該步**做完（有料才做）。
+- **可脫庫（硬）：** 預設只認 `goods/` 路徑；**不**靠 `WEEK_CATALOG` 才能跑。寫庫／emit＝`WORLDLENS_WORKER_SYNC_SYSTEM=1` 或各 CLI `--sync-catalog`（見 `worker_standalone.py`）。
+- **一工一步：** 只做口令／CLI 寫明的事；**禁**順手代跑別的工人（例：openart **禁**代跑 split）。
+- **有料才做：** **禁 0 輸入／空檔／空 prompt** 仍呼叫下游 → 必 `MISS`／exit≠0；**禁**當成功略過或寫空產物。
+- **缺參數＝缺輸入：** 製圖必 `--doc <實檔>`；目錄沒有該檔＝MISS——**不是**自動去切、**不是**依序號臆造。
+- **目錄有啥就列啥：** `storyboard_openart_batches/` 內有哪個 `.md` 就有哪行 CLI；**檔名可隨意改**，禁鎖死 `batch_NN.md` 才做事。
+- **覆寫前必 archive（硬｜全體工人｜2026-12-01）：** goods 輸出檔若已存在 → **先**移入**原 path 同層** `archive/`（`goods_write_archive.archive_dir_for`＝`path.parent/archive`；**禁**抬到上一層）**再**寫新檔；**禁**直接覆蓋。含 split batch、OpenArt frames、成片／ASS／meta、外 AI 匯入等。
+
+## 禁
+
+- **禁自作主張多做事／自動補「別步」前置**（未點名卻 split、備資源、生圖、上載…）。
+- **禁死閘門／自造審核鏈**（必須先 `--check` PASS、未人眼放行就拒做、疊 `--force` 才准跑）。
+- **禁** exit 0 卻沒做事（只印說明假裝成功）。
+- **禁**拿空 memo／空描述檔去燒 credits 或覆寫成品。
+- **禁**因沒有 `batch_03.md` 就改做「第 3 序」或亂指其他檔。
+- **禁**工人輸出直接覆蓋舊 goods 檔（未 archive）。
+
+## 分寸
+
+| 准 | 不准 |
+|----|------|
+| 缺檔／空 prompt → 報錯停 | 缺檔卻自動 split／改指別檔 |
+| 人分別點 split、再點 openart `--doc` | 一鍵偷偷做兩步 |
+| 目錄實檔 → 對應 CLI | 鎖死檔名／臆造未存在的 batch |
+
+## 分鏡例
+
+- **template 部件** `deliver/storyboard_memo_v14.md`：正本在 `product_template`；開產品 **clone** 進各集。工人只讀集內路徑。
+- **主路：** `shot_pieces/shot_NN/openart.md` → `flash_storyboard_openart.py --doc <該檔>`（一 doc 一鏡）。
+- **旁路：** `storyboard_openart_batches/`、`flash_storyboard_split`（只產 openart，不製圖）。
+
+## 單工單義（硬｜匯報外 AI 鏈）
+
+| 工人 | 單一職責 | 禁 |
+|------|----------|-----|
+| `flash_external_ai_import` | staging → goods＋archive | export／assemble／split／openart |
+| `flash_shot_pieces --export\|--assemble` | 整檔↔每鏡文字件 | 匯入、split、製圖 |
+| `flash_storyboard_split` | v14 → `openart.md` | openart 生圖、匯入 |
+| `flash_storyboard_openart --doc` | 一檔 → 一 plate | split、改 memo |
+
+工序表正本：`ops/template/WEEK/WORKER_JOBS.md`。
+
+正本索引：`docs/RULES_CANON.md`。

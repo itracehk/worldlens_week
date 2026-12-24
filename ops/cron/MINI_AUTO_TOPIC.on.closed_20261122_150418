@@ -1,0 +1,11 @@
+on
+enabled_at=2026-11-22 14:30 +0800
+reason=user_開_cron_快訊寫作｜MINI｜14:35-15:30／6m×5
+mode=cron_full_pipeline
+force=1
+openart_auto=1
+noreview=1
+slots=14:35,14:41,14:47,14:53,14:59
+daily_cap=5
+script=ops/cron/mini_auto_full_cron.sh
+log=~/Library/Logs/worldlens_auto_topic.log

@@ -1,0 +1,10 @@
+{
+  "slug": "2026-12-08_celeb-slot-host-7000a2",
+  "model": "gemini-3.5-flash",
+  "project": "vertexapi-517112",
+  "memo_chars": 9903,
+  "shots": 8,
+  "memo_rel": "goods/week/2026-12-08_celeb-slot-host-7000a2/deliver/storyboard_memo_v14.md",
+  "compose_rel": "goods/week/2026-12-08_celeb-slot-host-7000a2/deliver/storyboard_compose.v1.json",
+  "next": "flash_shot_pieces.py --export"
+}

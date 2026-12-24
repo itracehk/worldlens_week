@@ -1,0 +1,91 @@
+# —— G02｜工作區版控（itracehk/worldlens_week）硬忽略 ——
+# 私密／外置（硬｜禁上傳遠端：路徑含 PRIVATE 一律不進庫／不 follow symlink 實體）
+_PRIVATE-ARCHIVE-OUTSIDE/
+_PRIVATE-ARCHIVE-OUTSIDE
+worldlens_week_PRIVATE-ARCHIVE-OUTSIDE/
+worldlens_week_PRIVATE-ARCHIVE-OUTSIDE
+**/*worldlens_week_PRIVATE-ARCHIVE-OUTSIDE/**
+*PRIVATE*
+**/*PRIVATE*/
+**/_PRIVATE-ARCHIVE-OUTSIDE/**
+ops/secrets/
+docs/
+docs
+# 底層邏輯／構思／對話紀錄（硬｜絕禁 G02／GitHub）
+chatlogs/
+chatlogs
+thinkings/
+thinkings
+notes/
+notes
+runs/HANDOFF.md
+runs/RETRAIN.md
+runs/SESSION_*.md
+
+# 成品／媒體（goods 已是外置 symlink；仍擋副檔名）
+goods/
+goods
+*.mp4
+*.mp3
+*.wav
+*.mov
+*.m4a
+*.aac
+
+# goods 文字＝worldlens_flash_goods_text（G01；禁進本庫）
+
+# log／本機殘檔
+cronlogs/
+cronlogs
+*.log
+*.nohup
+*.pid
+*.lock
+runs/o25_exec_jobs/
+runs/_save/
+runs/download_from_youtube_studio/
+runs/resource_minister/
+runs/event_log/
+runs/*.log
+runs/*.nohup
+
+# Python／OS
+__pycache__/
+*.pyc
+.Python
+.DS_Store
+*.swp
+*~
+
+# 雜訊／本機工具殘檔（禁進版控）
+.wrangler/
+./-
+-
+
+# Dropbox／衝突垃圾
+*conflicted copy*
+.dropbox*
+
+# 本機大包／遷移（實體在 _PRIVATE-ARCHIVE-OUTSIDE）
+*.zip
+flash_system_migration/
+flash_system_migration
+migration_pack/
+migration_pack
+
+# O26 外置中間檔 symlink（裸名；實體在 archive）
+backup
+backup/
+# resources／portraits 多為 symlink → _PRIVATE-*；禁進庫（肖像若上 G02 須實體在目錄樹內、非 PRIVATE）
+resources
+resources/
+ops/assets/portraits
+temp
+temp/
+trash
+trash/
+
+# 舊遷移／重製包＋G01 鏡像目錄（禁進版控）
+exports/
+exports
+!exports/.gitkeep

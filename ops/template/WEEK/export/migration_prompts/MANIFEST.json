@@ -1,0 +1,17 @@
+{
+  "schema": "worldlens.week_migration_prompts/v1",
+  "product_code": "匯報",
+  "updated_at": "2026-11-30",
+  "parts": [
+    { "id": "P00", "file": "P00_產品與聽眾.md", "phase": "共通" },
+    { "id": "P01", "file": "P01_選題.md", "phase": "寫作" },
+    { "id": "P02", "file": "P02_寫稿.md", "phase": "寫作" },
+    { "id": "P03", "file": "P03_禁詞與口播禁忌.md", "phase": "寫作" },
+    { "id": "P04", "file": "P04_TTS與歌詞字幕.md", "phase": "製片" },
+    { "id": "P05", "file": "P05_畫面備忘卡.md", "phase": "製片" },
+    { "id": "P06", "file": "P06_封面.md", "phase": "發佈" },
+    { "id": "P07", "file": "P07_上架說明與發佈.md", "phase": "發佈" },
+    { "id": "P99", "file": "P99_執行總則.md", "phase": "system" }
+  ],
+  "monolith": "../portable_prompts/匯報產品_遷移用_整合Prompt.md"
+}

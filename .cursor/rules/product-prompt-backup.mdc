@@ -1,0 +1,31 @@
+---
+description: 一產品一門牌｜改 PROMPT 前必備份｜還原用工人
+alwaysApply: true
+---
+
+# 原子「物」正本備份（硬｜2026-11-28）
+
+## 背景
+
+一物一正本（plugin）：產品＝`PROMPT.*` **＋** `BACKUP_SET.json` 工人｜頻道／主機／基建＝庫 **＋** `backup/ENTITY_WORKERS.json`。誤改＝整條線壞掉；**備份含工人**（同 stamp 目錄樹）。
+
+## 必須
+
+- **改正本之前**：先備份（單物或 `--scope 全部`）。
+ - 口令 **備份產品門牌**（O21）｜**備份物正本**（O21a）
+ - CLI：`python3 ops/system/entity_backup.py backup --scope 產品|頻道|主機|基建|全部 [--note …]`
+ - 產品薄轉發：`product_prompt_backup.py backup --product 快訊|…`
+- 備份庫：**`backup/`**（`product/` 子目）+ **`backup/manifest.jsonl`**；工人 **`ops/system/entity_backup.py`**；正本 **`backup/README.md`**。
+- **還原**：**還原產品門牌**（O21b）｜`entity_backup.py restore --entity product:快訊 --latest`（覆寫前自動快照）。
+- **比對**：`entity_backup.py diff --entity product:快訊`。
+- **事件 DB：** 每次 backup／restore／diff 必經 `catalog_report_emit`（`entity_*` action）。
+
+## Agent
+
+- 本 chat **將要編輯**產品門牌 → **先**執行對應 `backup`（內容未變可跳過；不確定時 `--note` 標本次改動）。
+- **禁**未備份就改門牌（用戶明說「緊急／不備份」除外）。
+- 只讀門牌、不改檔 → 不必備份。
+
+## 正本
+
+`docs/PRODUCT_SHEET.md`「產品 prompt 門牌／備份」｜`docs/RULES_CANON.md`｜工人 `ops/system/product_prompt_backup.py`。

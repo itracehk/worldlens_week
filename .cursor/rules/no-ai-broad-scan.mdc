@@ -1,0 +1,34 @@
+---
+alwaysApply: true
+description: 第一原則｜禁 AI 廣掃（點名路徑／工人粗活）
+---
+
+# 第一原則｜禁 AI 廣掃（硬｜2026-11-30）
+
+**為什麼：** 廣掃＝大段 context 進出＝**燒 API 錢**；粗活應 **$0 工人**，決策才用 AI（且鎖 Standard、禁默認 Fast｜`no-ai-model-fast-default`）。本 chat ≥50k tokens → 停（`token-50k-stop`）。
+
+**優先於**選題／製片／讀庫習慣：**Cursor Chat Agent 不得用廣掃當狀態機或當庫。**
+
+## 禁（AI）
+
+- **禁**列舉／通讀：`goods/*`、`goods/week/*`、`runs/*`、整檔 `WEEK_CATALOG.json`／`WEEK_CATALOG.json`、全庫 `items`、郵件／export 大檔、**mdfind**／Spotlight、項目外目錄（見 `project-workspace` 路徑圈）
+- **禁**為「補狀態」多輪 grep／glob 無上限掃 OUT
+- **禁**開場預設掃目錄樹（含「幫我看現況」就廣掃碟）
+
+## 必須（AI）
+
+- **工序正本**＝人點名的 **`goods/week/<產品ID>/`**（或本則明示的單檔／單 slug）
+- 狀態＝**讀現成**報表（`PROJECT_RESOURCES.md`、`HANDOFF.md`、O25 **單集**）或口令下 **工人**（`catalog_steward`、已寫好的 CLI）
+- 粗活（掃碟、查線上、批對帳）→ **寫／跑 worker**；AI 只編程序、下口令、解讀工人輸出
+- 即將廣掃／多檔重讀 → **先** `⚠ 燒腦：…｜可改：工人／口令／停`（見 `prod-auto-gate`）
+
+## 例外（僅本則）
+
+- 用戶明示：**准搜搜盤**、點名路徑／slug、口令 **同步線上數據**／**讀本地報表**（仍禁無邊界擴大）
+
+## 工人（非 AI）
+
+- 可 bounded 掃描（例：`FLASH_UPLOAD_SCAN_GOODS=1`＋`WEEK_GOODS_SCAN_MAX`）；**預設**列待發只讀庫 `items`，不掃整棵 `goods/` 樹
+- **製片不受 DB 限制（硬）：** 缺事件庫／各 JSON DB **不擋** `run_episode`；預設 `WORLDLENS_DB_STRICT=0`｜工人 `ops/system/production_survive.py`
+
+正本細則：`docs/PRODUCT_SHEET.md`（部件正本＋鏡像庫）｜索引：`docs/RULES_CANON.md` §D 首條

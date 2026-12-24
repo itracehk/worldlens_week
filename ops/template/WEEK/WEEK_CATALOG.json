@@ -1,0 +1,1720 @@
+{
+  "schema": "worldlens.flash_catalog/v1",
+  "updated_at": "2026-12-18T10:39:06Z",
+  "product_sheet": "docs/PRODUCT_SHEET.md",
+  "human_panorama": "reports/PROJECT_RESOURCES.md",
+  "produce_queue": [],
+  "publish_queue": [],
+  "queue": [],
+  "items": {
+    "2026-12-01_celeb-slot-host-e1dc8a": {
+      "run": "2026-12-01_celeb-slot-host-e1dc8a",
+      "stage": "uploaded",
+      "updated_at": "2026-12-13T14:10:57Z",
+      "narration_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-01_celeb-slot-host-e1dc8a/audio/narration_v2_hormone.txt",
+      "portrait": {
+        "library_slug": "jensen-huang",
+        "file_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-01_celeb-slot-host-e1dc8a/assets/portrait.jpg",
+        "source_uri": null,
+        "attribution_uri": null,
+        "meta_uri": null,
+        "prompt_uri": null,
+        "openart_history_id": null,
+        "openart_resource_id": null
+      },
+      "deliver": {
+        "video_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-01_celeb-slot-host-e1dc8a/deliver/yt_upload.mp4",
+        "vertical_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-01_celeb-slot-host-e1dc8a/deliver/yt_upload.mp4",
+        "thumb_uri": "https://i.ytimg.com/vi/1OhyuGGjOXI/maxresdefault.jpg",
+        "title_desc_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-01_celeb-slot-host-e1dc8a/deliver/week_yt_title_desc.txt",
+        "cover_preview_uri": null
+      },
+      "channel_key": "dahang_kuaixun",
+      "channel_keys": [
+        "dahang_kuaixun"
+      ],
+      "channel_id": "UCk5HsRpgBAfxgthEmhzJM3g",
+      "narration_archive": [
+        {
+          "uri": "goods/week/2026-12-01_celeb-slot-host-e1dc8a/audio/archive/narration_v2_hormone_REV_20261130T173058Z.txt",
+          "saved_at": "2026-11-30T17:30:58Z",
+          "note": "文稿寫完",
+          "kind": "redo_snapshot",
+          "source_uri": "goods/week/2026-12-01_celeb-slot-host-e1dc8a/audio/narration_v2_hormone.txt",
+          "part": "narration"
+        },
+        {
+          "uri": "goods/week/2026-12-01_celeb-slot-host-e1dc8a/audio/archive/narration_v2_hormone_REV_20261130T173058Z.txt",
+          "saved_at": "2026-11-30T17:30:58Z",
+          "note": "文稿寫完",
+          "kind": "write_snapshot",
+          "source_uri": "goods/week/2026-12-01_celeb-slot-host-e1dc8a/audio/narration_v2_hormone.txt"
+        },
+        {
+          "uri": "goods/week/2026-12-01_celeb-slot-host-e1dc8a/audio/archive/narration_v2_hormone_REV_20261130T173105Z.txt",
+          "saved_at": "2026-11-30T17:31:05Z",
+          "note": "文稿寫完",
+          "kind": "redo_snapshot",
+          "source_uri": "goods/week/2026-12-01_celeb-slot-host-e1dc8a/audio/narration_v2_hormone.txt",
+          "part": "narration"
+        },
+        {
+          "uri": "goods/week/2026-12-01_celeb-slot-host-e1dc8a/audio/archive/narration_v2_hormone_REV_20261130T173105Z.txt",
+          "saved_at": "2026-11-30T17:31:05Z",
+          "note": "文稿寫完",
+          "kind": "write_snapshot",
+          "source_uri": "goods/week/2026-12-01_celeb-slot-host-e1dc8a/audio/narration_v2_hormone.txt"
+        },
+        {
+          "uri": "goods/week/2026-12-01_celeb-slot-host-e1dc8a/audio/archive/narration_v2_hormone_REV_20261130T174336Z.txt",
+          "saved_at": "2026-11-30T17:43:36Z",
+          "note": "文稿寫完",
+          "kind": "redo_snapshot",
+          "source_uri": "goods/week/2026-12-01_celeb-slot-host-e1dc8a/audio/narration_v2_hormone.txt",
+          "part": "narration"
+        },
+        {
+          "uri": "goods/week/2026-12-01_celeb-slot-host-e1dc8a/audio/archive/narration_v2_hormone_REV_20261130T174336Z.txt",
+          "saved_at": "2026-11-30T17:43:36Z",
+          "note": "文稿寫完",
+          "kind": "write_snapshot",
+          "source_uri": "goods/week/2026-12-01_celeb-slot-host-e1dc8a/audio/narration_v2_hormone.txt"
+        },
+        {
+          "uri": "goods/week/2026-12-01_celeb-slot-host-e1dc8a/audio/archive/narration_v2_hormone_REV_20261130T174343Z.txt",
+          "saved_at": "2026-11-30T17:43:43Z",
+          "note": "文稿寫完",
+          "kind": "redo_snapshot",
+          "source_uri": "goods/week/2026-12-01_celeb-slot-host-e1dc8a/audio/narration_v2_hormone.txt",
+          "part": "narration"
+        },
+        {
+          "uri": "goods/week/2026-12-01_celeb-slot-host-e1dc8a/audio/archive/narration_v2_hormone_REV_20261130T174343Z.txt",
+          "saved_at": "2026-11-30T17:43:43Z",
+          "note": "文稿寫完",
+          "kind": "write_snapshot",
+          "source_uri": "goods/week/2026-12-01_celeb-slot-host-e1dc8a/audio/narration_v2_hormone.txt"
+        },
+        {
+          "uri": "goods/week/2026-12-01_celeb-slot-host-e1dc8a/audio/archive/narration_v2_hormone_REV_20261130T175339Z.txt",
+          "saved_at": "2026-11-30T17:53:39Z",
+          "note": "import 匯報-黃仁勳 文稿",
+          "kind": "redo_snapshot",
+          "source_uri": "goods/week/2026-12-01_celeb-slot-host-e1dc8a/audio/narration_v2_hormone.txt",
+          "part": "narration"
+        },
+        {
+          "uri": "goods/week/2026-12-01_celeb-slot-host-e1dc8a/audio/archive/narration_v2_hormone_REV_20261130T175339Z.txt",
+          "saved_at": "2026-11-30T17:53:39Z",
+          "note": "import 匯報-黃仁勳 文稿",
+          "kind": "redo_snapshot",
+          "source_uri": "goods/week/2026-12-01_celeb-slot-host-e1dc8a/audio/narration_v2_hormone.txt",
+          "part": "narration"
+        },
+        {
+          "uri": "goods/week/2026-12-01_celeb-slot-host-e1dc8a/audio/archive/narration_v2_hormone_REV_20261130T175339Z.txt",
+          "saved_at": "2026-11-30T17:53:39Z",
+          "note": "import 匯報-黃仁勳 文稿",
+          "kind": "write_snapshot",
+          "source_uri": "goods/week/2026-12-01_celeb-slot-host-e1dc8a/audio/narration_v2_hormone.txt"
+        },
+        {
+          "uri": "goods/week/2026-12-01_celeb-slot-host-e1dc8a/audio/archive/narration_v2_hormone_REV_20261130T175344Z.txt",
+          "saved_at": "2026-11-30T17:53:44Z",
+          "note": "匯入firefox匯報黃仁勳文稿+分鏡",
+          "kind": "redo_snapshot",
+          "source_uri": "goods/week/2026-12-01_celeb-slot-host-e1dc8a/audio/narration_v2_hormone.txt",
+          "part": "narration"
+        },
+        {
+          "uri": "goods/week/2026-12-01_celeb-slot-host-e1dc8a/audio/archive/narration_v2_hormone_REV_20261130T175344Z.txt",
+          "saved_at": "2026-11-30T17:53:44Z",
+          "note": "匯入firefox匯報黃仁勳文稿+分鏡",
+          "kind": "write_snapshot",
+          "source_uri": "goods/week/2026-12-01_celeb-slot-host-e1dc8a/audio/narration_v2_hormone.txt"
+        },
+        {
+          "uri": "goods/week/2026-12-01_celeb-slot-host-e1dc8a/audio/archive/narration_v2_hormone_REV_20261201T131446Z.txt",
+          "saved_at": "2026-12-01T13:14:46Z",
+          "note": "O25 out_source 匯入",
+          "kind": "redo_snapshot",
+          "source_uri": "goods/week/2026-12-01_celeb-slot-host-e1dc8a/audio/narration_v2_hormone.txt",
+          "part": "narration"
+        },
+        {
+          "uri": "goods/week/2026-12-01_celeb-slot-host-e1dc8a/audio/archive/narration_v2_hormone_REV_20261201T131446Z.txt",
+          "saved_at": "2026-12-01T13:14:46Z",
+          "note": "O25 out_source 匯入",
+          "kind": "write_snapshot",
+          "source_uri": "goods/week/2026-12-01_celeb-slot-host-e1dc8a/audio/narration_v2_hormone.txt"
+        },
+        {
+          "uri": "goods/week/2026-12-01_celeb-slot-host-e1dc8a/audio/archive/narration_v2_hormone_REV_20261201T131453Z.txt",
+          "saved_at": "2026-12-01T13:14:53Z",
+          "note": "external_ai_import",
+          "kind": "redo_snapshot",
+          "source_uri": "goods/week/2026-12-01_celeb-slot-host-e1dc8a/audio/narration_v2_hormone.txt",
+          "part": "narration"
+        },
+        {
+          "uri": "goods/week/2026-12-01_celeb-slot-host-e1dc8a/audio/archive/narration_v2_hormone_REV_20261201T131453Z.txt",
+          "saved_at": "2026-12-01T13:14:53Z",
+          "note": "external_ai_import",
+          "kind": "write_snapshot",
+          "source_uri": "goods/week/2026-12-01_celeb-slot-host-e1dc8a/audio/narration_v2_hormone.txt"
+        }
+      ],
+      "topic_archive": [
+        {
+          "uri": "goods/week/2026-12-01_celeb-slot-host-e1dc8a/topic/archive/CURRENT_REV_20261130T172733Z.md",
+          "saved_at": "2026-11-30T17:27:33Z",
+          "note": "redo K01",
+          "kind": "redo_snapshot",
+          "source_uri": "goods/week/2026-12-01_celeb-slot-host-e1dc8a/topic/CURRENT.md",
+          "part": "topic"
+        },
+        {
+          "uri": "goods/week/2026-12-01_celeb-slot-host-e1dc8a/topic/archive/CURRENT_REV_20261130T175339Z.md",
+          "saved_at": "2026-11-30T17:53:39Z",
+          "note": "import 匯報-黃仁勳 選題",
+          "kind": "redo_snapshot",
+          "source_uri": "goods/week/2026-12-01_celeb-slot-host-e1dc8a/topic/CURRENT.md",
+          "part": "topic"
+        },
+        {
+          "uri": "goods/week/2026-12-01_celeb-slot-host-e1dc8a/deliver/archive/yt_title_desc_REV_20261130T175531Z.txt",
+          "saved_at": "2026-11-30T17:55:31Z",
+          "note": "import firefox week_yt_title_desc",
+          "kind": "redo_snapshot",
+          "source_uri": "goods/week/2026-12-01_celeb-slot-host-e1dc8a/deliver/yt_title_desc.txt",
+          "part": "title_desc"
+        }
+      ],
+      "audio_archive": [
+        {
+          "uri": "goods/week/2026-12-01_celeb-slot-host-e1dc8a/audio/archive/ep_auto_1p2x_REV_20261201T151151Z.mp3",
+          "saved_at": "2026-12-01T15:11:51Z",
+          "note": "pre_tts",
+          "kind": "redo_snapshot",
+          "source_uri": "goods/week/2026-12-01_celeb-slot-host-e1dc8a/audio/ep_auto_1p2x.mp3",
+          "part": "audio"
+        },
+        {
+          "uri": "goods/week/2026-12-01_celeb-slot-host-e1dc8a/audio/archive/ep_auto_1p2x_REV_20261201T151300Z.mp3",
+          "saved_at": "2026-12-01T15:13:00Z",
+          "note": "pre_tts",
+          "kind": "redo_snapshot",
+          "source_uri": "goods/week/2026-12-01_celeb-slot-host-e1dc8a/audio/ep_auto_1p2x.mp3",
+          "part": "audio"
+        }
+      ],
+      "video_archive": [
+        {
+          "uri": "goods/week/2026-12-01_celeb-slot-host-e1dc8a/deliver/archive/yt_upload_REV_20261130T185501Z.mp4",
+          "saved_at": "2026-11-30T18:55:01Z",
+          "note": "pre_ffmpeg",
+          "kind": "redo_snapshot",
+          "source_uri": "goods/week/2026-12-01_celeb-slot-host-e1dc8a/deliver/yt_upload.mp4",
+          "part": "video"
+        },
+        {
+          "uri": "goods/week/2026-12-01_celeb-slot-host-e1dc8a/deliver/archive/yt_upload_REV_20261201T151610Z.mp4",
+          "saved_at": "2026-12-01T15:16:10Z",
+          "note": "pre_ffmpeg",
+          "kind": "redo_snapshot",
+          "source_uri": "goods/week/2026-12-01_celeb-slot-host-e1dc8a/deliver/yt_upload.mp4",
+          "part": "video"
+        },
+        {
+          "uri": "goods/week/2026-12-01_celeb-slot-host-e1dc8a/deliver/archive/yt_upload_REV_20261201T152924Z.mp4",
+          "saved_at": "2026-12-01T15:29:24Z",
+          "note": "pre_ffmpeg",
+          "kind": "redo_snapshot",
+          "source_uri": "goods/week/2026-12-01_celeb-slot-host-e1dc8a/deliver/yt_upload.mp4",
+          "part": "video"
+        }
+      ],
+      "portrait_run_archive": [],
+      "last_error": null,
+      "lifecycle": {
+        "cur_no": 2,
+        "cur_key": "narration",
+        "topic_payload": {
+          "studio_title": "黃仁勳｜私人風波→辭職空窗與復職定錨",
+          "gate_check": "門檻自檢｜①帝國席②AI晶片③華語熟臉④肖像庫足⑥創辦人敘事",
+          "vs_public": "用戶匯入匯報-黃仁勳（firefox）｜可過",
+          "hooks": [],
+          "risks": null,
+          "k01_at": "2026-12-01T13:14:46Z",
+          "k02_at": null,
+          "slot_reserved_at": "2026-12-01T01:22:21.005678+08:00",
+          "slot_note": "flash_open_product",
+          "knife_summary": "執掌萬億算力帝國的掌門人因私人感情風波與家族治理疑慮閃電辭職，經過十一天權力空窗與獨立調查後，董事會正式請回定錨並立下新合規紅線。",
+          "topic_brief": "1. **私人裂縫爆發（11/08）：** 向結縭逾四十年妻子坦承婚外情並向董事會披露更多感情風波後，外界焦點轉向家族信託與高層親屬任職的利益邊界，董事會隨即成立獨立調查委員會。\n2. **閃電辭職交棒（11/12）：** 黃仁勳宣佈辭去執行長、總裁與董事職務，由財務長克雷斯出任臨時執行長，輝達首度設立獨立董事長進行權力切割。\n3. **市場與供應鏈震盪：** 權力空窗期間全球科技業與投資人高度觀望，千億美元家族信託的穩定度與算力交付節奏成為市場焦點。\n4. **復職落槌定案（11/23）：** 獨立調查告一段落後，董事會正式宣佈黃仁勳重返三大核心職務並同步收緊合規制度，單日股價強彈逾三成，本階段治理風波正式收束。",
+          "storyboard_uri": "goods/week/2026-12-01_celeb-slot-host-e1dc8a/deliver/storyboard_memo_v14.md",
+          "work_order": "匯報-黃仁勳",
+          "studio_title_display": "黃仁勳｜國際視野匯報",
+          "p04_srt_uri": "goods/week/2026-12-01_celeb-slot-host-e1dc8a/deliver/lyrics_estimate.srt",
+          "p06_cover_uri": "goods/week/2026-12-01_celeb-slot-host-e1dc8a/deliver/thumb_prompt_p06.md"
+        }
+      },
+      "product_code": "匯報",
+      "topic_note": "O25 out_source 匯入",
+      "title": "黃仁勳｜私人風波→辭職空窗與復職定錨",
+      "publish_channel_id": "dahang_kuaixun",
+      "publish_youtube_channel_id": "UCk5HsRpgBAfxgthEmhzJM3g",
+      "publish_secrets_slot": "B"
+    },
+    "2026-12-02_celeb-slot-host-f27b4d": {
+      "run": "2026-12-02_celeb-slot-host-f27b4d",
+      "stage": "uploaded",
+      "updated_at": "2026-12-13T14:10:57Z",
+      "narration_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-02_celeb-slot-host-f27b4d/audio/narration_v2_hormone.txt",
+      "portrait": {
+        "library_slug": "elon-musk",
+        "file_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-02_celeb-slot-host-f27b4d/assets/portrait.jpg",
+        "source_uri": null,
+        "attribution_uri": null,
+        "meta_uri": null,
+        "prompt_uri": null,
+        "openart_history_id": null,
+        "openart_resource_id": null
+      },
+      "deliver": {
+        "video_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-02_celeb-slot-host-f27b4d/deliver/yt_upload.mp4",
+        "vertical_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-02_celeb-slot-host-f27b4d/deliver/yt_upload.mp4",
+        "thumb_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-02_celeb-slot-host-f27b4d/deliver/thumb.jpg",
+        "title_desc_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-02_celeb-slot-host-f27b4d/deliver/week_yt_title_desc.txt",
+        "cover_preview_uri": null
+      },
+      "channel_key": "dahang_kuaixun",
+      "channel_keys": [
+        "dahang_kuaixun"
+      ],
+      "channel_id": "UCk5HsRpgBAfxgthEmhzJM3g",
+      "narration_archive": [
+        {
+          "uri": "goods/week/2026-12-02_celeb-slot-host-f27b4d/audio/archive/narration_v2_hormone_REV_20261202T160333Z.txt",
+          "saved_at": "2026-12-02T16:03:33Z",
+          "note": "外AI導入 chrome Downloads",
+          "kind": "redo_snapshot",
+          "source_uri": "goods/week/2026-12-02_celeb-slot-host-f27b4d/audio/narration_v2_hormone.txt",
+          "part": "narration"
+        },
+        {
+          "uri": "goods/week/2026-12-02_celeb-slot-host-f27b4d/audio/archive/narration_v2_hormone_REV_20261202T160333Z.txt",
+          "saved_at": "2026-12-02T16:03:33Z",
+          "note": "外AI導入 chrome Downloads",
+          "kind": "write_snapshot",
+          "source_uri": "goods/week/2026-12-02_celeb-slot-host-f27b4d/audio/narration_v2_hormone.txt"
+        },
+        {
+          "uri": "goods/week/2026-12-02_celeb-slot-host-f27b4d/audio/archive/narration_v2_hormone_REV_20261202T160351Z.txt",
+          "saved_at": "2026-12-02T16:03:51Z",
+          "note": "external_ai_import",
+          "kind": "redo_snapshot",
+          "source_uri": "goods/week/2026-12-02_celeb-slot-host-f27b4d/audio/narration_v2_hormone.txt",
+          "part": "narration"
+        },
+        {
+          "uri": "goods/week/2026-12-02_celeb-slot-host-f27b4d/audio/archive/narration_v2_hormone_REV_20261202T160351Z.txt",
+          "saved_at": "2026-12-02T16:03:51Z",
+          "note": "external_ai_import",
+          "kind": "write_snapshot",
+          "source_uri": "goods/week/2026-12-02_celeb-slot-host-f27b4d/audio/narration_v2_hormone.txt"
+        },
+        {
+          "uri": "goods/week/2026-12-02_celeb-slot-host-f27b4d/audio/archive/narration_v2_hormone_REV_20261204T101044Z.txt",
+          "saved_at": "2026-12-04T10:10:44Z",
+          "note": "P02 regenerate narration_v2_hormone in Cursor",
+          "kind": "redo_snapshot",
+          "source_uri": "goods/week/2026-12-02_celeb-slot-host-f27b4d/audio/narration_v2_hormone.txt",
+          "part": "narration"
+        },
+        {
+          "uri": "goods/week/2026-12-02_celeb-slot-host-f27b4d/audio/archive/narration_v2_hormone_REV_20261204T101044Z.txt",
+          "saved_at": "2026-12-04T10:10:44Z",
+          "note": "P02 regenerate narration_v2_hormone in Cursor",
+          "kind": "write_snapshot",
+          "source_uri": "goods/week/2026-12-02_celeb-slot-host-f27b4d/audio/narration_v2_hormone.txt"
+        }
+      ],
+      "topic_archive": [],
+      "audio_archive": [
+        {
+          "uri": "goods/week/2026-12-02_celeb-slot-host-f27b4d/audio/archive/ep_auto_1p2x_REV_20261202T182229Z.mp3",
+          "saved_at": "2026-12-02T18:22:29Z",
+          "note": "pre_tts",
+          "kind": "redo_snapshot",
+          "source_uri": "goods/week/2026-12-02_celeb-slot-host-f27b4d/audio/ep_auto_1p2x.mp3",
+          "part": "audio"
+        }
+      ],
+      "video_archive": [
+        {
+          "uri": "goods/week/2026-12-02_celeb-slot-host-f27b4d/deliver/archive/yt_upload_REV_20261203T131532Z.mp4",
+          "saved_at": "2026-12-03T13:15:32Z",
+          "note": "pre_ffmpeg",
+          "kind": "redo_snapshot",
+          "source_uri": "goods/week/2026-12-02_celeb-slot-host-f27b4d/deliver/yt_upload.mp4",
+          "part": "video"
+        }
+      ],
+      "portrait_run_archive": [],
+      "last_error": "portrait_gate",
+      "lifecycle": {
+        "cur_no": 2,
+        "cur_key": "narration",
+        "topic_payload": {
+          "studio_title": "馬斯克｜軌道算力獲批與兒童帳戶配股｜2026年12月2日",
+          "gate_check": null,
+          "vs_public": null,
+          "hooks": [],
+          "risks": null,
+          "k01_at": "2026-12-02T16:03:33Z",
+          "k02_at": null,
+          "slot_reserved_at": "2026-12-02T23:36:06.519037+08:00",
+          "slot_note": "flash_open_product",
+          "storyboard_uri": "goods/week/2026-12-02_celeb-slot-host-f27b4d/deliver/storyboard_memo_v14.md"
+        }
+      },
+      "product_code": "匯報",
+      "topic_note": "外AI導入 chrome Downloads",
+      "title": "馬斯克｜軌道算力獲批與兒童帳戶配股｜2026年12月2日",
+      "publish_channel_id": "dahang_kuaixun",
+      "publish_youtube_channel_id": "UCk5HsRpgBAfxgthEmhzJM3g",
+      "publish_secrets_slot": "B"
+    },
+    "2026-12-05_celeb-slot-host-22adae": {
+      "run": "2026-12-05_celeb-slot-host-22adae",
+      "stage": "uploaded",
+      "updated_at": "2026-12-13T14:10:57Z",
+      "narration_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-05_celeb-slot-host-22adae/audio/narration_v2_hormone.txt",
+      "portrait": {
+        "library_slug": "bernard-arnault",
+        "file_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-05_celeb-slot-host-22adae/assets/portrait.jpg",
+        "source_uri": null,
+        "attribution_uri": null,
+        "meta_uri": null,
+        "prompt_uri": null,
+        "openart_history_id": null,
+        "openart_resource_id": null
+      },
+      "deliver": {
+        "video_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-05_celeb-slot-host-22adae/deliver/yt_upload.mp4",
+        "vertical_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-05_celeb-slot-host-22adae/deliver/yt_upload.mp4",
+        "thumb_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-05_celeb-slot-host-22adae/deliver/thumb.jpg",
+        "title_desc_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-05_celeb-slot-host-22adae/deliver/week_yt_title_desc.txt",
+        "cover_preview_uri": null
+      },
+      "channel_key": "dahang_kuaixun",
+      "channel_keys": [
+        "dahang_kuaixun"
+      ],
+      "channel_id": "UCk5HsRpgBAfxgthEmhzJM3g",
+      "narration_archive": [
+        {
+          "uri": "goods/week/2026-12-05_celeb-slot-host-22adae/audio/archive/narration_v2_hormone_REV_20261204T161120Z.txt",
+          "saved_at": "2026-12-04T16:11:20Z",
+          "note": "WEEK_FULL arn95a→22adae",
+          "kind": "redo_snapshot",
+          "source_uri": "goods/week/2026-12-05_celeb-slot-host-22adae/audio/narration_v2_hormone.txt",
+          "part": "narration"
+        },
+        {
+          "uri": "goods/week/2026-12-05_celeb-slot-host-22adae/audio/archive/narration_v2_hormone_REV_20261204T161120Z.txt",
+          "saved_at": "2026-12-04T16:11:20Z",
+          "note": "WEEK_FULL arn95a→22adae",
+          "kind": "write_snapshot",
+          "source_uri": "goods/week/2026-12-05_celeb-slot-host-22adae/audio/narration_v2_hormone.txt"
+        },
+        {
+          "uri": "goods/week/2026-12-05_celeb-slot-host-22adae/audio/archive/narration_v2_hormone_REV_20261204T161130Z.txt",
+          "saved_at": "2026-12-04T16:11:30Z",
+          "note": "external_ai_import",
+          "kind": "redo_snapshot",
+          "source_uri": "goods/week/2026-12-05_celeb-slot-host-22adae/audio/narration_v2_hormone.txt",
+          "part": "narration"
+        },
+        {
+          "uri": "goods/week/2026-12-05_celeb-slot-host-22adae/audio/archive/narration_v2_hormone_REV_20261204T161130Z.txt",
+          "saved_at": "2026-12-04T16:11:30Z",
+          "note": "external_ai_import",
+          "kind": "write_snapshot",
+          "source_uri": "goods/week/2026-12-05_celeb-slot-host-22adae/audio/narration_v2_hormone.txt"
+        },
+        {
+          "uri": "goods/week/2026-12-05_celeb-slot-host-22adae/audio/archive/narration_v2_hormone_REV_20261204T163053Z.txt",
+          "saved_at": "2026-12-04T16:30:53Z",
+          "note": "還原選題條列",
+          "kind": "redo_snapshot",
+          "source_uri": "goods/week/2026-12-05_celeb-slot-host-22adae/audio/narration_v2_hormone.txt",
+          "part": "narration"
+        },
+        {
+          "uri": "goods/week/2026-12-05_celeb-slot-host-22adae/audio/archive/narration_v2_hormone_REV_20261204T163053Z.txt",
+          "saved_at": "2026-12-04T16:30:53Z",
+          "note": "還原選題條列",
+          "kind": "write_snapshot",
+          "source_uri": "goods/week/2026-12-05_celeb-slot-host-22adae/audio/narration_v2_hormone.txt"
+        },
+        {
+          "uri": "goods/week/2026-12-05_celeb-slot-host-22adae/audio/archive/narration_v2_hormone_REV_20261204T163104Z.txt",
+          "saved_at": "2026-12-04T16:31:04Z",
+          "note": "external_ai_import",
+          "kind": "redo_snapshot",
+          "source_uri": "goods/week/2026-12-05_celeb-slot-host-22adae/audio/narration_v2_hormone.txt",
+          "part": "narration"
+        },
+        {
+          "uri": "goods/week/2026-12-05_celeb-slot-host-22adae/audio/archive/narration_v2_hormone_REV_20261204T163104Z.txt",
+          "saved_at": "2026-12-04T16:31:04Z",
+          "note": "external_ai_import",
+          "kind": "write_snapshot",
+          "source_uri": "goods/week/2026-12-05_celeb-slot-host-22adae/audio/narration_v2_hormone.txt"
+        },
+        {
+          "uri": "goods/week/2026-12-05_celeb-slot-host-22adae/audio/archive/narration_v2_hormone_REV_20261204T171954Z.txt",
+          "saved_at": "2026-12-04T17:19:54Z",
+          "note": "O25 外 AI 匯入",
+          "kind": "redo_snapshot",
+          "source_uri": "goods/week/2026-12-05_celeb-slot-host-22adae/audio/narration_v2_hormone.txt",
+          "part": "narration"
+        },
+        {
+          "uri": "goods/week/2026-12-05_celeb-slot-host-22adae/audio/archive/narration_v2_hormone_REV_20261204T171954Z.txt",
+          "saved_at": "2026-12-04T17:19:54Z",
+          "note": "O25 外 AI 匯入",
+          "kind": "write_snapshot",
+          "source_uri": "goods/week/2026-12-05_celeb-slot-host-22adae/audio/narration_v2_hormone.txt"
+        },
+        {
+          "uri": "goods/week/2026-12-05_celeb-slot-host-22adae/audio/archive/narration_v2_hormone_REV_20261204T172010Z.txt",
+          "saved_at": "2026-12-04T17:20:10Z",
+          "note": "external_ai_import",
+          "kind": "redo_snapshot",
+          "source_uri": "goods/week/2026-12-05_celeb-slot-host-22adae/audio/narration_v2_hormone.txt",
+          "part": "narration"
+        },
+        {
+          "uri": "goods/week/2026-12-05_celeb-slot-host-22adae/audio/archive/narration_v2_hormone_REV_20261204T172010Z.txt",
+          "saved_at": "2026-12-04T17:20:10Z",
+          "note": "external_ai_import",
+          "kind": "write_snapshot",
+          "source_uri": "goods/week/2026-12-05_celeb-slot-host-22adae/audio/narration_v2_hormone.txt"
+        }
+      ],
+      "topic_archive": [],
+      "audio_archive": [],
+      "video_archive": [],
+      "portrait_run_archive": [],
+      "last_error": "youtube_upload",
+      "lifecycle": {
+        "cur_no": 2,
+        "cur_key": "narration",
+        "topic_payload": {
+          "studio_title": "阿爾諾 Arnault｜九十五歲與五子席｜國際視野匯報",
+          "gate_check": null,
+          "vs_public": null,
+          "hooks": [],
+          "risks": null,
+          "k01_at": "2026-12-04T17:19:54Z",
+          "k02_at": null,
+          "slot_reserved_at": "2026-12-05T00:08:38.612804+08:00",
+          "slot_note": "flash_open_product",
+          "knife_summary": "七十七歲奢侈品掌門將最高治理任期上限延至九十五歲，並透過控股合併把家族投票權定錨在百分之六十五點五五，終結外界對五位子女提前接班的猜測。",
+          "topic_brief": "掌門延任九十五歲與家族股權定錨（人手 LOCK 指定）",
+          "storyboard_uri": "goods/week/2026-12-05_celeb-slot-host-22adae/deliver/storyboard_memo_v14.md"
+        }
+      },
+      "product_code": "匯報",
+      "topic_note": "O25 外 AI 匯入",
+      "title": "阿爾諾 Arnault｜九十五歲與五子席｜國際視野匯報",
+      "publish_channel_id": "dahang_kuaixun",
+      "publish_youtube_channel_id": "UCk5HsRpgBAfxgthEmhzJM3g",
+      "publish_secrets_slot": "B"
+    },
+    "2026-12-05_celeb-slot-host-31b1f6": {
+      "run": "2026-12-05_celeb-slot-host-31b1f6",
+      "stage": "uploaded",
+      "updated_at": "2026-12-13T14:10:57Z",
+      "narration_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-05_celeb-slot-host-31b1f6/audio/narration_v2_hormone.txt",
+      "portrait": {
+        "library_slug": "mohammed-bin-salman",
+        "file_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-05_celeb-slot-host-31b1f6/assets/portrait.jpg",
+        "source_uri": null,
+        "attribution_uri": null,
+        "meta_uri": null,
+        "prompt_uri": null,
+        "openart_history_id": null,
+        "openart_resource_id": null
+      },
+      "deliver": {
+        "video_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-05_celeb-slot-host-31b1f6/deliver/yt_upload.mp4",
+        "vertical_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-05_celeb-slot-host-31b1f6/deliver/yt_upload.mp4",
+        "thumb_uri": "https://i.ytimg.com/vi/VVzp4mp__oQ/maxresdefault.jpg",
+        "title_desc_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-05_celeb-slot-host-31b1f6/deliver/week_yt_title_desc.txt",
+        "cover_preview_uri": null
+      },
+      "channel_key": "dahang_kuaixun",
+      "channel_keys": [
+        "dahang_kuaixun"
+      ],
+      "channel_id": "UCk5HsRpgBAfxgthEmhzJM3g",
+      "narration_archive": [],
+      "topic_archive": [],
+      "audio_archive": [],
+      "video_archive": [],
+      "portrait_run_archive": [],
+      "last_error": null,
+      "lifecycle": {
+        "cur_no": 1,
+        "cur_key": "topic",
+        "topic_payload": {
+          "studio_title": "薩勒曼 Salman｜千億體育與沙漠城｜國際視野匯報",
+          "gate_check": null,
+          "vs_public": null,
+          "hooks": [],
+          "risks": null,
+          "k01_at": null,
+          "k02_at": null,
+          "knife_summary": "手握近兆美元主權基金的中東實權王儲，用支票簿買斷全球頂級足球與電競話語權，卻在沙漠千億未來城工程超支與油價震盪下，正式拍板縮減首期建設規模。",
+          "topic_brief": "主權基金千億擴張與沙漠未來城預算重組定案"
+        }
+      },
+      "publish_channel_id": "dahang_kuaixun",
+      "publish_youtube_channel_id": "UCk5HsRpgBAfxgthEmhzJM3g",
+      "product_code": "匯報",
+      "title": "薩勒曼 Salman｜千億體育與沙漠城｜國際視野匯報"
+    },
+    "2026-12-06_celeb-slot-host-4f18db": {
+      "run": "2026-12-06_celeb-slot-host-4f18db",
+      "stage": "uploaded",
+      "updated_at": "2026-12-13T14:10:57Z",
+      "narration_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-06_celeb-slot-host-4f18db/audio/narration_v2_hormone.txt",
+      "portrait": {
+        "library_slug": "mark-zuckerberg",
+        "file_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-06_celeb-slot-host-4f18db/assets/portrait.jpg",
+        "source_uri": null,
+        "attribution_uri": null,
+        "meta_uri": null,
+        "prompt_uri": null,
+        "openart_history_id": null,
+        "openart_resource_id": null
+      },
+      "deliver": {
+        "video_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-06_celeb-slot-host-4f18db/deliver/yt_upload.mp4",
+        "vertical_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-06_celeb-slot-host-4f18db/deliver/yt_upload.mp4",
+        "thumb_uri": "https://i.ytimg.com/vi/jStH7_584dc/maxresdefault.jpg",
+        "title_desc_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-06_celeb-slot-host-4f18db/deliver/yt_title_desc.txt",
+        "cover_preview_uri": null
+      },
+      "channel_key": "dahang_kuaixun",
+      "channel_keys": [
+        "dahang_kuaixun"
+      ],
+      "channel_id": "UCk5HsRpgBAfxgthEmhzJM3g",
+      "narration_archive": [],
+      "topic_archive": [],
+      "audio_archive": [],
+      "video_archive": [],
+      "portrait_run_archive": [],
+      "last_error": "youtube_upload",
+      "lifecycle": {
+        "cur_no": 1,
+        "cur_key": "topic",
+        "topic_payload": {
+          "studio_title": "祖克柏 Zuckerberg｜拆鏡頭與百款框｜國際視野匯報",
+          "gate_check": null,
+          "vs_public": null,
+          "hooks": [],
+          "risks": null,
+          "k01_at": null,
+          "k02_at": null,
+          "slot_reserved_at": "2026-12-06T03:25:14.578867+08:00",
+          "slot_note": "flash_open_product",
+          "knife_summary": "在面對公共場所偷拍反彈與整體穿戴市場降溫的壓力下，祖克柏正式推出拿掉鏡頭的純音訊眼鏡並聯手明星推出上百種鏡框，成功在第三季拉高均價並穩住龍頭地位。",
+          "topic_brief": "拆掉鏡頭平息偷拍疑慮，百款聯名眼鏡搶佔日常視線"
+        }
+      },
+      "product_code": "匯報",
+      "topic_note": "flash_open_product",
+      "title": "祖克柏 Zuckerberg｜拆鏡頭與百款框｜國際視野匯報",
+      "publish_channel_id": "dahang_kuaixun",
+      "publish_youtube_channel_id": "UCk5HsRpgBAfxgthEmhzJM3g",
+      "publish_secrets_slot": "B"
+    },
+    "2026-12-08_celeb-slot-host-7000a2": {
+      "run": "2026-12-08_celeb-slot-host-7000a2",
+      "stage": "queued",
+      "updated_at": "2026-12-13T14:29:23Z",
+      "narration_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-08_celeb-slot-host-7000a2/audio/narration_v2_hormone.txt",
+      "portrait": {
+        "library_slug": "paris-jackson",
+        "file_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-08_celeb-slot-host-7000a2/assets/portrait.jpg",
+        "source_uri": null,
+        "attribution_uri": null,
+        "meta_uri": null,
+        "prompt_uri": null,
+        "openart_history_id": null,
+        "openart_resource_id": null
+      },
+      "deliver": {
+        "vertical_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-08_celeb-slot-host-7000a2/deliver/yt_upload.mp4",
+        "thumb_uri": null,
+        "title_desc_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-08_celeb-slot-host-7000a2/deliver/week_yt_title_desc.txt",
+        "cover_preview_uri": null,
+        "video_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-08_celeb-slot-host-7000a2/deliver/yt_upload.mp4"
+      },
+      "channel_key": "dahang_kuaixun",
+      "channel_keys": [
+        "dahang_kuaixun"
+      ],
+      "channel_id": "UCk5HsRpgBAfxgthEmhzJM3g",
+      "narration_archive": [
+        {
+          "uri": "/Users/dev1012/Projects/goods-week/week/2026-12-08_celeb-slot-host-7000a2/audio/archive/narration_v2_hormone_REV_20261208T154724Z.txt",
+          "saved_at": "2026-12-08T15:47:24Z",
+          "note": "vertex_narration｜文稿寫完",
+          "kind": "redo_snapshot",
+          "source_uri": "/Users/dev1012/Projects/goods-week/week/2026-12-08_celeb-slot-host-7000a2/audio/narration_v2_hormone.txt",
+          "part": "narration"
+        },
+        {
+          "uri": "/Users/dev1012/Projects/goods-week/week/2026-12-08_celeb-slot-host-7000a2/audio/archive/narration_v2_hormone_REV_20261208T154724Z.txt",
+          "saved_at": "2026-12-08T15:47:24Z",
+          "note": "vertex_narration｜文稿寫完",
+          "kind": "write_snapshot",
+          "source_uri": "/Users/dev1012/Projects/goods-week/week/2026-12-08_celeb-slot-host-7000a2/audio/narration_v2_hormone.txt"
+        }
+      ],
+      "topic_archive": [
+        {
+          "uri": "/Users/dev1012/Projects/goods-week/week/2026-12-08_celeb-slot-host-7000a2/topic/archive/CURRENT_REV_20261208T154515Z.md",
+          "saved_at": "2026-12-08T15:45:15Z",
+          "note": "redo K01",
+          "kind": "redo_snapshot",
+          "source_uri": "/Users/dev1012/Projects/goods-week/week/2026-12-08_celeb-slot-host-7000a2/topic/CURRENT.md",
+          "part": "topic"
+        }
+      ],
+      "audio_archive": [],
+      "video_archive": [],
+      "portrait_run_archive": [],
+      "last_error": "O25 Studio刪片登記｜old_id=PB-uZ7_8ECU deleted｜upload_retry",
+      "lifecycle": {
+        "cur_no": 2,
+        "cur_key": "narration",
+        "topic_payload": {
+          "studio_title": "對抗遺產執行人17年！邁克爾·傑克森之女贏得首勝，6億信託為何仍卡關？",
+          "gate_check": "門檻自檢｜①過｜②過｜③過｜④過｜⑥過（洛杉磯法院裁定遺產執行人須支付巴黎·傑克森百萬美元律師費，階段性確認其對抗執行人、保護遺產信託的法律勝利）",
+          "vs_public": "近窗無同人同軸，傑克森家族信託案為首次選題｜可過",
+          "hooks": [
+            "20億美元帝國的『攝政王』與真公主對撞，體面底下是私人飛機與未授權獎金的算計",
+            "17年未足額撥付的信託基金，是執行人的合理避稅還是對繼承人的權力鉗制？"
+          ],
+          "risks": "涉及未最終完結的遺產信託撥付訴訟，需強調此判決僅為律師費與部分資產追回的階段性裁定。",
+          "k01_at": "2026-12-08T15:45:14Z",
+          "k02_at": null,
+          "slot_reserved_at": "2026-12-08T23:42:03.765152+08:00",
+          "slot_note": "flash_open_product",
+          "knife_summary": "洛杉磯法院於2026年11月30日（12月4日公開）裁定，邁克爾·傑克森遺產委員會必須在30天內向其女兒巴黎·傑克森支付104萬美元律師費，正式確認她為保護信託基金免受執行人濫用而進行的抗爭取得階段性勝利。",
+          "topic_brief": "刀：洛杉磯法院於2026年11月30日（12月4日公開）裁定，邁克爾·傑克森遺產委員會必須在30天內向其女兒巴黎·傑克森支付104萬美元律師費，正式確認她為保護信託基金免受執行人濫用而進行的抗爭取得階段性勝利。\n\nvs public：近窗無同人同軸，傑克森家族信託案為首次選題｜可過\n\n邁克爾·傑克森逝世17年後，其高達20億美元的遺產信託仍未足額撥付，導致三名子女（巴黎、普林斯、比吉）與遺產執行人約翰·布蘭卡爆發激烈內鬥。\n巴黎·傑克森指控執行人布蘭卡利用遺產資金過著奢華生活（如用私人飛機進行個人旅行），並支付律師巨額未授權獎金，涉嫌財務管理不善與濫用職權。\n本次裁決中，法官認定巴黎的訴訟成功為遺產受益人收回並保護了至少175萬美元資產，因此判令遺產委員會全額報銷其百萬美元訴訟費，為這場涉及6億美元信託撥付的豪門宮鬥落槌了關鍵的階段性成果。\n\ngate：門檻自檢｜①過｜②過｜③過｜④過｜⑥過（洛杉磯法院裁定遺產執行人須支付巴黎·傑克森百萬美元律師費，階段性確認其對抗執行人、保護遺產信託的法律勝利）",
+          "title_desc_stale": false,
+          "title_desc_refresh_reason": "import_ready",
+          "title_desc_refreshed_at": "2026-12-09T17:56:48Z"
+        }
+      },
+      "product_code": "匯報",
+      "topic_note": "vertex_topic",
+      "title": "對抗遺產執行人17年！邁克爾·傑克森之女贏得首勝，6億信託為何仍卡關？",
+      "publish_channel_id": "dahang_kuaixun",
+      "publish_youtube_channel_id": "UCk5HsRpgBAfxgthEmhzJM3g",
+      "publish_secrets_slot": "B"
+    },
+    "2026-12-13_celeb-slot-host-6049c8": {
+      "run": "2026-12-13_celeb-slot-host-6049c8",
+      "stage": "draft",
+      "updated_at": "2026-12-13T16:27:51Z",
+      "narration_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-13_celeb-slot-host-6049c8/audio/narration_v2_hormone.txt",
+      "portrait": {
+        "library_slug": null,
+        "file_uri": null,
+        "source_uri": null,
+        "attribution_uri": null,
+        "meta_uri": null,
+        "prompt_uri": null,
+        "openart_history_id": null,
+        "openart_resource_id": null
+      },
+      "deliver": {
+        "vertical_uri": null,
+        "thumb_uri": null,
+        "title_desc_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-13_celeb-slot-host-6049c8/deliver/week_yt_title_desc.txt",
+        "cover_preview_uri": null,
+        "video_uri": null
+      },
+      "youtube": {
+        "video_id": null,
+        "watch_uri": null,
+        "studio_uri": null,
+        "privacy": null,
+        "upload_status": null,
+        "thumb_status": null,
+        "title": null,
+        "studio_synced_at": null
+      },
+      "channel_key": null,
+      "channel_keys": [],
+      "channel_id": null,
+      "youtube_by_channel": {},
+      "upload_history": [],
+      "narration_archive": [
+        {
+          "uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-13_celeb-slot-host-6049c8/audio/archive/narration_v2_hormone_REV_20261213T160717Z.txt",
+          "saved_at": "2026-12-13T16:07:17Z",
+          "note": "O25 out_source 匯入",
+          "kind": "redo_snapshot",
+          "source_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-13_celeb-slot-host-6049c8/audio/narration_v2_hormone.txt",
+          "part": "narration"
+        },
+        {
+          "uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-13_celeb-slot-host-6049c8/audio/archive/narration_v2_hormone_REV_20261213T160717Z.txt",
+          "saved_at": "2026-12-13T16:07:17Z",
+          "note": "O25 out_source 匯入",
+          "kind": "write_snapshot",
+          "source_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-13_celeb-slot-host-6049c8/audio/narration_v2_hormone.txt"
+        },
+        {
+          "uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-13_celeb-slot-host-6049c8/audio/archive/narration_v2_hormone_REV_20261213T160721Z.txt",
+          "saved_at": "2026-12-13T16:07:21Z",
+          "note": "external_ai_import",
+          "kind": "redo_snapshot",
+          "source_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-13_celeb-slot-host-6049c8/audio/narration_v2_hormone.txt",
+          "part": "narration"
+        },
+        {
+          "uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-13_celeb-slot-host-6049c8/audio/archive/narration_v2_hormone_REV_20261213T160721Z.txt",
+          "saved_at": "2026-12-13T16:07:21Z",
+          "note": "external_ai_import",
+          "kind": "write_snapshot",
+          "source_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-13_celeb-slot-host-6049c8/audio/narration_v2_hormone.txt"
+        },
+        {
+          "uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-13_celeb-slot-host-6049c8/audio/archive/narration_v2_hormone_REV_20261213T161818Z.txt",
+          "saved_at": "2026-12-13T16:18:18Z",
+          "note": "O25 out_source 匯入",
+          "kind": "redo_snapshot",
+          "source_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-13_celeb-slot-host-6049c8/audio/narration_v2_hormone.txt",
+          "part": "narration"
+        },
+        {
+          "uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-13_celeb-slot-host-6049c8/audio/archive/narration_v2_hormone_REV_20261213T161818Z.txt",
+          "saved_at": "2026-12-13T16:18:18Z",
+          "note": "O25 out_source 匯入",
+          "kind": "write_snapshot",
+          "source_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-13_celeb-slot-host-6049c8/audio/narration_v2_hormone.txt"
+        },
+        {
+          "uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-13_celeb-slot-host-6049c8/audio/archive/narration_v2_hormone_REV_20261213T161821Z.txt",
+          "saved_at": "2026-12-13T16:18:21Z",
+          "note": "external_ai_import",
+          "kind": "redo_snapshot",
+          "source_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-13_celeb-slot-host-6049c8/audio/narration_v2_hormone.txt",
+          "part": "narration"
+        },
+        {
+          "uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-13_celeb-slot-host-6049c8/audio/archive/narration_v2_hormone_REV_20261213T161821Z.txt",
+          "saved_at": "2026-12-13T16:18:21Z",
+          "note": "external_ai_import",
+          "kind": "write_snapshot",
+          "source_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-13_celeb-slot-host-6049c8/audio/narration_v2_hormone.txt"
+        },
+        {
+          "uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-13_celeb-slot-host-6049c8/audio/archive/narration_v2_hormone_REV_20261213T161943Z.txt",
+          "saved_at": "2026-12-13T16:19:43Z",
+          "note": "O25 out_source 匯入",
+          "kind": "redo_snapshot",
+          "source_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-13_celeb-slot-host-6049c8/audio/narration_v2_hormone.txt",
+          "part": "narration"
+        },
+        {
+          "uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-13_celeb-slot-host-6049c8/audio/archive/narration_v2_hormone_REV_20261213T161943Z.txt",
+          "saved_at": "2026-12-13T16:19:43Z",
+          "note": "O25 out_source 匯入",
+          "kind": "write_snapshot",
+          "source_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-13_celeb-slot-host-6049c8/audio/narration_v2_hormone.txt"
+        },
+        {
+          "uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-13_celeb-slot-host-6049c8/audio/archive/narration_v2_hormone_REV_20261213T161946Z.txt",
+          "saved_at": "2026-12-13T16:19:46Z",
+          "note": "external_ai_import",
+          "kind": "redo_snapshot",
+          "source_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-13_celeb-slot-host-6049c8/audio/narration_v2_hormone.txt",
+          "part": "narration"
+        },
+        {
+          "uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-13_celeb-slot-host-6049c8/audio/archive/narration_v2_hormone_REV_20261213T161946Z.txt",
+          "saved_at": "2026-12-13T16:19:46Z",
+          "note": "external_ai_import",
+          "kind": "write_snapshot",
+          "source_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-13_celeb-slot-host-6049c8/audio/narration_v2_hormone.txt"
+        },
+        {
+          "uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-13_celeb-slot-host-6049c8/audio/archive/narration_v2_hormone_REV_20261213T162604Z.txt",
+          "saved_at": "2026-12-13T16:26:04Z",
+          "note": "pre_import WEEK_FULL unpack",
+          "kind": "redo_snapshot",
+          "source_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-13_celeb-slot-host-6049c8/audio/narration_v2_hormone.txt",
+          "part": "narration"
+        },
+        {
+          "uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-13_celeb-slot-host-6049c8/audio/archive/narration_v2_hormone_REV_20261213T162751Z.txt",
+          "saved_at": "2026-12-13T16:27:51Z",
+          "note": "pre_import WEEK_FULL unpack",
+          "kind": "redo_snapshot",
+          "source_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-13_celeb-slot-host-6049c8/audio/narration_v2_hormone.txt",
+          "part": "narration"
+        }
+      ],
+      "topic_archive": [
+        {
+          "uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-13_celeb-slot-host-6049c8/topic/archive/CURRENT_REV_20261213T162604Z.md",
+          "saved_at": "2026-12-13T16:26:04Z",
+          "note": "pre_import WEEK_FULL unpack",
+          "kind": "redo_snapshot",
+          "source_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-13_celeb-slot-host-6049c8/topic/CURRENT.md",
+          "part": "topic"
+        },
+        {
+          "uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-13_celeb-slot-host-6049c8/deliver/archive/yt_title_desc_REV_20261213T162604Z.txt",
+          "saved_at": "2026-12-13T16:26:04Z",
+          "note": "pre_import WEEK_FULL unpack",
+          "kind": "redo_snapshot",
+          "source_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-13_celeb-slot-host-6049c8/deliver/yt_title_desc.txt",
+          "part": "title_desc"
+        },
+        {
+          "uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-13_celeb-slot-host-6049c8/topic/archive/CURRENT_REV_20261213T162751Z.md",
+          "saved_at": "2026-12-13T16:27:51Z",
+          "note": "pre_import WEEK_FULL unpack",
+          "kind": "redo_snapshot",
+          "source_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-13_celeb-slot-host-6049c8/topic/CURRENT.md",
+          "part": "topic"
+        },
+        {
+          "uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-13_celeb-slot-host-6049c8/deliver/archive/yt_title_desc_REV_20261213T162751Z.txt",
+          "saved_at": "2026-12-13T16:27:51Z",
+          "note": "pre_import WEEK_FULL unpack",
+          "kind": "redo_snapshot",
+          "source_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-13_celeb-slot-host-6049c8/deliver/yt_title_desc.txt",
+          "part": "title_desc"
+        }
+      ],
+      "audio_archive": [],
+      "video_archive": [],
+      "portrait_run_archive": [],
+      "last_error": null,
+      "lifecycle": {
+        "cur_no": 2,
+        "cur_key": "narration",
+        "topic_payload": {
+          "studio_title": "新集｜國際視野匯報｜2026年12月13日",
+          "gate_check": null,
+          "vs_public": null,
+          "hooks": [],
+          "risks": null,
+          "k01_at": "2026-12-13T16:19:43Z",
+          "k02_at": null,
+          "slot_reserved_at": "2026-12-13T22:55:02.161482+08:00",
+          "slot_note": "flash_open_product",
+          "title_desc_stale": true,
+          "title_desc_refresh_reason": "k03",
+          "title_desc_refreshed_at": "2026-12-13T16:19:46Z"
+        }
+      },
+      "product_code": "匯報",
+      "topic_note": "O25 out_source 匯入",
+      "title": "新集｜國際視野匯報｜2026年12月13日"
+    },
+    "2026-12-18_celeb-slot-host-eddd2b": {
+      "run": "2026-12-18_celeb-slot-host-eddd2b",
+      "stage": "draft",
+      "updated_at": "2026-12-18T09:41:21Z",
+      "narration_uri": null,
+      "portrait": {
+        "library_slug": null,
+        "file_uri": null,
+        "source_uri": null,
+        "attribution_uri": null,
+        "meta_uri": null,
+        "prompt_uri": null,
+        "openart_history_id": null,
+        "openart_resource_id": null
+      },
+      "deliver": {
+        "vertical_uri": null,
+        "thumb_uri": null,
+        "title_desc_uri": null,
+        "cover_preview_uri": null
+      },
+      "youtube": {
+        "video_id": null,
+        "watch_uri": null,
+        "studio_uri": null,
+        "privacy": null,
+        "upload_status": null,
+        "thumb_status": null,
+        "title": null,
+        "studio_synced_at": null
+      },
+      "channel_key": null,
+      "channel_keys": [],
+      "channel_id": null,
+      "youtube_by_channel": {},
+      "upload_history": [],
+      "narration_archive": [
+        {
+          "uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-18_celeb-slot-host-eddd2b/audio/archive/narration_v2_hormone_REV_20261218T094121Z.txt",
+          "saved_at": "2026-12-18T09:41:21Z",
+          "note": "pre_import 外AI導入 chrome Downloads",
+          "kind": "redo_snapshot",
+          "source_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-18_celeb-slot-host-eddd2b/audio/narration_v2_hormone.txt",
+          "part": "narration"
+        }
+      ],
+      "topic_archive": [
+        {
+          "uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-18_celeb-slot-host-eddd2b/topic/archive/CURRENT_REV_20261218T094121Z.md",
+          "saved_at": "2026-12-18T09:41:21Z",
+          "note": "pre_import 外AI導入 chrome Downloads",
+          "kind": "redo_snapshot",
+          "source_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-18_celeb-slot-host-eddd2b/topic/CURRENT.md",
+          "part": "topic"
+        },
+        {
+          "uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-18_celeb-slot-host-eddd2b/deliver/archive/yt_title_desc_REV_20261218T094121Z.txt",
+          "saved_at": "2026-12-18T09:41:21Z",
+          "note": "pre_import 外AI導入 chrome Downloads",
+          "kind": "redo_snapshot",
+          "source_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-18_celeb-slot-host-eddd2b/deliver/yt_title_desc.txt",
+          "part": "title_desc"
+        }
+      ],
+      "audio_archive": [],
+      "video_archive": [],
+      "portrait_run_archive": [],
+      "last_error": null,
+      "lifecycle": {
+        "cur_no": 1,
+        "cur_key": "topic",
+        "topic_payload": {
+          "studio_title": "新集｜國際視野匯報｜2026年12月18日",
+          "gate_check": null,
+          "vs_public": null,
+          "hooks": [],
+          "risks": null,
+          "k01_at": null,
+          "k02_at": null,
+          "slot_reserved_at": "2026-12-18T17:30:58.394735+08:00",
+          "slot_note": "flash_open_product"
+        }
+      },
+      "product_code": "匯報",
+      "topic_note": "flash_open_product",
+      "title": "新集｜國際視野匯報｜2026年12月18日"
+    },
+    "2026-12-18_celeb-slot-host-664243": {
+      "run": "2026-12-18_celeb-slot-host-664243",
+      "stage": "draft",
+      "updated_at": "2026-12-18T10:14:32Z",
+      "narration_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-18_celeb-slot-host-664243/audio/narration_v2_hormone.txt",
+      "portrait": {
+        "library_slug": null,
+        "file_uri": null,
+        "source_uri": null,
+        "attribution_uri": null,
+        "meta_uri": null,
+        "prompt_uri": null,
+        "openart_history_id": null,
+        "openart_resource_id": null
+      },
+      "deliver": {
+        "vertical_uri": null,
+        "thumb_uri": null,
+        "title_desc_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-18_celeb-slot-host-664243/deliver/week_yt_title_desc.txt",
+        "cover_preview_uri": null,
+        "video_uri": null
+      },
+      "youtube": {
+        "video_id": null,
+        "watch_uri": null,
+        "studio_uri": null,
+        "privacy": null,
+        "upload_status": null,
+        "thumb_status": null,
+        "title": null,
+        "studio_synced_at": null
+      },
+      "channel_key": null,
+      "channel_keys": [],
+      "channel_id": null,
+      "youtube_by_channel": {},
+      "upload_history": [],
+      "narration_archive": [
+        {
+          "uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-18_celeb-slot-host-664243/audio/archive/narration_v2_hormone_REV_20261218T101342Z.txt",
+          "saved_at": "2026-12-18T10:13:42Z",
+          "note": "diag",
+          "kind": "redo_snapshot",
+          "source_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-18_celeb-slot-host-664243/audio/narration_v2_hormone.txt",
+          "part": "narration"
+        },
+        {
+          "uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-18_celeb-slot-host-664243/audio/archive/narration_v2_hormone_REV_20261218T101342Z.txt",
+          "saved_at": "2026-12-18T10:13:42Z",
+          "note": "diag",
+          "kind": "write_snapshot",
+          "source_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-18_celeb-slot-host-664243/audio/narration_v2_hormone.txt"
+        },
+        {
+          "uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-18_celeb-slot-host-664243/audio/archive/narration_v2_hormone_REV_20261218T101345Z.txt",
+          "saved_at": "2026-12-18T10:13:45Z",
+          "note": "external_ai_import",
+          "kind": "redo_snapshot",
+          "source_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-18_celeb-slot-host-664243/audio/narration_v2_hormone.txt",
+          "part": "narration"
+        },
+        {
+          "uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-18_celeb-slot-host-664243/audio/archive/narration_v2_hormone_REV_20261218T101345Z.txt",
+          "saved_at": "2026-12-18T10:13:45Z",
+          "note": "external_ai_import",
+          "kind": "write_snapshot",
+          "source_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-18_celeb-slot-host-664243/audio/narration_v2_hormone.txt"
+        },
+        {
+          "uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-18_celeb-slot-host-664243/audio/archive/narration_v2_hormone_REV_20261218T101424Z.txt",
+          "saved_at": "2026-12-18T10:14:24Z",
+          "note": "http retest",
+          "kind": "redo_snapshot",
+          "source_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-18_celeb-slot-host-664243/audio/narration_v2_hormone.txt",
+          "part": "narration"
+        },
+        {
+          "uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-18_celeb-slot-host-664243/audio/archive/narration_v2_hormone_REV_20261218T101424Z.txt",
+          "saved_at": "2026-12-18T10:14:24Z",
+          "note": "http retest",
+          "kind": "write_snapshot",
+          "source_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-18_celeb-slot-host-664243/audio/narration_v2_hormone.txt"
+        },
+        {
+          "uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-18_celeb-slot-host-664243/audio/archive/narration_v2_hormone_REV_20261218T101428Z.txt",
+          "saved_at": "2026-12-18T10:14:28Z",
+          "note": "external_ai_import",
+          "kind": "redo_snapshot",
+          "source_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-18_celeb-slot-host-664243/audio/narration_v2_hormone.txt",
+          "part": "narration"
+        },
+        {
+          "uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-18_celeb-slot-host-664243/audio/archive/narration_v2_hormone_REV_20261218T101429Z.txt",
+          "saved_at": "2026-12-18T10:14:29Z",
+          "note": "external_ai_import",
+          "kind": "write_snapshot",
+          "source_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-18_celeb-slot-host-664243/audio/narration_v2_hormone.txt"
+        }
+      ],
+      "topic_archive": [],
+      "audio_archive": [],
+      "video_archive": [],
+      "portrait_run_archive": [],
+      "last_error": null,
+      "lifecycle": {
+        "cur_no": 2,
+        "cur_key": "narration",
+        "topic_payload": {
+          "studio_title": "新集｜國際視野匯報｜2026年12月18日",
+          "gate_check": null,
+          "vs_public": null,
+          "hooks": [],
+          "risks": null,
+          "k01_at": "2026-12-18T10:14:24Z",
+          "k02_at": null,
+          "slot_reserved_at": "2026-12-18T18:00:36.335226+08:00",
+          "slot_note": "flash_open_product",
+          "title_desc_stale": true,
+          "title_desc_refresh_reason": "k03",
+          "title_desc_refreshed_at": "2026-12-18T10:14:29Z",
+          "knife_summary": "七十七歲奢侈品掌門人透過家族控股公司與迪奧合併，把最高任期上限推高至九十五歲，五名子女均分股權卻無一人獲封接班人。",
+          "topic_brief": "控股架構合併與掌門延任定案",
+          "storyboard_uri": "goods/week/2026-12-18_celeb-slot-host-664243/deliver/storyboard_memo_v14.md"
+        }
+      },
+      "product_code": "匯報",
+      "topic_note": "http retest",
+      "title": "新集｜國際視野匯報｜2026年12月18日"
+    },
+    "2026-12-18_celeb-slot-host-03a57a": {
+      "run": "2026-12-18_celeb-slot-host-03a57a",
+      "stage": "draft",
+      "updated_at": "2026-12-18T10:39:06Z",
+      "narration_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-18_celeb-slot-host-03a57a/audio/narration_v2_hormone.txt",
+      "portrait": {
+        "library_slug": "koo-kwang-mo",
+        "file_uri": null,
+        "source_uri": null,
+        "attribution_uri": null,
+        "meta_uri": null,
+        "prompt_uri": null,
+        "openart_history_id": null,
+        "openart_resource_id": null
+      },
+      "deliver": {
+        "vertical_uri": null,
+        "thumb_uri": null,
+        "title_desc_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-18_celeb-slot-host-03a57a/deliver/week_yt_title_desc.txt",
+        "cover_preview_uri": null,
+        "video_uri": null
+      },
+      "youtube": {
+        "video_id": null,
+        "watch_uri": null,
+        "studio_uri": null,
+        "privacy": null,
+        "upload_status": null,
+        "thumb_status": null,
+        "title": null,
+        "studio_synced_at": null
+      },
+      "channel_key": null,
+      "channel_keys": [],
+      "channel_id": null,
+      "youtube_by_channel": {},
+      "upload_history": [],
+      "narration_archive": [
+        {
+          "uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-18_celeb-slot-host-03a57a/audio/archive/narration_v2_hormone_REV_20261218T102810Z.txt",
+          "saved_at": "2026-12-18T10:28:10Z",
+          "note": "O25 WEEK_FULL 導入",
+          "kind": "redo_snapshot",
+          "source_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-18_celeb-slot-host-03a57a/audio/narration_v2_hormone.txt",
+          "part": "narration"
+        },
+        {
+          "uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-18_celeb-slot-host-03a57a/audio/archive/narration_v2_hormone_REV_20261218T102810Z.txt",
+          "saved_at": "2026-12-18T10:28:10Z",
+          "note": "O25 WEEK_FULL 導入",
+          "kind": "write_snapshot",
+          "source_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-18_celeb-slot-host-03a57a/audio/narration_v2_hormone.txt"
+        },
+        {
+          "uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-18_celeb-slot-host-03a57a/audio/archive/narration_v2_hormone_REV_20261218T102813Z.txt",
+          "saved_at": "2026-12-18T10:28:13Z",
+          "note": "external_ai_import",
+          "kind": "redo_snapshot",
+          "source_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-18_celeb-slot-host-03a57a/audio/narration_v2_hormone.txt",
+          "part": "narration"
+        },
+        {
+          "uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-18_celeb-slot-host-03a57a/audio/archive/narration_v2_hormone_REV_20261218T102813Z.txt",
+          "saved_at": "2026-12-18T10:28:13Z",
+          "note": "external_ai_import",
+          "kind": "write_snapshot",
+          "source_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-18_celeb-slot-host-03a57a/audio/narration_v2_hormone.txt"
+        },
+        {
+          "uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-18_celeb-slot-host-03a57a/audio/archive/narration_v2_hormone_REV_20261218T103520Z.txt",
+          "saved_at": "2026-12-18T10:35:20Z",
+          "note": "O25 WEEK_FULL 導入",
+          "kind": "redo_snapshot",
+          "source_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-18_celeb-slot-host-03a57a/audio/narration_v2_hormone.txt",
+          "part": "narration"
+        },
+        {
+          "uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-18_celeb-slot-host-03a57a/audio/archive/narration_v2_hormone_REV_20261218T103520Z.txt",
+          "saved_at": "2026-12-18T10:35:20Z",
+          "note": "O25 WEEK_FULL 導入",
+          "kind": "write_snapshot",
+          "source_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-18_celeb-slot-host-03a57a/audio/narration_v2_hormone.txt"
+        },
+        {
+          "uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-18_celeb-slot-host-03a57a/audio/archive/narration_v2_hormone_REV_20261218T103524Z.txt",
+          "saved_at": "2026-12-18T10:35:24Z",
+          "note": "external_ai_import",
+          "kind": "redo_snapshot",
+          "source_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-18_celeb-slot-host-03a57a/audio/narration_v2_hormone.txt",
+          "part": "narration"
+        },
+        {
+          "uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-18_celeb-slot-host-03a57a/audio/archive/narration_v2_hormone_REV_20261218T103524Z.txt",
+          "saved_at": "2026-12-18T10:35:24Z",
+          "note": "external_ai_import",
+          "kind": "write_snapshot",
+          "source_uri": "/Users/dev1012/Projects/worldlens_flash_goods_text/goods/week/2026-12-18_celeb-slot-host-03a57a/audio/narration_v2_hormone.txt"
+        }
+      ],
+      "topic_archive": [],
+      "audio_archive": [],
+      "video_archive": [],
+      "portrait_run_archive": [],
+      "last_error": null,
+      "lifecycle": {
+        "cur_no": 2,
+        "cur_key": "narration",
+        "topic_payload": {
+          "studio_title": "具光謨 Koo Kwang-mo｜過繼長子與養母訴訟｜國際視野匯報",
+          "gate_check": null,
+          "vs_public": null,
+          "hooks": [],
+          "risks": null,
+          "k01_at": "2026-12-18T10:35:20Z",
+          "k02_at": null,
+          "slot_reserved_at": "2026-12-18T18:19:56.278430+08:00",
+          "slot_note": "flash_open_product",
+          "title_desc_stale": true,
+          "title_desc_refresh_reason": "k03",
+          "title_desc_refreshed_at": "2026-12-18T10:35:24Z",
+          "knife_summary": "韓國第四大財閥掌門人具光謨因家族傳男不傳女長子家法被過繼接班，面對養母與親生妹妹聯手提起遺產重分與解除收養訴訟，最終獲首爾法院判決勝訴，徹底坐穩集團控股大位。",
+          "topic_brief": "長子家法過繼接班與母女訴訟雙法院落槌",
+          "storyboard_uri": "goods/week/2026-12-18_celeb-slot-host-03a57a/deliver/storyboard_memo_v14.md"
+        }
+      },
+      "product_code": "匯報",
+      "topic_note": "O25 WEEK_FULL 導入",
+      "title": "具光謨 Koo Kwang-mo｜過繼長子與養母訴訟｜國際視野匯報"
+    }
+  },
+  "portraits": {
+    "elon-musk": {
+      "library_slug": "elon-musk",
+      "folder_uri": "resources/RES-000005",
+      "file_uri": "resources/RES-000005/source.jpg",
+      "meta_uri": "resources/RES-000005/META.md",
+      "attribution_uri": "resources/RES-000005/ATTRIBUTION.txt",
+      "prompt_uri": "resources/RES-000005/PROMPT.txt",
+      "method": "製作",
+      "aliases": "馬斯克｜Elon Musk｜Tesla／SpaceX",
+      "model": "nano-banana-2 image2image",
+      "source_uri": null,
+      "openart_history_id": "glfYGvJNJcIeCYG1UjBm",
+      "openart_resource_id": "D8MMM5kNGjikshRlpmsc",
+      "first_run": null,
+      "used_by_runs": [],
+      "files": [
+        "resources/RES-000005/ATTRIBUTION.txt",
+        "resources/RES-000005/META.md",
+        "resources/RES-000005/PROMPT.txt",
+        "resources/RES-000005/SHA256.txt",
+        "resources/RES-000005/_portrait_commons_archive.jpg",
+        "resources/RES-000005/_src_openart.png",
+        "resources/RES-000005/source.jpg"
+      ]
+    },
+    "gwynne-shotwell": {
+      "library_slug": "gwynne-shotwell",
+      "folder_uri": "resources/RES-000006",
+      "file_uri": "resources/RES-000006/source.jpg",
+      "meta_uri": "resources/RES-000006/META.md",
+      "attribution_uri": "resources/RES-000006/ATTRIBUTION.txt",
+      "prompt_uri": "resources/RES-000006/PROMPT.txt",
+      "method": "製作",
+      "aliases": "肖特威爾｜Gwynne Shotwell｜SpaceX",
+      "model": "nano-banana-2 image2image",
+      "source_uri": null,
+      "openart_history_id": "ZgojKR6JfQNpvoM6i2hj",
+      "openart_resource_id": "rztROzlrhQHS6oina87L",
+      "first_run": null,
+      "used_by_runs": [],
+      "files": [
+        "resources/RES-000006/ATTRIBUTION.txt",
+        "resources/RES-000006/META.md",
+        "resources/RES-000006/PROMPT.txt",
+        "resources/RES-000006/SHA256.txt",
+        "resources/RES-000006/_portrait_commons_archive.jpg",
+        "resources/RES-000006/_src_openart.png",
+        "resources/RES-000006/source.jpg"
+      ]
+    },
+    "jeff-bezos": {
+      "library_slug": "jeff-bezos",
+      "folder_uri": "resources/RES-000007",
+      "file_uri": "resources/RES-000007/source.jpg",
+      "meta_uri": "resources/RES-000007/META.md",
+      "attribution_uri": "resources/RES-000007/ATTRIBUTION.txt",
+      "prompt_uri": "resources/RES-000007/PROMPT.txt",
+      "method": "製作",
+      "aliases": "貝佐斯｜Jeff Bezos｜Amazon／Blue Origin",
+      "model": "nano-banana-2 image2image",
+      "source_uri": null,
+      "openart_history_id": "vUqJ2CxDELU0GJIoCURO",
+      "openart_resource_id": "PPkiHodL6u1A5gN67Eva",
+      "first_run": null,
+      "used_by_runs": [],
+      "files": [
+        "resources/RES-000007/ATTRIBUTION.txt",
+        "resources/RES-000007/META.md",
+        "resources/RES-000007/PROMPT.txt",
+        "resources/RES-000007/SHA256.txt",
+        "resources/RES-000007/_portrait_commons_archive.jpg",
+        "resources/RES-000007/_src_openart.png",
+        "resources/RES-000007/source.jpg"
+      ]
+    },
+    "jensen-huang": {
+      "library_slug": "jensen-huang",
+      "folder_uri": "resources/RES-000008",
+      "file_uri": "resources/RES-000008/source.jpg",
+      "meta_uri": "resources/RES-000008/META.md",
+      "attribution_uri": "resources/RES-000008/ATTRIBUTION.txt",
+      "prompt_uri": "resources/RES-000008/PROMPT.txt",
+      "method": "製作",
+      "aliases": "黃仁勳｜Jensen Huang｜輝達",
+      "model": "nano-banana-2 image2image",
+      "source_uri": null,
+      "openart_history_id": "7ZPxY1iYlxKmXRMuxyAI",
+      "openart_resource_id": "2nbAkT5m8GTqkgbV4Lm2",
+      "first_run": null,
+      "used_by_runs": [],
+      "files": [
+        "resources/RES-000008/ATTRIBUTION.txt",
+        "resources/RES-000008/META.md",
+        "resources/RES-000008/PROMPT.txt",
+        "resources/RES-000008/PROMPT_NEXT.txt",
+        "resources/RES-000008/SHA256.txt",
+        "resources/RES-000008/_portrait_commons_archive.jpg",
+        "resources/RES-000008/_src_openart.png",
+        "resources/RES-000008/_src_openart_blackhair_archive_L9pfsBSc8xXrEGNlHrYl.png",
+        "resources/RES-000008/source.jpg"
+      ]
+    },
+    "larry-ellison": {
+      "library_slug": "larry-ellison",
+      "folder_uri": "resources/RES-000009",
+      "file_uri": "resources/RES-000009/source.jpg",
+      "meta_uri": "resources/RES-000009/META.md",
+      "attribution_uri": "resources/RES-000009/ATTRIBUTION.txt",
+      "prompt_uri": "resources/RES-000009/PROMPT.txt",
+      "method": "製作",
+      "aliases": "艾利森｜Larry Ellison｜Oracle",
+      "model": "nano-banana-2 image2image",
+      "source_uri": null,
+      "openart_history_id": "knJRrfWMoFL0WKXM8Z1M",
+      "openart_resource_id": "ahe9bXMZWPxGy7S61z0V",
+      "first_run": null,
+      "used_by_runs": [],
+      "files": [
+        "resources/RES-000009/ATTRIBUTION.txt",
+        "resources/RES-000009/META.md",
+        "resources/RES-000009/PROMPT.txt",
+        "resources/RES-000009/SHA256.txt",
+        "resources/RES-000009/_portrait_commons_archive.jpg",
+        "resources/RES-000009/_src_openart.png",
+        "resources/RES-000009/source.jpg"
+      ]
+    },
+    "mark-zuckerberg": {
+      "library_slug": "mark-zuckerberg",
+      "folder_uri": "resources/RES-000010",
+      "file_uri": "resources/RES-000010/source.jpg",
+      "meta_uri": "resources/RES-000010/META.md",
+      "attribution_uri": "resources/RES-000010/ATTRIBUTION.txt",
+      "prompt_uri": "resources/RES-000010/PROMPT.txt",
+      "method": "製作",
+      "aliases": "祖克柏｜Mark Zuckerberg｜Meta",
+      "model": "nano-banana-2 image2image",
+      "source_uri": null,
+      "openart_history_id": "HGKbqu9yjBlsQ0A62ZMb",
+      "openart_resource_id": "MZYXqfzFrn2BtIZsWyLf",
+      "first_run": null,
+      "used_by_runs": [],
+      "files": [
+        "resources/RES-000010/ATTRIBUTION.txt",
+        "resources/RES-000010/META.md",
+        "resources/RES-000010/PROMPT.txt",
+        "resources/RES-000010/SHA256.txt",
+        "resources/RES-000010/_portrait_commons_archive.jpg",
+        "resources/RES-000010/_src_openart.png",
+        "resources/RES-000010/source.jpg"
+      ]
+    },
+    "sam-altman": {
+      "library_slug": "sam-altman",
+      "folder_uri": "resources/RES-000011",
+      "file_uri": "resources/RES-000011/source.jpg",
+      "meta_uri": "resources/RES-000011/META.md",
+      "attribution_uri": "resources/RES-000011/ATTRIBUTION.txt",
+      "prompt_uri": "resources/RES-000011/PROMPT.txt",
+      "method": "製作",
+      "aliases": "奧特曼｜Sam Altman｜OpenAI",
+      "model": "nano-banana-2 image2image",
+      "source_uri": null,
+      "openart_history_id": "K0rkYXyDxNleDxU7TXRt",
+      "openart_resource_id": "Bk6HUn2cfd3Zn6Cp3SJZ",
+      "first_run": null,
+      "used_by_runs": [],
+      "files": [
+        "resources/RES-000011/ATTRIBUTION.txt",
+        "resources/RES-000011/META.md",
+        "resources/RES-000011/PROMPT.txt",
+        "resources/RES-000011/SHA256.txt",
+        "resources/RES-000011/_portrait_commons_archive.jpg",
+        "resources/RES-000011/_src_openart.png",
+        "resources/RES-000011/source.jpg"
+      ]
+    },
+    "satya-nadella": {
+      "library_slug": "satya-nadella",
+      "folder_uri": "resources/RES-000012",
+      "file_uri": "resources/RES-000012/source.jpg",
+      "meta_uri": "resources/RES-000012/META.md",
+      "attribution_uri": "resources/RES-000012/ATTRIBUTION.txt",
+      "prompt_uri": "resources/RES-000012/PROMPT.txt",
+      "method": "製作",
+      "aliases": "納德拉｜Satya Nadella｜Microsoft",
+      "model": "nano-banana-2 image2image",
+      "source_uri": null,
+      "openart_history_id": "E8Z4E8PfhixmKHXa2lYs",
+      "openart_resource_id": "HBwiV7XqoZYETb3U0EJr",
+      "first_run": null,
+      "used_by_runs": [],
+      "files": [
+        "resources/RES-000012/ATTRIBUTION.txt",
+        "resources/RES-000012/META.md",
+        "resources/RES-000012/PROMPT.txt",
+        "resources/RES-000012/SHA256.txt",
+        "resources/RES-000012/_portrait_commons_archive.jpg",
+        "resources/RES-000012/_src_openart.png",
+        "resources/RES-000012/source.jpg"
+      ]
+    },
+    "sundar-pichai": {
+      "library_slug": "sundar-pichai",
+      "folder_uri": "resources/RES-000013",
+      "file_uri": "resources/RES-000013/source.jpg",
+      "meta_uri": "resources/RES-000013/META.md",
+      "attribution_uri": "resources/RES-000013/ATTRIBUTION.txt",
+      "prompt_uri": "resources/RES-000013/PROMPT.txt",
+      "method": "製作",
+      "aliases": "皮查伊｜Sundar Pichai｜Google",
+      "model": "nano-banana-2 image2image",
+      "source_uri": null,
+      "openart_history_id": "B3gfIG90vrVj3LtYfXLg",
+      "openart_resource_id": "nHRTKFH4AOXGm7pneQZs",
+      "first_run": null,
+      "used_by_runs": [],
+      "files": [
+        "resources/RES-000013/ATTRIBUTION.txt",
+        "resources/RES-000013/META.md",
+        "resources/RES-000013/PROMPT.txt",
+        "resources/RES-000013/SHA256.txt",
+        "resources/RES-000013/_portrait_commons_archive.jpg",
+        "resources/RES-000013/_src_openart.png",
+        "resources/RES-000013/source.jpg"
+      ]
+    },
+    "tim-cook": {
+      "library_slug": "tim-cook",
+      "folder_uri": "resources/RES-000014",
+      "file_uri": "resources/RES-000014/source.jpg",
+      "meta_uri": "resources/RES-000014/META.md",
+      "attribution_uri": "resources/RES-000014/ATTRIBUTION.txt",
+      "prompt_uri": "resources/RES-000014/PROMPT.txt",
+      "method": "製作",
+      "aliases": "庫克｜Tim Cook｜Apple",
+      "model": "nano-banana-2 image2image",
+      "source_uri": null,
+      "openart_history_id": "nYWFYN0wh5XNnqGnL54V",
+      "openart_resource_id": "JYUDTCKf0kVWT0QyiKAE",
+      "first_run": null,
+      "used_by_runs": [],
+      "files": [
+        "resources/RES-000014/ATTRIBUTION.txt",
+        "resources/RES-000014/META.md",
+        "resources/RES-000014/PROMPT.txt",
+        "resources/RES-000014/SHA256.txt",
+        "resources/RES-000014/_portrait_commons_archive.jpg",
+        "resources/RES-000014/_src_openart.png",
+        "resources/RES-000014/source.jpg"
+      ]
+    },
+    "bernard-arnault": {
+      "library_slug": "bernard-arnault",
+      "folder_uri": "resources/RES-000015",
+      "file_uri": "resources/RES-000015/source.jpg",
+      "meta_uri": "resources/RES-000015/META.md",
+      "attribution_uri": "resources/RES-000015/ATTRIBUTION.txt",
+      "prompt_uri": null,
+      "method": "下載",
+      "aliases": "阿爾諾｜Bernard Arnault｜LVMH",
+      "model": null,
+      "source_uri": "https://upload.wikimedia.org/wikipedia/commons/d/de/Bernard_Arnault_%283%29_-_2017_%28cropped%29.jpg",
+      "openart_history_id": null,
+      "openart_resource_id": null,
+      "first_run": "2026-12-05",
+      "used_by_runs": [],
+      "files": [
+        "resources/RES-000015/ATTRIBUTION.txt",
+        "resources/RES-000015/META.md",
+        "resources/RES-000015/source.jpg"
+      ]
+    }
+  },
+  "channel": {
+    "profile_avatar_icon_only.png": "ops/assets/channel/profile_avatar_icon_only.png",
+    "video_watermark.png": "ops/assets/channel/video_watermark.png",
+    "channel_banner_text_only.png": "ops/assets/channel/channel_banner_text_only.png",
+    "channel_banner.png": "ops/assets/channel/channel_banner.png",
+    "folder_uri": "ops/assets/channel",
+    "youtube_live": {
+      "synced_at": "2026-11-30T14:56:45Z",
+      "channel": {
+        "ok": true,
+        "token": "token_analytics.json",
+        "channel_id": "UCGWClg2WRO_UBmcy5D4fR3A",
+        "title": "小秘書",
+        "custom_url": "@小秘書007",
+        "published_at": "2026-11-25T13:34:57.778674Z",
+        "subscriber_count": 0,
+        "hidden_subscriber_count": false,
+        "view_count": 0,
+        "video_count": 0,
+        "privacy_status": "public",
+        "is_linked": true,
+        "made_for_kids": null,
+        "long_uploads_status": "eligible"
+      },
+      "ypp_probe": {
+        "status": "likely_not_ypp_or_no_access",
+        "reason": "HttpError: <HttpError 401 when requesting https://youtubeanalytics.googleapis.com/v2/reports?ids=channel%3D%3DMINE&startDate=2026-11-02&endDate=2026-11-30&metrics=estimatedRevenue%2CestimatedAdRevenue%2CmonetizedPlaybacks&alt=json returned \"Insufficient permission to access this report.\". Details: \"",
+        "estimated_revenue_usd": null,
+        "window_days": 28
+      },
+      "ypp_gate": {
+        "classic_or_shorts_subs_threshold": 1000,
+        "shorts_views_90d_threshold": 10000000,
+        "subscriber_count": 0,
+        "subs_gap": 1000,
+        "note": "門檻以 YouTube 當時官方為準；本工人不代替 Studio 申請狀態"
+      },
+      "audience": {
+        "ok": true,
+        "window_days": 28,
+        "start": "2026-11-02",
+        "end": "2026-11-30",
+        "countries": [],
+        "age_groups": [
+          {
+            "code": "age13-17",
+            "label": "13–17 歲",
+            "pct": 0.0
+          },
+          {
+            "code": "age18-24",
+            "label": "18–24 歲",
+            "pct": 0.0
+          },
+          {
+            "code": "age25-34",
+            "label": "25–34 歲",
+            "pct": 0.0
+          },
+          {
+            "code": "age35-44",
+            "label": "35–44 歲",
+            "pct": 0.0
+          },
+          {
+            "code": "age45-54",
+            "label": "45–54 歲",
+            "pct": 0.0
+          },
+          {
+            "code": "age55-64",
+            "label": "55–64 歲",
+            "pct": 0.0
+          },
+          {
+            "code": "age65-",
+            "label": "65 歲以上",
+            "pct": 0.0
+          }
+        ],
+        "genders": [
+          {
+            "code": "female",
+            "label": "女性",
+            "pct": 0.0
+          },
+          {
+            "code": "male",
+            "label": "男性",
+            "pct": 0.0
+          },
+          {
+            "code": "userSpecified",
+            "label": "由使用者指定",
+            "pct": 0.0
+          }
+        ],
+        "country_views_total": 0,
+        "country_views_attributed": 0,
+        "devices": [],
+        "traffic": [],
+        "subscribed_error": "HttpError: <HttpError 500 when requesting https://youtubeanalytics.googleapis.com/v2/reports?ids=channel%3D%3DMINE&startDate=2026-11-02&endDate=2026-11-30&metrics=views&dimensions=subscribedStatus&maxResults=25&sort=-views&alt=json returned \"An internal error has occurred.\". Details: \"[{'message': '",
+        "subscribed": []
+      }
+    }
+  },
+  "docs": {
+    "product_sheet": "docs/PRODUCT_SHEET.md",
+    "rules_canon": "docs/RULES_CANON.md",
+    "content_direction": "docs/CONTENT_DIRECTION.md",
+    "host_and_global": "docs/HOST_AND_GLOBAL.md",
+    "automation_pipeline": "ops/system/docs/AUTOMATION_PIPELINE.md",
+    "banned_words": "ops/system/docs/BANNED_WORDS.md",
+    "portraits_index": "ops/assets/portraits/INDEX.md",
+    "openart_toolchain": "ops/assets/portraits/OPENART_TOOLCHAIN.md",
+    "handoff": "runs/HANDOFF.md",
+    "command_menu": "ops/COMMAND_MENU.md",
+    "human_panorama": "reports/PROJECT_RESOURCES.md",
+    "machine_db": "ops/template/WEEK/WEEK_CATALOG.json",
+    "ops_catalog": "runs/OPS_CATALOG.json",
+    "rd_catalog": "runs/RD_CATALOG.json",
+    "week_catalog": "ops/template/WEEK/WEEK_CATALOG.json"
+  },
+  "product_codes": {
+    "updated_at": "2026-11-22T15:54:04Z",
+    "canon": "WEEK_CATALOG.product_codes｜人眼＝docs/PRODUCT_SHEET.md｜前綴 flash_≠week_｜門牌發現閘＝items[].prompt 有檔在線／移出軟下線｜工人 product_prompt_gate｜2026-11-22｜快訊／匯報模板＝ops/template/<PRODUCT>/｜全包＝門牌＋工人＋DB｜2026-11-22",
+    "items": [
+      {
+        "uid": "week",
+        "code": "匯報",
+        "summary": "橫板匯報長片＞180s｜影片寫作＝選題→…→備資源→製片",
+        "cross_chat": "匯報-xxx",
+        "db": "ops/template/WEEK/WEEK_CATALOG.json",
+        "scope": "prod",
+        "prefix": "week",
+        "workers": {
+          "manifest": "ops/template/WEEK/flash_manifest.py",
+          "upload": "ops/template/WEEK/flash_youtube_upload.py",
+          "online": "ops/template/WEEK/flash_online_refresh.py",
+          "intake": "ops/template/WEEK/intake_enqueue.py",
+          "queue": "ops/template/WEEK/queue_worker.sh",
+          "episode": "ops/template/WEEK/run_episode.sh"
+        },
+        "prompt": "ops/template/WEEK/PROMPT.md",
+        "prompt_pkg": "ops/template/WEEK"
+      },
+      {
+        "uid": "portable",
+        "code": "外攜短卡",
+        "summary": "外平台系統短卡（非單集｜ops/template/PORTABLE/PROMPT.md）",
+        "cross_chat": "外攜短卡",
+        "db": null,
+        "scope": "portable",
+        "prompt": "ops/template/PORTABLE/PROMPT.md",
+        "prompt_pkg": "ops/template/PORTABLE"
+      }
+    ],
+    "prompt_naming": "ops/template/<匯報|外攜>/｜成品＝goods/week/｜2026-12-01 宿主"
+  }
+}

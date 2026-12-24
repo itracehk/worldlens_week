@@ -1,0 +1,45 @@
+{
+  "schema": "worldlens.write_ai.config/v1",
+  "provider": "cursor_sdk",
+  "stages": {
+    "topic": "cursor_sdk",
+    "narration": "cursor_sdk",
+    "storyboard": "cursor_sdk",
+    "plates": "local"
+  },
+  "providers": {
+    "cursor_sdk": {
+      "id": "cursor_sdk",
+      "label": "Cursor SDK",
+      "enabled": true,
+      "meter": "Cursor 週池 tokens"
+    },
+    "local": {
+      "id": "local",
+      "label": "本機 Pillow",
+      "enabled": true,
+      "meter": "$0｜memo→透明 PNG"
+    },
+    "vertex": {
+      "id": "vertex",
+      "label": "Vertex AI",
+      "enabled": true,
+      "meter": "GCP Vertex（不進 Cursor 週池）"
+    },
+    "openart": {
+      "id": "openart",
+      "label": "OpenArt",
+      "enabled": true,
+      "meter": "OpenArt credits"
+    },
+    "other": {
+      "id": "other",
+      "label": "其他 AI",
+      "enabled": false,
+      "meter": "未接｜預留"
+    }
+  },
+  "comment": "寫作＝provider／stages.topic|narration|storyboard｜製圖＝stages.plates（local｜openart｜vertex｜預設 local $0）",
+  "updated_at": "2026-12-18T10:52:00Z",
+  "last_note": "L38_local_transparent_plates"
+}

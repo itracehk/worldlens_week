@@ -1,0 +1,12 @@
+---
+alwaysApply: true
+description: 底層邏輯／構思／chatlogs／thinkings／notes 絕禁外傳（硬）
+---
+
+# 構思禁外傳（硬｜2026-12-24）
+
+**絕對禁止**將底層邏輯、產品構思、`chatlogs/`、`thinkings/`、`notes/`、`runs/HANDOFF.md`、`runs/RETRAIN.md`、`runs/SESSION_*.md` 以及 `docs/` 內容 **commit、push、或貼到對外頻道**（GitHub issue/PR 長文、客戶 chat、公開 gist 等）。
+
+- **只許本機 OUT** 閱讀與 handoff 寫檔；G02 只推程式與工序設定（見 `flash_g02_workspace.py`）。
+- Agent 回覆用戶時：可講操作口令與檔名，**禁**整段搬運 chatlog／策略總表／HANDOFF 長文到外。
+- 正本：`rules/TOKEN_AND_ACCESS.md`｜`.gitignore`｜`G02_REMOTE.txt`
